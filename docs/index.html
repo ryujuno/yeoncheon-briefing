@@ -254,8 +254,8 @@ header{padding-top:env(safe-area-inset-top)}
 .tteams{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px}
 .tteam{display:inline-flex;align-items:center;gap:5px;background:var(--tc);color:#fff;font-weight:800;font-size:13px;padding:3px 10px 3px 8px;border-radius:999px;letter-spacing:-.01em}
 .tteam::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
-.meta{font-size:12.5px;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.meta b{color:var(--ink);font-weight:700}
+.cmeta{font-size:12.5px;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cmeta b{color:var(--ink);font-weight:700}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .fact{display:inline-flex;align-items:center;gap:6px;background:#eef4fb;border:1px solid #d6e4f5;border-radius:8px;padding:3px 9px;font-size:13.5px;font-weight:600;color:var(--ink)}
 .fact i{font-style:normal;font-size:11.5px;font-weight:800;color:var(--b);border-right:1px solid #c7d8ee;padding-right:6px}
@@ -602,7 +602,7 @@ function BRIEF(x, S){
     }
     return s.length >= 8 ? s : t;
   };
-  const pts = S.map(core).filter((t,i,a) => a.indexOf(t) === i).slice(0,3);
+  const pts = S.map(core).filter((t,i,a) => a.indexOf(t) === i).slice(0,2);
   return {facts: f, points: pts, full: S};
 }
 
@@ -632,7 +632,7 @@ function card(x, others){
     <input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기">
     <div class="body">
       ${teams ? `<div class="tteams">${teams}</div>` : ""}
-      <div class="meta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}</div>
+      <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}</div>
       <div class="title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
       ${facts}${pts}${action}${more}
       ${(projs||gm||same) ? `<div class="tags">${projs}${gm}${same}</div>` : ""}${sameList}
