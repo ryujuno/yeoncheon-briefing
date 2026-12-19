@@ -57,7 +57,7 @@ header.lab{display:flex;align-items:center;gap:14px;padding:8px 16px;background:
 .brand h1 .lab{background:linear-gradient(90deg,#1f6fd1,#00b894);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.03em}
 .brand p{margin:0;color:var(--sub);font-size:13.5px}
 .stage{position:relative;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
-  background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)),var(--bgimg,none) center/cover no-repeat,#dfe8f2;
+  background:linear-gradient(90deg,#e6eefa,#e4f6f1);
   min-height:150px;display:flex;align-items:flex-end;gap:12px;padding:12px 16px 0}
 .stage .gm{height:130px;width:auto;filter:drop-shadow(0 6px 8px rgba(20,40,70,.18));flex:none}
 .stage .bubble{align-self:center;position:relative;background:#fff;border:1.5px solid #9cc3e8;border-radius:12px;padding:8px 14px;font-weight:700;font-size:14.5px;box-shadow:0 2px 8px rgba(20,40,70,.12);margin-bottom:12px;max-width:640px}
@@ -203,8 +203,6 @@ async function load(force){
   if (!D){ $("#main").innerHTML = '<div class="empty">자료를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; return; }
   applyMyKeywords();
   $("#upd").textContent = "수집 " + D.generated_at;
-  const mm = String(new Date().getMonth() + 1).padStart(2, "0");
-  $("#stage").style.setProperty("--bgimg", `url("bg/${mm}.jpg")`);
   const today = D.generated_at.slice(0, 10);
   const fresh = D.items.filter(x => (x.first_seen || "").slice(0, 10) === today).length;
   const gmN = D.items.filter(x => x.gongmo).length, ycN = D.items.filter(x => x.yc).length;
