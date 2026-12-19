@@ -205,8 +205,14 @@ function listView(items, intro){
   const reps = [];
   for (const g of groups.values()){ g.sort((a,b)=> b._score - a._score || (a.source.includes("보도자료")?-1:1)); reps.push([g[0], g.slice(1)]); }
   const sortImp = fFlags.has("imp");
-  reps.sort((a,b) => sortImp ? (b[0]._score - a[0]._score) : (b[0].date.localeCompare(a[0].date)));
-  const html = reps.slice(0, 300).map(([x,o]) => card(x,o)).join("");
+  const rel = x => (x._score >= 3 || x.yc || x.gongmo || (x.projects||[]).length) ? 1 : 0;
+  reps.sort((a,b) => sortImp ? (b[0]._score - a[0]._score)
+    : (rel(b[0]) - rel(a[0])) || b[0].date.slice(0,10).localeCompare(a[0].date.slice(0,10)) || (b[0]._score - a[0]._score) || b[0].date.localeCompare(a[0].date));
+  let html = "", divided = false;
+  for (const [x,o] of reps.slice(0, 300)){
+    if (!sortImp && !divided && !rel(x) && reps.some(r => rel(r[0]))){ html += '<div class="meta" style="margin-top:18px"><b>기타 자료</b><span>소관 키워드가 없는 자료</span></div>'; divided = true; }
+    html += card(x,o);
+  }
   return (intro||"") + `<div class="meta"><span>${reps.length}건 (같은 내용 묶음 기준)</span><span class="status">${statusLine()}</span></div>` + (html || '<div class="empty">조건에 맞는 자료가 없습니다.</div>');
 }
 function statusLine(){
