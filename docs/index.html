@@ -204,6 +204,30 @@ header{padding-top:env(safe-area-inset-top)}
 .mob .wrap{padding-left:12px;padding-right:12px}
 @media(max-width:340px){.dock .lg{display:none}.tabs button{font-size:13.5px;padding:8px 8px}.dock .btn{font-size:12px!important;padding:8px 7px!important}.brand p{display:none}}
 @media(min-width:600px){.mob .week{column-gap:24px}}
+/* 팀별 보기 — 가장 앞에, 크게 */
+.teambar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 10px;padding:10px 12px;background:#fff;border:1.5px solid var(--b);border-radius:14px}
+.teambar .tl{font-weight:800;color:var(--b);font-size:14px;margin-right:2px}
+.tb{display:inline-flex;align-items:center;gap:6px;font:700 15px var(--ui);padding:9px 14px;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.tb i{width:10px;height:10px;border-radius:50%;background:var(--tc,#5c6b7a)}
+.tb span{font-size:12px;font-weight:600;color:var(--sub)}
+.tb.on{background:var(--tc,var(--b));border-color:var(--tc,var(--b));color:#fff}.tb.on span{color:#dce8f6}.tb.on i{background:#fff}
+.tabs.dim button{opacity:.75}
+.filters .fl{font-size:12.5px;color:var(--sub);font-weight:700;align-self:center;margin-right:2px}
+.tboard{border-left:5px solid var(--tc)}
+.srcrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:8px}
+.src{background:#eef4fb;border:0;border-radius:10px;padding:7px 4px;font:600 12.5px var(--ui);color:var(--sub);cursor:pointer}
+.src b{display:block;font-size:19px;color:var(--b)}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:8px}.sech h3{margin:0}
+.wkp{background:#e8eefc;color:#28479a;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
+.hh{font-size:15px;margin:10px 2px 8px;color:var(--ink)}
+.hteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.hteam{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--tc);color:#fff;border:0;border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;text-align:left;min-height:64px}
+.hteam b{font-size:18px}.hteam span{font-size:12.5px;opacity:.85}
+.hteam:active{transform:scale(.98)}
+.mob .teambar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 10px}.mob .teambar::-webkit-scrollbar{display:none}
+.mob .tb{font-size:14px;padding:8px 11px}
+@media(max-width:340px){.hteams{grid-template-columns:repeat(2,minmax(0,1fr))}.hteam{padding:10px}.hteam b{font-size:16px}}
+@media(min-width:600px){.hteams{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -237,6 +261,7 @@ header{padding-top:env(safe-area-inset-top)}
 <div class="bar"><div class="wrap">
   <button class="btn soft homebtn" id="homeBtn">← 처음 화면</button>
   <div class="searchrow"><input id="q" type="search" placeholder="검색 (제목·요약·부처)"><span class="upd" id="upd"></span><button class="btn soft icon" id="reload" title="새로 불러오기">↻</button></div>
+  <div class="teambar" id="teambar"></div>
   <nav class="tabs" id="tabs"></nav>
   <div class="filters" id="filters"></div>
 </div></div>
@@ -253,7 +278,7 @@ header{padding-top:env(safe-area-inset-top)}
 const TEAM_CLS = {"인구정책팀":"t1","균형발전팀":"t2","투자유치팀":"t3","정책사업팀":"t4","민군협력팀":"t5"};
 const EXTRA_TABS = ["공모사업","예산서","키워드"];
 const DATA_URLS = ["news.json", "https://raw.githubusercontent.com/ryujuno/yeoncheon-briefing/main/docs/news.json"];
-let P = null, psel = new Set();
+let P = null, psel = new Set(), teamBoard = false;
 let D = null, tab = "중앙부처", fTeams = new Set(), fFlags = new Set(), q = "";
 const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
 let sel = new Set(LS("sel") || []);
@@ -292,28 +317,27 @@ function applyMyKeywords(){
 }
 
 function countFor(c){
-  if (c === "공모사업") return D.items.filter(x => x.gongmo).length;
+  if (c === "공모사업") return D.items.filter(x => x.gongmo && teamOk(x)).length;
   if (c === "예산서") return budgetItems().length;
   if (c === "키워드") return "";
   if (c === "프로필") return P ? P.people.length : "";
-  return D.items.filter(x => x.cat === c).length;
+  return D.items.filter(x => x.cat === c && teamOk(x)).length;
 }
+const teamOk = x => !fTeams.size || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
 
 function renderTabs(){
   const tabs = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","예산서","키워드","프로필"];
   $("#tabs").innerHTML = tabs.map(t => `<button class="${t===tab?"on":""}" data-t="${t}">${t}<span class="n">${countFor(t)}</span></button>`).join("");
-  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; teamBoard = false; try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
 }
 function renderFilters(){
   if (tab === "키워드" || tab === "예산서" || tab === "프로필") { $("#filters").style.display = "none"; return; }
   $("#filters").style.display = "flex";
   const teams = Object.keys(D._teams);
-  const flags = [["yc","연천 직결"],["proj","연천 공약·핵심사업"],["gm","공모"],["imp","관련도 높음"]];
-  $("#filters").innerHTML =
-    teams.map(t => `<button class="chip ${TEAM_CLS[t]||""} ${fTeams.has(t)?"on":""}" data-team="${t}">${t}</button>`).join("") +
-    '<span style="width:8px"></span>' +
-    flags.map(([k,l]) => `<button class="chip ${fFlags.has(k)?"on":""}" data-flag="${k}">${l}</button>`).join("");
+  const flags = [["yc","연천 직결","제목에 「연천」이 들어간 자료(연천군 탭은 전부)"],["proj","연천 공약·핵심사업","민선9기 공약·2027 주요업무와 연결되는 자료"],["gm","공모","제목에 공모·모집 등이 있는 자료"],["imp","관련도 높음","소관 키워드·공약·공모 점수 6점 이상"]];
+  $("#filters").innerHTML = '<span class="fl">거르기</span>' +
+    flags.map(([k,l,h]) => `<button class="chip ${fFlags.has(k)?"on":""}" data-flag="${k}" title="${h}">${l}</button>`).join("");
   $("#filters").querySelectorAll("[data-team]").forEach(b => b.onclick = () => { fTeams.has(b.dataset.team) ? fTeams.delete(b.dataset.team) : fTeams.add(b.dataset.team); render(); });
   $("#filters").querySelectorAll("[data-flag]").forEach(b => b.onclick = () => { fFlags.has(b.dataset.flag) ? fFlags.delete(b.dataset.flag) : fFlags.add(b.dataset.flag); render(); });
 }
@@ -334,7 +358,7 @@ const ENDS = [[/하였습니다$|했습니다$|하였다$|했다$|한다$|합니
   [/되었습니다$|됐습니다$|되었다$|됐다$|된다$|됩니다$/, "됨"],
   [/밝혔다$|밝혔습니다$/, "밝힘"], [/있었다$|있다$|있습니다$/, "있음"], [/없었다$|없다$|없습니다$/, "없음"],
   [/예정이다$|예정입니다$/, "예정임"], [/계획이다$|계획입니다$/, "계획임"],
-  [/이었다$|였다$|이다$|입니다$/, "임"], [/(.)했다$/, "$1함"], [/(.)한다$/, "$1함"], [/([0-9]+[가-힣]{0,2})다$/, "$1임"]];
+  [/이었다$|였다$|이다$|입니다$/, "임"], [/(.)했다$/, "$1함"], [/(.)한다$/, "$1함"], [/([0-9]+[가-힣]{0,2})다$/, "$1임"], [/(었|았|였)다$/, "$1음"]];
 function gaejo(t){
   t = String(t||"").replace(/\s+/g," ").trim().replace(/[.。]+$/,"").replace(/^[-·*ㅇ○□■▷◆]+\s*/,"");
   t = t.replace(/^\*?\s*담당자\s*:.*$/,"");
@@ -345,7 +369,7 @@ const dot = d => d.slice(0,10).split("-").map(Number).join(". ") + ".";
 function outline(x){
   const who = x.dept || x.source;
   const 개요 = `${who}, ${dot(x.date)} ${x.kind === "보도자료" ? "보도자료" : x.kind || "자료"} 「${x.title}」`;
-  const 주요 = (x.summary||[]).map(gaejo).filter(t => t.length > 4).slice(0,3);
+  const 주요 = SENTS(x).slice(0,3);
   let 관련 = [];
   if (x.action) 관련.push(x.action);
   else {
@@ -538,7 +562,10 @@ function homeView(){
       <div class="wkt">${esc(x.title)}</div>${s1 ? `<div class="wks">${esc(s1)}</div>` : ""}
       ${x._teams.length ? `<div class="wktm">${x._teams.map(t=>`<span class="tag team ${TEAM_CLS[t]||""}">${esc(t)}</span>`).join("")}</div>` : ""}</a>`;
   }).join("");
-  return `<div class="home">${tiles}</div>
+  const tcount = t => D.items.filter(x => x._teams.includes(t)).length;
+  const teamBtns = TEAMS5.map(t => `<button class="hteam" data-team-go="${t}" style="--tc:${TEAM_HEX[t]}"><b>${t.replace("팀","")}</b><span>팀 · ${tcount(t)}건</span></button>`).join("");
+  return `<h2 class="hh">팀별로 보기</h2><div class="hteams">${teamBtns}</div>
+    <h2 class="hh">출처별로 보기</h2><div class="home">${tiles}</div>
     <div class="panel week"><h3>최근 7일 주요 보도자료</h3>
       <div class="status">${md(w.from)} ~ ${md(new Date())} 중앙부처·경기도·연천군 보도자료 ${w.pr.length}건 중 관련도 높은 ${w.top.length}건</div>
       <div class="wkstat"><span><b>${w.pr.length}</b>보도자료</span><span><b>${gm}</b>공모</span><span><b>${yc}</b>연천 직결</span></div>
@@ -548,19 +575,69 @@ function goTab(t){ tab = t; home = false; location.hash = encodeURIComponent(t);
 addEventListener("hashchange", () => {
   const h = decodeURIComponent(location.hash.slice(1));
   home = isMobile() && !h;
-  if (h && ALL_TABS.includes(h)) tab = h;
+  if (h.startsWith("팀:")){ fTeams = new Set([h.slice(2)]); teamBoard = true; }
+  else { teamBoard = false; if (h && ALL_TABS.includes(h)) tab = h; }
   window.scrollTo(0,0); if (D) render();
 });
-{ const h = decodeURIComponent(location.hash.slice(1)); if (h && ALL_TABS.includes(h)) tab = h; }
+{ const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("팀:")){ fTeams = new Set([h.slice(2)]); teamBoard = true; } else if (h && ALL_TABS.includes(h)) tab = h; }
+
+/* ───────── 팀별 보기(팀 → 출처별) ───────── */
+const TEAMS5 = ["인구정책팀","균형발전팀","투자유치팀","정책사업팀","민군협력팀"];
+const TEAM_HEX = {"인구정책팀":"#0b2e66","균형발전팀":"#123d7e","투자유치팀":"#1a55a3","정책사업팀":"#2270cc","민군협력팀":"#2f8fe6"};
+const SRC = ["중앙부처","경기도","연천군","국회","연구기관","AI","매일경제"];
+const curTeam = () => fTeams.size === 1 ? [...fTeams][0] : null;
+function renderTeamBar(){
+  const cur = curTeam();
+  const cnt = t => D.items.filter(x => x._teams.includes(t)).length;
+  $("#teambar").innerHTML = `<span class="tl">팀별로 보기</span>
+    <button class="tb ${!fTeams.size?"on":""}" data-tm="">전체</button>` +
+    TEAMS5.map(t => `<button class="tb ${cur===t?"on":""}" data-tm="${t}" style="--tc:${TEAM_HEX[t]}"><i></i>${t}<span>${cnt(t)}</span></button>`).join("");
+  $("#teambar").querySelectorAll("[data-tm]").forEach(b => b.onclick = () => pickTeam(b.dataset.tm));
+}
+function pickTeam(t){
+  fTeams = new Set(t ? [t] : []);
+  teamBoard = !!t; home = false;
+  try { history.replaceState(null, "", t ? "#팀:" + encodeURIComponent(t) : "#" + encodeURIComponent(tab)); } catch(e){}
+  window.scrollTo(0,0); render();
+}
+function goTeam(t){ fTeams = new Set([t]); teamBoard = true; home = false; location.hash = "팀:" + encodeURIComponent(t); }
+function miniRow(x){
+  const s1 = SENTS(x)[0] || x.desc || "";
+  return `<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh">${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${(x.projects||[]).length?`<span class="wkp">${esc(x.projects[0])}</span>`:""}</div>
+    <div class="wkt">${esc(x.title)}</div>${s1 ? `<div class="wks">${esc(s1)}</div>` : ""}</a>`;
+}
+function teamBoardView(){
+  const t = curTeam();
+  const mine = D.items.filter(x => x._teams.includes(t) && pass(x));
+  const by = c => mine.filter(x => x.cat === c).sort((a,b) => (b._score + (b.yc?3:0)) - (a._score + (a.yc?3:0)));
+  const gm = mine.filter(x => x.gongmo);
+  const kw = (D._teams[t] || []).slice(0, 14).join(" · ");
+  const head = `<div class="panel tboard" style="--tc:${TEAM_HEX[t]}"><h3>${esc(t)} 자료 한눈에</h3>
+    <div class="status">소관 키워드 : ${esc(kw)}${(D._teams[t]||[]).length > 14 ? " 등" : ""}</div>
+    <div class="srcrow">${SRC.map(c => `<button class="src" data-src="${c}"><b>${by(c).length}</b>${c}</button>`).join("")}<button class="src" data-src="공모사업"><b>${gm.length}</b>공모</button></div></div>`;
+  const sec = c => { const list = by(c); if (!list.length) return "";
+    return `<div class="panel"><div class="sech"><h3>${c} <span class="status">${list.length}건</span></h3><button class="btn soft" data-src="${c}">전체 보기 →</button></div>${list.slice(0,5).map(miniRow).join("")}</div>`; };
+  const gsec = gm.length ? `<div class="panel"><div class="sech"><h3>공모사업 <span class="status">${gm.length}건</span></h3><button class="btn soft" data-src="공모사업">전체 보기 →</button></div>${gm.slice(0,5).map(miniRow).join("")}</div>` : "";
+  return head + gsec + SRC.map(sec).join("");
+}
+function bindTeamBoard(){
+  $("#main").querySelectorAll("[data-src]").forEach(b => b.onclick = () => { tab = b.dataset.src; teamBoard = false;
+    try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
+}
 
 function render(){
   document.body.classList.toggle("is-home", home);
   if (home){
     $("#main").innerHTML = homeView();
-    $("#main").querySelectorAll("[data-go]").forEach(b => b.onclick = () => goTab(b.dataset.go));
+    $("#main").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { fTeams = new Set(); teamBoard = false; goTab(b.dataset.go); });
+    $("#main").querySelectorAll("[data-team-go]").forEach(b => b.onclick = () => goTeam(b.dataset.teamGo));
     return;
   }
-  renderTabs(); renderFilters();
+  renderTeamBar(); renderTabs(); renderFilters();
+  $("#tabs").classList.toggle("dim", teamBoard);
+  if (teamBoard && curTeam()){
+    $("#main").innerHTML = teamBoardView(); bindTeamBoard(); updSel(); return;
+  }
   let html = "";
   if (tab === "키워드") html = keywordView();
   else if (tab === "프로필") html = profileView();
@@ -592,7 +669,7 @@ function bind(){
 }
 function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#clearSel").innerHTML = `<span class="lg">선택 </span>해제${sel.size ? "(" + sel.size + ")" : ""}`; }
 
-$("#homeBtn").onclick = () => { if (location.hash) location.hash = ""; else { home = true; render(); } window.scrollTo(0,0); };
+$("#homeBtn").onclick = () => { fTeams = new Set(); teamBoard = false; if (location.hash) location.hash = ""; else { home = true; render(); } window.scrollTo(0,0); };
 $("#q").oninput = e => { q = e.target.value.trim(); render(); };
 $("#reload").onclick = () => load(true).then(()=>toast("새로 불러왔습니다"));
 $("#clearSel").onclick = () => { sel.clear(); LS("sel",[]); render(); };
@@ -738,7 +815,23 @@ const yymmdd = () => { const n = new Date(); return String(n.getFullYear()).slic
 
 const ORG = x => x.cat === "연천군" ? "연천군" : (x.dept || x.source);
 // 붙어 있는 문장(「…4개다.탄소중립…」) 나누고 개조식으로
-const SENTS = x => (x.summary || []).flatMap(t => String(t).split(/(?<=[다음함임])\.(?=[^\s\d.])/)).map(gaejo).filter(t => t.length > 4);
+// 개조식 다듬기: 직함 괄호·앞머리 날짜 빼고, 긴 문장은 쉼표 단위로 끊음
+function tidy(t){
+  t = String(t || "")
+    .replace(/\s*\((?:장관|차관|청장|원장|위원장|도지사|지사|군수|시장|처장|실장|본부장|대표|이사장|총장)\s*[^)]{0,10}\)/g, "")
+    .replace(/^(?:\d{1,2}월\s*)?\d{1,2}일\s*(?:\([월화수목금토일]\))?\s*(?:오전|오후)?\s*(?:\d{1,2}시)?\s*,?\s*/, "")
+    .replace(/(는|은)\s+(?:\d{1,2}월\s*)?\d{1,2}일\s*(?:\([월화수목금토일]\))?\s*(?:오전|오후)?\s*(?:\d{1,2}시)?\s*,?\s+/, "$1 ")
+    .replace(/\s*\([^()]{13,}\)/g, "")                       // 긴 괄호 설명은 생략
+    .replace(/\s+/g, " ").trim();
+  if (t.length > 110){
+    const cut = Math.max(t.lastIndexOf(", ", 104), t.lastIndexOf(" 및 ", 104), t.lastIndexOf("고 ", 104));
+    let u = cut > 40 ? t.slice(0, cut) : t.slice(0, t.lastIndexOf(" ", 104));
+    if ((u.match(/\(/g) || []).length > (u.match(/\)/g) || []).length) u = u.slice(0, u.lastIndexOf("("));   // 괄호 안에서 끊기지 않게
+    t = u.replace(/[,\s]+$/, "") + " 등";
+  }
+  return gaejo(t);
+}
+const SENTS = x => (x.summary || []).flatMap(t => String(t).split(/(?<=[다음함임])\.(?=[^\s\d.])/)).map(gaejo).map(tidy).filter(t => t.length > 4);
 function pickedItems(){
   let items = D.items.filter(x => sel.has(x.id));
   if (!items.length){
