@@ -148,7 +148,7 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 .dock{flex-wrap:wrap}
 .dock #toClaude{font-size:16px;padding:11px 22px;border-radius:12px}
 .dock #report{font-size:14px;padding:10px 14px;border-radius:10px}
-@media(max-width:560px){.dock .cnt{width:100%;text-align:center}.dock #toClaude{padding:10px 14px;font-size:15px}}
+@media(max-width:560px){.dock{flex-wrap:nowrap;gap:6px;padding:8px 8px calc(env(safe-area-inset-bottom) + 8px)}.dock .cnt{display:none}.dock .btn{font-size:13px!important;padding:9px 10px!important;border-radius:10px!important;white-space:nowrap}}
 .modal{position:fixed;inset:0;background:rgba(10,25,45,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:14px}
 .modal .mbox{background:#fff;border-radius:14px;max-width:720px;width:100%;padding:16px;display:flex;flex-direction:column;gap:8px}
 .modal textarea{width:100%;height:46vh;font:13px/1.5 Pretendard,sans-serif;border:1px solid var(--line);border-radius:8px;padding:8px}
@@ -493,7 +493,7 @@ function bind(){
     try{ await navigator.clipboard.writeText(txt); toast("복사했습니다 — 메신저에 붙여넣어 보내세요"); }catch(e){ prompt("복사해서 보내세요", txt); }
   };
 }
-function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; }
+function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#clearSel").textContent = sel.size ? `선택 해제(${sel.size})` : "선택 해제"; }
 
 $("#q").oninput = e => { q = e.target.value.trim(); render(); };
 $("#reload").onclick = () => load(true).then(()=>toast("새로 불러왔습니다"));
