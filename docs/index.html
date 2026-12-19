@@ -6,7 +6,9 @@
 <title>미래 LAB 뉴스·보도자료</title>
 <meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·매일경제·AI 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받을 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
-<meta name="theme-color" content="#005DAB">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#005DAB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -45,7 +47,7 @@
 :root{--ink:#1d2733;--sub:#5c6b7a;--line:#dfe5ec;--b:#005DAB;--a:#22B24B;--bg:#f3f5f8;--card:#fff;
   --t1:#0b2e66;--t2:#123d7e;--t3:#1a55a3;--t4:#2270cc;--t5:#2f8fe6;--red:#b3261e;
   --shadow:0 6px 22px rgba(20,40,70,.12);
-  --ui:"Pretendard","Noto Sans KR","맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color-scheme:light}
+  --ui:"Pretendard","Noto Sans KR","맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color-scheme:light dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;word-break:keep-all}
 a{color:inherit}
@@ -246,6 +248,38 @@ header{padding-top:env(safe-area-inset-top)}
 .rtile:active{transform:scale(.97)}
 @media(max-width:340px){.refs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(6,minmax(0,130px))}}
+
+/* ── 다크 모드(휴대폰·PC 시스템 설정을 따름) ── */
+@media (prefers-color-scheme: dark){
+:root{--ink:#e7edf4;--sub:#a3b3c4;--line:#2c3b4d;--b:#3d8ff0;--bg:#0f1620;--card:#18222e;--red:#ff8a80;
+  --t1:#2a5cab;--t2:#2f6abd;--t3:#3479cf;--t4:#3a89e0;--t5:#4b9fef;--navy:#2a5cab;
+  --shadow:0 6px 22px rgba(0,0,0,.45)}
+header.lab,.card,.panel,.tile,.rtile,.teambar,.tb,.chip,.btn.soft,.dock,.modal .mbox,.stage .bubble,.searchrow input{background:var(--card)}
+.panel.ref{background:#141d28}
+.bar{background:rgba(15,22,32,.94)}
+.brand h1 .badge{background:linear-gradient(90deg,#1b2b42,#17332e);border-color:#2f4560}
+.brand h1 .mirae{background:linear-gradient(90deg,#8fbaf5,#5aa2f2);-webkit-background-clip:text;background-clip:text}
+.brand h1 .lab{background:linear-gradient(90deg,#5aa2f2,#3fd8b4);-webkit-background-clip:text;background-clip:text}
+.mlogo{background:#f3f6fa;border-radius:10px;padding:3px 6px}
+.sum,.ol,.wks{color:#cdd7e2}
+.action,.ol dd.rel,.week .wkstat span,.src,.tag.same{background:#1d2d42}
+.tag,.kw{background:#243243;color:#cfd9e4}
+.tag.team{color:#fff}
+.tag.proj,.kw.mine{background:#163a30;color:#7fe0bf}
+.tag.gm{background:#3d1f1d;color:#ff9e94}
+.wkg{background:#3d2a17;color:#ffb877}.wky{background:#173822;color:#7fdc97}
+.wkp{background:#22305a;color:#a9bdf7}
+.appbar{background:#16283d;border-color:#2c4a6b}
+.chip:hover,.btn.soft:hover{border-color:#4a5d73}
+.chip.on{color:#fff}
+nav.tabs button .n{color:#8394a6}
+.tb.on span{color:#e6eefa}
+.toast{background:#e7edf4;color:#0f1620}
+.modal{background:rgba(0,0,0,.6)}
+.stage .bubble::after{border-right-color:var(--card)}
+.src b{color:#8fbaf5}
+img.thumb{opacity:.92}
+}
 </style>
 </head>
 <body>
