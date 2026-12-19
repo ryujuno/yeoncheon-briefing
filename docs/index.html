@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>미래 LAB 뉴스·보도자료</title>
+<meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·매일경제·AI 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받을 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <meta name="theme-color" content="#005DAB">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="미래LAB 뉴스">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>/* ── 미래 LAB 업무도구 디자인 (명패 출력과 같은 틀) ── */
 .mL-st{transform-box:fill-box;transform-origin:50% 100%}
@@ -228,6 +230,8 @@ header{padding-top:env(safe-area-inset-top)}
 .mob .tb{font-size:14px;padding:8px 11px}
 @media(max-width:340px){.hteams{grid-template-columns:repeat(2,minmax(0,1fr))}.hteam{padding:10px}.hteam b{font-size:16px}}
 @media(min-width:600px){.hteams{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.appbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eef6ff;border:1px solid #b9d6f5;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:13.5px}
+.appbar span{flex:1;min-width:200px}
 </style>
 </head>
 <body>
@@ -286,6 +290,101 @@ let myKw = LS("myKw") || {};               // 이 기기에서 팀이 추가한 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+
+
+/* ───────── 클로드 앱(데스크톱 앱) 연결 ─────────
+   설치한 클로드 앱에서는 PC의 수집 파일(news_app\news.json)을 바로 읽어 1시간마다 최신 자료를 보여 주고,
+   한글 파일은 「해야할일」 폴더(없으면 다운로드)에 바로 저장함. 그 밖의 곳에서는 함께 올린 자료로 동작 */
+const LOCAL_DIR = "~/yeoncheon_data_system/news_app";
+let DESK = null, DL = null, localOK = false;
+const inClaude = () => typeof claude !== "undefined" && claude && typeof claude.use === "function";
+async function initClaudeApp(){
+  if (!inClaude()) return;
+  claude.use("downloads").then(d => { DL = d; }).catch(() => {});
+  try { DESK = await claude.use("desktop"); } catch(e){ DESK = null; }
+  if (!DESK) return;
+  if (DESK.fs){
+    try { DESK.app.dock.setIcon(drawAppIcon()).catch(() => {}); } catch(e){}
+    let st = "unavailable";
+    try { st = await DESK.permissions.state("full-access"); } catch(e){}
+    if (st === "granted") await loadLocal(false);
+    else showLocalBar(st);
+  } else {
+    try {
+      const st = await DESK.install.state();
+      if (st === "available" || st === "installed") showInstallBar(st);
+    } catch(e){}
+  }
+}
+async function loadLocal(fromClick){
+  try {
+    const txt = await DESK.fs.readFile(LOCAL_DIR + "/news.json", "utf8");
+    D = JSON.parse(txt); localOK = true;
+    try { P = JSON.parse(await DESK.fs.readFile(LOCAL_DIR + "/docs/profiles.json", "utf8")); } catch(e){}
+    applyMyKeywords(); $("#upd").textContent = "수집 " + D.generated_at + " (이 PC)"; render();
+    const bar = $("#appbar"); if (bar) bar.remove();
+    if (fromClick) toast("이 PC의 최신 수집 자료로 바꿨습니다");
+    return true;
+  } catch(e){
+    if (fromClick) toast("PC 수집 파일을 읽지 못했습니다: " + e.message);
+    return false;
+  }
+}
+function appBar(html){
+  let b = $("#appbar");
+  if (!b){ b = document.createElement("div"); b.id = "appbar"; b.className = "appbar"; document.querySelector(".bar .wrap").prepend(b); }
+  b.innerHTML = html; return b;
+}
+function showLocalBar(st){
+  if (st === "unavailable") return;
+  const b = appBar(`<span>이 PC의 1시간마다 갱신되는 수집 자료를 쓰려면 파일 접근을 허용하세요.</span>
+    <button class="btn" id="useLocal">${st === "denied" ? "권한 설정 열기" : "PC 최신 자료 연결"}</button>`);
+  b.querySelector("#useLocal").onclick = async () => {
+    try {
+      if (st === "denied"){ await DESK.permissions.manage(); }
+      await loadLocal(true);
+    } catch(e){ toast("연결하지 못했습니다: " + e.message); }
+  };
+}
+function showInstallBar(st){
+  const b = appBar(`<span>${st === "installed" ? "이 PC에 앱이 설치돼 있습니다." : "PC 앱으로 설치하면 1시간마다 최신 자료를 바로 보고, 한글 파일이 폴더에 바로 저장됩니다."}</span>
+    <button class="btn" id="instApp">${st === "installed" ? "앱 열기" : "앱으로 설치"}</button>`);
+  b.querySelector("#instApp").onclick = async () => {
+    try { const r = st === "installed" && DESK.install.open ? await DESK.install.open() : await DESK.install.request(); if (r === "installed" || r === "opened") b.remove(); }
+    catch(e){ toast("설치하지 못했습니다: " + e.message); }
+  };
+}
+async function saveFile(blob, fname){
+  // ① 설치한 앱: 해야할일 폴더(없으면 다운로드)에 바로 저장하고 폴더 열기
+  if (DESK && DESK.fs && localOK){
+    try {
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      const dirs = ["~/OneDrive/바탕 화면/해야할일", "~/Desktop/해야할일", "~/Downloads"];
+      let dir = dirs[dirs.length - 1];
+      for (const d of dirs){ try { if (await DESK.fs.exists(d)){ dir = d; break; } } catch(e){} }
+      let path = `${dir}/${fname}`, n = 2;
+      while (await DESK.fs.exists(path).catch(() => false)) path = `${dir}/${fname.replace(/_v\d+(\.hwpx)$/, `_v${n++}$1`)}`;
+      await DESK.fs.writeFile(path, bytes);
+      try { await DESK.shell.showItemInFolder(path); } catch(e){}
+      toast("저장 : " + path.replace("~/", ""));
+      return;
+    } catch(e){ /* 아래 방법으로 */ }
+  }
+  // ② 클로드 안(브라우저·휴대폰 앱): 내려받기 확인창
+  if (DL){
+    try { await DL.save({filename: fname, data: blob}); return; } catch(e){ if (/cancel|declin|abort/i.test(String(e && (e.code || e.message)))) return; }
+  }
+  // ③ 일반 브라우저
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+}
+function drawAppIcon(){
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  g.fillStyle = "#005DAB"; g.beginPath(); g.roundRect(0, 0, 256, 256, 56); g.fill();
+  const cols = ["#9fd0ff","#7dbcff","#5aa8ff","#3a93f0","#ffffff"];
+  cols.forEach((col, i) => { g.fillStyle = col; const h = 60 + i * 22; g.beginPath(); g.roundRect(46 + i * 34, 196 - h, 24, h, 6); g.fill(); });
+  g.fillStyle = "#22B24B"; g.beginPath(); g.roundRect(40, 206, 176, 12, 6); g.fill();
+  return c.toDataURL("image/png");
+}
 
 async function load(force){
   for (const u of DATA_URLS){
@@ -671,7 +770,7 @@ function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#
 
 $("#homeBtn").onclick = () => { fTeams = new Set(); teamBoard = false; if (location.hash) location.hash = ""; else { home = true; render(); } window.scrollTo(0,0); };
 $("#q").oninput = e => { q = e.target.value.trim(); render(); };
-$("#reload").onclick = () => load(true).then(()=>toast("새로 불러왔습니다"));
+$("#reload").onclick = () => (localOK ? loadLocal(true) : load(true).then(()=>toast("새로 불러왔습니다")));
 $("#clearSel").onclick = () => { sel.clear(); LS("sel",[]); render(); };
 $("#report").onclick = () => makeReport().catch(e => { console.error(e); $("#report").disabled = false; toast("만들기 실패: " + e.message); });
 
@@ -716,7 +815,11 @@ function topParas(x){
 class HwpxBuilder {
   constructor(zip, S, sec){ const P = topParas(sec); this.zip = zip; this.S = S; this.head = sec.slice(0, P[0][0]); this.tail = sec.slice(P[P.length-1][1]); this.nid = 910000; this.out = []; }
   static async load(){
-    const zip = await JSZip.loadAsync(await (await fetch("report_template.hwpx", {cache:"no-cache"})).arrayBuffer());
+    // 서식: 한글 파일 그대로(웹판) 또는 base64로 담은 json(클로드 앱판)
+    let zip;
+    const r = await fetch("report_template.hwpx", {cache:"no-cache"}).catch(() => null);
+    if (r && r.ok && !/text\/html/.test(r.headers.get("content-type") || "")) zip = await JSZip.loadAsync(await r.arrayBuffer());
+    else zip = await JSZip.loadAsync((await (await fetch("report_template.json")).json()).base64, {base64: true});
     const S = JSON.parse(await zip.file("samples.json").async("string"));
     const sec = await zip.file("Contents/section0.xml").async("string");
     return new HwpxBuilder(zip, S, sec);
@@ -807,7 +910,7 @@ class HwpxBuilder {
     zip.file("Contents/section0.xml", this.head + this.out.join("") + this.tail);
     zip.file("mimetype", await zip.file("mimetype").async("string"), {compression: "STORE"});
     const blob = await zip.generateAsync({type: "blob", mimeType: "application/hwp+zip", compression: "DEFLATE"});
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+    await saveFile(blob, fname);
     return blob;
   }
 }
@@ -919,21 +1022,21 @@ async function sendToClaude(){
   const txt = claudePrompt(items);
   let ok = false;
   try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){}
-  if (!ok){ showPrompt(txt); return; }
+  if (!ok || inClaude()){ showPrompt(txt, ok); return; }
   window.open("https://claude.ai/new", "_blank", "noopener");
   toast("요청문을 복사했습니다 — 클로드 창에 붙여넣기(Ctrl+V) 후 보내세요");
 }
-function showPrompt(txt){
+function showPrompt(txt, copied){
   const d = document.createElement("div"); d.className = "modal";
-  d.innerHTML = `<div class="mbox"><h3>클로드에게 보낼 요청문</h3><p class="status">아래 글을 모두 복사해 클로드 새 채팅에 붙여넣으세요.</p><textarea readonly>${esc(txt)}</textarea>
+  d.innerHTML = `<div class="mbox"><h3>클로드에게 보낼 요청문</h3><p class="status">${copied ? "복사했습니다. 「클로드 열기」를 누르고 새 채팅에 붙여넣기(Ctrl+V) 후 보내세요." : "아래 글을 모두 복사해 클로드 새 채팅에 붙여넣으세요."}</p><textarea readonly>${esc(txt)}</textarea>
     <div style="display:flex;gap:6px;justify-content:flex-end"><a class="btn soft" href="https://claude.ai/new" target="_blank" rel="noopener">클로드 열기</a><button class="btn">닫기</button></div></div>`;
   document.body.appendChild(d); d.querySelector("textarea").select();
   d.querySelector("button").onclick = () => d.remove();
 }
 $("#toClaude").onclick = () => sendToClaude().catch(e => toast("실패: " + e.message));
 
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
-load(false);
+if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+load(false).then(() => initClaudeApp()).catch(() => {});
 </script>
 </body>
 </html>
