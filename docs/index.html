@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미래전략담당관 뉴스·보도자료</title>
+<meta name="theme-color" content="#16324f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="뉴스모음">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--navy:#16324f;--navy2:#1f4b75;--ink:#1d2430;--sub:#5b6676;--line:#e3e8ef;--bg:#f4f6f9;--card:#fff;
+--c1:#2f6fb3;--c2:#1f8a5b;--c3:#b4691b;--c4:#7a4fb0;--c5:#5a6b2f;--red:#c0392b;--gold:#b8860b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.5}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 0}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.3px}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.search{flex:1;min-width:180px;display:flex;gap:6px}
+.search input{flex:1;border:0;border-radius:8px;padding:8px 10px;font:inherit;font-size:14px}
+.btn{border:0;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:var(--navy)}
+.btn.gold{background:#f1c40f;color:#222}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn:disabled{opacity:.5}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:transparent;color:#c9d6e3;font:inherit;font-size:14px;font-weight:600;padding:9px 12px;border-bottom:3px solid transparent;cursor:pointer}
+nav.tabs button.on{color:#fff;border-bottom-color:#f1c40f}
+nav.tabs button .n{font-size:11px;opacity:.75;margin-left:3px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;z-index:10}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--sub)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.t1.on{background:var(--c1);border-color:var(--c1)}.chip.t2.on{background:var(--c2);border-color:var(--c2)}
+.chip.t3.on{background:var(--c3);border-color:var(--c3)}.chip.t4.on{background:var(--c4);border-color:var(--c4)}
+.chip.t5.on{background:var(--c5);border-color:var(--c5)}
+main{max-width:980px;margin:0 auto;padding:12px 12px 120px}
+.meta{font-size:12px;color:var(--sub);margin:4px 2px 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px}
+.card.yc{border-left:4px solid var(--gold)}
+.card .sel{margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--navy)}
+.card .body{flex:1;min-width:0}
+.src{font-size:12px;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.src b{color:var(--ink);font-weight:600}
+.title{font-weight:700;font-size:16px;margin:3px 0 4px;letter-spacing:-.2px}
+.title a{text-decoration:none}.title a:hover{text-decoration:underline}
+.sum{margin:4px 0 6px;padding-left:16px;color:#2c3440;font-size:14px}
+.sum li{margin:1px 0}
+.action{background:#fff8e1;border-radius:8px;padding:6px 9px;font-size:13.5px;margin:4px 0}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:12px;border-radius:6px;padding:1px 7px;background:#eef2f7;color:#334}
+.tag.team{color:#fff}
+.tag.인구정책팀{background:var(--c1)}.tag.균형발전팀{background:var(--c2)}.tag.투자유치팀{background:var(--c3)}
+.tag.정책사업팀{background:var(--c4)}.tag.민군협력팀{background:var(--c5)}
+.tag.proj{background:#fff3cd;color:#7a5b00}
+.tag.gm{background:#fde2e1;color:var(--red);font-weight:600}
+.tag.same{background:#e8f1fb;color:#1f4b75;cursor:pointer}
+.thumb{width:150px;flex:0 0 auto;border-radius:8px;object-fit:cover;aspect-ratio:16/9}
+.same-list{display:none;margin-top:6px;font-size:13px;padding-left:14px}
+.same-list.open{display:block}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.panel h3{margin:0 0 8px;font-size:15px}
+.panel ul{margin:0;padding-left:18px}
+.kwrow{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 12px}
+.kw{background:#eef2f7;border-radius:6px;padding:2px 8px;font-size:13px}
+.kw.mine{background:#dff3e8}
+.kw .x{margin-left:4px;cursor:pointer;color:var(--red)}
+.addkw{display:flex;gap:6px;margin-top:4px}
+.addkw input{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:8px;align-items:center;justify-content:center;z-index:30;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.dock .cnt{font-size:13px;color:var(--sub)}
+.dock .btn{background:var(--navy);color:#fff}
+.dock .btn.light{background:#eef2f7;color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:8px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:.95}
+.status{font-size:12px;color:var(--sub)}
+.status span{margin-right:8px}
+.bad{color:var(--red)}
+@media (max-width:600px){.thumb{width:110px}.title{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">미래전략담당관 뉴스·보도자료<small id="upd">불러오는 중…</small></div>
+    <div class="search"><input id="q" type="search" placeholder="검색 (제목·요약·부처)"><button class="btn ghost" id="reload" title="새로 불러오기">↻</button></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<div class="filters" id="filters"></div>
+<main id="main"></main>
+<div class="dock">
+  <span class="cnt" id="selcnt">선택 0건</span>
+  <button class="btn light" id="clearSel">선택 해제</button>
+  <button class="btn" id="report">업무보고 한글 만들기</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TEAM_CLS = {"인구정책팀":"t1","균형발전팀":"t2","투자유치팀":"t3","정책사업팀":"t4","민군협력팀":"t5"};
+const EXTRA_TABS = ["공모사업","예산서","키워드"];
+const DATA_URLS = ["news.json", "https://raw.githubusercontent.com/ryujuno/yeoncheon-briefing/main/docs/news.json"];
+let D = null, tab = "중앙부처", fTeams = new Set(), fFlags = new Set(), q = "";
+const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+let sel = new Set(LS("sel") || []);
+let myKw = LS("myKw") || {};               // 이 기기에서 팀이 추가한 키워드 {팀:[...]}
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+
+async function load(force){
+  for (const u of DATA_URLS){
+    try{
+      const r = await fetch(u + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "default"});
+      if (!r.ok) continue;
+      D = await r.json(); break;
+    }catch(e){}
+  }
+  if (!D){ $("#main").innerHTML = '<div class="empty">자료를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; return; }
+  applyMyKeywords();
+  $("#upd").textContent = "수집 " + D.generated_at + " · " + D.items.length + "건";
+  render();
+}
+
+// 팀 추가 키워드: 이 기기에서 바로 다시 분류
+function applyMyKeywords(){
+  const teams = JSON.parse(JSON.stringify(D.teams));
+  for (const [t, ws] of Object.entries(myKw)) { teams[t] = teams[t] || []; ws.forEach(w => { if (!teams[t].includes(w)) teams[t].push(w); }); }
+  D._teams = teams;
+  for (const x of D.items){
+    const body = x.title + " " + (x.desc || "") + " " + (x.summary || []).join(" ");
+    const add = [];
+    for (const [t, ws] of Object.entries(myKw)) if (ws.some(w => body.includes(w)) && !x.teams.includes(t)) add.push(t);
+    x._teams = x.teams.concat(add);
+    x._score = x.score + add.length * 3;
+  }
+}
+
+function countFor(c){
+  if (c === "공모사업") return D.items.filter(x => x.gongmo).length;
+  if (c === "예산서") return budgetItems().length;
+  if (c === "키워드") return "";
+  return D.items.filter(x => x.cat === c).length;
+}
+function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
+
+function renderTabs(){
+  const tabs = (D.tabs || []).concat(EXTRA_TABS);
+  $("#tabs").innerHTML = tabs.map(t => `<button class="${t===tab?"on":""}" data-t="${t}">${t}<span class="n">${countFor(t)}</span></button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; window.scrollTo(0,0); render(); });
+}
+function renderFilters(){
+  if (tab === "키워드" || tab === "예산서") { $("#filters").style.display = "none"; return; }
+  $("#filters").style.display = "flex";
+  const teams = Object.keys(D._teams);
+  const flags = [["yc","연천 직결"],["proj","연천 공약·핵심사업"],["gm","공모"],["imp","관련도 높음"]];
+  $("#filters").innerHTML =
+    teams.map(t => `<button class="chip ${TEAM_CLS[t]||""} ${fTeams.has(t)?"on":""}" data-team="${t}">${t}</button>`).join("") +
+    '<span style="width:8px"></span>' +
+    flags.map(([k,l]) => `<button class="chip ${fFlags.has(k)?"on":""}" data-flag="${k}">${l}</button>`).join("");
+  $("#filters").querySelectorAll("[data-team]").forEach(b => b.onclick = () => { fTeams.has(b.dataset.team) ? fTeams.delete(b.dataset.team) : fTeams.add(b.dataset.team); render(); });
+  $("#filters").querySelectorAll("[data-flag]").forEach(b => b.onclick = () => { fFlags.has(b.dataset.flag) ? fFlags.delete(b.dataset.flag) : fFlags.add(b.dataset.flag); render(); });
+  $("#filters").style.top = $("header").offsetHeight + "px";
+}
+
+function pass(x){
+  if (fTeams.size && !x._teams.some(t => fTeams.has(t))) return false;
+  if (fFlags.has("yc") && !x.yc) return false;
+  if (fFlags.has("proj") && !(x.projects||[]).length) return false;
+  if (fFlags.has("gm") && !x.gongmo) return false;
+  if (fFlags.has("imp") && x._score < 6) return false;
+  if (q){ const h = (x.title+" "+(x.summary||[]).join(" ")+" "+x.source+" "+x.dept+" "+(x.desc||"")).toLowerCase(); if (!q.toLowerCase().split(/\s+/).every(w => h.includes(w))) return false; }
+  return true;
+}
+
+function card(x, others){
+  const teams = x._teams.map(t => `<span class="tag team ${t}">${t.replace("팀","")}</span>`).join("");
+  const projs = (x.projects||[]).map(p => `<span class="tag proj">★ ${esc(p)}</span>`).join("");
+  const gm = x.gongmo ? `<span class="tag gm">공모 · ${esc(x.gongmo)}</span>` : "";
+  const same = others.length ? `<span class="tag same" data-g="${x.id}">같은 내용 ${others.length}건 더</span>` : "";
+  const sum = (x.summary||[]).length ? `<ul class="sum">${x.summary.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join("")}</ul>` : (x.desc ? `<ul class="sum"><li>${esc(x.desc.slice(0,160))}</li></ul>` : "");
+  const action = x.action ? `<div class="action"><b>연천군 대응</b> ${esc(x.action)}</div>` : "";
+  const thumb = x.thumb ? `<a href="${esc(x.link)}" target="_blank" rel="noopener"><img class="thumb" loading="lazy" src="${esc(x.thumb)}" alt=""></a>` : "";
+  const sameList = others.length ? `<ul class="same-list" id="sl-${x.id}">${others.map(o=>`<li><a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.source)} - ${esc(o.title)}</a> <span class="status">${o.date.slice(5,10)}</span></li>`).join("")}</ul>` : "";
+  return `<div class="card ${x.yc?"yc":""}">
+    <input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기">
+    <div class="body">
+      <div class="src"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}</div>
+      <div class="title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
+      ${sum}${action}
+      <div class="tags">${teams}${projs}${gm}${same}</div>${sameList}
+    </div>${thumb}</div>`;
+}
+
+function listView(items, intro){
+  // 같은 내용 묶기: 묶음 대표(관련도 높은 것) 하나만 보이고 나머지는 펼치기
+  const groups = new Map();
+  for (const x of items){ if (!groups.has(x.grp)) groups.set(x.grp, []); groups.get(x.grp).push(x); }
+  const reps = [];
+  for (const g of groups.values()){ g.sort((a,b)=> b._score - a._score || (a.source.includes("보도자료")?-1:1)); reps.push([g[0], g.slice(1)]); }
+  const sortImp = fFlags.has("imp");
+  reps.sort((a,b) => sortImp ? (b[0]._score - a[0]._score) : (b[0].date.localeCompare(a[0].date)));
+  const html = reps.slice(0, 300).map(([x,o]) => card(x,o)).join("");
+  return (intro||"") + `<div class="meta"><span>${reps.length}건 (같은 내용 묶음 기준)</span><span class="status">${statusLine()}</span></div>` + (html || '<div class="empty">조건에 맞는 자료가 없습니다.</div>');
+}
+function statusLine(){
+  const s = D.status || {};
+  return Object.entries(s).map(([k,v]) => `<span class="${v.ok?"":"bad"}">${k} ${v.ok?"✓":"✕"}</span>`).join("");
+}
+
+const AI_USE = [
+  [/MCP|커넥터|connector/i, "국회·정책브리핑·KOSIS 등 공공 API를 MCP로 연결해 자료 수집 자동화(현재 수집기와 같은 방식)"],
+  [/Claude Code|클로드 코드|코딩|code/i, "업무 프로그램(뚝딱 시리즈·현황판) 직접 제작·수정, 반복 업무 스크립트화"],
+  [/코워크|cowork|에이전트|agent|자동화/i, "보도자료 취합·업무보고 초안·회의록 등 반복 문서 작업을 에이전트에 위임"],
+  [/엑셀|excel|데이터|분석|대시보드/i, "인구·기금 집행 데이터 분석과 대시보드 자동 갱신"],
+  [/문서|보고서|한글|hwp|글쓰기|요약/i, "공문형 개조식 보고서 초안 작성, 긴 지침·계획서 요약"],
+  [/프롬프트|사용법|가이드|기초|초보/i, "팀원 AI 활용 교육 자료(미래전략담당관 AX 활용 능력 제고)"],
+];
+function aiPanel(items){
+  const vids = items.filter(x => x.kind === "유튜브");
+  const uses = AI_USE.map(([re, use]) => [use, vids.filter(v => re.test(v.title + " " + (v.desc||""))).length]).filter(u=>u[1]);
+  const news = items.filter(x => x.kind !== "유튜브").slice(0,5);
+  return `<div class="panel"><h3>이번 달 클로드·AI 영상에서 뽑은 업무 활용방안</h3><ul>${uses.map(([u,n])=>`<li>${esc(u)} <span class="status">(관련 영상 ${n}건)</span></li>`).join("") || "<li>관련 영상이 없습니다.</li>"}</ul>
+  <h3 style="margin-top:10px">주요 AI 뉴스</h3><ul>${news.map(n=>`<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span class="status">${esc(n.source)} ${n.date.slice(5,10)}</span></li>`).join("")}</ul></div>`;
+}
+function budgetView(){
+  const links = (D.budget_links||[]);
+  const groups = [...new Set(links.map(l=>l.group))];
+  const lk = groups.map(g => `<div class="panel"><h3>${esc(g)} 예산서</h3><ul>${links.filter(l=>l.group===g).map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.title)}</b></a><br><span class="status">${esc(l.note||"")}</span></li>`).join("")}</ul></div>`).join("");
+  return lk + listView(budgetItems().filter(pass), '<div class="meta"><b>예산 관련 보도자료·기사</b></div>');
+}
+function keywordView(){
+  const teams = D._teams;
+  const blocks = Object.entries(teams).map(([t, ws]) => {
+    const base = new Set(D.teams[t] || []);
+    return `<div class="panel"><h3><span class="tag team ${t}">${t}</span></h3>
+      <div class="kwrow">${ws.map(w => `<span class="kw ${base.has(w)?"":"mine"}">${esc(w)}${base.has(w)?"":`<span class="x" data-t="${t}" data-w="${esc(w)}">✕</span>`}</span>`).join("")}</div>
+      <div class="addkw"><input placeholder="${t} 키워드 추가 (쉼표로 여러 개)" data-t="${t}"><button class="btn" style="background:var(--navy);color:#fff" data-add="${t}">추가</button></div></div>`;
+  }).join("");
+  const mine = Object.entries(myKw).filter(([,w])=>w.length);
+  return `<div class="panel"><h3>팀 키워드 추가</h3>
+    <div class="status">초록색이 이 기기에서 추가한 키워드입니다. 추가하면 바로 다시 분류됩니다.
+    모든 팀·기기에 같이 쓰려면 「담당자에게 보내기」를 눌러 복사한 내용을 인구정책팀 류준호 주무관에게 보내 주세요(다음 수집부터 전체 반영).</div>
+    <div style="margin-top:8px;display:flex;gap:6px"><button class="btn" style="background:var(--navy);color:#fff" id="kwExport" ${mine.length?"":"disabled"}>담당자에게 보내기(복사)</button></div></div>` + blocks;
+}
+
+function render(){
+  renderTabs(); renderFilters();
+  let html = "";
+  if (tab === "키워드") html = keywordView();
+  else if (tab === "예산서") html = budgetView();
+  else if (tab === "공모사업") html = listView(D.items.filter(x => x.gongmo).filter(pass),
+      '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">제목에 공모·대상지 모집·수요조사 등이 있는 자료입니다. 「지자체 대상 - 연천 신청 검토」를 먼저 확인하고, 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
+  else {
+    const items = D.items.filter(x => x.cat === tab).filter(pass);
+    html = (tab === "AI" ? aiPanel(items) : "") + listView(items);
+  }
+  $("#main").innerHTML = html;
+  bind();
+  updSel();
+}
+function bind(){
+  $("#main").querySelectorAll(".sel").forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.id) : sel.delete(c.dataset.id); LS("sel",[...sel]); updSel(); });
+  $("#main").querySelectorAll(".tag.same").forEach(s => s.onclick = () => $("#sl-"+s.dataset.g).classList.toggle("open"));
+  $("#main").querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+    const t = b.dataset.add, inp = $(`.addkw input[data-t="${t}"]`);
+    const ws = inp.value.split(/[,，]/).map(s=>s.trim()).filter(s=>s.length>=2);
+    if (!ws.length) return toast("두 글자 이상 입력하세요");
+    myKw[t] = [...new Set((myKw[t]||[]).concat(ws))]; LS("myKw", myKw); applyMyKeywords(); render(); toast(ws.length+"개 추가 — 바로 다시 분류했습니다");
+  });
+  $("#main").querySelectorAll(".kw .x").forEach(x => x.onclick = () => { const t=x.dataset.t; myKw[t]=(myKw[t]||[]).filter(w=>w!==x.dataset.w); LS("myKw",myKw); applyMyKeywords(); render(); });
+  const ex = $("#kwExport"); if (ex) ex.onclick = async () => {
+    const txt = "[뉴스모음 키워드 추가 요청]\n" + Object.entries(myKw).filter(([,w])=>w.length).map(([t,w])=>`${t}: ${w.join(", ")}`).join("\n");
+    try{ await navigator.clipboard.writeText(txt); toast("복사했습니다 — 메신저에 붙여넣어 보내세요"); }catch(e){ prompt("복사해서 보내세요", txt); }
+  };
+}
+function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; }
+
+$("#q").oninput = e => { q = e.target.value.trim(); render(); };
+$("#reload").onclick = () => load(true).then(()=>toast("새로 불러왔습니다"));
+$("#clearSel").onclick = () => { sel.clear(); LS("sel",[]); render(); };
+$("#report").onclick = () => makeReport().catch(e => { console.error(e); $("#report").disabled = false; toast("만들기 실패: " + e.message); });
+
+/* ───────── 업무보고 한글(HWPX) 만들기 ─────────
+   서식: 군수업무보고 서식(클로드용).hwpx 를 그대로 열어 표지·결재란·제목·❖ 상자는 고치고,
+   본문은 서식의 □ / ○ / - 문단 모양을 복제해 채움. 줄 배치 정보는 지워 한글이 다시 계산하게 함. */
+const XE = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const P_EMPTY = '<hp:p id="0" paraPrIDRef="42" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="29"/></hp:p>';
+const P_HEAD = (t, pb) => `<hp:p id="0" paraPrIDRef="42" styleIDRef="0" pageBreak="${pb?1:0}" columnBreak="0" merged="0"><hp:run charPrIDRef="44"><hp:t>□ ${XE(t)}</hp:t></hp:run></hp:p>`;
+const P_O = (label, t) => `<hp:p id="0" paraPrIDRef="43" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="45"><hp:t> </hp:t></hp:run><hp:run charPrIDRef="47"><hp:t>○</hp:t></hp:run><hp:run charPrIDRef="45"><hp:t> </hp:t></hp:run>${label?`<hp:run charPrIDRef="46"><hp:t>(${XE(label)})</hp:t></hp:run><hp:run charPrIDRef="42"><hp:t> ${XE(t)}</hp:t></hp:run>`:`<hp:run charPrIDRef="42"><hp:t>${XE(t)}</hp:t></hp:run>`}</hp:p>`;
+const P_D = t => `<hp:p id="0" paraPrIDRef="43" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="42"><hp:t>    - ${XE(t)}</hp:t></hp:run></hp:p>`;
+const P_NOTE = t => `<hp:p id="0" paraPrIDRef="43" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="42"><hp:t>      ※ ${XE(t)}</hp:t></hp:run></hp:p>`;
+
+function topLevelParas(sec){
+  const re = /<hp:p\b|<\/hp:p>/g; let m, depth = 0, start = -1; const out = [];
+  while ((m = re.exec(sec))){ if (m[0] === "<hp:p"){ if (!depth) start = m.index; depth++; } else { depth--; if (!depth) out.push([start, re.lastIndex]); } }
+  return out;
+}
+const dotDate = d => `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`;
+const kday = d => "일월화수목금토"[d.getDay()];
+const short = (s, n) => (s||"").length > n ? s.slice(0, n-1) + "…" : (s||"");
+const SYS = x => x.cat === "중앙부처" ? "대한민국 정책브리핑" : x.cat === "경기도" ? "경기도뉴스포털"
+  : x.cat === "연천군" ? "연천군 누리집" : x.kind === "법률안" ? "국회 의안정보시스템" : x.kind === "위원회 자료" ? "국회 위원회 자료실"
+  : x.dept === "국회입법조사처" ? "국회입법조사처 발간물" : x.dept === "국회예산정책처" ? "국회예산정책처 발간물" : "";
+const dotD = x => x.date.slice(0,10).split("-").map(Number).join(". ") + ".";
+const srcLine = x => ["보도자료","법률안","보고서","위원회 자료"].includes(x.kind)
+  ? `출처 : ${x.dept || x.source}, ${x.kind} 「${short(x.title,40)}」, ${dotD(x)}${SYS(x) ? " (" + SYS(x) + ")" : ""}`
+  : `언론 보도(공식 확인 전) : ${x.source}, ${dotD(x)}`;
+
+function actionFor(x){
+  if (x.action) return x.action;
+  const team = x._teams[0] || "미래전략담당관";
+  if (x.gongmo && x.gongmo.includes("신청 검토")) return `공모 요건(대상·매칭비율·마감) 확인 후 담당부서 사전검토(접수 5일 이내) 및 응모 여부 결정 필요(${team})`;
+  if (x.gongmo && x.gongmo.includes("확인 필요")) return `공모 대상·자격 요건 확인 후 해당 사업부서 응모 검토 요청(${team})`;
+  if (x.gongmo && x.gongmo.includes("비수도권")) return `수도권 인구감소지역 배제 여부 확인, 연천군 적용 예외 건의 검토 필요(${team})`;
+  if ((x.projects||[]).length) return `「${x.projects[0]}」 추진과 연계 검토, 중앙부처·경기도 동향 반영하여 추진계획 보완(${team})`;
+  if (x.cat === "국회") return `법안 소관 상임위 심사 일정 확인, 연천군 영향 분석 후 필요 시 의견 제출(${team})`;
+  return `소관 업무 영향 검토 및 후속 동향 계속 확인(${team})`;
+}
+
+async function makeReport(){
+  let items = D.items.filter(x => sel.has(x.id));
+  if (!items.length){
+    items = D.items.filter(x => x.cat === tab && pass(x)).sort((a,b)=>b._score-a._score).slice(0,8);
+    if (!items.length) return toast("업무보고에 넣을 자료를 선택하세요");
+    if (!confirm(`선택한 자료가 없어 「${tab}」 탭의 관련도 높은 ${items.length}건으로 만듭니다.`)) return;
+  }
+  const order = (D.tabs||[]);
+  items.sort((a,b) => order.indexOf(a.cat) - order.indexOf(b.cat) || b._score - a._score);
+  $("#report").disabled = true; toast("한글 파일 만드는 중…");
+  const zip = await JSZip.loadAsync(await (await fetch("report_template.hwpx")).arrayBuffer());
+  let sec = await zip.file("Contents/section0.xml").async("string");
+  const paras = topLevelParas(sec);
+  const now = new Date();
+  const dates = items.map(x=>x.date.slice(0,10)).sort();
+  const title = items.length === 1 ? short(items[0].title, 38) + " 동향 보고" : `주요 정책 동향 및 연천군 대응방안 보고`;
+  const catCnt = order.map(c => [c, items.filter(x=>x.cat===c).length]).filter(c=>c[1]);
+  const teamCnt = {}; items.forEach(x => x._teams.forEach(t => teamCnt[t]=(teamCnt[t]||0)+1));
+  const projAll = [...new Set(items.flatMap(x=>x.projects||[]))];
+
+  // ① 표지·제목·❖ 상자 (서식의 첫 두 문단)
+  let head = sec.slice(0, paras[1][0]);
+  head = head.replace("현 안 회 의", "업 무 보 고")
+             .replace(/2026\. 3\. 26\.\(목\)/, `${dotDate(now)}(${kday(now)})`)
+             .replace("이연태", "양미진")
+             .replace("연천군 미래비전 2030 추진계획(안) 보고", XE(title))
+             ;
+  // 부제목(「- … -」) 문단: 글자가 여러 조각으로 나뉘어 있어 첫 조각에 몰아 넣고 나머지 비움
+  head = head.replace(/<hp:p\b[^>]*>(?:(?!<\/hp:p>)[\s\S])*?기본계획 수립 기초자료[\s\S]*?<\/hp:p>/, para => {
+    let f = true;
+    return para.replace(/<hp:t>[\s\S]*?<\/hp:t>/g, () => { if (f){ f=false; return `<hp:t>- ${XE(catCnt.map(([c])=>c).join("·"))} 보도자료·동향 ${items.length}건 -</hp:t>`; } return "<hp:t/>"; });
+  });
+  const md = d => d.slice(5).split("-").map(Number).join(". ") + ".";
+  const boxText = `${md(dates[0])}~${md(dates[dates.length-1])} 중앙부처·경기도 등 보도자료와 언론 보도 중 미래전략담당관 소관 ${items.length}건의 주요내용 및 연천군 대응방안 보고`;
+  // ❖ 상자 글자 바꾸기: 상자 문단 안의 글을 첫 <hp:t>에 몰아 넣고 나머지 비움
+  const boxStart = paras[1][0], boxEnd = paras[1][1];
+  let box = sec.slice(boxStart, boxEnd), first = true;
+  box = box.replace(/<hp:t>[\s\S]*?<\/hp:t>/g, m => { if (first){ first=false; return `<hp:t>❖ ${XE(boxText)}</hp:t>`; } return "<hp:t/>"; });
+  head = head + box;
+  head = head.replace(/<hp:linesegarray>[\s\S]*?<\/hp:linesegarray>/g, "");
+
+  // ② 본문
+  const body = [P_EMPTY,
+    P_HEAD("개요"),
+    P_O("기간", `${dates[0].split("-").map(Number).join(". ")}. ~ ${dates[dates.length-1].split("-").map(Number).join(". ")}.`),
+    P_O("대상", `${items.length}건 (${catCnt.map(([c,n])=>`${c} ${n}`).join(", ")})`),
+    P_O("관련 팀", Object.entries(teamCnt).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`${t} ${n}건`).join(", ") || "미래전략담당관 공통"),
+  ];
+  if (projAll.length) body.push(P_O("연계 사업", projAll.slice(0,6).join(", ")));
+  body.push(P_EMPTY, P_HEAD("주요내용"));
+  for (const x of items){
+    body.push(P_O(x.dept || x.source, short(x.title, 70)));
+    (x.summary||[]).slice(0,2).forEach(s => body.push(P_D(short(s, 95))));
+  }
+  body.push(P_EMPTY, P_HEAD("연천군 대응방안"));
+  const gm = items.filter(x=>x.gongmo), pj = items.filter(x=>!x.gongmo && (x.projects||[]).length), etc = items.filter(x=>!x.gongmo && !(x.projects||[]).length);
+  if (gm.length){ body.push(P_O("공모사업", `${gm.length}건 응모 가능성 검토`)); gm.forEach(x => body.push(P_D(`「${short(x.title,40)}」 - ${actionFor(x)}`))); }
+  if (pj.length){ body.push(P_O("핵심사업 연계", `민선9기 공약·2027년 주요업무와 연계 ${pj.length}건`)); pj.forEach(x => body.push(P_D(actionFor(x)))); }
+  if (etc.length){ body.push(P_O("동향 관리", `${etc.length}건 소관 팀별 영향 검토`)); etc.slice(0,6).forEach(x => body.push(P_D(`「${short(x.title,40)}」 - ${actionFor(x)}`))); }
+  body.push(P_O("향후계획", "소관 팀별 세부 검토 후 필요 시 별도 보고할 계획임"));
+
+  // ③ 붙임: 상세내용
+  body.push(P_HEAD("붙임 주요 자료 상세", true));
+  items.forEach((x, i) => {
+    body.push(P_O(`${i+1}`, x.title));
+    (x.summary||[]).forEach(s => body.push(P_D(s)));
+    if (x.action) body.push(P_D("연천군 대응 : " + x.action));
+    if (x._teams.length) body.push(P_D("소관 : " + x._teams.join(", ")));
+    if ((x.projects||[]).length) body.push(P_D("연계 사업 : " + x.projects.join(", ")));
+    body.push(P_NOTE(srcLine(x)));
+  });
+
+  sec = head + body.join("") + "</hs:sec>";
+  zip.file("Contents/section0.xml", sec);
+  zip.file("Preview/PrvText.txt", title);
+  // mimetype 파일은 압축하지 않아야 한글이 정상 인식
+  const mt = await zip.file("mimetype").async("string");
+  zip.file("mimetype", mt, {compression: "STORE"});
+  const out = await zip.generateAsync({type: "blob", mimeType: "application/hwp+zip", compression: "DEFLATE"});
+  const yymmdd = String(now.getFullYear()).slice(2) + String(now.getMonth()+1).padStart(2,"0") + String(now.getDate()).padStart(2,"0");
+  const name = `${yymmdd}_정책동향 업무보고_v1.hwpx`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(out); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  $("#report").disabled = false; toast(name + " 저장");
+}
+
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+load(false);
+</script>
+</body>
+</html>
