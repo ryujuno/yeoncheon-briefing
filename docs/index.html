@@ -136,6 +136,19 @@ main{max-width:1100px;margin:0 auto;padding:12px 14px 120px}
   .stage{min-height:96px;padding:8px 10px 0}.stage .gm{height:84px}.stage .bubble{font-size:13px;padding:6px 10px;margin-bottom:8px}
   .thumb{width:104px}.title{font-size:15px}.upd{display:none}
 }
+
+/* ── 명패 출력 프로그램과 같은 틀 ── */
+.wrap:first-of-type{padding-top:10px}
+header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;align-items:center}
+.bar{margin-top:8px}
+.panel h3{border-left:0;padding-left:0;display:flex;align-items:center;gap:8px;font-size:16px}
+.panel h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 16%,transparent)}
+.meta b{border-left:0;padding-left:0}
+.dock{gap:10px}
+.dock #report{font-size:16px;padding:11px 26px;border-radius:12px}
+.dock #clearSel{border-radius:8px}
+.card{box-shadow:none}
+.panel{box-shadow:none}
 </style>
 </head>
 <body>
@@ -165,7 +178,6 @@ main{max-width:1100px;margin:0 auto;padding:12px 14px 120px}
 </svg>
   <div class="brand"><h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 뉴스·보도자료</h1><p>미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·매일경제·AI 동향을 모아 팀별로 나눔</p></div>
 </header>
-<div class="stage" id="stage"><img class="gm" src="gm_idle.png" alt="고롱이·미롱이"><div class="bubble" id="bubble">자료를 불러오는 중이에요…</div></div>
 </div>
 <div class="bar"><div class="wrap">
   <div class="searchrow"><input id="q" type="search" placeholder="검색 (제목·요약·부처)"><span class="upd" id="upd"></span><button class="btn soft icon" id="reload" title="새로 불러오기">↻</button></div>
@@ -203,11 +215,6 @@ async function load(force){
   if (!D){ $("#main").innerHTML = '<div class="empty">자료를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; return; }
   applyMyKeywords();
   $("#upd").textContent = "수집 " + D.generated_at;
-  const today = D.generated_at.slice(0, 10);
-  const fresh = D.items.filter(x => (x.first_seen || "").slice(0, 10) === today).length;
-  const gmN = D.items.filter(x => x.gongmo).length, ycN = D.items.filter(x => x.yc).length;
-  $("#bubble").innerHTML = `오늘 새로 모은 자료 <b>${fresh}건</b> · 공모 <b>${gmN}건</b> · 연천 관련 <b>${ycN}건</b>`
-    + `<small>전체 ${D.items.length}건 · ${D.generated_at} 기준 · 체크해서 「업무보고 한글 만들기」를 누르면 보고서가 나와요</small>`;
   render();
 }
 
