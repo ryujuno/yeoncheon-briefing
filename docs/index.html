@@ -198,6 +198,9 @@ body.is-home .bar,body.is-home .dock{display:none}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 header{padding-top:env(safe-area-inset-top)}
 .mob .searchrow input{font-size:16px}
+.mob .filters{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mob .filters::-webkit-scrollbar{display:none}
+.mob .filters>*{flex:0 0 auto}
 .mob .wrap{padding-left:12px;padding-right:12px}
 @media(max-width:340px){.tabs button{font-size:13.5px;padding:8px 8px}.dock .btn{font-size:12px!important;padding:8px 7px!important}.brand p{display:none}}
 @media(min-width:600px){.mob .week{column-gap:24px}}
