@@ -241,7 +241,7 @@ function countFor(c){
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
 
 function renderTabs(){
-  const tabs = (D.tabs || []).concat(EXTRA_TABS);
+  const tabs = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","예산서","키워드"];
   $("#tabs").innerHTML = tabs.map(t => `<button class="${t===tab?"on":""}" data-t="${t}">${t}<span class="n">${countFor(t)}</span></button>`).join("");
   $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; window.scrollTo(0,0); render(); });
 }
