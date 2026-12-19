@@ -251,6 +251,14 @@ header{padding-top:env(safe-area-inset-top)}
 
 
 /* 카드: 팀 이름·한눈에 요약 */
+.sec{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:start;margin:6px 0;font-size:14.5px;line-height:1.5}
+.sec .sh{font-size:12px;font-weight:800;color:var(--b);background:#eef4fb;border-radius:6px;padding:3px 0;text-align:center;margin-top:1px}
+.sec.yc .sh{color:#0b6b4f;background:#e4f6f1}
+.sec .sb p{margin:0}
+.sec .facts{margin:5px 0 0}
+.sec .pts{margin:0}
+@media (max-width:380px){.sec{grid-template-columns:1fr;gap:3px}.sec .sh{justify-self:start;padding:2px 8px}}
+
 .tteams{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px}
 .tteam{display:inline-flex;align-items:center;gap:5px;background:var(--tc);color:#fff;font-weight:800;font-size:13px;padding:3px 10px 3px 8px;border-radius:999px;letter-spacing:-.01em}
 .tteam::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
@@ -267,7 +275,8 @@ details.more summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(-
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:" ▾"}details.more[open] summary::after{content:" ▴"}
 @media (prefers-color-scheme: dark){
-.fact{background:#1b2a3d;border-color:#2d4360}.fact i{color:#8fbaf5;border-color:#34506f}
+.fact{background:#1b2a3d;border-color:#2d4360}
+.sec .sh{background:#1d2d42;color:#8fbaf5}.sec.yc .sh{background:#163a30;color:#7fe0bf}.fact i{color:#8fbaf5;border-color:#34506f}
 .tteam{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 }
 /* ── 다크 모드(휴대폰·PC 시스템 설정을 따름) ── */
@@ -602,7 +611,7 @@ function BRIEF(x, S){
     }
     return s.length >= 8 ? s : t;
   };
-  const pts = S.map(core).map(t => t.replace(/이임$/,"임")).filter((t,i,a) => a.indexOf(t) === i).slice(0,2);
+  const pts = S.map(core).map(t => t.replace(/이임$/,"임")).filter((t,i,a) => a.indexOf(t) === i).slice(0,3);
   return {facts: f, points: pts, full: S};
 }
 
@@ -610,7 +619,7 @@ function outlineHTML(x){
   const o = outline(x);
   return `<dl class="ol"><dt>(개요)</dt><dd>${esc(o.개요)}</dd>`
     + (o.주요.length ? `<dt>(주요내용)</dt><dd><ul>${o.주요.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></dd>` : "")
-    + `<dt>(연천군 관련성)</dt><dd class="rel">${o.관련.map(esc).join("<br>")}</dd></dl>`;
+    + `<dt>(연천군 영향력)</dt><dd class="rel">${o.관련.map(esc).join("<br>")}</dd></dl>`;
 }
 
 function card(x, others){
@@ -621,10 +630,13 @@ function card(x, others){
   const S = SENTS(x);
   const b = BRIEF(x, S.length ? S : (x.desc ? [tidy(x.desc)] : []));
   const facts = b.facts.length ? `<div class="facts">${b.facts.map(([k,v]) => `<span class="fact"><i>${k}</i>${esc(v)}</span>`).join("")}</div>` : "";
-  const pts = b.points.length ? `<ul class="pts">${b.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
-  const fullDiff = b.full.some(t => !b.points.includes(t));
-  const rel = x.kind === "보도자료" ? outline(x).관련 : [];
-  const more = (fullDiff || rel.length) ? `<details class="more"><summary>자세히 보기</summary>${fullDiff ? `<ul class="sum">${b.full.slice(0,5).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>` : ""}${rel.length ? `<div class="action"><b>연천군 관련성</b> ${rel.map(esc).join(" / ")}</div>` : ""}</details>` : "";
+  const [ov, ...mains] = b.points;
+  const rel = x.cat === "AI" ? [] : outline(x).관련;
+  const secs = (ov || facts) ? `<div class="sec"><span class="sh">개요</span><div class="sb">${ov ? `<p>${esc(ov)}</p>` : ""}${facts}</div></div>` : "";
+  const secm = mains.length ? `<div class="sec"><span class="sh">주요내용</span><div class="sb"><ul class="pts">${mains.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : "";
+  const secr = rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p></div></div>` : "";
+  const fullDiff = b.full.length > b.points.length || b.full.some(t => !b.points.includes(t));
+  const more = fullDiff ? `<details class="more"><summary>원문 요약 전체 보기</summary><ul class="sum">${b.full.slice(0,6).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>` : "";
   const action = x.action && x.kind !== "보도자료" ? `<div class="action"><b>연천군 대응</b> ${esc(x.action)}</div>` : "";
   const thumb = x.thumb ? `<a href="${esc(x.link)}" target="_blank" rel="noopener"><img class="thumb" loading="lazy" src="${esc(x.thumb)}" alt=""></a>` : "";
   const sameList = others.length ? `<ul class="same-list" id="sl-${x.id}">${others.map(o=>`<li><a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.source)} - ${esc(o.title)}</a> <span class="status">${o.date.slice(5,10)}</span></li>`).join("")}</ul>` : "";
@@ -634,7 +646,7 @@ function card(x, others){
       ${teams ? `<div class="tteams">${teams}</div>` : ""}
       <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}</div>
       <div class="title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
-      ${facts}${pts}${action}${more}
+      ${secs}${secm}${secr}${action}${more}
       ${(projs||gm||same) ? `<div class="tags">${projs}${gm}${same}</div>` : ""}${sameList}
     </div>${thumb}</div>`;
 }
