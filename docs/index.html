@@ -202,7 +202,7 @@ header{padding-top:env(safe-area-inset-top)}
 .mob .filters::-webkit-scrollbar{display:none}
 .mob .filters>*{flex:0 0 auto}
 .mob .wrap{padding-left:12px;padding-right:12px}
-@media(max-width:340px){.tabs button{font-size:13.5px;padding:8px 8px}.dock .btn{font-size:12px!important;padding:8px 7px!important}.brand p{display:none}}
+@media(max-width:340px){.dock .lg{display:none}.tabs button{font-size:13.5px;padding:8px 8px}.dock .btn{font-size:12px!important;padding:8px 7px!important}.brand p{display:none}}
 @media(min-width:600px){.mob .week{column-gap:24px}}
 </style>
 </head>
@@ -243,8 +243,8 @@ header{padding-top:env(safe-area-inset-top)}
 <main id="main"></main>
 <div class="dock">
   <span class="cnt" id="selcnt">선택 0건</span>
-  <button class="btn soft" id="clearSel">선택 해제</button>
-  <button class="btn soft" id="report" title="클로드 없이 바로 만드는 초안">업무보고 초안(한글)</button>
+  <button class="btn soft" id="clearSel"><span class="lg">선택 </span>해제</button>
+  <button class="btn soft" id="report" title="클로드 없이 바로 만드는 초안"><span class="lg">업무보고 </span>초안(한글)</button>
   <button class="btn" id="toClaude" title="클로드가 원문을 읽고 요약·캡처해 완성">클로드에게 보내기</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -501,6 +501,7 @@ const markMob = () => document.body.classList.toggle("mob", isMobile());
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
 const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","예산서","키워드","프로필"];
 let home = isMobile() && !location.hash;
+document.body.classList.toggle("is-home", home);
 const ICONS = {
   "중앙부처":'<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-6 10 6z"/>',
   "경기도":'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14m6-12v14"/>',
@@ -589,7 +590,7 @@ function bind(){
     try{ await navigator.clipboard.writeText(txt); toast("복사했습니다 — 메신저에 붙여넣어 보내세요"); }catch(e){ prompt("복사해서 보내세요", txt); }
   };
 }
-function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#clearSel").textContent = sel.size ? `선택 해제(${sel.size})` : "선택 해제"; }
+function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#clearSel").innerHTML = `<span class="lg">선택 </span>해제${sel.size ? "(" + sel.size + ")" : ""}`; }
 
 $("#homeBtn").onclick = () => { if (location.hash) location.hash = ""; else { home = true; render(); } window.scrollTo(0,0); };
 $("#q").oninput = e => { q = e.target.value.trim(); render(); };
