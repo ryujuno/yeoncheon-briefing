@@ -895,7 +895,7 @@ function notifyView(){
     <li>갱신 때 그 범위에 새 자료가 있으면 「[미래 LAB] 인구정책팀 새 자료 3건」처럼 한 번 옵니다. 누르면 이 앱이 열립니다.</li></ol>
     ${qr}${chans}
     <div class="status" style="margin-top:6px">채널 이름을 아는 사람은 누구나 받아 볼 수 있으니 팀 안에서만 나눠 주세요. 내용은 공개된 보도자료 제목입니다.</div></div>`;
-  return `<div class="panel"><h3>새 자료 알림</h3><div class="status">수집 시간: 매일 07~20시 1시간마다 · 새 자료가 있을 때만 범위별로 묶어서 한 번 PC 알림</div></div>` + pcBox;  // 휴대폰(ntfy) 알림은 일단 제외
+  return `<div class="panel"><h3>새 자료 알림</h3><div class="status">수집 시간: 매일 09~18시 1시간마다 · 새 자료가 있을 때만 범위별로 묶어서 한 번 PC 알림</div></div>` + pcBox;  // 휴대폰(ntfy) 알림은 일단 제외
 }
 async function bindNotify(){
   if (DESK && DESK.fs && localOK && !NCONF){ await readNotifyConf(); if (tab === "알림") render(); return; }
