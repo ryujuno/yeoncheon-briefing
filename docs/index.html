@@ -306,9 +306,16 @@ body.desk nav.tabs .tsep{display:block;height:1px;width:100%;background:var(--li
 body.desk nav.tabs .tgl{display:block;padding:2px 12px 4px;font-size:12px}
 body.desk .filters{padding-top:10px}
 body.desk .dock{left:272px}
-body.desk main{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:14px;align-items:start}
-body.desk main > :not(.card){grid-column:1/-1}
-body.desk main > .card{margin-bottom:0;height:100%}
+body.desk main > .card{margin-bottom:12px;padding:16px 22px}
+body.desk .card .title{font-size:20px;margin:4px 0 8px}
+body.desk .card .cmeta{font-size:14px}
+body.desk .card .tteam{font-size:14.5px;padding:4px 12px 4px 9px}
+body.desk .sec{font-size:16.5px;grid-template-columns:96px 1fr;gap:12px;margin:8px 0}
+body.desk .sec .sh{font-size:13.5px;padding:4px 0}
+body.desk .fact{font-size:15px}.body.desk .fact i{font-size:12.5px}
+body.desk .pts{font-size:16.5px}
+body.desk details.more summary{font-size:14px}
+body.desk .sum{font-size:15.5px}
 body.desk .homebtn{display:none}
 /* ── 다크 모드(휴대폰·PC 시스템 설정을 따름) ── */
 @media (prefers-color-scheme: dark){
