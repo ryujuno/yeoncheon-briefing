@@ -250,6 +250,15 @@ header{padding-top:env(safe-area-inset-top)}
 @media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(6,minmax(0,130px))}}
 
 
+/* 알림 설정 */
+.nscopes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nchip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:700;font-size:14px;cursor:pointer;background:var(--card)}
+.nrow{display:flex;align-items:center;gap:6px;font-weight:700;margin-top:8px}
+.nch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;padding:6px 0;border-bottom:1px solid var(--line)}
+.nch b{min-width:84px}.nch code{flex:1;min-width:0;font-size:12px;color:var(--sub);word-break:break-all}
+.nch .btn{padding:5px 10px;font-size:13px;text-decoration:none}
+.nsteps{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.6}
+.qrbox{display:flex;gap:12px;align-items:center;margin:8px 0}.qrbox #qr{background:#fff;padding:6px;border-radius:8px}
 /* 카드: 팀 이름·한눈에 요약 */
 .sec{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:start;margin:6px 0;font-size:14.5px;line-height:1.5}
 .sec .sh{font-size:12px;font-weight:800;color:var(--b);background:#eef4fb;border-radius:6px;padding:3px 0;text-align:center;margin-top:1px}
@@ -342,7 +351,7 @@ img.thumb{opacity:.92}
 </div>
 <div class="bar"><div class="wrap">
   <button class="btn soft homebtn" id="homeBtn">← 처음 화면</button>
-  <div class="searchrow"><input id="q" type="search" placeholder="검색 (제목·요약·부처)"><span class="upd" id="upd"></span><button class="btn soft icon" id="reload" title="새로 불러오기">↻</button></div>
+  <div class="searchrow"><input id="q" type="search" placeholder="검색 (제목·요약·부처)"><span class="upd" id="upd"></span><button class="btn soft icon" id="bellBtn" title="새 자료 알림 설정" aria-label="알림 설정"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button class="btn soft icon" id="reload" title="새로 불러오기">↻</button></div>
   <div class="teambar" id="teambar"></div>
   <nav class="tabs" id="tabs"></nav>
   <div class="filters" id="filters"></div>
@@ -513,7 +522,7 @@ function renderTabs(){
   $("#tabs").querySelectorAll("button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; teamBoard = false; try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
 }
 function renderFilters(){
-  if (tab === "키워드" || tab === "예산서" || tab === "프로필") { $("#filters").style.display = "none"; return; }
+  if (tab === "키워드" || tab === "예산서" || tab === "프로필" || tab === "알림") { $("#filters").style.display = "none"; return; }
   $("#filters").style.display = "flex";
   const teams = Object.keys(D._teams);
   const flags = [["yc","연천 직결","제목에 「연천」이 들어간 자료(연천군 탭은 전부)"],["proj","연천 공약·핵심사업","민선9기 공약·2027 주요업무와 연결되는 자료"],["gm","공모","제목에 공모·모집 등이 있는 자료"],["imp","관련도 높음","소관 키워드·공약·공모 점수 6점 이상"]];
@@ -765,7 +774,7 @@ function bindProfiles(){
 const isMobile = () => matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1100px)").matches;
 const markMob = () => document.body.classList.toggle("mob", isMobile());
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
-const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","매경칼럼","예산서","키워드","프로필"];
+const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","매경칼럼","예산서","키워드","프로필","알림"];
 let home = isMobile() && !location.hash;
 document.body.classList.toggle("is-home", home);
 const ICONS = {
@@ -822,10 +831,63 @@ addEventListener("hashchange", () => {
   const h = decodeURIComponent(location.hash.slice(1));
   home = isMobile() && !h;
   if (h.startsWith("팀:")){ fTeams = new Set([h.slice(2)]); teamBoard = true; }
+  else if (h.startsWith("알림:")){ teamBoard = false; LS("ntfyPrefix", h.slice(3)); tab = "알림"; home = false; }
   else { teamBoard = false; if (h && ALL_TABS.includes(h)) tab = h; }
   window.scrollTo(0,0); if (D) render();
 });
-{ const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("팀:")){ fTeams = new Set([h.slice(2)]); teamBoard = true; } else if (h && ALL_TABS.includes(h)) tab = h; }
+{ const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("팀:")){ fTeams = new Set([h.slice(2)]); teamBoard = true; } else if (h.startsWith("알림:")){ LS("ntfyPrefix", h.slice(3)); tab = "알림"; home = false; } else if (h && ALL_TABS.includes(h)) tab = h; }
+
+
+/* ───────── 새 자료 알림 설정 (PC 윈도우 알림 · 휴대폰 ntfy) ───────── */
+const N_SCOPES = ["전체","인구정책팀","균형발전팀","투자유치팀","정책사업팀","민군협력팀","공모"];
+const N_CODE = {"전체":"all","인구정책팀":"ingu","균형발전팀":"gyunbal","투자유치팀":"tuja","정책사업팀":"jeongchaek","민군협력팀":"mingun","공모":"gongmo"};
+let NCONF = null;
+async function readNotifyConf(){
+  if (!(DESK && DESK.fs && localOK)) return null;
+  try { NCONF = JSON.parse(await DESK.fs.readFile(LOCAL_DIR + "/notify.json", "utf8")); } catch(e){ NCONF = null; }
+  if (NCONF && NCONF.prefix) LS("ntfyPrefix", NCONF.prefix);
+  return NCONF;
+}
+function notifyView(){
+  const pre = NCONF && NCONF.prefix || (LS("ntfyPrefix") || "");
+  const onPC = !!(DESK && DESK.fs && localOK);
+  const pcBox = onPC ? `<div class="panel"><h3>PC 알림 (이 컴퓨터)</h3>
+    <div class="status">1시간마다 갱신할 때 고른 범위에 새 자료가 있으면 윈도우 알림을 한 번 띄웁니다. 알림을 누르면 이 앱의 해당 화면이 열립니다.</div>
+    <label class="nrow"><input type="checkbox" id="pcOn" ${!NCONF || NCONF.pc_on !== false ? "checked" : ""}> PC 알림 받기</label>
+    <div class="nscopes">${N_SCOPES.map(s => `<label class="nchip"><input type="checkbox" class="pcScope" value="${s}" ${(NCONF && NCONF.pc || ["인구정책팀","공모"]).includes(s) ? "checked" : ""}> ${s}</label>`).join("")}</div>
+    <div style="margin-top:8px"><button class="btn" id="pcSave">저장</button></div></div>`
+    : `<div class="panel"><h3>PC 알림</h3><div class="status">PC 알림 범위는 PC에서 「미래 LAB 뉴스·보도자료」 Claude 앱을 열어 이 화면에서 고릅니다. (수집하는 PC에서만 설정됩니다)</div></div>`;
+  const chans = pre ? `<div class="nscopes">${N_SCOPES.map(s => { const t = pre + "-" + N_CODE[s];
+      return `<div class="nch"><b>${s}</b><code>${t}</code><a class="btn soft" href="ntfy://ntfy.sh/${t}">구독</a><button class="btn soft" data-copy="${t}">복사</button></div>`; }).join("")}</div>` : "";
+  const qr = onPC && pre ? `<div class="qrbox"><div id="qr"></div><div class="status">휴대폰 카메라로 찍으면 휴대폰 앱에 채널이 등록됩니다.</div></div>` : "";
+  const phone = `<div class="panel"><h3>휴대폰 알림 (ntfy 앱)</h3>
+    <ol class="nsteps"><li>휴대폰에 무료 알림 앱 <b>ntfy</b>를 설치합니다 (가입 없음) — <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">안드로이드</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">아이폰</a></li>
+    <li>${pre ? "받고 싶은 범위의 「구독」을 누르거나, ntfy 앱의 ＋에 채널 이름을 붙여 넣습니다." : "PC의 Claude 앱 → 알림 화면의 QR을 휴대폰으로 찍으면 채널 이름이 들어옵니다."}</li>
+    <li>갱신 때 그 범위에 새 자료가 있으면 「[미래 LAB] 인구정책팀 새 자료 3건」처럼 한 번 옵니다. 누르면 이 앱이 열립니다.</li></ol>
+    ${qr}${chans}
+    <div class="status" style="margin-top:6px">채널 이름을 아는 사람은 누구나 받아 볼 수 있으니 팀 안에서만 나눠 주세요. 내용은 공개된 보도자료 제목입니다.</div></div>`;
+  return `<div class="panel"><h3>새 자료 알림</h3><div class="status">수집 시간: 매일 07~20시 1시간마다 · 새 자료가 있을 때만 범위별로 묶어서 한 번 알림</div></div>` + pcBox + phone;
+}
+async function bindNotify(){
+  if (DESK && DESK.fs && localOK && !NCONF){ await readNotifyConf(); if (tab === "알림") render(); return; }
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast("채널 이름을 복사했습니다"); } catch(e){ toast(b.dataset.copy); } });
+  const sv = $("#pcSave");
+  if (sv) sv.onclick = async () => {
+    const c = Object.assign({}, NCONF || {});
+    delete c.channels;
+    c.pc_on = $("#pcOn").checked;
+    c.pc = [...document.querySelectorAll(".pcScope:checked")].map(i => i.value);
+    try { await DESK.fs.writeFile(LOCAL_DIR + "/notify.json", JSON.stringify(c, null, 1), "utf8"); NCONF = c; toast("PC 알림 범위를 저장했습니다"); }
+    catch(e){ toast("저장하지 못했습니다: " + e.message); }
+  };
+  const q = $("#qr"), pre = NCONF && NCONF.prefix;
+  if (q && pre){
+    const url = "https://ryujuno.github.io/yeoncheon-briefing/#" + encodeURIComponent("알림:" + pre);
+    const draw = () => { q.innerHTML = ""; new QRCode(q, {text: url, width: 150, height: 150}); };
+    if (window.QRCode) draw();
+    else { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; sc.onload = draw; document.head.appendChild(sc); }
+  }
+}
 
 /* ───────── 팀별 보기(팀 → 출처별) ───────── */
 const TEAMS5 = ["인구정책팀","균형발전팀","투자유치팀","정책사업팀","민군협력팀"];
@@ -889,6 +951,7 @@ function render(){
   let html = "";
   if (tab === "키워드") html = keywordView();
   else if (tab === "프로필") html = profileView();
+  else if (tab === "알림") html = notifyView();
   else if (tab === "예산서") html = budgetView();
   else if (tab === "공모사업") html = listView(D.items.filter(x => x.gongmo).filter(pass),
       '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">제목에 공모·대상지 모집·수요조사 등이 있는 자료입니다. 「지자체 대상 - 연천 신청 검토」를 먼저 확인하고, 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
@@ -898,7 +961,7 @@ function render(){
     html += (tab === "AI" ? aiPanel(items) : "") + listView(items);
   }
   $("#main").innerHTML = html;
-  bind(); if (tab === "프로필") bindProfiles();
+  bind(); if (tab === "프로필") bindProfiles(); if (tab === "알림") bindNotify();
   updSel();
 }
 function bind(){
@@ -920,6 +983,7 @@ function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#
 
 $("#homeBtn").onclick = () => { fTeams = new Set(); teamBoard = false; if (location.hash) location.hash = ""; else { home = true; render(); } window.scrollTo(0,0); };
 $("#q").oninput = e => { q = e.target.value.trim(); render(); };
+$("#bellBtn").onclick = () => goTab("알림");
 $("#reload").onclick = () => (localOK ? loadLocal(true) : load(true).then(()=>toast("새로 불러왔습니다")));
 $("#clearSel").onclick = () => { sel.clear(); LS("sel",[]); render(); };
 $("#report").onclick = () => makeReport().catch(e => { console.error(e); $("#report").disabled = false; toast("만들기 실패: " + e.message); });
