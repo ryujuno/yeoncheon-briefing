@@ -288,6 +288,28 @@ details.more summary::after{content:" ▾"}details.more[open] summary::after{con
 .sec .sh{background:#1d2d42;color:#8fbaf5}.sec.yc .sh{background:#163a30;color:#7fe0bf}.fact i{color:#8fbaf5;border-color:#34506f}
 .tteam{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 }
+
+/* ── PC 넓은 화면: 왼쪽 메뉴 + 카드 여러 줄 ── */
+body.desk{padding-left:272px}
+body.desk .bar{position:fixed;top:0;left:0;bottom:0;width:272px;margin:0;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line);z-index:25}
+body.desk .bar .wrap{padding:14px 14px 90px}
+body.desk .searchrow{flex-wrap:wrap}
+body.desk .searchrow input{flex:1 1 100%}
+body.desk .searchrow .upd{flex:1;display:block}
+body.desk .teambar{display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0;padding:10px}
+body.desk .teambar .tb{width:100%;justify-content:flex-start;font-size:15px;padding:10px 12px}
+body.desk .teambar .tb span{margin-left:auto}
+body.desk nav.tabs{flex-direction:column;overflow:visible;border-bottom:0;margin-top:4px;gap:0}
+body.desk nav.tabs button{text-align:left;border-bottom:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+body.desk nav.tabs button.on{border-left-color:var(--b);background:color-mix(in srgb,var(--b) 10%,transparent)}
+body.desk nav.tabs .tsep{display:block;height:1px;width:100%;background:var(--line);margin:8px 0}
+body.desk nav.tabs .tgl{display:block;padding:2px 12px 4px;font-size:12px}
+body.desk .filters{padding-top:10px}
+body.desk .dock{left:272px}
+body.desk main{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:14px;align-items:start}
+body.desk main > :not(.card){grid-column:1/-1}
+body.desk main > .card{margin-bottom:0;height:100%}
+body.desk .homebtn{display:none}
 /* ── 다크 모드(휴대폰·PC 시스템 설정을 따름) ── */
 @media (prefers-color-scheme: dark){
 :root{--ink:#e7edf4;--sub:#a3b3c4;--line:#2c3b4d;--b:#3d8ff0;--bg:#0f1620;--card:#18222e;--red:#ff8a80;
@@ -772,7 +794,7 @@ function bindProfiles(){
 
 /* ───────── 휴대폰 첫 화면(아이콘 메뉴 + 최근 7일 요약) ───────── */
 const isMobile = () => matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1100px)").matches;
-const markMob = () => document.body.classList.toggle("mob", isMobile());
+const markMob = () => { document.body.classList.toggle("mob", isMobile()); document.body.classList.toggle("desk", !isMobile() && innerWidth >= 1200); };
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
 const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","매경칼럼","예산서","키워드","프로필","알림"];
 let home = isMobile() && !location.hash;
