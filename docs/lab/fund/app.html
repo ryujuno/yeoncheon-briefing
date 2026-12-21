@@ -613,6 +613,27 @@ h2 .fno.f{background:var(--nv)!important;color:#fff!important;border-color:var(-
 .card.flash{box-shadow:0 0 0 3px #fbc02d!important;transition:box-shadow .3s}
 .bmatch{padding:8px 12px;margin:8px 0;background:#f6faf9}.bIn.matched{background:#e6f6f2;border-color:#43a047}
 tr.warnrow td{background:#fff7e0}
+.watch2{margin-top:26px}
+.watch2 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:860px){.watch2 .wgrid{grid-template-columns:1fr}}
+.watch2 .wbox{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.watch2 .wh{display:flex;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.watch2 .wh b{font-size:16px}.watch2 .wc{font-size:26px;font-weight:800;line-height:1}.watch2 .wc small{font-size:13px;font-weight:600;margin-left:2px}
+.watch2 .whint{margin-left:auto;font-size:12px;color:var(--muted)}
+.watch2 .crit .wh{background:#fdecec}.watch2 .crit .wh b,.watch2 .crit .wc{color:#c62828}
+.watch2 .miss .wh{background:#fff6e0}.watch2 .miss .wh b,.watch2 .miss .wc{color:#9a6b00}
+.watch2 .wlist{list-style:none;margin:0;padding:4px 0}
+.watch2 .wlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "m v";column-gap:12px;padding:8px 16px;border-top:1px solid #f0f2f6}
+.watch2 .wlist li:first-child{border-top:0}
+.watch2 .wn{grid-area:n;all:unset;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch2 .wn:hover,.watch2 .wn:focus-visible{text-decoration:underline;color:var(--nv)}
+.watch2 .wm{grid-area:m;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.watch2 .wchip{display:inline-block;font-size:11px;padding:1px 7px;margin-right:6px;border-radius:999px;background:#eef2f8;color:#34507a}
+.watch2 .wval{grid-area:v;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right}
+.watch2 .wv{font-weight:800;font-size:15px;padding:2px 9px;border-radius:8px}
+.watch2 .wv.crit{color:#c62828;background:#fdecec}.watch2 .wv.miss{color:#9a6b00;background:#fff6e0;font-size:13px}
+.watch2 .wt{font-size:11px;color:var(--muted);margin-top:2px}
+.watch2 .wmore summary{cursor:pointer;padding:8px 16px;font-size:13px;color:var(--nv);border-top:1px solid #f0f2f6}
+.watch2 .wnone{padding:14px 16px;margin:0;color:var(--muted);font-size:13px}
 /* ───── 메뉴 묶음(소제목) ───── */
 nav{align-items:stretch!important;row-gap:6px!important}
 nav .ng{position:relative;display:inline-flex;align-items:center;gap:2px;padding:17px 6px 0;border-left:1px solid #d6dde8}
@@ -1264,15 +1285,22 @@ function progCard(x,i){const id=x.id,B=impactBase(id),st=progSet(id),T=n(st.targ
 function watchList(){const cr=[],miss=[];
   progList().forEach(x=>{const st=progSet(x.id),T=n(st.targetRate),cmc=st.collectMonth||thisMonth();
     S.allProjects.filter(p=>progOf(p)===x.id&&!p.done).forEach(p=>{
-      if(!p.y27&&(p.asOf||'')<cmc)miss.push({p,x,why:`집행액 ${p.asOf?ym(p.asOf)+' 기준(갱신 필요)':'미입력'}`});
-      if(!p.y27){const c=calcProject(p,T,st.targetDate),k=state(p,c,T);if(k[0]==='crit')cr.push({p,x,why:`집행률 ${fmt(c.rate,1)}% · 목표 ${fmt(T,0)}%`})}})});
+      if(!p.y27&&(p.asOf||'')<cmc)miss.push({p,x,why:`집행액 ${p.asOf?ym(p.asOf)+' 기준(갱신 필요)':'미입력'}`,v:p.asOf||''});
+      if(!p.y27){const c=calcProject(p,T,st.targetDate),k=state(p,c,T);if(k[0]==='crit')cr.push({p,x,why:`집행률 ${fmt(c.rate,1)}% · 목표 ${fmt(T,0)}%`,v:c.rate,T})}})});
   return {cr,miss}}
-function watchPanel(){if(!S.allProjects.length)return '';const {cr,miss}=watchList(),MAX=8;
-  const li=(a,cls)=>a.length?`<ul class="wl">${a.slice(0,MAX).map(({p,x,why})=>`<li><button type="button" class="lnk" data-gocard="${esc(p.id)}">${esc(p.name)}</button> <span class="small muted">${esc(x.name)} · ${esc(p.dept||'부서 미지정')} · ${esc(why)}</span></li>`).join('')}${a.length>MAX?`<li class="small muted">외 ${a.length-MAX}건</li>`:''}</ul>`:`<p class="small muted">해당 사업이 없습니다.</p>`;
-  return `<section class="panel watch"><h3>이번 달 챙길 사업 <small>사업명을 누르면 관리카드로 갑니다</small></h3><div class="wcols">
-  <div><h4 class="crit">집행 경보 <b>${cr.length}</b>건</h4>${li(cr)}</div>
-  <div><h4 class="miss">자료 미입력 <b>${miss.length}</b>건</h4>${li(miss)}</div></div>
-  <p class="small muted" style="margin:6px 0 0">※ 「자료 미입력」은 집행액 기준월이 취합 기준월보다 이전인 사업으로, 집행이 부진하다는 뜻이 아닙니다. 「집행 경보」는 사업별 신호등이 빨강인 사업입니다.</p></section>`}
+function watchPanel(){if(!S.allProjects.length)return '';const {cr,miss}=watchList(),MAX=6;
+  cr.sort((a,b)=>a.v-b.v);miss.sort((a,b)=>(a.v||'').localeCompare(b.v||''));
+  const SH={'지방소멸대응기금':'기금','지역균형발전사업':'지역균형','특수상황지역개발사업':'특수상황','국가균형발전사업':'국가균형'};
+  const short=nm=>SH[nm]||nm;
+  const val=(o,kind)=>kind==='crit'?`<span class="wv crit">${fmt(o.v,1)}%</span><span class="wt">목표 ${fmt(o.T,0)}%</span>`
+    :`<span class="wv miss">${o.v?esc(String(Number(o.v.slice(5,7))))+'월 기준':'미입력'}</span><span class="wt">${o.v?esc(o.v.slice(2,4))+'년 · 갱신 필요':'집행액'}</span>`;
+  const row=(o,kind)=>`<li><button type="button" class="wn" data-gocard="${esc(o.p.id)}" title="${esc(o.p.name)}">${esc(o.p.name)}</button>
+    <span class="wm"><span class="wchip">${esc(short(o.x.name))}</span>${esc(String(o.p.dept||'부서 미지정').replace(/\s*\(.*\)$/,''))}</span><span class="wval">${val(o,kind)}</span></li>`;
+  const box=(a,kind,ttl,hint)=>`<div class="wbox ${kind}"><div class="wh"><b>${ttl}</b><span class="wc">${a.length}<small>건</small></span><span class="whint">${hint}</span></div>
+    ${a.length?`<ul class="wlist">${a.slice(0,MAX).map(o=>row(o,kind)).join('')}</ul>${a.length>MAX?`<details class="wmore"><summary>나머지 ${a.length-MAX}건 더 보기</summary><ul class="wlist">${a.slice(MAX).map(o=>row(o,kind)).join('')}</ul></details>`:''}`:'<p class="wnone">해당 사업이 없습니다.</p>'}</div>`;
+  return `<section class="teamrow watch2"><h3 class="teamh">이번 달 챙길 사업<small>사업명을 누르면 관리카드로 갑니다</small></h3>
+  <div class="wgrid">${box(cr,'crit','집행 경보','신호등 빨강 · 집행률 낮은 순')}${box(miss,'miss','자료 미입력','집행액 기준월이 취합월보다 이전 · 오래된 순')}</div>
+  <p class="small muted" style="margin:8px 2px 0">※ 「자료 미입력」은 이번 달 자료를 아직 넣지 않았다는 뜻이며, 집행이 부진하다는 뜻은 아닙니다.</p></section>`}
 function goCard(id){const p=S.allProjects.find(q=>q.id===id);if(!p)return;const pg=progOf(p);
   S.prog=pg;try{localStorage.setItem('ycProg',pg)}catch(x){}S.acc=pg==='fund'?(p.account==='광역'?'광역':p.y27?'2027':'기초'):'전체';S.accFrom=pg;S.dept='';S.open=new Set([id]);applyProg();
   const go=()=>{const el=document.getElementById('card-'+id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}};
@@ -1295,7 +1323,7 @@ function vHome(){
   const rows=order.map(t=>{const cards=PL.filter(x=>teamOf(x)===t).map(x=>progCard(x,k++));if(t==='인구정책팀')cards.push(planCard,popCard);
     return cards.length?`<section class="teamrow"><h3 class="teamh">${esc(t)}<small>${cards.length}개</small></h3><div class="home pgrid trow">${cards.join('')}</div></section>`:''}).join('');
   return `<div class="homehead"><span class="small muted">팀별 사업 현황 · 사업군 카드를 누르면 해당 사업군의 집행 총괄로 갑니다.</span></div>
-  ${watchPanel()}${rows}<p class="small muted sigleg">${esc(SIG_HOME)} · 카드 아래 경보·주의·정상 건수는 사업별 신호등입니다.</p>`;
+  ${rows}<p class="small muted sigleg">${esc(SIG_HOME)} · 카드 아래 경보·주의·정상 건수는 사업별 신호등입니다.</p>${watchPanel()}`;
 }
 
 /* ───── 그리기 ───── */
