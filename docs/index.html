@@ -526,7 +526,7 @@ async function load(force){
   try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "default"}); if (r.ok) P = await r.json(); } catch(e){}
   mergeMyProfiles();
   applyMyKeywords();
-  $("#upd").textContent = "수집 " + D.generated_at;
+  $("#upd").textContent = "수집 " + D.generated_at; $("#upd").title = "앱을 열어 두면 10분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
   render();
 }
 
@@ -1393,6 +1393,38 @@ function showPrompt(txt, copied){
   d.querySelector(".mbox > div button:last-child").onclick = () => d.remove();
 }
 $("#toClaude").onclick = () => sendToClaude().catch(e => toast("실패: " + e.message));
+
+
+/* ───────── 앱 안 자동 갱신: 열어 둔 동안 10분마다 + 다시 볼 때 새 수집본 확인 ───────── */
+let lastCheck = 0, checking = false;
+async function fetchLatest(){
+  if (localOK && DESK && DESK.fs){
+    try { return JSON.parse(await DESK.fs.readFile(LOCAL_DIR + "/news.json", "utf8")); } catch(e){ return null; }
+  }
+  for (const u of DATA_URLS){
+    try { const r = await fetch(u + "?t=" + Date.now(), {cache: "no-store"}); if (r.ok) return await r.json(); } catch(e){}
+  }
+  return null;
+}
+async function autoRefresh(){
+  if (checking || !D || Date.now() - lastCheck < 60000) return;
+  if (document.querySelector(".modal") || padd) return;                 // 요청문 창·인물 입력 중에는 건드리지 않음
+  checking = true; lastCheck = Date.now();
+  try {
+    const N = await fetchLatest();
+    if (!N || !N.items || N.generated_at === D.generated_at) return;
+    const old = new Set(D.items.map(x => x.id));
+    const fresh = N.items.filter(x => !old.has(x.id)).length;
+    const y = scrollY;
+    D = N; applyMyKeywords();
+    $("#upd").textContent = "수집 " + D.generated_at + (localOK ? " (이 PC)" : "");
+    render(); scrollTo(0, y);
+    toast(`새 수집본 반영 (${D.generated_at.slice(11)})` + (fresh ? ` · 새 자료 ${fresh}건` : ""));
+  } finally { checking = false; }
+}
+setInterval(autoRefresh, 10 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") autoRefresh(); });
+addEventListener("focus", autoRefresh);
 
 if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(()=>{});
 load(false).then(() => initClaudeApp()).catch(() => {});
