@@ -250,6 +250,13 @@ header{padding-top:env(safe-area-inset-top)}
 @media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(6,minmax(0,130px))}}
 
 
+/* 프로필 추가 */
+.pform .pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:8px 0}
+.pform label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;color:var(--sub)}
+.pform .w2{grid-column:1/-1}
+.pform input,.pform select,.pform textarea{font:inherit;font-size:14.5px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:7px 9px}
+.pform textarea{resize:vertical;line-height:1.5}
+@media(max-width:640px){.pform .pfgrid{grid-template-columns:1fr}.pform input,.pform select,.pform textarea{font-size:16px}}
 /* 알림 설정 */
 .nscopes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .nchip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-weight:700;font-size:14px;cursor:pointer;background:var(--card)}
@@ -437,6 +444,7 @@ async function loadLocal(fromClick){
     const txt = await DESK.fs.readFile(LOCAL_DIR + "/news.json", "utf8");
     D = JSON.parse(txt); localOK = true;
     try { P = JSON.parse(await DESK.fs.readFile(LOCAL_DIR + "/docs/profiles.json", "utf8")); } catch(e){}
+    mergeMyProfiles();
     applyMyKeywords(); $("#upd").textContent = "수집 " + D.generated_at + " (이 PC)"; render();
     const bar = $("#appbar"); if (bar) bar.remove();
     if (fromClick) toast("이 PC의 최신 수집 자료로 바꿨습니다");
@@ -514,6 +522,7 @@ async function load(force){
   }
   if (!D){ $("#main").innerHTML = '<div class="empty">자료를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; return; }
   try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "default"}); if (r.ok) P = await r.json(); } catch(e){}
+  mergeMyProfiles();
   applyMyKeywords();
   $("#upd").textContent = "수집 " + D.generated_at;
   render();
@@ -761,12 +770,87 @@ function profileView(){
     <div class="psec">연천·소관 업무 관련</div><ul>${p.yc.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
     <div class="psec">업무 연계 착안</div><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
     <div class="psrc">${p.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> ${esc(s.date)}` : `${esc(s.name)} ${esc(s.date)}`).join(" · ")}</div>
-    <div style="margin-top:8px"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button></div></div></div>`;
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`;
   return `<div class="panel"><h3>미래전략담당관 업무 관련 주요 인사</h3>
     <div class="status">${esc(P.note)} (정리 ${esc(P.updated)})</div>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">전체 한글로 받기</button></div></div>`
-    + P.groups.map(g => `<div class="panel"><h3>${esc(g)}</h3>${P.people.filter(p=>p.group===g).map(card).join("")}</div>`).join("");
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">전체 한글로 받기</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div></div>` + (padd ? profileForm() : "")
+    + [...P.groups, ...[...new Set(P.people.map(p => p.group))].filter(g => !P.groups.includes(g))].map(g => `<div class="panel"><h3>${esc(g)}</h3>${P.people.filter(p=>p.group===g).map(card).join("")}</div>`).join("");
 }
+
+/* ───────── 프로필 인물 추가 ───────── */
+let padd = null;   // 편집 중인 인물(새로 추가는 {})
+const pLines = t => String(t||"").split(/\n+/).map(x => x.trim()).filter(Boolean);
+function mergeMyProfiles(){
+  if (!P) return;
+  for (const p of (LS("myProfiles") || [])) if (!P.people.some(q => q.id === p.id)) P.people.push(Object.assign({}, p, {added:true, mine:true}));
+}
+function profileForm(){
+  const p = padd || {}, J = a => (a||[]).join("\n");
+  const groups = [...new Set([...P.groups, ...P.people.map(x => x.group), "연천군", "연구기관·기타"])];
+  return `<div class="panel pform"><h3>${p.id ? "인물 고치기" : "인물 추가"}</h3>
+    <div class="pfgrid">
+      <label>구분<select id="pf_group">${groups.map(g => `<option ${g===p.group?"selected":""}>${esc(g)}</option>`).join("")}<option value="__new">직접 입력…</option></select><input id="pf_group_new" placeholder="새 구분 이름" style="display:none"></label>
+      <label>이름<input id="pf_name" value="${esc(p.name||"")}" placeholder="예: 홍길동(洪吉童)"></label>
+      <label>직위<input id="pf_title" value="${esc(p.title||"")}" placeholder="예: 행정안전부 지방자치균형발전실장"></label>
+      <label>임명·취임<input id="pf_since" value="${esc(p.since||"")}" placeholder="예: 2026. 12. 1. 임명"></label>
+      <label>정당<input id="pf_party" value="${esc(p.party||"")}" placeholder="해당 없으면 비워 둠"></label>
+      <label>출생·출신<input id="pf_born" value="${esc(p.born||"")}" placeholder="예: 경기 연천"></label>
+      <label class="w2">현직 (줄마다 하나)<textarea id="pf_now" rows="2">${esc(J(p.now))}</textarea></label>
+      <label class="w2">주요경력 (줄마다 하나)<textarea id="pf_career" rows="3">${esc(J(p.career))}</textarea></label>
+      <label class="w2">연천·소관 업무 관련 (줄마다 하나)<textarea id="pf_yc" rows="2">${esc(J(p.yc))}</textarea></label>
+      <label class="w2">업무 연계 착안 (줄마다 하나)<textarea id="pf_points" rows="2">${esc(J(p.points))}</textarea></label>
+      <label class="w2">출처 (줄마다 「이름 | 날짜 | 주소」)<textarea id="pf_src" rows="2">${esc((p.sources||[]).map(s => [s.name, s.date, s.url].join(" | ")).join("\n"))}</textarea></label>
+    </div>
+    <div class="status">${DESK && DESK.fs && localOK ? "저장하면 수집 PC의 프로필 파일에 들어가고, 다음 정시 갱신 때 휴대폰·웹에도 반영됩니다." : "이 기기에서 저장하면 이 기기에만 보입니다. 모두에게 보이게 하려면 수집 PC의 Claude 앱에서 추가하거나 「클로드에게 조사 맡기」를 쓰세요."}</div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pfSave">저장</button><button class="btn soft" id="pfAsk">클로드에게 조사 맡기</button><button class="btn soft" id="pfCancel">취소</button></div></div>`;
+}
+function readProfileForm(){
+  const v = id => ($("#" + id).value || "").trim();
+  const group = v("pf_group") === "__new" ? v("pf_group_new") : v("pf_group");
+  const name = v("pf_name");
+  if (!name || !group) { toast("구분과 이름은 꼭 넣어 주세요"); return null; }
+  const id = padd && padd.id || ("p-" + Date.now().toString(36));
+  return {id, group, name, title: v("pf_title"), since: v("pf_since"), party: v("pf_party") || "-", born: v("pf_born"), birth: "", edu: "",
+    now: pLines(v("pf_now")), career: pLines(v("pf_career")), yc: pLines(v("pf_yc")), points: pLines(v("pf_points")),
+    sources: pLines(v("pf_src")).map(l => { const [n, d, u] = l.split("|").map(x => (x||"").trim()); return {name: n||"", date: d||"", url: u||""}; }),
+    added: true};
+}
+async function saveProfile(p){
+  const today = new Date(), d = `${today.getFullYear()}. ${today.getMonth()+1}. ${today.getDate()}.`;
+  if (DESK && DESK.fs && localOK){
+    const path = LOCAL_DIR + "/docs/profiles.json";
+    const f = JSON.parse(await DESK.fs.readFile(path, "utf8"));
+    const i = f.people.findIndex(q => q.id === p.id);
+    const clean = Object.assign({}, p); delete clean.mine;
+    if (i >= 0) f.people[i] = clean; else f.people.push(clean);
+    if (!f.groups.includes(p.group)) f.groups.push(p.group);
+    f.updated = d;
+    await DESK.fs.writeFile(path, JSON.stringify(f, null, 1), "utf8");
+    P = f; mergeMyProfiles();
+    toast("저장했습니다 · 다음 정시 갱신 때 휴대폰·웹에도 반영");
+  } else {
+    const mine = (LS("myProfiles") || []).filter(q => q.id !== p.id); mine.push(p); LS("myProfiles", mine);
+    const i = P.people.findIndex(q => q.id === p.id); const m = Object.assign({}, p, {mine:true});
+    if (i >= 0) P.people[i] = m; else P.people.push(m);
+    toast("이 기기에 저장했습니다");
+  }
+}
+async function deleteProfile(id){
+  const p = P.people.find(q => q.id === id); if (!p || !confirm(`「${p.name}」 프로필을 지울까요?`)) return;
+  if (p.mine){ LS("myProfiles", (LS("myProfiles") || []).filter(q => q.id !== id)); P.people = P.people.filter(q => q.id !== id); }
+  else if (DESK && DESK.fs && localOK){
+    const path = LOCAL_DIR + "/docs/profiles.json"; const f = JSON.parse(await DESK.fs.readFile(path, "utf8"));
+    f.people = f.people.filter(q => q.id !== id); await DESK.fs.writeFile(path, JSON.stringify(f, null, 1), "utf8"); P = f; mergeMyProfiles();
+  } else return toast("직접 추가한 인물은 수집 PC의 Claude 앱에서 지울 수 있습니다");
+  toast("지웠습니다"); render();
+}
+function profileAskPrompt(p){
+  return `미래 LAB 뉴스 앱 프로필에 인물을 추가해 줘.
+- 이름: ${p.name}${p.title ? `\n- 직위: ${p.title}` : ""}${p.group ? `\n- 구분: ${p.group}` : ""}
+할 일: 최신 보도·기관 누리집으로 직위·임명일·학력·주요경력을 확인하고, 연천군(수도권 인구감소지역·접경권)·미래전략담당관 소관 업무와 관련된 발언·활동, 업무 연계 착안을 정리해서
+C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people 에 기존 항목과 같은 형식(id·group·name·title·since·birth·born·edu·party·now·career·yc·points·sources)으로 넣고 publish_app.py 로 올려 줘. 사진은 넣지 말고, 확인 안 된 내용은 「확인 필요」로 표시.`;
+}
+
 function profileBlock(p){
   return {t:"profile", p:{name:p.name, birth:p.birth, born:p.born, edu:p.edu, party:p.party, now:p.now, career:p.career,
     bills:p.yc, books:p.sources.map(s => `${s.name}(${s.date})`), labels:{bills:"연천 관련", books:"출    처"}}};
@@ -798,6 +882,14 @@ function bindProfiles(){
   $("#main").querySelectorAll("[data-pdl]").forEach(bt => bt.onclick = () => downloadProfiles(P.people.filter(p => p.id === bt.dataset.pdl)).catch(e => toast("실패: " + e.message)));
   const a = $("#pdlSel"); if (a) a.onclick = () => downloadProfiles(P.people.filter(p => psel.has(p.id))).catch(e => toast("실패: " + e.message));
   const b = $("#pdlAll"); if (b) b.onclick = () => downloadProfiles(P.people).catch(e => toast("실패: " + e.message));
+  const ad = $("#pAdd"); if (ad) ad.onclick = () => { padd = {}; render(); setTimeout(() => { const f = document.querySelector(".pform"); if (f) f.scrollIntoView({block:"start"}); }, 50); };
+  $("#main").querySelectorAll("[data-pedit]").forEach(bt => bt.onclick = () => { padd = P.people.find(p => p.id === bt.dataset.pedit); render(); setTimeout(() => document.querySelector(".pform").scrollIntoView({block:"start"}), 50); });
+  $("#main").querySelectorAll("[data-pdel]").forEach(bt => bt.onclick = () => deleteProfile(bt.dataset.pdel).catch(e => toast("실패: " + e.message)));
+  const g = $("#pf_group"); if (g) g.onchange = () => { $("#pf_group_new").style.display = g.value === "__new" ? "" : "none"; };
+  const sv = $("#pfSave"); if (sv) sv.onclick = async () => { const p = readProfileForm(); if (!p) return; try { await saveProfile(p); padd = null; render(); } catch(e){ toast("저장하지 못했습니다: " + e.message); } };
+  const ask = $("#pfAsk"); if (ask) ask.onclick = async () => { const v = id => ($("#" + id).value || "").trim(); const p = {name: v("pf_name"), title: v("pf_title"), group: v("pf_group") === "__new" ? v("pf_group_new") : v("pf_group")};
+    if (!p.name) return toast("이름을 먼저 넣어 주세요"); const txt = profileAskPrompt(p); let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){} showPrompt(txt, ok); };
+  const cc = $("#pfCancel"); if (cc) cc.onclick = () => { padd = null; render(); };
 }
 
 
