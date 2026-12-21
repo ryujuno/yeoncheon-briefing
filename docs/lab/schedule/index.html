@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[미래 LAB] 일정</title>
+<meta name="theme-color" content="#0b2e66">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--b:#005DAB;--g:#22B24B;--ink:#1d2733;--sub:#5b6875;--line:rgba(29,39,51,.12);
+    --c-gun:#dc2626;--c-dam:#1f6fd1;--c-team:#16a34a;--c-ev:#6b7280}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;color:var(--ink);word-break:keep-all;line-height:1.5;
+    min-height:100vh;background:linear-gradient(160deg,#e9f2ff 0%,#f3fbf5 55%,#eef6ff 100%) fixed}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:760px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 40px}
+  header{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+  header a.home{color:var(--b);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+  header h1{margin:0;font-size:21px;letter-spacing:-.03em;flex:1}
+  header h1 small{font-size:12px;font-weight:700;color:var(--b);background:#e6f0fb;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:3px}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:10px;padding:7px 11px;font-size:13px;color:var(--ink);white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+  .btn.pri{background:var(--b);color:#fff;border-color:var(--b)}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .bar .sp{flex:1}
+  .tabs{display:flex;gap:4px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+  .tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:15px;font-weight:600;color:var(--sub)}
+  .tabs button[aria-selected=true]{background:#fff;color:var(--b);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:0 2px 10px}
+  .legend button{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:3px 10px 3px 8px;font-size:12px;color:var(--ink);display:inline-flex;align-items:center;gap:5px}
+  .legend button[aria-pressed=false]{opacity:.4}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+  .day{margin:14px 0 6px;font-size:14px;font-weight:700;color:var(--sub);display:flex;align-items:baseline;gap:8px}
+  .day.today{color:var(--b)}
+  .day .cnt{font-weight:500;font-size:12px}
+  .ev{display:flex;gap:10px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-left:5px solid var(--c);
+    border-radius:12px;padding:10px 12px;margin-bottom:7px;box-shadow:0 2px 10px rgba(15,40,80,.05);backdrop-filter:blur(6px);cursor:pointer}
+  .ev .tm{flex:none;width:52px;font-size:14px;font-weight:700;color:var(--c);line-height:1.3}
+  .ev .tm small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
+  .ev .bd{flex:1;min-width:0}
+  .ev .tt{font-size:15.5px;font-weight:600;line-height:1.4}
+  .ev .meta{font-size:12.5px;color:var(--sub);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:5px;vertical-align:1px;color:#fff;background:var(--c)}
+  .lock{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px;color:#b91c1c;background:#fde8e8;border:1px solid #f5b5b5}
+  .desc{display:none;white-space:pre-wrap;font-size:13px;color:#344150;background:rgba(240,246,252,.9);border-radius:8px;padding:8px 10px;margin-top:7px}
+  .ev.open .desc{display:block}
+  .empty{text-align:center;color:var(--sub);padding:40px 10px;font-size:14px}
+  .foot{margin-top:18px;font-size:12px;color:var(--sub);text-align:center}
+  /* PIN */
+  .pin{max-width:340px;margin:50px auto;background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:16px;padding:24px 20px;text-align:center;box-shadow:0 6px 24px rgba(15,40,80,.08)}
+  .pin h2{margin:0 0 6px;font-size:19px}
+  .pin p{margin:0 0 14px;font-size:13px;color:var(--sub)}
+  .pin input{width:100%;font:inherit;font-size:22px;letter-spacing:.4em;text-align:center;padding:10px;border:1px solid #c9d4e0;border-radius:10px;margin-bottom:10px}
+  .pin .err{color:#c0392b;font-size:13px;min-height:20px;margin-bottom:6px}
+  .pin .btn{width:100%;justify-content:center;padding:11px;font-size:16px}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="../">◀ 미래 LAB</a>
+    <h1><small>미래 LAB</small>일정</h1>
+  </header>
+
+  <section id="pinBox" class="pin hide">
+    <h2>🔒 일정 보기</h2>
+    <p>PIN을 넣어 주세요. 이 기기에 기억해 다음부터는 묻지 않습니다.</p>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN">
+    <div class="err" id="pinErr"></div>
+    <button class="btn pri" id="pinGo">열기</button>
+  </section>
+
+  <section id="main" class="hide">
+    <div class="bar">
+      <button class="btn" id="reload">↻ 새로고침</button>
+      <a class="btn" id="webapp" target="_blank" rel="noopener">웹앱에서 열기 ↗</a>
+      <span class="sp"></span>
+      <button class="btn" id="lockBtn">잠그기</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-v="today" aria-selected="true">오늘</button>
+      <button role="tab" data-v="week" aria-selected="false">이번 주</button>
+      <button role="tab" data-v="next" aria-selected="false">다가오는 일정</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="list"></div>
+    <div class="foot" id="foot"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+const API = 'https://script.google.com/macros/s/AKfycbws1jyUGtsucRIQMsOBH66DdtyrCyaWPHLGzAK1j4lXQBXh1tPxl8Ry1zaUZS0jkNQpVA/exec';
+const KEY = 'mlab_schedule_pin';
+const CATS = [['군수','var(--c-gun)'],['담당관','var(--c-dam)'],['팀','var(--c-team)'],['주요행사','var(--c-ev)']];
+const COLOR = Object.fromEntries(CATS);
+const WD = '일월화수목금토';
+const $ = (id) => document.getElementById(id);
+const store = { get(){ try { return localStorage.getItem(KEY) || ''; } catch(e){ return ''; } },
+                set(v){ try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch(e){} } };
+let EVENTS = [], VIEW = 'today', OFF = new Set(), UPDATED = '';
+$('webapp').href = API;
+
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const ymd = (d) => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const parse = (s) => { const [y,m,d] = String(s).split('-').map(Number); return new Date(y, m-1, d); };
+const label = (s) => { const d = parse(s); return (d.getMonth()+1) + '. ' + d.getDate() + '.(' + WD[d.getDay()] + ')'; };
+
+function showPin(msg){ $('main').classList.add('hide'); $('pinBox').classList.remove('hide'); $('pinErr').textContent = msg || ''; $('pinIn').value = ''; setTimeout(() => $('pinIn').focus(), 50); }
+function showMain(){ $('pinBox').classList.add('hide'); $('main').classList.remove('hide'); }
+
+async function load(pin, fromForm){
+  $('foot').textContent = '불러오는 중…';
+  let res;
+  try {
+    const r = await fetch(API, { method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'},
+                                 body: JSON.stringify({ action:'mobile', pin }) });
+    res = await r.json();
+  } catch (e) {
+    if (fromForm) { $('pinErr').textContent = '연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'; return; }
+    showMain(); $('foot').textContent = '연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.'; return;
+  }
+  if (!res || !res.ok) {
+    const err = res && res.error;
+    if (err === 'PIN') { store.set(''); showPin(fromForm ? 'PIN이 맞지 않습니다.' : 'PIN이 바뀌었습니다. 다시 넣어 주세요.'); return; }
+    if (err === 'LOCK') { store.set(''); showPin('틀린 횟수가 많아 1시간 동안 잠겼습니다.'); return; }
+    showPin('자료를 받지 못했습니다(' + String(err || '알 수 없음').slice(0,40) + ').'); return;
+  }
+  store.set(pin);
+  EVENTS = Array.isArray(res.events) ? res.events : [];
+  UPDATED = res.updated || '';
+  showMain(); render();
+}
+
+function inRange(e, from, to){ // from/to: 'YYYY-MM-DD' inclusive
+  const s = e.date, t = e.endDate || e.date;
+  return s <= to && t >= from;
+}
+
+function render(){
+  const today = new Date(); const T = ymd(today);
+  const mon = new Date(today); mon.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  let from, to, title;
+  if (VIEW === 'today') { from = to = T; }
+  else if (VIEW === 'week') { from = ymd(mon); to = ymd(sun); }
+  else { from = T; to = '9999-12-31'; }
+
+  // legend
+  const lg = $('legend'); lg.textContent = '';
+  CATS.forEach(([c, col]) => {
+    const b = el('button'); b.setAttribute('aria-pressed', OFF.has(c) ? 'false' : 'true');
+    const d = el('span', 'dot'); d.style.background = col; b.append(d, document.createTextNode(c));
+    b.onclick = () => { OFF.has(c) ? OFF.delete(c) : OFF.add(c); render(); };
+    lg.append(b);
+  });
+
+  const list = $('list'); list.textContent = '';
+  const evs = EVENTS.filter(e => inRange(e, from, to) && !OFF.has(e.cat));
+  if (!evs.length) {
+    list.append(el('div', 'empty', VIEW === 'today' ? '오늘 등록된 일정이 없습니다.' : VIEW === 'week' ? '이번 주 등록된 일정이 없습니다.' : '다가오는 일정이 없습니다.'));
+  } else {
+    // group by day (multi-day all-day events appear on their start day, or on the first visible day)
+    const groups = new Map();
+    evs.forEach(e => { const k = e.date < from ? from : e.date; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); });
+    [...groups.keys()].sort().forEach(k => {
+      const items = groups.get(k);
+      const h = el('div', 'day' + (k === T ? ' today' : ''));
+      h.append(el('span', '', label(k) + (k === T ? ' · 오늘' : '')), el('span', 'cnt', items.length + '건'));
+      list.append(h);
+      items.sort((a,b) => (a.allDay ? '' : a.start || '').localeCompare(b.allDay ? '' : b.start || ''));
+      items.forEach(e => list.append(card(e)));
+    });
+  }
+  const up = UPDATED ? new Date(UPDATED) : null;
+  $('foot').textContent = '보기 전용 · 입력과 주간업무보고 올리기는 「웹앱에서 열기」' + (up && !isNaN(up) ? ' · 갱신 ' + (up.getMonth()+1) + '.' + up.getDate() + '. ' + String(up.getHours()).padStart(2,'0') + ':' + String(up.getMinutes()).padStart(2,'0') : '');
+}
+
+function card(e){
+  const c = el('div', 'ev'); c.style.setProperty('--c', COLOR[e.cat] || 'var(--c-ev)');
+  const tm = el('div', 'tm');
+  if (e.allDay) { tm.textContent = '종일'; if (e.endDate && e.endDate !== e.date) tm.append(el('small', '', '~' + label(e.endDate))); }
+  else { tm.textContent = e.start || ''; if (e.end) tm.append(el('small', '', '~' + e.end)); }
+  const bd = el('div', 'bd');
+  const raw = String(e.title || '');
+  const secret = /\(비공개\)|（비공개）/.test(raw);
+  const tt = el('div', 'tt');
+  tt.append(el('span', 'tag', e.team ? e.cat + '·' + e.team.replace(/팀$/, '') : e.cat));
+  tt.append(document.createTextNode(raw.replace(/\s*[（(]비공개[)）]\s*/g, ' ').trim()));
+  if (secret) tt.append(el('span', 'lock', '🔒 비공개'));
+  bd.append(tt);
+  if (e.location) { const m = el('div', 'meta'); m.append(el('span', '', '📍 ' + e.location)); bd.append(m); }
+  if (e.desc) bd.append(el('div', 'desc', String(e.desc).trim()));
+  c.append(tm, bd);
+  if (e.desc) c.onclick = () => c.classList.toggle('open');
+  return c;
+}
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  VIEW = b.dataset.v;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+  render();
+});
+$('pinGo').onclick = () => { const p = $('pinIn').value.trim(); if (!p) { $('pinErr').textContent = 'PIN을 넣어 주세요.'; return; } $('pinErr').textContent = '확인 중…'; load(p, true); };
+$('pinIn').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('pinGo').click(); });
+$('reload').onclick = () => { const p = store.get(); p ? load(p) : showPin(); };
+$('lockBtn').onclick = () => { store.set(''); EVENTS = []; showPin('잠갔습니다. 다시 보려면 PIN을 넣어 주세요.'); };
+
+const saved = store.get();
+saved ? load(saved) : showPin();
+})();
+</script>
+</body>
+</html>
