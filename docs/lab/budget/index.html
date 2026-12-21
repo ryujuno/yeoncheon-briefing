@@ -68,8 +68,12 @@
   .card.total{background:var(--glass2)}
   .card.total .rate{font-size:32px;color:var(--b)}
   .tot{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
-  .kv{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;font-size:13px}
-  .kv span{color:var(--sub)}.kv b{text-align:right}
+  /* 예산·집행·잔액: 작은 표(위 이름, 아래 금액) */
+  .kv{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;background:rgba(255,255,255,.6);align-self:center}
+  .kv>*{padding:5px 8px;text-align:center;border-left:1px solid var(--line);white-space:nowrap}
+  .kv>:nth-child(-n+2){border-left:0}
+  .kv span{color:var(--sub);font-size:12px;background:rgba(0,93,171,.06);border-bottom:1px solid var(--line)}
+  .kv b{font-size:14px}
   .eq{margin-top:5px;padding-top:5px;border-top:1px dashed #cddcee}
   .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 
@@ -128,9 +132,16 @@
   .card.focus .rate{font-size:30px}
   .card.qt.on{border-color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 22%,transparent)}
   .qtg{display:flex;flex-direction:column;gap:6px}.qtg .row{gap:8px;flex-wrap:wrap}
-  .mt{width:100%;font-size:12px;border-collapse:collapse;margin-top:4px}
-  .mt td{border:0;padding:1px 0}
-  .mt td.n{padding-left:8px}
+  .mt{width:100%;font-size:12.5px;border-collapse:collapse;margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.6)}
+  .mt th{font-weight:400;color:var(--sub);font-size:12px;background:rgba(0,93,171,.06);padding:4px 8px;border-bottom:1px solid var(--line);text-align:center}
+  .mt td{border:0;border-top:1px solid rgba(0,0,0,.04);padding:3px 8px}
+  .mt td.n{text-align:right}
+  /* 좁은 카드(집행현황 합계)는 세로 표 */
+  .kv.v{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:auto auto;grid-auto-columns:auto}
+  .kv.v>*{border-left:0;border-top:1px solid var(--line);text-align:right}
+  .kv.v>:nth-child(-n+2){border-top:0}
+  .kv.v span{border-bottom:0;text-align:left}
+  .kv.sm{font-size:12px;margin-top:6px;width:100%}.kv.sm>*{padding:3px 6px}.kv.sm b{font-size:12.5px}
   .pace{font-size:12px;margin-top:4px;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.6)}
   tr.it{cursor:pointer}
   tr.it:hover td{background:rgba(255,255,255,.55)}
@@ -432,7 +443,7 @@ function renderDash(p){
   var h=staleBar(DATA.asOf,'세부사업별')+'<div class="cards">'+
     '<div class="card total"><div class="nm"><span class="num">1</span>'+esc(YEAR)+'년 합계 <span class="f">세부사업 '+T.n+'개</span></div>'+
     '<div class="tot"><div><div class="rate'+(LOW(rate)?' low':'')+'">'+rate.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px"><i style="width:'+Math.min(100,rate)+'%"></i></div></div>'+
-    '<div class="kv"><span>예산액</span><b>'+uu(T.budget)+'</b><span>집행액</span><b>'+uu(T.spent)+'</b><span>잔액</span><b>'+uu(T.budget-T.spent)+'</b></div></div>'+
+    '<div class="kv v"><span>예산액</span><b>'+uu(T.budget)+'</b><span>집행액</span><b>'+uu(T.spent)+'</b><span>잔액</span><b>'+uu(T.budget-T.spent)+'</b></div></div>'+
     '</div>';
   teamList().forEach(function(t){
     var x=S.team[t];if(!x)return;var r=pct(x.spent,x.budget);
@@ -440,7 +451,7 @@ function renderDash(p){
       '<div class="nm"><span class="dot"></span>'+esc(t)+' <span class="f">'+x.n+'개</span></div>'+
       (t==='기본경비'?'<div class="f">행정운영경비·반환금 등</div>':'')+
       '<div class="rate'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'<small>%</small></div><div class="bar"><i style="width:'+Math.min(100,r)+'%"></i></div>'+
-      '<div class="f">예산 <b>'+u(x.budget)+'</b> · 집행 <b>'+u(x.spent)+'</b><br>잔액 <b>'+u(x.budget-x.spent)+'</b> <span>('+UNIT+')</span></div>'+
+      '<div class="kv v sm"><span>예산</span><b>'+u(x.budget)+'</b><span>집행</span><b>'+u(x.spent)+'</b><span>잔액</span><b>'+u(x.budget-x.spent)+'</b></div>'+
       '</div>';
   });
   h+='</div><div class="lower"><section class="step" id="tblS"></section><section class="step" id="chS"></section></div>';
@@ -774,7 +785,7 @@ function renderItem(p){
     h+='<div class="tot"><div><div class="rate'+(LOW(rt)?' low':'')+'">'+rt.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px;--c:'+f.color+'"><i style="width:'+Math.min(100,rt)+'%"></i></div></div>'+
       '<div class="kv"><span>예산현액</span><b>'+uu(g.budget)+'</b><span>집행액</span><b>'+uu(g.spent)+'</b><span>실집행잔액</span><b>'+uu(g.budget-g.spent)+'</b></div></div>'+
       (pace?'<div class="pace">기간 경과율 <b>'+pace.r.toFixed(1)+'%</b> · 차이 <b class="'+(rt<pace.r?'low':'')+'">'+(rt-pace.r>=0?'+':'')+(rt-pace.r).toFixed(1)+'%p</b></div>':'')+
-      '<table class="mt">'+teamList().filter(function(t){return g.team[t]}).map(function(t){var x=g.team[t],r=pct(x.spent,x.budget);
+      '<table class="mt"><tr><th style="text-align:left">팀</th><th>집행액</th><th>집행률</th></tr>'+teamList().filter(function(t){return g.team[t]}).map(function(t){var x=g.team[t],r=pct(x.spent,x.budget);
         return '<tr><td><span class="tm"><span class="dot" style="--c:'+tc(t)+'"></span>'+esc(t)+'</span></td><td class="n">'+u(x.spent)+'</td><td class="n'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'%</td></tr>'}).join('')+'</table></div>';
   });
   var tr=pct(T.spent,T.budget);
