@@ -452,9 +452,11 @@ function appBar(html){
   b.innerHTML = html; return b;
 }
 function showLocalBar(st){
-  if (st === "unavailable") return;
-  const b = appBar(`<span>이 PC의 1시간마다 갱신되는 수집 자료를 쓰려면 파일 접근을 허용하세요.</span>
-    <button class="btn" id="useLocal">${st === "denied" ? "권한 설정 열기" : "PC 최신 자료 연결"}</button>`);
+  if (st === "unavailable" || LS("hideLocalBar")) return;
+  const b = appBar(`<span>수집 PC(자료를 1시간마다 모으는 컴퓨터)에서만 필요한 연결입니다. 이 PC가 수집 PC라면 파일 접근을 허용하세요.</span>
+    <button class="btn" id="useLocal">${st === "denied" ? "권한 설정 열기" : "PC 최신 자료 연결"}</button>
+    <button class="btn soft" id="hideLocal">수집 PC 아님 · 숨기기</button>`);
+  b.querySelector("#hideLocal").onclick = () => { LS("hideLocalBar", true); b.remove(); toast("이 PC에서는 다시 표시하지 않습니다"); };
   b.querySelector("#useLocal").onclick = async () => {
     try {
       if (st === "denied"){ await DESK.permissions.manage(); }
