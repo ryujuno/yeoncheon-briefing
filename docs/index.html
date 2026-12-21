@@ -217,7 +217,7 @@ header{padding-top:env(safe-area-inset-top)}
 .tb.on{background:var(--tc,var(--b));border-color:var(--tc,var(--b));color:#fff}.tb.on span{color:#dce8f6}.tb.on i{background:#fff}
 .tabs.dim button{opacity:.75}
 .filters .fl{font-size:12.5px;color:var(--sub);font-weight:700;align-self:center;margin-right:2px}
-.tboard{border-left:5px solid var(--tc)}
+.wkrow{display:flex;gap:4px;border-top:1px solid var(--line)}.wkrow .wk{flex:1;min-width:0;border-top:0}.wkck{flex:0 0 auto;padding:12px 8px 12px 0;cursor:pointer}.wkck .sel{display:block;width:20px;height:20px;margin:0;accent-color:var(--b)}
 .srcrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:8px}
 .src{background:#eef4fb;border:0;border-radius:10px;padding:7px 4px;font:600 12.5px var(--ui);color:var(--sub);cursor:pointer}
 .src b{display:block;font-size:19px;color:var(--b)}
@@ -1046,8 +1046,8 @@ function pickTeam(t){
 function goTeam(t){ fTeams = new Set([t]); teamBoard = true; home = false; location.hash = "팀:" + encodeURIComponent(t); }
 function miniRow(x){
   const s1 = SENTS(x).slice(0,2).join(" / ") || tidy(x.desc || "");
-  return `<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh">${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${(x.projects||[]).length?`<span class="wkp">${esc(x.projects[0])}</span>`:""}</div>
-    <div class="wkt">${esc(x.title)}</div>${s1 ? `<div class="wks">${esc(s1)}</div>` : ""}</a>`;
+  return `<div class="wkrow"><label class="wkck"><input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기" aria-label="${esc(x.title)} 선택"></label><a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh">${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${(x.projects||[]).length?`<span class="wkp">${esc(x.projects[0])}</span>`:""}</div>
+    <div class="wkt">${esc(x.title)}</div>${s1 ? `<div class="wks">${esc(s1)}</div>` : ""}</a></div>`;
 }
 function teamBoardView(){
   const t = curTeam();
@@ -1081,7 +1081,7 @@ function render(){
   renderTeamBar(); renderTabs(); renderFilters();
   $("#tabs").classList.toggle("dim", teamBoard);
   if (teamBoard && curTeam()){
-    $("#main").innerHTML = teamBoardView(); bindTeamBoard(); updSel(); return;
+    $("#main").innerHTML = teamBoardView(); bindTeamBoard(); bindSel(); updSel(); return;
   }
   let html = "";
   if (tab === "키워드") html = keywordView();
@@ -1099,8 +1099,13 @@ function render(){
   bind(); if (tab === "프로필") bindProfiles(); if (tab === "알림") bindNotify();
   updSel();
 }
+function bindSel(){   // 같은 자료가 공모·출처 두 곳에 나오면 체크를 함께 맞춤
+  const all = [...$("#main").querySelectorAll(".sel")];
+  all.forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.id) : sel.delete(c.dataset.id);
+    all.forEach(o => { if (o.dataset.id === c.dataset.id) o.checked = c.checked; }); LS("sel",[...sel]); updSel(); });
+}
 function bind(){
-  $("#main").querySelectorAll(".sel").forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.id) : sel.delete(c.dataset.id); LS("sel",[...sel]); updSel(); });
+  bindSel();
   $("#main").querySelectorAll(".tag.same").forEach(s => s.onclick = () => $("#sl-"+s.dataset.g).classList.toggle("open"));
   $("#main").querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
     const t = b.dataset.add, inp = $(`.addkw input[data-t="${t}"]`);
@@ -1281,9 +1286,10 @@ const SENTS = x => (x.summary || []).flatMap(t => String(t).split(/(?<=[다음�
 function pickedItems(){
   let items = D.items.filter(x => sel.has(x.id));
   if (!items.length){
-    items = D.items.filter(x => x.cat === tab && pass(x)).sort((a,b)=>b._score-a._score).slice(0,5);
+    const tb = teamBoard && curTeam();   // 팀별 화면이면 그 팀 자료에서 고름
+    items = D.items.filter(x => (tb ? x._teams.includes(tb) : x.cat === tab) && pass(x)).sort((a,b)=>b._score-a._score).slice(0,5);
     if (!items.length){ toast("업무보고에 넣을 자료를 선택하세요"); return null; }
-    if (!confirm(`선택한 자료가 없어 「${tab}」 탭의 관련도 높은 ${items.length}건으로 만듭니다.`)) return null;
+    if (!confirm(`선택한 자료가 없어 「${tb || tab}」${tb ? "" : " 탭"}의 관련도 높은 ${items.length}건으로 만듭니다.`)) return null;
   }
   const order = ["중앙부처","경기도","연천군","국회","연구기관","매일경제","매경칼럼","AI"];
   return items.sort((a,b) => order.indexOf(a.cat) - order.indexOf(b.cat) || b._score - a._score);
