@@ -787,7 +787,7 @@ function renderItem(p){
   h+='<div class="lower"><section class="step"><h2><span class="num">4</span>예산과목별 집행현황 <span class="f">('+UNIT+', 예산서 순서 목 › 세목, 세목을 누르면 세부사업별로 펼침)</span></h2>'+
     '<div class="chips" style="margin-bottom:8px"><span class="chip'+(ITEM_TEAM?'':' on')+'" onclick="ITEM_TEAM=\'\';renderItem($(\'panel\'))">전체</span>'+
     teamList().filter(function(t){return ITEMS.rows.some(function(r){return r.team===t})}).map(function(t){return '<span class="chip'+(ITEM_TEAM===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="ITEM_TEAM=\''+t+'\';renderItem($(\'panel\'))"><i></i>'+esc(t)+'</span>'}).join('')+
-    '<span class="sp"></span><button class="mini" onclick="hwpxItems(false)" title="목·세목 표를 한글 파일로">한글로 내려받기</button><button class="mini" onclick="hwpxItems(true)" title="세목 아래 세부사업(부기)까지">세부사업까지 한글로</button><button class="mini" onclick="ITEM_OPEN={};list_all(1)">모두 펼치기</button><button class="mini" onclick="ITEM_OPEN={};renderItem($(\'panel\'))">모두 접기</button></div>'+
+    '<span class="sp"></span><button class="mini" onclick="hwpxPick(false)" title="목·세목 표를 한글 파일로">한글로 내려받기</button><button class="mini" onclick="hwpxPick(true)" title="세목 아래 세부사업(부기)까지">세부사업까지 한글로</button><button class="mini" onclick="ITEM_OPEN={};list_all(1)">모두 펼치기</button><button class="mini" onclick="ITEM_OPEN={};renderItem($(\'panel\'))">모두 접기</button></div>'+
     (MOB?mItems(list,T,tr):'')+(MOB?'':'<div class="tbl"><table><thead><tr><th>예산과목(목 › 세목)</th><th class="n">사업</th><th class="n">예산현액</th><th class="n">집행액</th><th class="n">실집행잔액</th><th class="n">집행률</th></tr></thead><tbody>');
   var GS=mokSums(list),lastM='';
   if(!MOB)list.forEach(function(g){
@@ -832,9 +832,41 @@ function mItems(list,T,tr){
 }
 /* 예산과목별 표 → 한글(HWPX) */
 function kdate(d){d=String(d||'').slice(0,10);if(!d)return '';return +d.slice(0,4)+'. '+(+d.slice(5,7))+'. '+(+d.slice(8,10))+'.'}
-function hwpxItems(detail){
-  if(!window.JSZip||!window.mlabHwpxBudget){alert('한글 파일 만들기 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return}
+/* 한글 출력 전에 넣을 예산과목(목·세목)을 고르는 창 — 고른 것은 이 기기에 기억 */
+function hwpxPick(detail){
+  if(!ITEMS||!ITEMS.rows){alert('예산과목별 자료가 없습니다.');return}
   var R=ITEMS.rows.filter(function(r){return !ITEM_TEAM||r.team===ITEM_TEAM});if(!R.length){alert('예산과목별 자료가 없습니다.');return}
+  var by={};R.forEach(function(r){var k=r.code+'|'+r.item;by[k]=by[k]||{k:k,code:r.code,item:r.item,b:0};by[k].b+=r.budget});
+  var L=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return String(a.code||'999').localeCompare(String(b.code||'999'))});
+  var prev=null;try{prev=JSON.parse(localStorage.getItem('mlab_bud_hwpx_items')||'null')}catch(e){}
+  var G={},order=[];L.forEach(function(it){var m=mokOf(it.code);if(!G[m]){G[m]=[];order.push(m)}G[m].push(it)});
+  var h='<div id="hpk" style="position:fixed;inset:0;z-index:60;background:rgba(20,30,45,.38);display:flex;align-items:center;justify-content:center;padding:14px" onclick="if(event.target===this)this.remove()">'+
+    '<section class="step" style="width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;background:#fff">'+
+    '<h2><span class="num">한</span>한글로 낼 예산과목 고르기</h2>'+
+    '<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="chip" onclick="hpkSet(\'all\')">모두</span><span class="chip" onclick="hpkSet(\'focus\')">중점 과목만</span><span class="chip" onclick="hpkSet(\'none\')">모두 해제</span>'+
+    '<span class="sp"></span><label class="chip"><input type="checkbox" id="hpkDetail" style="width:auto;margin:0" '+(detail?'checked':'')+'> 세부사업까지 넣기</label></div>'+
+    '<div style="overflow:auto;flex:1;border:1px solid var(--line);border-radius:12px;padding:6px 10px">';
+  order.forEach(function(m){
+    h+='<div style="padding:6px 0;border-bottom:1px dashed var(--line)"><label style="font-weight:800;display:flex;gap:6px;align-items:center"><input type="checkbox" class="hpkMok" data-m="'+esc(m)+'" style="width:auto;margin:0" onchange="hpkMok(this)"> '+esc(mokName(m))+'</label>';
+    G[m].forEach(function(it){var on=prev?prev.indexOf(it.k)>=0:true;
+      h+='<label style="display:flex;gap:6px;align-items:center;padding:3px 0 3px 22px"><input type="checkbox" class="hpkIt" data-m="'+esc(m)+'" data-k="'+esc(it.k)+'" data-n="'+esc(key(it.item))+'" style="width:auto;margin:0" '+(on?'checked':'')+' onchange="hpkSync()"> '+esc((it.code?it.code+' ':'')+it.item)+' <span class="f" style="margin-left:auto">'+uu(it.b)+'</span></label>'});
+    h+='</div>'});
+  h+='</div><div class="row" style="margin-top:10px;gap:8px;justify-content:flex-end"><span class="f" id="hpkCnt" style="margin-right:auto"></span><button class="mini" onclick="$(\'hpk\').remove()">취소</button><button class="go" onclick="hpkGo()">한글로 만들기</button></div></section></div>';
+  var old=$('hpk');if(old)old.remove();document.body.insertAdjacentHTML('beforeend',h);hpkSync();
+}
+function hpkSync(){var it=[].slice.call(document.querySelectorAll('.hpkIt')),on=it.filter(function(x){return x.checked}).length;
+  [].slice.call(document.querySelectorAll('.hpkMok')).forEach(function(b){var c=it.filter(function(x){return x.dataset.m===b.dataset.m}),k=c.filter(function(x){return x.checked}).length;b.checked=k===c.length;b.indeterminate=k>0&&k<c.length});
+  var e=$('hpkCnt');if(e)e.textContent=on+'개 / '+it.length+'개 과목'}
+function hpkMok(b){[].slice.call(document.querySelectorAll('.hpkIt')).forEach(function(x){if(x.dataset.m===b.dataset.m)x.checked=b.checked});hpkSync()}
+function hpkSet(w){[].slice.call(document.querySelectorAll('.hpkIt')).forEach(function(x){x.checked=w==='all'?true:w==='none'?false:FOCUS.some(function(f){return x.dataset.n.indexOf(f.key)>=0})});hpkSync()}
+function hpkGo(){var ks=[].slice.call(document.querySelectorAll('.hpkIt')).filter(function(x){return x.checked}).map(function(x){return x.dataset.k});
+  if(!ks.length){toast('과목을 하나 이상 골라 주세요');return}
+  var all=document.querySelectorAll('.hpkIt').length,det=$('hpkDetail').checked;
+  try{localStorage.setItem('mlab_bud_hwpx_items',JSON.stringify(ks))}catch(e){}
+  $('hpk').remove();hwpxItems(det,ks.length<all?ks:null)}
+function hwpxItems(detail,pick){
+  if(!window.JSZip||!window.mlabHwpxBudget){alert('한글 파일 만들기 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return}
+  var R=ITEMS.rows.filter(function(r){return (!ITEM_TEAM||r.team===ITEM_TEAM)&&(!pick||pick.indexOf(r.code+'|'+r.item)>=0)});if(!R.length){alert('예산과목별 자료가 없습니다.');return}
   var by={},T={budget:0,spent:0},pr={};
   R.forEach(function(r){var k=r.code+'|'+r.item;by[k]=by[k]||{code:r.code,item:r.item,budget:0,spent:0,rows:[]};by[k].budget+=r.budget;by[k].spent+=r.spent;by[k].rows.push(r);T.budget+=r.budget;T.spent+=r.spent;pr[r.project]=1});
   var list=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return String(a.code||'999').localeCompare(String(b.code||'999'))});
@@ -843,13 +875,13 @@ function hwpxItems(detail){
   var mul=UNIT==='원'?1:UNIT==='백만원'?1e6:1000,n=function(v){return Math.round(v/mul).toLocaleString('ko-KR')},asof=ITEMS.asOf||DATA.asOf||'',who=ITEM_TEAM?ITEM_TEAM:'미래전략담당관';
   var foc=FOCUS.map(function(f){var b=0,sp=0;R.forEach(function(r){if(key(r.item).indexOf(f.key)>=0){b+=r.budget;sp+=r.spent}});return b?f.key+' '+pct(sp,b).toFixed(1)+'%('+n(sp)+' ÷ '+n(b)+' × 100)':''}).filter(Boolean);
   var o={mul:mul,unit:UNIT,detail:detail,T:T,nProj:Object.keys(pr).length,groups:order.map(function(m){return G[m]}),
-    title:'□ '+YEAR+'년 '+who+' 예산과목별 집행현황'+(asof?'('+kdate(asof)+' 기준)':''),
+    title:'□ '+YEAR+'년 '+who+' 예산과목별 집행현황'+(pick?'(선택 과목)':'')+(asof?'('+kdate(asof)+' 기준)':''),
     docTitle:YEAR+'년 '+who+' 예산과목별 집행현황',
     lines:['○ 집행률 = 집행액 ÷ 예산현액 × 100 = '+n(T.spent)+' ÷ '+n(T.budget)+' × 100 = '+pct(T.spent,T.budget).toFixed(1)+'%',
       '○ 실집행잔액 = 예산현액 - 집행액 = '+n(T.budget)+' - '+n(T.spent)+' = '+n(T.budget-T.spent)+UNIT].concat(foc.length?['○ 중점 과목 : '+foc.join(', ')]:[]),
-    notes:['※ 출처 : 이호조 사업별예산집행현황목록'+(asof?'('+kdate(asof)+' 기준)':'')+', 집행액은 지출액 기준'+(mul>1?', '+UNIT+' 미만은 반올림하여 합계와 끝자리가 다를 수 있음':'')]};
+    notes:(pick?['※ 선택 과목 '+list.length+'개만 넣음 — 합계·집행률은 선택 과목 기준']:[]).concat(['※ 출처 : 이호조 사업별예산집행현황목록'+(asof?'('+kdate(asof)+' 기준)':'')+', 집행액은 지출액 기준'+(mul>1?', '+UNIT+' 미만은 반올림하여 합계와 끝자리가 다를 수 있음':'')])};
   var t=new Date(),yy=String(t.getFullYear()).slice(2)+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2);
-  var fn=yy+'_'+who+' 예산과목별 집행현황'+(detail?'(세부사업)':'')+(asof?'('+asof.slice(2,4)+asof.slice(5,7)+asof.slice(8,10)+' 기준)':'')+'_v1.hwpx';
+  var fn=yy+'_'+who+' 예산과목별 집행현황'+(pick?'(선택과목)':'')+(detail?'(세부사업)':'')+(asof?'('+asof.slice(2,4)+asof.slice(5,7)+asof.slice(8,10)+' 기준)':'')+'_v1.hwpx';
   mlabHwpxBudget(o).then(function(blob){return saveHwpx(blob,fn)}).then(function(m){toast(m)})
     .catch(function(e){alert('한글 파일을 만들지 못했습니다: '+(e&&e.message||e))});
 }
