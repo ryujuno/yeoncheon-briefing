@@ -350,7 +350,7 @@ function paceOf(ymd){if(!ymd||!YEAR)return null;var y=+YEAR,d=new Date(ymd.slice
 function setPace(){PACE_DAY=(DATA&&DATA.asOf)||todayYmd();PACE=paceOf(PACE_DAY)}
 function LOW(r){return PACE!=null&&PACE>=10&&r<PACE-10}
 function paceTxt(){if(PACE==null)return '';var d=PACE_DAY.slice(0,10),y=+YEAR,el=Math.min(Math.max(Math.round((new Date(d+'T00:00:00')-new Date(y,0,1))/864e5)+1,0),366),all=Math.round((new Date(y+1,0,1)-new Date(y,0,1))/864e5);
-  return '기간 경과율 = '+el+'일 ÷ '+all+'일 × 100 = <b>'+PACE.toFixed(1)+'%</b> → 집행률이 '+Math.max(0,PACE-10).toFixed(1)+'%보다 낮으면 빨간색'+(PACE<10?'(연초 열흘째까지는 빨간색 없음)':'')}
+  return '기간 경과율 <b>'+PACE.toFixed(1)+'%</b> · 집행률 '+Math.max(0,PACE-10).toFixed(1)+'% 미만은 빨간색'+(PACE<10?'(연초 열흘째까지는 빨간색 없음)':'')}
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3200)}
 function run(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){no(e&&e.message?e.message:String(e))})[fn].apply(null,a)})}
 function store(k,v){try{var s=window.sessionStorage;if(v===undefined)return s.getItem(k);if(v===null)s.removeItem(k);else s.setItem(k,v)}catch(e){return null}}
@@ -433,8 +433,7 @@ function renderDash(p){
     '<div class="card total"><div class="nm"><span class="num">1</span>'+esc(YEAR)+'년 합계 <span class="f">세부사업 '+T.n+'개</span></div>'+
     '<div class="tot"><div><div class="rate'+(LOW(rate)?' low':'')+'">'+rate.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px"><i style="width:'+Math.min(100,rate)+'%"></i></div></div>'+
     '<div class="kv"><span>예산액</span><b>'+uu(T.budget)+'</b><span>집행액</span><b>'+uu(T.spent)+'</b><span>잔액</span><b>'+uu(T.budget-T.spent)+'</b></div></div>'+
-    '<div class="f eq">집행률 = 집행액 ÷ 예산액 × 100 = <b>'+u(T.spent)+'</b> ÷ <b>'+u(T.budget)+'</b> × 100 = <b>'+rate.toFixed(1)+'%</b><br>'+
-    '잔액 = 예산액 − 집행액 = '+u(T.budget)+' − '+u(T.spent)+' = <b>'+u(T.budget-T.spent)+'</b>'+UNIT+'</div></div>';
+    '</div>';
   teamList().forEach(function(t){
     var x=S.team[t];if(!x)return;var r=pct(x.spent,x.budget);
     h+='<div class="card team'+(TEAM===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="TEAM=(TEAM===\''+t+'\'?\'\':\''+t+'\');renderDash($(\'panel\'))" title="누르면 아래 표를 이 팀으로 거릅니다">'+
@@ -442,7 +441,7 @@ function renderDash(p){
       (t==='기본경비'?'<div class="f">행정운영경비·반환금 등</div>':'')+
       '<div class="rate'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'<small>%</small></div><div class="bar"><i style="width:'+Math.min(100,r)+'%"></i></div>'+
       '<div class="f">예산 <b>'+u(x.budget)+'</b> · 집행 <b>'+u(x.spent)+'</b><br>잔액 <b>'+u(x.budget-x.spent)+'</b> <span>('+UNIT+')</span></div>'+
-      '<div class="f eq">'+u(x.spent)+' ÷ '+u(x.budget)+' × 100<br>= '+r.toFixed(1)+'%</div></div>';
+      '</div>';
   });
   h+='</div><div class="lower"><section class="step" id="tblS"></section><section class="step" id="chS"></section></div>';
   p.innerHTML=h;drawTable();drawChart();
@@ -480,7 +479,7 @@ function drawTable(){
   });
   if(!rows.length)h+='<tr><td colspan="'+(7+nSrc)+'" class="empty">조건에 맞는 사업이 없습니다.</td></tr>';
   var sr=pct(s.spent,s.budget);
-  h+='</tbody><tfoot><tr><td colspan="2" class="c-pol">'+(TEAM?esc(TEAM)+' 소계':'합계')+' ('+s.n+'개)</td><td><span class="f" style="font-weight:400">집행률 = '+u(s.spent)+' ÷ '+u(s.budget)+' × 100</span></td>'+
+  h+='</tbody><tfoot><tr><td colspan="2" class="c-pol">'+(TEAM?esc(TEAM)+' 소계':'합계')+' ('+s.n+'개)</td><td></td>'+
     (nSrc?'<td class="c-src" colspan="'+nSrc+'"></td>':'')+'<td class="n">'+u(s.budget)+'</td><td class="n">'+u(s.spent)+'</td><td class="n">'+u(s.budget-s.spent)+'</td><td class="n'+(LOW(sr)?' low':'')+'">'+sr.toFixed(1)+'%</td></tr></tfoot></table></div>'+
     '<p class="hint">'+paceTxt()+'<br>'+(SRC[4]?'국·균·도·군비는 본예산 기준, 기타·변경 = 예산액(예산현액) − 본예산 재원 합: 이월·추경 변경, 지방소멸대응기금·특별교부세 등. ':'')+'집행액은 이호조 「집행액」, 단위를 바꾸면 반올림해 보여 줍니다.</p>';
   $('tblS').innerHTML=h;
@@ -500,7 +499,7 @@ function projDetail(name){
   return '<table class="dt"><thead><tr><th>통계목</th><th>부기</th><th>재원 (예산현액/지출액, 원)</th><th class="n">예산현액</th><th class="n">집행액</th><th class="n">실집행잔액</th><th class="n">집행률</th></tr></thead><tbody>'+
     L.map(function(x){var r=pct(x.spent,x.budget),lw=x.budget>0&&LOW(r);return '<tr><td><span class="f">'+esc(x.code)+'</span> '+esc(x.item)+(isFocus(x.item)?' ★':'')+'</td><td>'+(x.sub?esc(x.sub):'<span class="f">–</span>')+'</td><td class="f">'+esc(x.funds||'')+'</td>'+
       '<td class="n">'+u(x.budget)+'</td><td class="n">'+u(x.spent)+'</td><td class="n">'+u(x.budget-x.spent)+'</td><td class="n'+(lw?' low':'')+'">'+r.toFixed(1)+'%</td></tr>'}).join('')+
-    '</tbody><tfoot><tr><td colspan="3">소계 <span class="f" style="font-weight:400">'+u(ts)+' ÷ '+u(tb)+' × 100</span></td><td class="n">'+u(tb)+'</td><td class="n">'+u(ts)+'</td><td class="n">'+u(tb-ts)+'</td><td class="n">'+pct(ts,tb).toFixed(1)+'%</td></tr></tfoot></table>'+
+    '</tbody><tfoot><tr><td colspan="3">소계</td><td class="n">'+u(tb)+'</td><td class="n">'+u(ts)+'</td><td class="n">'+u(tb-ts)+'</td><td class="n">'+pct(ts,tb).toFixed(1)+'%</td></tr></tfoot></table>'+
     (L.some(function(x){return x.sub})?'':'<div class="f" style="padding:2px 6px">부기 칸이 비어 있으면 이호조 내려받기에 부기(관리사업) 줄이 없는 경우입니다.</div>');
 }
 
@@ -576,7 +575,7 @@ function lineChart(cfg){
     var d=dates[bi];cx.setAttribute('x1',X(bi));cx.setAttribute('x2',X(bi));cx.style.display='';
     var tot=hist.filter(function(x){return x.date===d&&x.name==='합계'})[0];
     tip.innerHTML='<b>'+d+'</b>'+vis.map(function(n){var v=ser[n][d];return v==null?'':'<div><span><span class="dot" style="--c:'+cfg.color(n)+'"></span>'+esc(n)+'</span><b style="display:inline;margin:0">'+v.toFixed(1)+'%</b></div>'}).join('')+
-      (tot?'<div class="f fx" style="margin-top:4px;display:block">합계 '+u(tot.spent)+' ÷ '+u(tot.budget)+' × 100</div>':'');
+      '';
     tip.style.display='block';var px=X(bi)*r.width/W;tip.style.left=Math.min(Math.max(0,px+12),r.width-tip.offsetWidth)+'px';tip.style.top='8px';
     if(px+12+tip.offsetWidth>r.width)tip.style.left=Math.max(0,px-12-tip.offsetWidth)+'px';
   }
@@ -633,8 +632,7 @@ function renderQuick(p){
     '<div class="card total"><div class="nm"><span class="num">1</span>'+esc(YEAR)+'년 신속집행 <span class="f">대상 '+T.n+'개</span></div>'+
     '<div class="tot"><div><div class="rate'+(low?' low':'')+'">'+rate.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px"><i style="width:'+Math.min(100,rate)+'%"></i></div></div>'+
     '<div class="kv"><span>대상액</span><b>'+uu(T.target)+'</b><span>집행액</span><b>'+uu(T.spent)+'</b><span>미집행액</span><b>'+uu(T.target-T.spent)+'</b></div></div>'+
-    '<div class="f eq">신속집행률 = 집행액 ÷ 대상액 × 100 = <b>'+u(T.spent)+'</b> ÷ <b>'+u(T.target)+'</b> × 100 = <b>'+rate.toFixed(1)+'%</b>'+
-    (pace!=null?'<br>오늘('+md(qDay())+') 목표 진도 <b>'+pace.toFixed(1)+'%</b> → '+(low?'<b class="low">'+(pace-rate).toFixed(1)+'%p 늦음</b>':'<b style="color:var(--good,#00875a)">진도 이상</b>'):'')+'</div></div>';
+    (pace!=null?'<div class="pace">오늘 목표 진도 <b>'+pace.toFixed(1)+'%</b> · '+(low?'<b class="low">'+(pace-rate).toFixed(1)+'%p 늦음</b>':'<b style="color:var(--good,#00875a)">진도 이상</b>')+'</div>':'')+'</div>';
   var TG=qTargets(),nx=qNext();
   TG.forEach(function(t){
     if(t.rate==null){h+='<div class="card"><div class="nm">'+esc(t.name)+' <span class="f">'+md(t.date)+'</span></div><div class="f" style="margin-top:8px">목표율이 비어 있습니다.<br><a href="#" onclick="qEdit();return false">설정에서 넣기</a></div></div>';return}
@@ -642,13 +640,13 @@ function renderQuick(p){
     h+='<div class="card qt'+(isN?' on':'')+'"><div class="nm">'+esc(t.name)+' <span class="f">'+md(t.date)+' · '+(past?'지남':dleft(t.date))+'</span></div>'+
       '<div class="rate">'+t.rate.toFixed(1)+'<small>%</small> <span class="f" style="font-size:12px;font-weight:600">목표</span></div>'+
       '<div class="f">목표액 = '+u(T.target)+' × '+t.rate+'%<br>= <b>'+u(goal)+'</b>'+UNIT+'</div>'+
-      '<div class="f eq">'+(gap>0?(past?'<b class="low">미달 '+u(gap)+'</b>':'더 집행할 금액 <b class="low">'+u(gap)+'</b>'):'<b style="color:#00875a">달성</b> (초과 '+u(-gap)+')')+'<br><span>'+u(goal)+' − '+u(T.spent)+'</span></div></div>';
+      '<div class="f eq">'+(gap>0?(past?'<b class="low">미달 '+u(gap)+'</b>':'더 집행할 금액 <b class="low">'+u(gap)+'</b>'):'<b style="color:#00875a">달성</b> (초과 '+u(-gap)+')')+'</div></div>';
   });
   if(!TG.length)h+='<div class="card"><div class="nm">목표</div><div class="f" style="margin-top:8px">목표가 없습니다.<br><a href="#" onclick="qEdit();return false">목표 넣기</a></div></div>';
   teamList().forEach(function(t){var x=tm[t];if(!x)return;var r=pct(x.spent,x.target),lw=pace!=null&&r<pace;
     h+='<div class="card team'+(QTEAM===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="QTEAM=(QTEAM===\''+t+'\'?\'\':\''+t+'\');renderQuick($(\'panel\'))"><div class="nm"><span class="dot"></span>'+esc(t)+' <span class="f">'+x.n+'개</span></div>'+
       '<div class="rate'+(lw?' low':'')+'">'+r.toFixed(1)+'<small>%</small></div><div class="bar"><i style="width:'+Math.min(100,r)+'%"></i></div>'+
-      '<div class="f eq">'+u(x.spent)+' ÷ '+u(x.target)+' × 100</div></div>'});
+      '</div>'});
   h+='</div><div class="lower"><section class="step" id="qtS"></section><section class="step" id="qchS"></section></div>';
   p.innerHTML=h;drawQuickTable(R);drawQuickChart();
 }
@@ -680,7 +678,7 @@ function drawQuickTable(R){
       '<td class="n"><div class="rb"><span class="'+(lw?'low':'')+'">'+rt.toFixed(1)+'%</span><div class="bar" style="--c:'+(lw?'var(--bad)':'var(--a)')+'"><i style="width:'+Math.min(100,rt)+'%"></i></div></div></td>'+
       '<td class="n">'+(gl?(gap>0?'<span class="low">'+u(gap)+' 부족</span>':'<span style="color:#00875a">달성</span>'):u(gap))+'</td><td class="f">'+esc(r.memo)+'</td></tr>'});
   var sr=pct(s.spent,s.target),sg=gl?s.target*gl.rate/100-s.spent:s.target-s.spent;
-  h+='</tbody><tfoot><tr><td>'+(QTEAM?esc(QTEAM)+' 소계':'합계')+' ('+rows.length+'개)</td><td><span class="f" style="font-weight:400">'+u(s.spent)+' ÷ '+u(s.target)+' × 100</span></td><td class="n">'+u(s.target)+'</td><td class="n">'+u(s.spent)+'</td><td class="n'+(qLow(sr)?' low':'')+'">'+sr.toFixed(1)+'%</td><td class="n">'+(gl?(sg>0?u(sg)+' 부족':'달성'):u(sg))+'</td><td></td></tr></tfoot></table></div>'+
+  h+='</tbody><tfoot><tr><td>'+(QTEAM?esc(QTEAM)+' 소계':'합계')+' ('+rows.length+'개)</td><td></td><td class="n">'+u(s.target)+'</td><td class="n">'+u(s.spent)+'</td><td class="n'+(qLow(sr)?' low':'')+'">'+sr.toFixed(1)+'%</td><td class="n">'+(gl?(sg>0?u(sg)+' 부족':'달성'):u(sg))+'</td><td></td></tr></tfoot></table></div>'+
     '<p class="hint">'+qHint(gl)+'</p>';
   $('qtS').innerHTML=h;
 }
@@ -775,16 +773,14 @@ function renderItem(p){
     if(!g.n){h+='<div class="empty" style="padding:14px">이 과목 예산이 없습니다.</div></div>';return}
     h+='<div class="tot"><div><div class="rate'+(LOW(rt)?' low':'')+'">'+rt.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px;--c:'+f.color+'"><i style="width:'+Math.min(100,rt)+'%"></i></div></div>'+
       '<div class="kv"><span>예산현액</span><b>'+uu(g.budget)+'</b><span>집행액</span><b>'+uu(g.spent)+'</b><span>실집행잔액</span><b>'+uu(g.budget-g.spent)+'</b></div></div>'+
-      '<div class="f eq">집행률 = 집행액 ÷ 예산현액 × 100 = <b>'+u(g.spent)+'</b> ÷ <b>'+u(g.budget)+'</b> × 100 = <b>'+rt.toFixed(1)+'%</b><br>실집행잔액 = 예산현액 - 집행액 = '+u(g.budget)+' - '+u(g.spent)+' = <b>'+u(g.budget-g.spent)+'</b>'+UNIT+'</div>'+
-      (pace?'<div class="pace">기간 경과율 = '+pace.el+'일 ÷ '+pace.all+'일 × 100 = <b>'+pace.r.toFixed(1)+'%</b> → 집행률과 차이 <b class="'+(rt<pace.r?'low':'')+'">'+(rt-pace.r>=0?'+':'')+(rt-pace.r).toFixed(1)+'%p</b></div>':'')+
+      (pace?'<div class="pace">기간 경과율 <b>'+pace.r.toFixed(1)+'%</b> · 차이 <b class="'+(rt<pace.r?'low':'')+'">'+(rt-pace.r>=0?'+':'')+(rt-pace.r).toFixed(1)+'%p</b></div>':'')+
       '<table class="mt">'+teamList().filter(function(t){return g.team[t]}).map(function(t){var x=g.team[t],r=pct(x.spent,x.budget);
-        return '<tr><td><span class="tm"><span class="dot" style="--c:'+tc(t)+'"></span>'+esc(t)+'</span></td><td class="n">'+(MOB?u(x.spent)+' / '+u(x.budget):u(x.spent)+' ÷ '+u(x.budget))+'</td><td class="n'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'%</td></tr>'}).join('')+'</table></div>';
+        return '<tr><td><span class="tm"><span class="dot" style="--c:'+tc(t)+'"></span>'+esc(t)+'</span></td><td class="n">'+u(x.spent)+'</td><td class="n'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'%</td></tr>'}).join('')+'</table></div>';
   });
   var tr=pct(T.spent,T.budget);
   h+='<div class="card"><div class="nm"><span class="num">3</span>전체 과목 합계 <span class="f">'+list.length+'개 과목</span></div>'+
     '<div class="rate'+(LOW(tr)?' low':'')+'">'+tr.toFixed(1)+'<small>%</small></div><div class="bar"><i style="width:'+Math.min(100,tr)+'%"></i></div>'+
     '<div class="kv"><span>예산현액</span><b>'+uu(T.budget)+'</b><span>집행액</span><b>'+uu(T.spent)+'</b><span>실집행잔액</span><b>'+uu(T.budget-T.spent)+'</b></div>'+
-    '<div class="f eq">'+u(T.spent)+' ÷ '+u(T.budget)+' × 100 = '+tr.toFixed(1)+'%</div>'+
     '<p class="hint">과목 기준일 <b>'+esc(ITEMS.asOf||'-')+'</b></p></div></div>';
   // 표
   h+='<div class="lower"><section class="step"><h2><span class="num">4</span>예산과목별 집행현황 <span class="f">('+UNIT+', 예산서 순서 목 › 세목, 세목을 누르면 세부사업별로 펼침)</span></h2>'+
@@ -804,7 +800,7 @@ function renderItem(p){
     if(op)g.rows.slice().sort(function(a,b){return teamList().indexOf(a.team)-teamList().indexOf(b.team)||b.budget-a.budget}).forEach(function(r){var x=pct(r.spent,r.budget),lw=r.budget>0&&LOW(x);
       h+='<tr class="sub"><td><span class="tm"><span class="dot" style="--c:'+tc(r.team)+'"></span>'+esc(r.team)+'</span> · '+esc(r.project)+(r.sub?' <span class="f">(부기 '+esc(r.sub)+')</span>':'')+'</td><td></td><td class="n">'+u(r.budget)+'</td><td class="n">'+u(r.spent)+'</td><td class="n">'+u(r.budget-r.spent)+'</td><td class="n'+(lw?' low':'')+'">'+x.toFixed(1)+'%</td></tr>'});
   });
-  if(!MOB)h+='</tbody><tfoot><tr><td>'+(ITEM_TEAM?esc(ITEM_TEAM)+' 소계':'합계')+' <span class="f" style="font-weight:400">집행률 = '+u(T.spent)+' ÷ '+u(T.budget)+' × 100</span></td><td class="n">'+R.length+'</td><td class="n">'+u(T.budget)+'</td><td class="n">'+u(T.spent)+'</td><td class="n">'+u(T.budget-T.spent)+'</td><td class="n'+(LOW(tr)?' low':'')+'">'+tr.toFixed(1)+'%</td></tr></tfoot></table></div>';
+  if(!MOB)h+='</tbody><tfoot><tr><td>'+(ITEM_TEAM?esc(ITEM_TEAM)+' 소계':'합계')+'</td><td class="n">'+R.length+'</td><td class="n">'+u(T.budget)+'</td><td class="n">'+u(T.spent)+'</td><td class="n">'+u(T.budget-T.spent)+'</td><td class="n'+(LOW(tr)?' low':'')+'">'+tr.toFixed(1)+'%</td></tr></tfoot></table></div>';
   h+='<details class="xin" style="margin-top:10px"><summary>통계목별 집행현황 엑셀로 직접 넣기(예약 작업이 안 돌았을 때)</summary><div id="ixin" style="margin-top:8px"></div></details></section>'+
     '<section class="step" id="ichS"></section></div>';
   p.innerHTML=h;drawItemChart();drawItemImport(false);
