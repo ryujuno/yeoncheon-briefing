@@ -250,6 +250,8 @@ header{padding-top:env(safe-area-inset-top)}
 @media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(6,minmax(0,130px))}}
 
 
+/* 매일경제 날짜 머리 */
+.dayhead{margin:16px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--b)}.dayhead b{font-size:16px;color:var(--b)}
 /* 프로필 추가 */
 .pform .pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:8px 0}
 .pform label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;color:var(--sub)}
@@ -711,7 +713,17 @@ function listView(items, intro){
   reps.sort((a,b) => sortImp ? (b[0]._score - a[0]._score)
     : (rel(b[0]) - rel(a[0])) || b[0].date.slice(0,10).localeCompare(a[0].date.slice(0,10)) || (b[0]._score - a[0]._score) || b[0].date.localeCompare(a[0].date));
   let html = "", divided = false;
+  const byDay = !sortImp && !teamBoard && (tab === "매일경제" || tab === "매경칼럼");   // 매일경제: 날짜별로, 그날 안에서는 관련도 높은 순
+  if (byDay) reps.sort((a,b) => b[0].date.slice(0,10).localeCompare(a[0].date.slice(0,10)) || (b[0]._score - a[0]._score) || b[0].date.localeCompare(a[0].date));
+  let day = "";
+  const WK = ["일","월","화","수","목","금","토"];
   for (const [x,o] of reps.slice(0, 300)){
+    if (byDay){
+      const d = x.date.slice(0,10);
+      if (d !== day){ day = d; const dt = new Date(d + "T00:00:00"); const n = reps.filter(r => r[0].date.slice(0,10) === d).length;
+        html += `<div class="meta dayhead"><b>${+d.slice(5,7)}월 ${+d.slice(8,10)}일(${WK[dt.getDay()]})</b><span>${n}건 · 관련도 높은 순</span></div>`; }
+      html += card(x,o); continue;
+    }
     if (!sortImp && !divided && !rel(x) && reps.some(r => rel(r[0]))){ html += '<div class="meta" style="margin-top:18px"><b>기타 자료</b><span>소관 키워드가 없는 자료</span></div>'; divided = true; }
     html += card(x,o);
   }
