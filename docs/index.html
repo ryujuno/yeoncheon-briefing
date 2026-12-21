@@ -1354,15 +1354,31 @@ async function sendToClaude(){
   let ok = false;
   try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){}
   if (!ok || inClaude()){ showPrompt(txt, ok); return; }
-  window.open("https://claude.ai/new", "_blank", "noopener");
+  openClaude(txt);
+}
+// PC에 Claude 프로그램이 있으면 프로그램으로, 없으면 웹으로 엶(요청문은 미리 채워 둠 + 클립보드에도 복사)
+function openClaude(txt){
+  const q = txt && txt.length < 6000 ? "?q=" + encodeURIComponent(txt) : "";
+  const mobile = isMobile();
+  if (!mobile && LS("claudeOpen") !== "web"){
+    let left = false; const onBlur = () => { left = true; };
+    addEventListener("blur", onBlur, {once:true});
+    location.href = "claude://claude.ai/new" + q;
+    setTimeout(() => { removeEventListener("blur", onBlur);
+      if (!left){ window.open("https://claude.ai/new" + q, "_blank", "noopener"); toast("Claude 프로그램이 없어 웹으로 열었습니다 · 요청문은 복사돼 있습니다"); }
+      else toast("Claude 프로그램을 열었습니다 · 요청문이 안 보이면 붙여넣기(Ctrl+V)"); }, 1500);
+    return;
+  }
+  window.open("https://claude.ai/new" + q, "_blank", "noopener");
   toast("요청문을 복사했습니다 — 클로드 창에 붙여넣기(Ctrl+V) 후 보내세요");
 }
 function showPrompt(txt, copied){
   const d = document.createElement("div"); d.className = "modal";
   d.innerHTML = `<div class="mbox"><h3>클로드에게 보낼 요청문</h3><p class="status">${copied ? "복사했습니다. 「클로드 열기」를 누르고 새 채팅에 붙여넣기(Ctrl+V) 후 보내세요." : "아래 글을 모두 복사해 클로드 새 채팅에 붙여넣으세요."}</p><textarea readonly>${esc(txt)}</textarea>
-    <div style="display:flex;gap:6px;justify-content:flex-end"><a class="btn soft" href="https://claude.ai/new" target="_blank" rel="noopener">클로드 열기</a><button class="btn">닫기</button></div></div>`;
+    <div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn soft" id="openCl">클로드 열기</button><button class="btn">닫기</button></div></div>`;
   document.body.appendChild(d); d.querySelector("textarea").select();
-  d.querySelector("button").onclick = () => d.remove();
+  d.querySelector("#openCl").onclick = () => openClaude(txt);
+  d.querySelector(".mbox > div button:last-child").onclick = () => d.remove();
 }
 $("#toClaude").onclick = () => sendToClaude().catch(e => toast("실패: " + e.message));
 
