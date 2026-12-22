@@ -665,6 +665,37 @@ function aiPicks(n){
   return out;
 }
 
+// ── 매일경제: 꼭 볼 기사 ──────────────────────
+const MK_WHY = [
+  [/연천|경기북부|접경/, 9, "연천 직결", "연천군·경기북부에 직접 관련"],
+  [/지방소멸|인구감소|인구 ?(?:줄|늘|유출|유입|소멸)|저출생|저출산|출산율|합계출산|생활인구|기본소득|기본사회|고향 ?(?:사랑|안 떠나)/, 7, "인구정책", "인구정책팀 업무 동향"],
+  [/균형발전|5극3특|지방 ?이전|지방시대|지방교부세|교부세|지방재정|미래대응기금|미래기금|준예산|비수도권/, 6, "균형발전", "지방재정·균형발전 정책 동향"],
+  [/경제정책방향|내년 예산|예산안|추경|국비|세제 ?개편|성장률.*전망/, 5, "정부 정책", "내년 정부 정책·재정 방향"],
+  [/기회발전특구|투자유치|산업단지|산단|방산|그린바이오|데이터센터|기업 유치/, 4, "투자유치", "투자유치팀 업무 동향"],
+  [/국방부|모병제|병력|군부대|민통선|군사시설|DMZ|남북/, 4, "민군협력", "군 정책 변화, 민군협력팀 참고"],
+  [/공공임대|SOC|GTX|건설경기|공사비|현충원/, 3, "정책사업", "시설·공사 관련 동향"]
+];
+const MK_LOW = /수주|재건축|재개발|리모델링|정비사업|증시|주가|상한가|관련주|매수|매도|종목|목표가|개미|ETF|코스피|코스닥|\[MK|골든크로스|부음|\[인사|신문협회|이벤트|수상|표창|시상|빌딩|건물|청약|입주|분양|아크로|미리내집|이혼|결혼|배우|아이돌|소녀시대|소시|공연|숨진|발칵|폭로|탄핵|선고|직격|탑승률|대출|독촉|둘째|이자/;
+function mkPicks(n){
+  const now = Date.now(), out = [], cnt = {}, seen = [];
+  const L = D.items.filter(x => x.cat === "매일경제").map(x => {
+    const age = (now - new Date(x.date.replace(" ", "T"))) / 864e5, why = MK_WHY.find(r => r[0].test(x.title));
+    let s = (why ? why[1] : 0) + Math.min(3, x._score / 2) - age * 0.8;
+    if (MK_LOW.test(x.title)) s -= 6;
+    return {x, s, why, age};
+  }).filter(o => o.why && o.age <= 7 && o.s > 0.5).sort((a,b) => b.s - a.s);
+  for (const o of L){
+    const t = aiToks(o.x.title);
+    if ((cnt[o.why[2]] || 0) >= 2 || seen.some(u => u.filter(k => t.includes(k)).length >= 3)) continue;
+    cnt[o.why[2]] = (cnt[o.why[2]] || 0) + 1; seen.push(t); out.push(o); if (out.length >= n) break;
+  }
+  return out;
+}
+function picksHTML(P, title, note, foot){
+  return `<div class="panel"><h3>${title} ${P.length}건</h3><div class="status">${note}</div>
+    <ol class="picks">${P.map(({x,why}) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="pw"><span class="pk">${esc(why[2])}</span>${esc(why[3])} <span class="status">${esc(x.source)} · ${+x.date.slice(5,7)}. ${+x.date.slice(8,10)}.${x._n > 1 ? ` · 같은 소식 ${x._n}건` : ""}</span></div></li>`).join("") || "<li>고를 만한 기사가 없습니다.</li>"}</ol>${foot || ""}</div>`;
+}
+
 function applyMyKeywords(){
   groupAI();
   addOpenCalls();
@@ -676,6 +707,7 @@ function applyMyKeywords(){
     const add = [];
     for (const [t, ws] of Object.entries(myKw)) if (ws.some(w => body.includes(w)) && !x.teams.includes(t)) add.push(t);
     x._teams = x.teams.concat(add);
+    if (/기본사회/.test(body)) x._teams = ["인구정책팀", ...x._teams.filter(t => t !== "인구정책팀" && t !== "투자유치팀")];   // 기본사회는 인구정책팀 소관
     x._score = x.score + add.length * 3;
     if (x.open) ;
     else if (x.cat !== "중앙부처" && x.cat !== "경기도") x.gongmo = null;          // 공모는 중앙부처·경기도 보도자료만
@@ -898,9 +930,7 @@ function aiPanel(items){
   const vids = items.filter(x => x.kind === "유튜브");
   const uses = AI_USE.map(([re, use]) => [use, vids.filter(v => re.test(v.title + " " + (v.desc||""))).length]).filter(u=>u[1]);
   const P7 = aiPicks(7);
-  return `<div class="panel"><h3>꼭 볼 AI 기사 ${P7.length}건</h3><div class="status">최근 7일 기사 중 군 업무 관련성과 보도량으로 자동 선정(주가·홍보성 기사 제외)</div>
-    <ol class="picks">${P7.map(({x,why}) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="pw"><span class="pk">${esc(why[2])}</span>${esc(why[3])} <span class="status">${esc(x.source)} · ${+x.date.slice(5,7)}. ${+x.date.slice(8,10)}.${x._n > 1 ? ` · 같은 소식 ${x._n}건` : ""}</span></div></li>`).join("") || "<li>고를 만한 기사가 없습니다.</li>"}</ol>
-    ${D._aiCut ? `<div class="status">중복 기사 ${D._aiCut}건은 한 건으로 줄여 보여 줍니다.</div>` : ""}</div>
+  return picksHTML(P7, "꼭 볼 AI 기사", "최근 7일 기사 중 군 업무 관련성과 보도량으로 자동 선정(주가·홍보성 기사 제외)", D._aiCut ? `<div class="status">중복 기사 ${D._aiCut}건은 한 건으로 줄여 보여 줍니다.</div>` : "") + `
   <details class="panel soonp"><summary>클로드·AI 영상에서 뽑은 업무 활용방안</summary><ul>${uses.map(([u,n])=>`<li>${esc(u)} <span class="status">(관련 영상 ${n}건)</span></li>`).join("") || "<li>관련 영상이 없습니다.</li>"}</ul></details>`;
 }
 function budgetView(){
@@ -1249,7 +1279,7 @@ function render(){
   else {
     const items = D.items.filter(x => x.cat === tab).filter(pass);
     if (tab === "매경칼럼") html = '<div class="panel"><h3>매일경제 사설·칼럼</h3><div class="status">매일경제 오피니언 면(사설·매경포럼·필동정담·기명 칼럼·기고)을 모았습니다. 요약은 매일경제 「핵심요약」을 개조식으로 다듬은 것입니다.</div></div>';
-    html += (tab === "AI" ? aiPanel(items) : "") + listView(items);
+    html += (tab === "AI" ? aiPanel(items) : tab === "매일경제" ? picksHTML(mkPicks(7), "꼭 볼 매일경제 기사", "최근 7일 기사 중 군 업무 관련성으로 자동 선정(증시·부동산·연예 기사 제외)") : "") + listView(items);
   }
   $("#main").innerHTML = html;
   bind(); if (tab === "프로필") bindProfiles(); if (tab === "알림") bindNotify();
