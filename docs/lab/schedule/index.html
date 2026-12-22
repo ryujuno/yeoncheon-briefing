@@ -379,7 +379,8 @@ function card(e){
                       : esc(e.start) + (e.end ? ' ~ ' + esc(e.end) : '');
   const m = meta(e);
   c.innerHTML = '<div class="l-tm">' + tm + '</div>' +
-    '<div class="l-tt">' + pvb(e) + '<span class="px">(' + esc(pfx(e)) + ')</span> ' + esc(bare(e)) + (e.location ? ' <span class="lc">(' + esc(e.location) + ')</span>' : '') + '</div>' +
+    '<div class="l-tt">' + pvb(e) + '<span class="px">(' + esc(pfx(e)) + ')</span> ' + esc(bare(e)) + '</div>' +
+    (e.location ? '<div class="l-mt"><b>(장소)</b> ' + esc(e.location) + '</div>' : '') +
     (m.att ? '<div class="l-mt"><b>(참석)</b> ' + esc(m.att) + '</div>' : '') +
     (m.cont ? '<div class="l-mt"><b>(내용)</b> ' + esc(m.cont) + '</div>' : '') +
     (e.desc ? '<div class="desc">' + esc(String(e.desc).trim()) + '</div>' : '');
