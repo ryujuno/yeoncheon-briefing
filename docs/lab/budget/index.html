@@ -151,6 +151,7 @@
   details.xin summary{cursor:pointer;font-weight:700;color:var(--sub);font-size:14px}
   .stale{background:rgba(255,236,236,.9);border:1px solid #f0b4b4;color:#9b1c1c;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:700;font-size:14px}
   .stale span{font-weight:400;color:#7a3a3a;font-size:13px}
+  .pin{-webkit-text-security:disc}   /* 가려 보이되 브라우저의 비밀번호 저장 대상은 아님 */
   .lock{max-width:360px;margin:60px auto;text-align:center}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:30}
   .loading{color:var(--sub);padding:30px;text-align:center}
@@ -448,26 +449,25 @@ function paceTxt(){if(PACE==null)return '';var d=PACE_DAY.slice(0,10),y=+YEAR,el
 function ldBox(what,small){return '<div class="ldbox'+(small?' sm':'')+'" role="status" aria-live="polite"><div class="ldsp"></div><b>'+what+' 불러오는 중입니다…</b>'+(small?'':'<small>잠시만 기다려 주세요 (5~10초 걸릴 수 있습니다)</small>')+'</div>'}
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3200)}
 function run(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){no(e&&e.message?e.message:String(e))})[fn].apply(null,a)})}
-function store(k,v){try{var s=window.sessionStorage;if(v===undefined)return s.getItem(k);if(v===null)s.removeItem(k);else s.setItem(k,v)}catch(e){return null}}
 var MQ=window.matchMedia?window.matchMedia('(max-width:1000px),(max-width:1400px) and (pointer:coarse)'):null,MOB=!!(MQ&&MQ.matches);
 if(MQ){var _mq=function(e){var m=!!e.matches;if(m!==MOB){MOB=m;if(DATA){drawWho();render()}}};MQ.addEventListener?MQ.addEventListener('change',_mq):MQ.addListener(_mq)}
-// PIN: 기본은 창을 닫으면 잠김(sessionStorage). 「이 기기에서 30일 기억」을 고르면 localStorage에 기한과 함께
-function savedPin(){var p=store('mlab_bud_pin');if(p)return p;try{var x=JSON.parse(localStorage.getItem('mlab_bud_keep')||'null');if(x&&x.until>Date.now())return x.pin;localStorage.removeItem('mlab_bud_keep')}catch(e){}return ''}
-function keepPin(pin){try{if(pin)localStorage.setItem('mlab_bud_keep',JSON.stringify({pin:pin,until:Date.now()+30*864e5}));else localStorage.removeItem('mlab_bud_keep')}catch(e){}}
+// PIN은 어디에도 저장하지 않음 — 열 때마다, 새로고침할 때마다 넣음. 예전 판이 기기에 남긴 PIN은 지움
+try{localStorage.removeItem('mlab_bud_keep')}catch(e){}
+try{sessionStorage.removeItem('mlab_bud_pin')}catch(e){}
 function pref(k,v){try{var s=window.localStorage;if(v===undefined)return s.getItem(k);s.setItem(k,v)}catch(e){return null}}
 
 /* ── 잠금 ── */
 var LOGGING=false;
 UNIT=pref('mlab_bud_unit')||'천원';
-(function(){var p=savedPin();tryLogin(p||'-',true)})();   // PIN을 끈 상태면 바로 열림, 켠 상태면 잠금 화면
+if(/\.github\.io$/.test(location.hostname))showLock();else tryLogin('-',true);   // 깃허브판은 늘 잠금 화면부터
+window.addEventListener('pageshow',function(e){if(e.persisted&&INFO&&INFO.usePin)logout()});   // 뒤로 가기로 되살아난 화면도 다시 잠금
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){setView(b.dataset.v)}});
 
 function showLock(msg){
   PIN='';$('tabs').style.display='none';$('who').innerHTML='';
   $('panel').innerHTML='<section class="step lock"><h2 style="justify-content:center">🔒 담당관 PIN을 넣어 주세요</h2>'+
-    '<input id="pinIn" type="password" inputmode="numeric" autocomplete="off" placeholder="담당관 PIN" onkeydown="if(event.key===\'Enter\')tryLogin(this.value)">'+
-    '<label class="chip wrap" style="margin-top:10px;justify-content:center"><input type="checkbox" id="keepIn" style="width:auto;margin:0"> 이 기기에서 30일 동안 기억(내 휴대폰·내 PC만)</label>'+
-    '<p class="hint">'+(msg?'<span class="warn">'+esc(msg)+'</span>':'예산 집행현황은 미래전략담당관만 볼 수 있습니다. 기억을 고르지 않으면 창을 닫을 때 다시 잠깁니다.')+'</p>'+
+    '<input id="pinIn" class="pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="담당관 PIN" onkeydown="if(event.key===\'Enter\')tryLogin(this.value)">'+
+    '<p class="hint">'+(msg?'<span class="warn">'+esc(msg)+'</span>':'예산 집행현황은 미래전략담당관만 볼 수 있습니다. 열 때마다 PIN을 넣어야 합니다.')+'</p>'+
     '<button class="go" style="margin-top:10px;width:100%" onclick="tryLogin($(\'pinIn\').value)">열기</button></section>';
   setTimeout(function(){var i=$('pinIn');if(i)i.focus()},50);
 }
@@ -475,12 +475,12 @@ function tryLogin(pin,silent){
   if(!pin||LOGGING)return;LOGGING=true;
   var lk=document.querySelector('#panel .lock');if(lk){var bt=lk.querySelector('.go');if(bt)bt.disabled=true;lk.insertAdjacentHTML('afterend',ldBox('예산 집행현황을'))}   // PIN 칸은 두고 아래에 표시
   run('login',pin).then(function(r){
-    LOGGING=false;PIN=pin;INFO=r;if(r.usePin){store('mlab_bud_pin',pin);var k=$('keepIn');if(k&&k.checked)keepPin(pin)}
+    LOGGING=false;PIN=pin;INFO=r;
     if(r.teams&&r.teams.length)TEAMS=r.teams;
     $('tabs').style.display='flex';load('');
-  }).catch(function(m){LOGGING=false;store('mlab_bud_pin',null);keepPin('');showLock(silent&&pin==='-'?'':silent?'':m)});
+  }).catch(function(m){LOGGING=false;showLock(silent&&pin==='-'?'':silent?'':m)});
 }
-function logout(){store('mlab_bud_pin',null);keepPin('');DATA=null;showLock()}
+function logout(){DATA=null;ITEMS=null;QUICK=null;showLock()}
 function tabNames(){var n=MOB?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',imp:'불러오기'}:{dash:'세부사업별',item:'예산과목별',quick:'신속집행',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
 function setView(v){window.scrollTo(0,0);VIEW=v;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});render()}
 
