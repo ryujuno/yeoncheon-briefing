@@ -104,7 +104,7 @@
   table.dt th{position:static;background:rgba(236,241,247,.95);font-size:12px}
   table.dt tfoot td{position:static;background:rgba(246,249,252,.95)}
   table.dt td.f{max-width:320px;white-space:normal}
-  @media (max-width:1000px){table.dt th:nth-child(3),table.dt tbody td:nth-child(3){display:none}}
+  @media (max-width:1000px),(max-width:1400px) and (pointer:coarse){table.dt th:nth-child(3),table.dt tbody td:nth-child(3){display:none}}
   td.pu{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--sub);line-height:1.3}
   td.pj{min-width:180px}
   .empty{color:var(--sub);padding:26px;text-align:center}
@@ -165,7 +165,7 @@
   @media (max-width:1680px){.lower:has(#tblS){grid-template-columns:minmax(0,1fr)}}  /* 표의 집행률 칸이 잘리지 않게 그래프를 표 아래로 */
   @media (max-width:1280px){.c-src{display:none}}
   @media (max-width:1100px){.lower{grid-template-columns:1fr}.tbl{max-height:none}}
-  @media (max-width:1000px){
+  @media (max-width:1000px),(max-width:1400px) and (pointer:coarse){
     header{margin:8px 8px 4px;padding:8px 10px}nav,main{padding-left:10px;padding-right:10px}
     .mlogo{height:32px}.brand h1{font-size:16px;flex-wrap:wrap;gap:2px 6px}.ttl{white-space:nowrap}.badge{padding:1px 8px 2px}.brand p{font-size:0;line-height:1}.brand .upd{margin:2px 0 0;font-size:11.5px}
     .cards{display:flex;flex-wrap:wrap}.card.team{flex:1 1 calc(50% - 8px);min-width:max-content}
@@ -188,7 +188,7 @@
     .card .rate{font-size:24px}.card.total .rate{font-size:30px}
     .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
     .chip{flex:none}
-    section.step{padding:10px}
+    section.step{padding:10px}section.step:not(.lock){max-width:none!important}
     .icards{grid-template-columns:1fr}
     .drop{padding:16px}
     input,select{font-size:16px}  /* 아이폰 확대 방지 */
@@ -197,6 +197,8 @@
     .eq,.pace,.fx{display:none!important}
     .hxpc{display:none!important}
   }
+  .ttl{white-space:nowrap}
+  @media (pointer:coarse){.mini,.who select{min-height:38px}}
   @media (max-width:380px){header .mlogo{height:27px}.msum{padding:8px 6px}.msum .v b{font-size:14px}.msum .t .f{font-size:11px}section.step{padding:8px 6px}}
   @media (max-width:340px){.mt td,.mt th{padding-left:4px;padding-right:4px}main{padding-left:6px;padding-right:6px}}
   /* 휴대폰 카드 목록 */
@@ -400,7 +402,7 @@ function ldBox(what,small){return '<div class="ldbox'+(small?' sm':'')+'" role="
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3200)}
 function run(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){no(e&&e.message?e.message:String(e))})[fn].apply(null,a)})}
 function store(k,v){try{var s=window.sessionStorage;if(v===undefined)return s.getItem(k);if(v===null)s.removeItem(k);else s.setItem(k,v)}catch(e){return null}}
-var MQ=window.matchMedia?window.matchMedia('(max-width:1000px)'):null,MOB=!!(MQ&&MQ.matches);
+var MQ=window.matchMedia?window.matchMedia('(max-width:1000px),(max-width:1400px) and (pointer:coarse)'):null,MOB=!!(MQ&&MQ.matches);
 if(MQ){var _mq=function(e){var m=!!e.matches;if(m!==MOB){MOB=m;if(DATA){drawWho();render()}}};MQ.addEventListener?MQ.addEventListener('change',_mq):MQ.addListener(_mq)}
 // PIN: 기본은 창을 닫으면 잠김(sessionStorage). 「이 기기에서 30일 기억」을 고르면 localStorage에 기한과 함께
 function savedPin(){var p=store('mlab_bud_pin');if(p)return p;try{var x=JSON.parse(localStorage.getItem('mlab_bud_keep')||'null');if(x&&x.until>Date.now())return x.pin;localStorage.removeItem('mlab_bud_keep')}catch(e){}return ''}
