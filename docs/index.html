@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>미래 LAB 뉴스·보도자료</title>
-<meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·AI·우수사례·매일경제 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받을 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
+<meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·AI·우수사례·매일경제 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받고, 군수님 말씀(어록)을 찾아볼 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#005DAB" media="(prefers-color-scheme: light)">
@@ -131,7 +131,14 @@ main{max-width:none;margin:0 auto;padding:12px clamp(14px,2vw,32px) 120px}
 .dock .cnt{font-size:13px;color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
 .toast.on{opacity:.96}
-.pfteam{font-size:14px}.pfteam div{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}.pfteam label{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;width:auto}.pfteam input{width:auto!important;margin:0}.pteams{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.tag.pcom{border:1px solid var(--line);background:transparent;color:var(--sub)}.ppl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;line-height:1.6;margin-top:6px}.pgrps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.pgrps button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:18px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}.pgrps button.on{background:#1f5bb5;color:#fff;border-color:#1f5bb5}.pgrps small{opacity:.75}
+.pfteam{font-size:14px}.pfteam div{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}.pfteam label{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;width:auto}.pfteam input{width:auto!important;margin:0}.spq{border-top:1px solid var(--line);padding:12px 0 10px}.spq:first-of-type{border-top:0}.spq p{margin:0;font-size:17px;line-height:1.7;font-weight:600;word-break:keep-all}.spf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;color:var(--sub);font-size:13px}.spf .btn{padding:5px 11px;font-size:13px;flex:0 0 auto}
+.spin{width:100%;box-sizing:border-box;font:16px var(--ui);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);margin:4px 0 8px}
+.spi{border-top:1px solid var(--line);padding:12px 0}.spi:first-child{border-top:0}.spi b{font-size:18px}.spi .hj{margin-left:8px;color:var(--b);font-size:17px}.spi p{margin:4px 0 2px;line-height:1.6}
+.spd .spt{font-size:19px;margin:4px 0 6px}.spx{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--b);font-weight:600}.spl{margin:8px 0;padding-left:0;list-style:none;line-height:1.7}.spl li{position:relative;padding-left:.9em;word-break:keep-all}.spl li::before{content:"-";position:absolute;left:0}
+.spd details{border-top:1px solid var(--line);padding:9px 0}.spd summary{cursor:pointer;color:var(--b);font-weight:700}.spfull{max-height:60vh;overflow-y:auto;padding:4px 10px 4px 0;margin:8px 0}.spfull p{margin:0 0 9px;line-height:1.8;word-break:keep-all}.spsrc{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+mark{background:color-mix(in srgb,#ffd54a 55%,transparent);color:inherit;border-radius:3px}
+body.desk .spq p{font-size:19px}body.desk .spl{font-size:16.5px}
+.pteams{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.tag.pcom{border:1px solid var(--line);background:transparent;color:var(--sub)}.ppl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;line-height:1.6;margin-top:6px}.pgrps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.pgrps button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:18px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}.pgrps button.on{background:#1f5bb5;color:#fff;border-color:#1f5bb5}.pgrps small{opacity:.75}
 .savedbox{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#14202e;border:1px solid #b9c6d6;border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.28);z-index:60;font-size:15px;line-height:1.5}
 .savedbox .sb-t{font-weight:700;font-size:16px;margin-bottom:8px}
 .savedbox .sb-r{display:flex;gap:10px;margin-top:4px}.savedbox .sb-r b{flex:0 0 68px}.savedbox .sb-r span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
@@ -277,12 +284,12 @@ header{padding-top:env(safe-area-inset-top)}
 .tabs .tgl{font-size:11.5px;color:var(--sub);align-self:center;white-space:nowrap;margin-right:2px;flex:0 0 auto}
 .panel.ref{background:#fafbfc}
 .hh small{font-size:12px;color:var(--sub);font-weight:500;margin-left:4px}
-.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.refs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .rtile{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 2px;font:600 12px var(--ui);color:var(--ink);cursor:pointer;min-height:44px}
 .rtile .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
 .rtile:active{transform:scale(.97)}
 @media(max-width:340px){.refs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(7,minmax(0,130px))}}
+@media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(9,minmax(0,130px))}}
 
 
 /* 매일경제 날짜 머리 */
@@ -369,9 +376,9 @@ body:not(.desk) .bar .wrap>.homebtn{flex:0 0 auto;margin:0}body:not(.desk) .bar 
 body:not(.desk) nav.tabs{flex-wrap:wrap;overflow:visible}
 body:not(.desk) nav.tabs .tsep{flex:0 0 100%;width:auto;height:1px;margin:0}
 body:not(.desk) nav.tabs button{padding:8px 11px}
-body:not(.desk) .refs{grid-template-columns:repeat(8,minmax(0,1fr))}
+body:not(.desk) .refs{grid-template-columns:repeat(9,minmax(0,1fr))}
 }
-@media (min-width:641px) and (max-width:860px){.teambar .tl{display:none}.teambar{justify-content:space-between}.mob .tb,.tb{padding:8px 9px;gap:4px}.teambar .tb i{display:none}.teambar{gap:5px}body:not(.desk) nav.tabs button{padding:8px 8px}}
+@media (min-width:641px) and (max-width:860px){.teambar .tl{display:none}.teambar{justify-content:space-between}.mob .tb,.tb{padding:8px 9px;gap:4px}.teambar .tb i{display:none}.teambar{gap:5px}body:not(.desk) nav.tabs button{padding:8px 5px;font-size:14px}body:not(.desk) nav.tabs .tgl{display:none}}
 @media (min-width:761px) and (max-width:1199px){.ptop{grid-template-columns:minmax(0,1fr) 150px}}
 /* ── 다크 모드(휴대폰·PC 시스템 설정을 따름) ── */
 @media (prefers-color-scheme: dark){
@@ -533,7 +540,7 @@ async function initClaudeApp(){
 async function loadLocal(fromClick){
   try {
     const txt = await DESK.fs.readFile(LOCAL_DIR + "/news.json", "utf8");
-    D = JSON.parse(txt); localOK = true;
+    D = JSON.parse(txt); localOK = true; loadSpeech();
     try { P = JSON.parse(await DESK.fs.readFile(LOCAL_DIR + "/docs/profiles.json", "utf8")); } catch(e){}
     mergeMyProfiles();
     applyMyKeywords(); $("#upd").textContent = "수집 " + D.generated_at + " (이 PC)"; render();
@@ -653,6 +660,7 @@ async function load(force){
     }catch(e){}
   }
   if (!D){ $("#main").innerHTML = '<div class="empty">자료를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; return; }
+  loadSpeech();
   try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"}); if (r.ok) P = await r.json(); } catch(e){}
   mergeMyProfiles();
   applyMyKeywords(); bmPrune();
@@ -859,6 +867,7 @@ function applyMyKeywords(){
 }
 
 function countFor(c){
+  if (c === "군수님말씀") return SP ? SP.speeches.length : "";
   if (c === "공모사업") return D.items.filter(x => x.gongmo && teamOk(x)).length;
   if (c === "예산서") return budgetItems().length;
   if (c === "키워드") return "";
@@ -871,18 +880,21 @@ const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업
 const isBest = x => x.cat === "우수사례";
 const BEST_SEC = ["미래전략담당관 소관 : 바로 검토할 사례","다른 부서에 공유할 사례","그 밖의 사례"];
 const bestSec = x => x.fit ? x.fit.lv : 2;
-const REF_TABS = ["북마크","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필"];
+const REF_TABS = ["북마크","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필","군수님말씀"];
+const tabLabel = t => t === "매경칼럼" ? "매경 칼럼" : t === "군수님말씀" ? "군수님 말씀" : t;
 const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
 const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
 
 function renderTabs(){
-  const btn = (t, cls) => `<button class="${cls} ${t===tab?"on":""}" data-t="${t}">${t === "매경칼럼" ? "매경 칼럼" : t}<span class="n">${countFor(t)}</span></button>`;
+  const btn = (t, cls) => `<button class="${cls} ${t===tab?"on":""}" data-t="${t}">${tabLabel(t)}<span class="n">${countFor(t)}</span></button>`;
   $("#tabs").innerHTML = WORK_TABS.map(t => btn(t, "")).join("") + '<span class="tsep" aria-hidden="true"></span><span class="tgl">참고·도구</span>' + REF_TABS.map(t => btn(t, "minor")).join("");
   { const n = $("#tabs"), on = n.querySelector("button.on"); if (on && n.scrollWidth > n.clientWidth) n.scrollLeft = on.offsetLeft - n.offsetLeft - 40; }   // 휴대폰: 지금 보는 메뉴가 보이게
   $("#tabs").querySelectorAll("button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; teamBoard = false; try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
 }
 function renderFilters(){
+  if (tab === "군수님말씀" && !teamBoard){ $("#filters").innerHTML = ""; $("#filters").style.display = "none"; return; }
+  $("#filters").style.display = "";
   if (tab === "키워드" || tab === "예산서" || tab === "프로필" || tab === "알림" || tab === "북마크") { $("#filters").style.display = "none"; return; }
   $("#filters").style.display = "flex";
   const teams = Object.keys(D._teams);
@@ -1299,7 +1311,7 @@ const sideMenu = () => innerWidth > 1100 || (innerWidth >= 1000 && innerWidth > 
 const isMobile = () => !sideMenu() && matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1100px)").matches;
 const markMob = () => { document.body.classList.toggle("mob", isMobile()); document.body.classList.toggle("desk", sideMenu()); };
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
-const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필","알림","북마크"];
+const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필","군수님말씀","알림","북마크"];
 let home = isMobile() && !location.hash;
 document.body.classList.toggle("is-home", home);
 const ICONS = {
@@ -1308,6 +1320,7 @@ const ICONS = {
   "연천군":'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/>',
   "국회":'<path d="M4 21h16M6 21v-8m4 8v-8m4 8v-8m4 8v-8M3 13h18M12 3a7 7 0 0 1 7 7H5a7 7 0 0 1 7-7z"/>',
   "공모사업":'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4m8-4h3a3 3 0 0 1-3 4M12 13v4m-4 4h8"/>',
+  "군수님말씀":'<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.2h8M8 12.2h5"/>',
   "우수사례":'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4l-5.2 2.8 1-5.9L3.5 9.2l5.9-.8z"/>',
   "연구기관":'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
   "AI":'<path d="M8 8h8v8H8zM10 4v4m4-4v4m-4 8v4m4-4v4M4 10h4m-4 4h4m8-4h4m-4 4h4"/>',
@@ -1317,7 +1330,7 @@ const ICONS = {
   "키워드":'<path d="M3 12V4h8l9 9-8 8zM7.5 8.5h.01"/>',
   "북마크":'<path d="M6 3h12v18l-6-4-6 4z"/>',
   "프로필":'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>'};
-const TILE_COLOR = {"중앙부처":"#0b2e66","경기도":"#123d7e","연천군":"#22B24B","국회":"#1a55a3","공모사업":"#e8833a","우수사례":"#0f8a7e","연구기관":"#2270cc","AI":"#6b4fd8","매일경제":"#c0392b","매경칼럼":"#8e3b2f","예산서":"#2f8fe6","키워드":"#5c6b7a","북마크":"#c98a00","프로필":"#005DAB"};
+const TILE_COLOR = {"중앙부처":"#0b2e66","경기도":"#123d7e","연천군":"#22B24B","국회":"#1a55a3","공모사업":"#e8833a","우수사례":"#0f8a7e","연구기관":"#2270cc","AI":"#6b4fd8","매일경제":"#c0392b","매경칼럼":"#8e3b2f","예산서":"#2f8fe6","키워드":"#5c6b7a","북마크":"#c98a00","프로필":"#005DAB","군수님말씀":"#7a4b9e"};
 function weekItems(){
   const now = new Date(), from = new Date(now); from.setDate(now.getDate() - 6); from.setHours(0,0,0,0);
   const inWeek = x => new Date(x.date.slice(0,10) + "T00:00:00") >= from;
@@ -1336,7 +1349,7 @@ function homeView(){
   const md = d => `${d.getMonth()+1}. ${d.getDate()}.`;
   const tile = t => `<button class="tile" data-go="${t}"><span class="ic" style="background:${TILE_COLOR[t]}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[t]}</svg></span>${t === "AI" ? "AI" : t}<span class="n">${countFor(t)}</span></button>`;
   const tiles = WORK_TABS.map(tile).join("");
-  const refTiles = REF_TABS.map(t => `<button class="rtile" data-go="${t}"><span class="ic" style="background:${TILE_COLOR[t]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[t]}</svg></span>${t === "매경칼럼" ? "칼럼" : t}</button>`).join("");
+  const refTiles = REF_TABS.map(t => `<button class="rtile" data-go="${t}"><span class="ic" style="background:${TILE_COLOR[t]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[t]}</svg></span>${t === "매경칼럼" ? "칼럼" : t === "군수님말씀" ? "군수 말씀" : t}</button>`).join("");
   const w = weekItems();
   const gm = w.pr.filter(x => x.gongmo).length, yc = w.pr.filter(x => x.yc).length;
   let pd = "";
@@ -1470,6 +1483,65 @@ function bindTeamBoard(){
     try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
 }
 
+/* 군수님 말씀(어록): speeches.json — 신년사·군정연설·취임사 등 공개된 말씀 */
+let SP = null, spMode = "어록", spTheme = "", spQ = "", spOpen = new Set();
+async function loadSpeech(){
+  if (SP) return;
+  try { const r = await fetch("speeches.json", {cache:"no-cache"}); if (r.ok){ SP = await r.json(); if (!home && D){ renderTabs(); if (tab === "군수님말씀" && !teamBoard) render(); } } } catch(e){}
+}
+const spDate = d => d.split("-").map(Number).join(". ") + ".";
+const spHit = t => !spQ || t.replace(/\s+/g,"").includes(spQ.replace(/\s+/g,""));
+const spMark = t => { const e = esc(t); if (!spQ) return e; const k = [...spQ.replace(/\s+/g,"")].map(c => esc(c).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s*"); return k ? e.replace(new RegExp(k,"g"), m => `<mark>${m}</mark>`) : e; };
+const spCite = x => `김덕현 연천군수, ${x.title}(${spDate(x.date)})`;
+function spQuote(x, t){
+  return `<div class="spq"><p>${spMark(t)}</p><div class="spf"><span>${spDate(x.date)} ${esc(x.title)}</span><button class="btn soft" data-spc="${esc(`“${t}” — ${spCite(x)}`.replace(" — "," : "))}">복사</button></div></div>`;
+}
+function spNews(){   // 최근 보도 제목에 실린 군수님 말씀(수집 자료에서 자동)
+  const seen = new Set(), o = [];
+  for (const x of D.items){ if (x.cat !== "연천군") continue;
+    const m = /(?:김덕현|김)\s*(?:연천)?\s*군수[^“”"]{0,14}["“]([^"”]{8,})["”]/.exec(x.title); if (!m) continue;
+    const k = m[1].replace(/[^가-힣0-9]/g,"").slice(0,14); if (seen.has(k) || !spHit(m[1])) continue; seen.add(k); o.push([x, m[1]]); }
+  return o.sort((a,b) => b[0].date.localeCompare(a[0].date)).slice(0,8);
+}
+function spIdioms(){ const o = new Map(); for (const x of SP.speeches) for (const i of x.idiom){ if (!o.has(i.k)) o.set(i.k, {...i, xs: []}); o.get(i.k).xs.push(x); } return [...o.values()]; }
+function speechView(){
+  if (!SP){ loadSpeech(); return '<div class="panel"><div class="status">불러오는 중…</div></div>'; }
+  const all = SP.speeches, qs = all.flatMap(x => x.quotes.map(q => ({x, ...q})));
+  const head = `<div class="panel"><h3>군수님 말씀</h3><div class="status">신년사·군정연설·취임사·기자회견 등 공개된 말씀 ${all.length}편에서 뽑았습니다. 문장은 원문 그대로이며, 「복사」를 누르면 날짜·출처까지 함께 복사됩니다.</div>
+    <div class="pgrps spm">${[["어록",qs.length],["연설문별",all.length],["사자성어",spIdioms().length]].map(([m,n]) => `<button class="${spMode===m?"on":""}" data-spm="${m}">${m} <small>${n}</small></button>`).join("")}</div>
+    <input class="spin" id="spQ" type="search" value="${esc(spQ)}" placeholder="말씀 안에서 찾기 (예: 고속도로, 기본소득)">
+    ${spMode === "어록" ? `<div class="pgrps">${["", ...SP.themes].map(g => `<button class="${spTheme===g?"on":""}" data-spt="${esc(g)}">${esc(g||"전체")} <small>${g ? qs.filter(q=>q.g===g).length : qs.length}</small></button>`).join("")}</div>` : ""}</div>`;
+  let body = "";
+  if (spMode === "어록"){
+    body = SP.themes.filter(g => !spTheme || g === spTheme).map(g => { const l = qs.filter(q => q.g === g && spHit(q.t)); return l.length ? `<div class="panel"><h3>${esc(g)} <span class="status">${l.length}</span></h3>${l.map(q => spQuote(q.x, q.t)).join("")}</div>` : ""; }).join("");
+    if (spQ){ const l = all.flatMap(x => (x.full||"").split("\n").filter(p => p.length > 12 && spHit(p) && !x.quotes.some(q => q.t === p)).map(p => [x,p])).slice(0,40);
+      if (l.length) body += `<div class="panel"><h3>연설문 본문에서 찾은 문장 <span class="status">${l.length}</span></h3>${l.map(([x,p]) => spQuote(x,p)).join("")}</div>`; }
+    const nw = spTheme ? [] : spNews();
+    if (nw.length) body += `<div class="panel"><h3>최근 보도 속 말씀 <span class="status">기사 제목 기준 · 자동 수집</span></h3>${nw.map(([x,t]) => `<div class="spq"><p>${spMark(t)}</p><div class="spf"><span>${spDate(x.date.slice(0,10))} ${esc(x.source||x.dept||"")}</span><a class="btn soft" href="${esc(x.link)}" target="_blank" rel="noopener">기사 보기</a></div></div>`).join("")}</div>`;
+  } else if (spMode === "사자성어"){
+    const l = spIdioms().filter(i => spHit(i.k + i.h + i.m));
+    body = l.length ? `<div class="panel">${l.map(i => `<div class="spi"><b>${spMark(i.k)}</b><span class="hj">${esc(i.h)}</span><p>${spMark(i.m)}</p><span class="status">${i.xs.map(x => `${spDate(x.date)} ${esc(x.title)}`).join(" / ")}</span></div>`).join("")}</div>` : "";
+  } else {
+    body = all.filter(x => spHit([x.title,x.kind,x.place,...x.sum,...x.quotes.map(q=>q.t),x.full].join(" "))).map(x => `<div class="panel spd"><div class="cmeta"><span class="tag">${esc(x.kind)}</span> ${spDate(x.date)}${x.place ? " · " + esc(x.place) : ""}</div><h3 class="spt">${esc(x.title)}</h3>
+      ${x.idiom.length ? `<div class="spx">${x.idiom.map(i => `<span>${esc(i.k)}(${esc(i.h)})</span>`).join("")}</div>` : ""}
+      <ul class="spl">${x.sum.map(t => `<li>${spMark(t)}</li>`).join("")}</ul>
+      ${x.quotes.length ? `<details ${spQ?"open":""}><summary>주요 말씀 ${x.quotes.length}</summary>${x.quotes.filter(q=>spHit(q.t)).map(q => spQuote(x,q.t)).join("")}</details>` : ""}
+      ${x.full ? `<details><summary>전문 보기</summary><div class="spfull">${x.full.split("\n").map(p => `<p>${spMark(p)}</p>`).join("")}</div><button class="btn soft" data-spf="${x.id}">전문 복사</button></details>` : ""}
+      ${x.note ? `<div class="status">※ ${esc(x.note)}</div>` : ""}
+      <div class="spsrc">${x.src.map(k => `<a class="btn soft" href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.name)}</a>`).join("")}</div></div>`).join("");
+  }
+  return head + (body || '<div class="panel"><div class="status">찾는 말씀이 없습니다.</div></div>');
+}
+async function spCopy(t){ try { await navigator.clipboard.writeText(t); toast("복사했습니다"); } catch(e){ prompt("복사해서 쓰세요", t); } }
+function bindSpeech(){
+  const m = $("#main");
+  m.querySelectorAll("[data-spm]").forEach(b => b.onclick = () => { spMode = b.dataset.spm; render(); });
+  m.querySelectorAll("[data-spt]").forEach(b => b.onclick = () => { spTheme = b.dataset.spt; render(); });
+  m.querySelectorAll("[data-spc]").forEach(b => b.onclick = () => spCopy(b.dataset.spc));
+  m.querySelectorAll("[data-spf]").forEach(b => b.onclick = () => { const x = SP.speeches.find(x => x.id === b.dataset.spf); spCopy(x.full + "\n\n" + spCite(x)); });
+  const q = $("#spQ"); if (q && q.addEventListener){ let tm, comp = false; const go = () => { clearTimeout(tm); tm = setTimeout(() => { if (comp || spQ === q.value.trim()) return; spQ = q.value.trim(); render(); const n = $("#spQ"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 450); };
+    q.addEventListener("compositionstart", () => comp = true); q.addEventListener("compositionend", () => { comp = false; go(); }); q.addEventListener("input", go); }
+}
 function render(){
   document.body.classList.toggle("is-home", home);
   if (home){
@@ -1485,6 +1557,7 @@ function render(){
   }
   let html = "";
   if (tab === "키워드") html = keywordView();
+  else if (tab === "군수님말씀") html = speechView();
   else if (tab === "프로필") html = profileView();
   else if (tab === "북마크") html = bookmarkView();
   else if (tab === "알림") html = notifyView();
@@ -1499,7 +1572,7 @@ function render(){
     html += (tab === "AI" ? aiPanel(items) : tab === "매일경제" ? picksHTML(mkPicks(7), "꼭 볼 매일경제 기사", "최근 7일 기사 중 군 업무 관련성으로 자동 선정(증시·부동산·연예 기사 제외)") : "") + listView(items);
   }
   $("#main").innerHTML = html;
-  bind(); if (tab === "프로필") bindProfiles(); if (tab === "알림") bindNotify(); if (tab === "북마크") bindBookmark();
+  bind(); if (tab === "프로필") bindProfiles(); if (tab === "군수님말씀") bindSpeech(); if (tab === "알림") bindNotify(); if (tab === "북마크") bindBookmark();
   updSel();
 }
 function bindSel(){   // 같은 자료가 공모·출처 두 곳에 나오면 체크를 함께 맞춤
