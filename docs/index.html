@@ -722,6 +722,10 @@ function listView(items, intro){
   const rel = x => (x._score >= 3 || x.yc || x.gongmo || (x.projects||[]).length) ? 1 : 0;
   reps.sort((a,b) => sortImp ? (b[0]._score - a[0]._score)
     : (rel(b[0]) - rel(a[0])) || b[0].date.slice(0,10).localeCompare(a[0].date.slice(0,10)) || (b[0]._score - a[0]._score) || b[0].date.localeCompare(a[0].date));
+  if (tab === "공모사업" && !teamBoard){                     // 공모: 지자체가 신청할 수 있는 것부터
+    const own = x => (x.gongmo || "").includes("신청 검토") ? 1 : 0;
+    reps.sort((a,b) => own(b[0]) - own(a[0]) || b[0].date.localeCompare(a[0].date));
+  }
   let html = "", divided = false;
   const byDay = !sortImp && !teamBoard && (tab === "매일경제" || tab === "매경칼럼");   // 매일경제: 날짜별로, 그날 안에서는 관련도 높은 순
   if (byDay) reps.sort((a,b) => b[0].date.slice(0,10).localeCompare(a[0].date.slice(0,10)) || (b[0]._score - a[0]._score) || b[0].date.localeCompare(a[0].date));
@@ -1101,7 +1105,7 @@ function render(){
   else if (tab === "알림") html = notifyView();
   else if (tab === "예산서") html = budgetView();
   else if (tab === "공모사업") html = listView(D.items.filter(x => x.gongmo).filter(pass),
-      '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">중앙부처·경기도 보도자료 중 제목에 공모·대상지 모집·수요조사·모집(교육 제외) 등이 있는 자료입니다. 「지자체 대상 - 연천 신청 검토」를 먼저 확인하고, 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
+      '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">중앙부처·경기도 보도자료 중 공모·모집(교육 제외) 자료입니다. 지자체가 신청할 수 있는 「지자체 대상」이 맨 위에 나옵니다. 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
   else {
     const items = D.items.filter(x => x.cat === tab).filter(pass);
     if (tab === "매경칼럼") html = '<div class="panel"><h3>매일경제 사설·칼럼</h3><div class="status">매일경제 오피니언 면(사설·매경포럼·필동정담·기명 칼럼·기고)을 모았습니다. 요약은 매일경제 「핵심요약」을 개조식으로 다듬은 것입니다.</div></div>';
