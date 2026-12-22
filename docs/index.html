@@ -191,6 +191,7 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 .pcols h4{margin:0 0 4px;font-size:15px;color:var(--b)}
 .pcols ul{margin:0;padding-left:18px}.pcols li{margin:4px 0}
 .psrc{margin-top:12px;font-size:13px;color:var(--sub)}.psrc a{color:var(--sub)}.psrc summary{cursor:pointer}.psrc div{margin:4px 0 0 14px}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:14px;font-size:14px;grid-column:1/-1}.plinks span{color:var(--sub);font-weight:600}.plinks a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--b);text-decoration:none;font-weight:600}
 .pbtn{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 @media (max-width:760px){.pcard{display:grid;grid-template-columns:22px 84px minmax(0,1fr);gap:0 10px}.pbody{display:contents}.pphoto button:first-child{width:84px;height:112px}.pphoto{grid-row:1/3;grid-column:2}
  .ptitle{grid-column:3;display:block;font-size:18px}.prole{display:block;font-size:15px}.psince{grid-column:3;align-self:start}.pparty{display:inline-block;margin:4px 0 0}.pdl,.pcols,.psrc,.pbtn{grid-column:1/-1}.pcols{grid-template-columns:minmax(0,1fr);gap:14px}.pbody,.pdl,.pcols{font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}}
@@ -1097,6 +1098,7 @@ function profileView(){
     <dl class="pdl">${row("현직", p.now)}${row("출생", [p.birth, p.born].filter(v => !no(v)).join(" · "))}${row("학력", no(p.edu) ? "" : p.edu.split(/,\s*/))}${row("주요경력", p.career)}</dl>
     <div class="pcols"><section><h4>연천·소관 업무 관련</h4><ul>${p.yc.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
     <section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
+    ${(p.links||[]).length ? `<div class="plinks"><span>바로 가기</span>${p.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
     <details class="psrc"><summary>출처 ${p.sources.length}건</summary>${p.sources.map(s => `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} ${esc(s.date)}</div>`).join("")}</details>
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
   return `<div class="panel"><h3>미래전략담당관 업무 관련 주요 인사</h3>
