@@ -1130,8 +1130,10 @@ function readItemXl(f){
     IIMP=r;drawItemImport(!ITEMS.rows.length);
   }).catch(function(e){alert(e&&e.message||e)});
 }
-/* 남북교류협력기금 관련 — 정책사업과 관계없이 인구정책팀 */
-var TEAM_BY_PROJECT={'대북지원운영':'인구정책팀','내부거래지출':'인구정책팀'};
+/* 정책사업과 관계없이 팀을 정한 사업: 남북교류협력기금은 인구정책팀, 민간투자사업기금은 투자유치팀 */
+var TEAM_BY_PROJECT={'대북지원운영':'인구정책팀','내부거래지출':'인구정책팀','내부거래지출(민간투자사업기금)':'투자유치팀'};
+/* 기금 두 개가 같은 사업명(내부거래지출)을 써서 회계구분(첫 칸)으로 나눔 */
+function fundProject(pj,acct){return String(pj).replace(/\s/g,'')==='내부거래지출'&&/민간투자사업/.test(String(acct||'').replace(/\s/g,''))?'내부거래지출(민간투자사업기금)':pj}
 function saveItemXl(){
   var r=IIMP,m=r.unit==='천원'?1000:1;
   if(r.real){
@@ -1173,7 +1175,7 @@ function mlabItemParse(wb,fileName,dept){
       aoa.slice(hr+2).forEach(function(r){if(!r)return;
         var pj=r[ip],it=r[cd+1];if(pj==null||!String(pj).trim()||it==null||!String(it).trim())return;
         if(dp>=0&&r[dp]&&K(r[dp]).indexOf(want)<0)return;
-        rr.push({project:String(pj).trim().replace(/\s{2,}/g,' '),code:String(r[cd]||'').trim(),item:String(it).trim(),budget:N(r[Cb]),spent:N(r[Cs]),paid:Cx>=0?N(r[Cx]):0,year:'',policy:pp>=0?String(r[pp]||'').trim():'',unit:up>=0?String(r[up]||'').trim():''})});
+        rr.push({project:fundProject(String(pj).trim().replace(/\s{2,}/g,' '),r[0]),code:String(r[cd]||'').trim(),item:String(it).trim(),budget:N(r[Cb]),spent:N(r[Cs]),paid:Cx>=0?N(r[Cx]):0,year:'',policy:pp>=0?String(r[pp]||'').trim():'',unit:up>=0?String(r[up]||'').trim():''})});
       if(rr.length&&(!best||rr.length>best.rows.length))best={sheet:name,rows:rr,unit:'원',unitWhy:'이호조 통계목별조회 기본값(원)',year:(String(fileName).match(/20\d\d/)||[''])[0],real:true};
       return;
     }
