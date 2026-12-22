@@ -176,7 +176,8 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 .pcard{display:flex;gap:14px;border-top:1px solid var(--line);padding:20px 0}
 .pcard:first-of-type{border-top:0}
 .pchk input{width:18px;height:18px;accent-color:var(--b);margin-top:4px}
-.pphoto{float:right;width:150px;margin:0 0 12px 24px;text-align:center}
+.ptop{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.pinfo{min-width:0;order:1}
+.pphoto{order:2;width:150px;margin:0 0 14px;text-align:center}
 .pphoto button{font:inherit;cursor:pointer;background:none;border:0;padding:0;color:var(--sub)}
 .pphoto button:first-child{display:flex;align-items:center;justify-content:center;width:150px;height:200px;border:1px dashed var(--line);border-radius:8px;overflow:hidden;font-size:13px;line-height:1.5}
 .pphoto button:first-child:hover{border-color:var(--b);color:var(--b)}
@@ -187,13 +188,13 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 .psince{color:var(--sub);font-size:14px;margin-top:2px}.pparty{margin-left:8px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px}
 .pdl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;margin:14px 0}
 .pdl dt{color:var(--sub);font-weight:600;font-size:14px;line-height:1.7}.pdl dd{margin:0}
-.pcols{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding-top:4px}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding-top:4px}
 .pcols h4{margin:0 0 4px;font-size:15px;color:var(--b)}
 .pcols ul{margin:0;padding-left:18px}.pcols li{margin:4px 0}
 .psrc{margin-top:12px;font-size:13px;color:var(--sub)}.psrc a{color:var(--sub)}.psrc summary{cursor:pointer}.psrc div{margin:4px 0 0 14px}
 .plinks{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:14px;font-size:14px;grid-column:1/-1}.plinks span{color:var(--sub);font-weight:600}.plinks a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--b);text-decoration:none;font-weight:600}
 .pbtn{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-@media (max-width:760px){.pcard{gap:10px}.pphoto{width:96px;margin:0 0 10px 12px}.pphoto button:first-child{width:96px;height:128px}
+@media (max-width:760px){.pcard{gap:10px}.ptop{display:block}.pphoto{float:right;width:96px;margin:0 0 10px 12px}.pphoto button:first-child{width:96px;height:128px}
  .ptitle{display:block;font-size:18px}.prole{display:block;font-size:15px}.pparty{display:inline-block;margin:4px 0 0}.pdl{clear:both;grid-template-columns:64px minmax(0,1fr)}.pcols{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}}
 .bmk{float:right;font:inherit;font-size:22px;line-height:1;border:0;background:none;color:var(--sub);cursor:pointer;padding:8px;margin:-6px -8px 0 4px}
 .bmk.on{color:#d99400}.wkrow .bmk{float:none;order:3;align-self:flex-start;margin:4px 0 0}.wkrow .wk{flex:1;min-width:0}
@@ -1092,9 +1093,9 @@ function profileView(){
   const row = (k, v) => { const l = (Array.isArray(v) ? v : [v]).filter(t => !no(t) && !/^세부 경력 확인 필요/.test(t)); return l.length ? `<dt>${k}</dt><dd>${l.map(t => `<div>${esc(t)}</div>`).join("")}</dd>` : ""; };
   const card = p => { const ph = photoOf(p.id), mine = !!pPhotos[p.id];
     return `<div class="pcard"><label class="pchk"><input type="checkbox" class="psel" data-id="${esc(p.id)}" ${psel.has(p.id)?"checked":""} aria-label="${esc(p.name)} 선택"></label>
-    <div class="pbody"><div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진">` : "<span>사진<br>넣기</span>"}</button>${mine ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
+    <div class="pbody"><div class="ptop"><div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진">` : "<span>사진<br>넣기</span>"}</button>${mine ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div><div class="pinfo"><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
     <div class="psince">${esc(p.since)}${no(p.party) ? "" : `<span class="pparty">${esc(p.party)}</span>`}</div>
-    <dl class="pdl">${row("현직", p.now)}${row("출생", [p.birth, p.born].filter(v => !no(v)).join(" · "))}${row("학력", no(p.edu) ? "" : p.edu.split(/,\s*/))}${row("주요경력", p.career)}</dl>
+    <dl class="pdl">${row("현직", p.now)}${row("출생", [p.birth, p.born].filter(v => !no(v)).join(" · "))}${row("학력", no(p.edu) ? "" : p.edu.split(/,\s*/))}${row("주요경력", p.career)}</dl></div></div>
     <div class="pcols"><section><h4>연천·소관 업무 관련</h4><ul>${p.yc.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
     <section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
     ${(p.links||[]).length ? `<div class="plinks"><span>바로 가기</span>${p.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
