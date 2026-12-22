@@ -131,7 +131,7 @@ main{max-width:none;margin:0 auto;padding:12px clamp(14px,2vw,32px) 120px}
 .dock .cnt{font-size:13px;color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
 .toast.on{opacity:.96}
-.pgrps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.pgrps button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:18px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}.pgrps button.on{background:#1f5bb5;color:#fff;border-color:#1f5bb5}.pgrps small{opacity:.75}
+.pfteam{font-size:14px}.pfteam div{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}.pfteam label{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;width:auto}.pfteam input{width:auto!important;margin:0}.pteams{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.tag.pcom{border:1px solid var(--line);background:transparent;color:var(--sub)}.ppl{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;line-height:1.6;margin-top:6px}.pgrps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.pgrps button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:18px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}.pgrps button.on{background:#1f5bb5;color:#fff;border-color:#1f5bb5}.pgrps small{opacity:.75}
 .savedbox{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#14202e;border:1px solid #b9c6d6;border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.28);z-index:60;font-size:15px;line-height:1.5}
 .savedbox .sb-t{font-weight:700;font-size:16px;margin-bottom:8px}
 .savedbox .sb-r{display:flex;gap:10px;margin-top:4px}.savedbox .sb-r b{flex:0 0 68px}.savedbox .sb-r span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
@@ -1131,7 +1131,11 @@ function setPhoto(id, data){ const next = Object.assign({}, pPhotos); if (data) 
   pPhotos = next; const y = scrollY; render(); scrollTo(0, y); toast(data ? "사진을 넣었습니다" : "사진을 뺐습니다"); }
 let pgrp = "";   // 프로필 분류(빈 값은 전체)
 const pGroups = () => [...P.groups, ...[...new Set(P.people.map(p => p.group))].filter(g => !P.groups.includes(g))];
-const pShown = () => P.people.filter(p => !pgrp || p.group === pgrp);
+// 담당 팀이 비어 있으면 모든 팀 공통 인사(군수·군의회·지역구 의원 등)
+const pTeams = p => Array.isArray(p.teams) ? p.teams.filter(t => TEAMS5.includes(t)) : [];
+const pHas = (p, t) => !t || !pTeams(p).length || pTeams(p).includes(t);
+const pPool = () => P.people.filter(p => pHas(p, curTeam()));
+const pShown = () => pPool().filter(p => !pgrp || p.group === pgrp);
 function profileView(){
   if (!P) return '<div class="empty">프로필 자료를 불러오지 못했습니다.</div>';
   const no = v => !v || v === "-" || v === "확인 필요";
@@ -1139,17 +1143,20 @@ function profileView(){
   const card = p => { const ph = photoOf(p.id), mine = !!pPhotos[p.id];
     return `<div class="pcard"><label class="pchk"><input type="checkbox" class="psel" data-id="${esc(p.id)}" ${psel.has(p.id)?"checked":""} aria-label="${esc(p.name)} 선택"></label>
     <div class="pbody"><div class="ptop"><div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진">` : "<span>사진<br>넣기</span>"}</button>${mine ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div><div class="pinfo"><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
+    <div class="pteams">${pTeams(p).length ? pTeams(p).map(t => `<span class="tag team ${t}">${t}</span>`).join("") : '<span class="tag pcom">모든 팀 공통</span>'}</div>
     <div class="psince">${esc(p.since)}${no(p.party) ? "" : `<span class="pparty">${esc(p.party)}</span>`}</div>
     <dl class="pdl">${row("생년월일", p.birth)}${row("출생", p.born)}${row("학력", no(p.edu) ? "" : eduList(p.edu), 1)}${row("현직", p.now, 1)}${row("주요경력", p.career, 1)}${row("연천 관련", p.yc, 1)}</dl></div></div>
     <div class="pcols"><section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
     ${(p.links||[]).length ? `<div class="plinks"><span>바로 가기</span>${p.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
     <details class="psrc"><summary>출처 ${p.sources.length}건</summary>${p.sources.map(s => `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} ${esc(s.date)}</div>`).join("")}</details>
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
-  return `<div class="panel"><h3>미래전략담당관 업무 관련 주요 인사</h3>
+  return `<div class="panel"><h3>${curTeam() ? esc(curTeam()) + " 관련 주요 인사" : "미래전략담당관 업무 관련 주요 인사"}</h3>
+    <div class="status">${curTeam() ? `담당 인사 ${pPool().filter(p=>pTeams(p).length).length}명을 먼저, 모든 팀 공통 인사 ${pPool().filter(p=>!pTeams(p).length).length}명을 뒤에 보여 줍니다.` : "「팀별로 보기」에서 팀을 누르면 그 팀 관련 인사만 볼 수 있습니다."}</div>
     <div class="status">${esc(P.note)} (정리 ${esc(P.updated)})<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${pgrp ? "이 분류" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
-    <div class="pgrps">${["", ...pGroups()].map(g => `<button class="${pgrp===g?"on":""}" data-pgrp="${esc(g)}">${esc(g||"전체")} <small>${g ? P.people.filter(p=>p.group===g).length : P.people.length}</small></button>`).join("")}</div></div>` + (padd ? profileForm() : "")
-    + pGroups().filter(g => !pgrp || g === pgrp).map(g => `<div class="panel"><h3>${esc(g)}</h3>${P.people.filter(p=>p.group===g).map(card).join("")}</div>`).join("");
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${pgrp ? "이 분류" : curTeam() ? "이 팀" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
+    <div class="pgrps">${["", ...pGroups().filter(g => pPool().some(p => p.group === g))].map(g => `<button class="${pgrp===g?"on":""}" data-pgrp="${esc(g)}">${esc(g||"전체")} <small>${g ? pPool().filter(p=>p.group===g).length : pPool().length}</small></button>`).join("")}</div></div>` + (padd ? profileForm() : "")
+    + (curTeam() ? [p => pTeams(p).length, p => !pTeams(p).length] : [() => true]).map((ok, i) => pGroups().map(g => { const l = pShown().filter(p => p.group === g && ok(p));
+        return l.length ? `<div class="panel"><h3>${esc(g)}${i ? ' <span class="status">모든 팀 공통</span>' : ""}</h3>${l.map(card).join("")}</div>` : ""; }).join("")).join("");
 }
 
 /* ───────── 프로필 인물 추가 ───────── */
@@ -1172,6 +1179,7 @@ function profileForm(){
       <label>임명·취임<input id="pf_since" value="${esc(p.since||"")}" placeholder="예: 2026. 12. 1. 임명"></label>
       <label>정당<input id="pf_party" value="${esc(p.party||"")}" placeholder="해당 없으면 비워 둠"></label>
       <label>출생·출신<input id="pf_born" value="${esc(p.born||"")}" placeholder="예: 경기 연천"></label>
+      <div class="w2 pfteam"><span>담당 팀 (고르지 않으면 모든 팀 공통)</span><div>${TEAMS5.map(t => `<label><input type="checkbox" class="pf_team" value="${t}" ${pTeams(p).includes(t)?"checked":""}> ${t}</label>`).join("")}</div></div>
       <label class="w2">현직 (줄마다 하나)<textarea id="pf_now" rows="2">${esc(J(p.now))}</textarea></label>
       <label class="w2">주요경력 (줄마다 하나)<textarea id="pf_career" rows="3">${esc(J(p.career))}</textarea></label>
       <label class="w2">연천·소관 업무 관련 (줄마다 하나)<textarea id="pf_yc" rows="2">${esc(J(p.yc))}</textarea></label>
@@ -1187,7 +1195,7 @@ function readProfileForm(){
   const name = v("pf_name");
   if (!name || !group) { toast("구분과 이름은 꼭 넣어 주세요"); return null; }
   const id = padd && padd.id || ("p-" + Date.now().toString(36));
-  return {id, group, name, title: v("pf_title"), since: v("pf_since"), party: v("pf_party") || "-", born: v("pf_born"), birth: "", edu: "",
+  return {id, group, teams: [...document.querySelectorAll(".pf_team:checked")].map(c => c.value), name, title: v("pf_title"), since: v("pf_since"), party: v("pf_party") || "-", born: v("pf_born"), birth: "", edu: "",
     now: pLines(v("pf_now")), career: pLines(v("pf_career")), yc: pLines(v("pf_yc")), points: pLines(v("pf_points")),
     sources: pLines(v("pf_src")).map(l => { const [n, d, u] = l.split("|").map(x => (x||"").trim()); return {name: n||"", date: d||"", url: u||""}; }),
     added: true};
@@ -1225,7 +1233,7 @@ function profileAskPrompt(p){
   return `미래 LAB 뉴스 앱 프로필에 인물을 추가해 줘.
 - 이름: ${p.name}${p.title ? `\n- 직위: ${p.title}` : ""}${p.group ? `\n- 구분: ${p.group}` : ""}
 할 일: 최신 보도·기관 누리집으로 직위·임명일·학력·주요경력을 확인하고, 연천군(수도권 인구감소지역·접경권)·미래전략담당관 소관 업무와 관련된 발언·활동, 업무 연계 착안을 정리해서
-C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people 에 기존 항목과 같은 형식(id·group·name·title·since·birth·born·edu·party·now·career·yc·points·sources)으로 넣고 publish_app.py 로 올려 줘. 사진은 넣지 말고, 확인 안 된 내용은 「확인 필요」로 표시.`;
+C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people 에 기존 항목과 같은 형식(id·group·teams(인구정책팀·균형발전팀·투자유치팀·정책사업팀·민군협력팀 중 해당 팀, 모두 해당이면 빈 목록)·name·title·since·birth·born·edu·party·now·career·yc·points·sources)으로 넣고 publish_app.py 로 올려 줘. 사진은 넣지 말고, 확인 안 된 내용은 「확인 필요」로 표시.`;
 }
 
 function profileBlock(p){
@@ -1404,13 +1412,15 @@ const SRC = ["중앙부처","경기도","연천군","국회","연구기관"];
 const curTeam = () => fTeams.size === 1 ? [...fTeams][0] : null;
 function renderTeamBar(){
   const cur = curTeam();
-  const cnt = t => D.items.filter(x => x._teams.includes(t)).length;
+  const inPf = tab === "프로필" && !teamBoard && P;   // 프로필 탭에서는 인물 수로 세고, 누르면 그 자리에서 거름
+  const cnt = t => inPf ? P.people.filter(p => pHas(p, t)).length : D.items.filter(x => x._teams.includes(t)).length;
   $("#teambar").innerHTML = `<span class="tl">팀별로 보기</span>
     <button class="tb ${!fTeams.size?"on":""}" data-tm="">전체</button>` +
     TEAMS5.map(t => `<button class="tb ${cur===t?"on":""}" data-tm="${t}" style="--tc:${TEAM_HEX[t]}"><i></i>${t}<span>${cnt(t)}</span></button>`).join("");
   $("#teambar").querySelectorAll("[data-tm]").forEach(b => b.onclick = () => pickTeam(b.dataset.tm));
 }
 function pickTeam(t){
+  if (tab === "프로필" && !teamBoard && !home){ fTeams = new Set(t ? [t] : []); pgrp = ""; window.scrollTo(0,0); return render(); }
   fTeams = new Set(t ? [t] : []);
   teamBoard = !!t; home = false;
   try { history.replaceState(null, "", t ? "#팀:" + encodeURIComponent(t) : "#" + encodeURIComponent(tab)); } catch(e){}
@@ -1437,7 +1447,9 @@ function teamBoardView(){
   const msec = mk.length ? `<div class="panel ref"><div class="sech"><h3>참고 기사 · 매일경제·칼럼 <span class="status">${mk.length}건(관련도 높은 기사)</span></h3><button class="btn soft" data-src="매일경제">전체 보기 →</button></div>${mk.slice(0,3).map(miniRow).join("")}</div>` : "";
   const bl = by("우수사례");
   const bsec = bl.length ? `<div class="panel ref"><div class="sech"><h3>우수사례 · 연천군 적용 검토 <span class="status">${bl.length}건</span></h3><button class="btn soft" data-src="우수사례">전체 보기 →</button></div>${bl.slice(0,3).map(miniRow).join("")}</div>` : "";
-  return head + gsec + SRC.map(sec).join("") + bsec + msec;
+  const pl = P ? P.people.filter(p => pTeams(p).includes(t)) : [];
+  const psec = pl.length ? `<div class="panel ref"><div class="sech"><h3>팀 관련 주요 인사 <span class="status">${pl.length}명</span></h3><button class="btn soft" data-src="프로필">프로필 보기 →</button></div><div class="ppl">${pl.map(p => `<span><b>${esc(p.name.replace(/\(.*\)/,""))}</b> ${esc(p.title.replace(/\(.*\)/,""))}</span>`).join("")}</div></div>` : "";
+  return head + gsec + SRC.map(sec).join("") + bsec + psec + msec;
 }
 function bindTeamBoard(){
   $("#main").querySelectorAll("[data-src]").forEach(b => b.onclick = () => { tab = b.dataset.src; teamBoard = false;
