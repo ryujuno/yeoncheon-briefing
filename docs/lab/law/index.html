@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>미래 LAB 법제</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0b2e66"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="../icon-192.png"><link rel="icon" href="../icon-192.png">
+<style>
+:root{--ink:#1d2733;--sub:#5c6b7a;--line:#dfe5ec;--bg:#f3f5f8;--a:#22B24B;--b:#005DAB;--c:#8a2be2;--law:#005DAB;--good:#1a7f43;--bad:#b3261e;--warn:#a15c00;
+  --shadow:0 2px 10px rgba(20,40,70,.07);--ui:"Pretendard","Noto Sans KR","맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--ui);word-break:keep-all;display:flex;flex-direction:column;gap:10px;padding:10px 12px 56px;overflow:auto;
+  background:radial-gradient(50% 40% at 0% 0%,rgba(31,111,209,.14),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(31,111,209,.10),transparent 70%),var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+header .seal{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#0b2e66,#1f6fd1 60%,#00b894);color:#fff}
+header .seal svg{width:26px;height:26px}
+header h1{margin:0;font-size:var(--t5);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+header h1 .badge{display:inline-flex;gap:.25em;padding:1px 10px 2px;border-radius:8px;background:linear-gradient(90deg,#e6eefa,#e4f6f1);border:1px solid #cddcee;font-weight:900}
+header h1 .mirae{color:#0b2e66}header h1 .lab{color:#00957a}
+header p{margin:0;color:var(--sub);font-size:var(--t1)}
+header .sp{flex:1}
+.btn{border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--b);color:#fff;min-height:40px}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.soft{background:#e8f0fb;color:var(--b)}.btn.law{background:var(--law)}.btn.green{background:var(--a)}
+.btn.tiny{padding:4px 10px;min-height:30px;font-size:var(--t1);border-radius:8px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 30%,transparent);outline-offset:1px}
+
+
+.tabs{display:flex;gap:4px;background:#e9eef4;border-radius:12px;padding:4px;align-self:flex-start;flex-wrap:wrap}
+.tab{border:0;border-radius:9px;padding:8px 18px;background:transparent;color:var(--sub);font-weight:700;cursor:pointer;min-height:40px}
+.tab.on{background:#fff;color:var(--law);box-shadow:0 1px 4px rgba(20,40,70,.14)}
+.pane[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:10px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:9px}
+.card h2{margin:0;font-size:var(--t4);display:flex;align-items:center;gap:8px}
+.card h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--b);color:#fff;font-size:var(--t1)}
+.card h2.law .n{background:var(--law)}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:var(--t1);font-weight:700;color:var(--sub)}
+input[type=text],input[type=date],select,textarea{width:100%;border:1px solid #cfd8e3;border-radius:9px;padding:7px 10px;background:#fbfcfe;font-size:var(--t2)}
+textarea{resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.drop{border:2px dashed #b9c8da;border-radius:12px;padding:14px;text-align:center;color:var(--sub);background:#f7faff;cursor:pointer;font-size:var(--t1)}
+.drop.on{border-color:var(--b);background:#eaf2ff}
+.drop b{color:var(--b);font-size:var(--t2)}
+.srcs{display:flex;flex-direction:column;gap:4px}
+.src{display:flex;align-items:center;gap:8px;font-size:var(--t1);background:#f3f6fa;border-radius:8px;padding:4px 8px}
+.src .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.src .k{color:var(--sub)}.src.bad{background:#fdecea;color:var(--bad)}
+.src button{border:0;background:none;cursor:pointer;color:var(--sub);font-size:var(--t3);padding:0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:inline-flex;align-items:center;gap:5px;font-size:var(--t1);background:#f1f5fa;border:1px solid #dbe4ee;border-radius:999px;padding:4px 10px;cursor:pointer}
+.chips input{accent-color:var(--b);margin:0}
+.hint{font-size:var(--t1);color:var(--sub);margin:0}
+.aistat{font-size:var(--t1);color:var(--b);min-height:1.2em}.aistat.bad{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .btn{flex:1}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+
+.res h3{margin:6px 0 0;font-size:var(--t2);color:var(--law);display:flex;align-items:center;gap:8px}
+.res h3 .sp{flex:1}
+.tbl{display:flex;flex-direction:column;gap:6px}
+.tr{display:grid;gap:6px;align-items:start;background:#f8fafc;border:1px solid #e6ecf2;border-radius:10px;padding:6px}
+.tr.ch{grid-template-columns:120px minmax(0,1fr) minmax(0,1fr) 30px}
+.tr.im{grid-template-columns:86px minmax(0,1fr) 130px 30px}
+.tr.op{grid-template-columns:120px minmax(0,1fr) minmax(0,1fr) 30px}
+.tr.hd{background:none;border:0;padding:0 6px;font-size:var(--t1);font-weight:700;color:var(--sub)}
+.tr textarea,.tr input,.tr select{font-size:var(--t1);padding:5px 7px}
+.tr .x{border:0;background:#fff;border-radius:7px;cursor:pointer;color:var(--sub);height:30px;font-size:var(--t4)}
+.tr .x:hover{color:var(--bad)}
+.im select.k-유리{color:var(--good);font-weight:700}.im select.k-불리{color:var(--bad);font-weight:700}.im select.k-주의{color:var(--warn);font-weight:700}
+@media (max-width:700px){.tr.ch,.tr.im,.tr.op{grid-template-columns:minmax(0,1fr) 30px}.tr.hd{display:none}}
+.unc{background:#fff7e6;border:1px solid #f3d9a4;border-radius:10px;padding:8px 12px;font-size:var(--t1);color:#7a4b00}
+.unc ul{margin:4px 0 0;padding-left:18px}
+.srcl{font-size:var(--t1)}.srcl a{color:var(--b)}
+.out{display:flex;flex-direction:column;gap:6px;font-size:var(--t1)}
+.out .ok{color:var(--good);font-weight:700}.out .warn{color:var(--bad)}
+.dir{display:flex;gap:6px;align-items:center}
+.empty{color:var(--sub);font-size:var(--t1);background:#f6f8fb;border-radius:10px;padding:16px;text-align:center}
+
+
+#watch{display:flex;flex-direction:column;gap:10px}
+.wbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wbar input[type=search]{flex:1;min-width:180px;border:1px solid #cfd8e3;border-radius:9px;padding:8px 10px;background:#fff;font-size:var(--t2)}
+.wbar .meta{font-size:var(--t1);color:var(--sub)}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tm{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;box-shadow:var(--shadow);min-height:44px}
+.tm b{display:block;font-size:var(--t3)}.tm span{font-size:var(--t1);color:var(--sub)}
+.tm .n{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px;font-size:var(--t1)}.tm .n span{white-space:nowrap}.tm .n i{font-style:normal;font-weight:800;color:var(--law)}
+.tm.on{border-color:var(--law);box-shadow:0 0 0 2px color-mix(in srgb,var(--law) 25%,transparent)}
+.wgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:10px;align-items:start}
+@media (max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.laws{display:flex;flex-direction:column;gap:4px;max-height:70vh;overflow:auto}
+.lw{display:flex;align-items:center;gap:6px;border:0;background:#f4f7fa;border-radius:9px;padding:7px 10px;text-align:left;cursor:pointer;font-size:var(--t2);min-height:38px}
+.lw.on{background:#e8f0fb;color:var(--law);font-weight:700}
+.lw .c{margin-left:auto;font-size:var(--t1);color:var(--sub);white-space:nowrap}
+.lw .h{color:#fff;background:var(--law);border-radius:999px;padding:0 7px;font-size:var(--t1);font-weight:800}
+.lw .tg{font-size:var(--t1);color:var(--sub);border:1px solid #d6dee8;border-radius:6px;padding:0 5px}
+.bl{display:flex;flex-direction:column;gap:6px}
+.bill{border:1px solid #e6ecf2;border-radius:11px;padding:9px 12px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.bill .t{font-weight:700;font-size:var(--t2)}.bill .s{font-size:var(--t1);color:var(--sub)}
+.bill .acts{grid-row:span 2;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.bill .acts a{font-size:var(--t1);color:var(--b)}
+.stg{display:inline-block;font-size:var(--t1);font-weight:800;border-radius:999px;padding:1px 9px;margin-right:6px;background:#eef2f6;color:#45525f}
+.stg.hot{background:#fdecea;color:#b3261e}.stg.done{background:#e6f5ec;color:var(--good)}.stg.mid{background:#fff3df;color:var(--warn)}.stg.dead{background:#f1f1f1;color:#888}
+.lawhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lawhead h3{margin:0;font-size:var(--t4)}
+.lawhead a{font-size:var(--t1);color:var(--b)}
+.wnote{font-size:var(--t1);color:var(--sub);background:#f6f8fb;border-radius:10px;padding:12px}
+.lgbox{border:1px solid #e6ecf2;border-radius:11px;padding:10px 12px;background:#fbfcfe;display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
+.lgh{font-weight:800;font-size:var(--t2);color:var(--law)}.lgsub{font-weight:700;font-size:var(--t1);margin-top:4px}
+.lgrow{display:flex;flex-wrap:wrap;gap:6px}
+.lgi{display:flex;flex-direction:column;border:1px solid #dbe4ee;border-radius:9px;padding:5px 10px;background:#fff;font-size:var(--t1);color:var(--ink);text-decoration:none}
+.lgi span{font-size:var(--t1);color:var(--sub)}
+.fut{font-size:var(--t1)}.fut a{color:var(--b)}
+.lgbox .warn{color:var(--bad);font-size:var(--t1)}
+.tm .n .chg i{color:var(--warn)}.chgb{background:var(--warn)!important}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:700px){.setup{grid-template-columns:1fr}}
+
+
+.wtop{position:sticky;top:0;z-index:5;background:#fff;margin:-14px -16px 0;padding:12px 16px 10px;border-bottom:1px solid var(--line);border-radius:14px 14px 0 0;display:flex;flex-direction:column;gap:9px}
+.tcs{display:flex;gap:6px;flex-wrap:wrap}
+.tc{border:1px solid #d3dce6;background:#fff;border-radius:999px;padding:5px 14px;min-height:36px;font-weight:700;font-size:var(--t2);cursor:pointer;white-space:nowrap;flex:none}
+.tc:hover{border-color:var(--law)}.tc.on{background:var(--law);border-color:var(--law);color:#fff}
+.tc i{font-style:normal;font-size:var(--t1);font-weight:800;margin-left:6px;background:#e8f0fb;color:var(--law);border-radius:999px;padding:1px 7px}.tc.on i{background:#fff}
+.vws{display:inline-flex;background:#e9eef4;border-radius:10px;padding:3px;flex:none}
+.vw{border:0;background:none;border-radius:8px;padding:5px 14px;min-height:34px;font-weight:700;color:var(--sub);cursor:pointer}.vw.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,40,70,.16)}
+.tc:focus-visible,.vw:focus-visible,.lnk:focus-visible,.more:focus-visible,.tab:focus-visible,.lw:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 40%,transparent);outline-offset:1px}
+.lnk{border:0;background:none;padding:2px 0;color:var(--b);font-size:var(--t1);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#vNews,#vLaw,#feed{display:flex;flex-direction:column;gap:12px}#vNews{position:relative}.fact{position:absolute;right:0;top:-2px;display:flex;gap:6px;z-index:1}.fg.now>h3{padding-right:290px}
+header h1{display:inline-flex}header>div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}header{padding:6px 16px}header .seal{width:36px;height:36px}header .seal svg{width:22px;height:22px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fbar .sp{flex:1}.fbar select{width:auto;flex:none;min-height:34px;padding:4px 8px;background:#fff}
+.fbar .ck{display:inline-flex;gap:6px;align-items:center;font-size:var(--t2);cursor:pointer;min-height:34px}
+.fg{display:flex;flex-direction:column;gap:6px}.fg h3{margin:0;font-size:var(--t4);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}.fg h3 .hint{font-weight:500;font-size:var(--t1)}
+.fg.now h3{color:var(--law)}.fg .cnt{font-variant-numeric:tabular-nums}.fg .nn{font-size:var(--t1);color:#fff;background:var(--law);border-radius:999px;padding:1px 9px}
+details.fg>summary{cursor:pointer}details.fg>summary h3{display:inline-flex}details.fg[open]>summary{margin-bottom:6px}details.fg .fitem+.fitem{margin-top:6px}
+.fitem{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.fitem.unseen{background:#ffffff;border-color:#cddcee}
+.fitem .t{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.fitem .nm{font-weight:700;font-size:var(--t3)}.fitem .stg{margin:0}
+.gist{margin:3px 0 0;font-size:var(--t2);color:#33404d;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.gist.open{display:none}
+.bill .gist{grid-column:1}
+.fsum{white-space:pre-line;font-size:var(--t2);line-height:1.6;background:#f6f8fb;border-radius:8px;padding:10px 12px;margin-top:6px;max-width:110ch}
+.fitem .s{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:var(--t1);color:var(--sub);margin-top:2px;align-items:center}.fitem .s b{color:var(--ink)}.fitem .s a{color:var(--b)}
+.fitem .acts{display:flex;gap:6px;align-items:center}
+.fitem .dot{width:8px;height:8px;border-radius:50%;background:var(--law);display:inline-block;flex:none}
+.more{border:1px dashed #c3cfdc;background:none;border-radius:10px;min-height:38px;font-weight:700;color:var(--b);cursor:pointer}
+.spin.dk{border-color:#cfd8e3;border-top-color:var(--law)}
+.fai{grid-column:1/-1;margin-top:4px;background:#f6f8fb;border-radius:8px;padding:9px 12px;font-size:var(--t2)}.fai p{margin:4px 0}.fai ul{margin:4px 0 0;padding-left:18px}.fai.bad{color:var(--bad)}
+.fai .fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lv{font-weight:800;border-radius:6px;padding:0 8px;background:#e9eef4}.lv.bad{background:#fde3e1;color:var(--bad)}.lv.warn{background:#fff0d9;color:var(--warn)}.lv.good{background:#e1f3e8;color:var(--good)}
+.lw{flex:none;flex-wrap:wrap;gap:3px 6px}.lw .tg,.lw .h{white-space:nowrap;flex:none}
+/* 분석 단추는 항상 보이게 */
+.runbar{position:sticky;bottom:0;background:#fff;margin:0 -16px;padding:8px 16px;border-top:1px solid var(--line);z-index:2}
+input[type=text],input[type=date],textarea,select{font-weight:500}::placeholder{color:#8a97a5;font-weight:400;opacity:1}
+.hint,.wbar .meta,.bill .s,.lgi span,.rsrc{font-size:var(--t1)}.stg,.lw .tg,.lw .h,.lw .c{font-size:var(--t1)}
+@media (max-width:700px){
+  body{padding:8px 8px 60px;gap:8px}header{padding:8px 12px;gap:10px;flex-wrap:nowrap}header p{display:none}header .seal{width:34px;height:34px}header h1{font-size:var(--t5)}
+  .tabs{flex:none;flex-wrap:nowrap;overflow-x:auto;align-self:stretch;scrollbar-width:none}.tab{flex:none;padding:8px 13px}
+  .card{padding:12px}.wtop{margin:-12px -12px 0;padding:10px 12px 8px}.tcs{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:2px 12px}
+  .wbar{gap:6px}.wbar input[type=search]{order:3;flex:1 1 100%;font-size:var(--t4)}.wbar .meta{margin-left:auto}
+  .wtop{position:static}.fact{position:static}.fact .btn{min-height:40px}.fg.now>h3{padding-right:0}.fitem{grid-template-columns:minmax(0,1fr)}.fitem .acts .btn{flex:1;min-height:40px}.gist{-webkit-line-clamp:3}
+  .fitem .s a,.lnk{min-height:32px;display:inline-flex;align-items:center}.tc{min-height:40px}.vw{min-height:38px}
+  .runbar{margin:0 -12px;padding:8px 12px}.help dl{grid-template-columns:minmax(0,1fr)!important}.help dd{margin-bottom:8px!important}
+  .jt td,.jt th{overflow-wrap:anywhere;padding:5px 4px}.jt td:first-child{white-space:normal!important}
+  .bill{grid-template-columns:minmax(0,1fr)!important}.bill .acts{grid-row:auto!important;flex-direction:row!important;flex-wrap:wrap;order:3}.laws{max-height:44vh}
+}
+
+
+#rules,.rules2{display:flex;flex-direction:column;gap:12px}
+#rules h3,.rules2 h3{margin:4px 0 0;font-size:var(--t4);color:var(--law)}
+#rules .bill ul{margin:4px 0 0;padding-left:18px;color:var(--ink);font-size:var(--t1)}
+#rules .bill .s a{color:var(--b)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.jt{width:100%;border-collapse:collapse;font-size:var(--t1)}
+.jt th,.jt td{border-bottom:1px solid #e6ecf2;padding:5px 6px;text-align:left;vertical-align:top}
+.jt th{background:#f4f7fa;color:var(--sub);font-weight:700}
+.jt td.gs{color:var(--law);font-weight:700}.jt td.dg{color:var(--b);font-weight:700}
+.jt td:first-child{color:var(--sub);white-space:nowrap}
+.olist{margin:0;padding-left:20px;font-size:var(--t2);display:flex;flex-direction:column;gap:3px}
+.rsrc{font-size:var(--t1);color:var(--sub)}
+
+
+#flow{display:flex;flex-direction:column;gap:14px}#flow h2{font-size:var(--t4);margin:0}#flow .top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}#flow .top select{width:auto}#flow .top .sp{flex:1}
+.fmap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.fst{--c:#8a97a5;position:relative;border:0;background:color-mix(in srgb,var(--c) 11%,#fff);border-top:4px solid var(--c);padding:9px 6px 9px 18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:112px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.fst:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);padding-left:10px}
+.fst.best,.fsec.best{--c:#1a7f43}.fst.ok,.fsec.ok{--c:#a15c00}.fst.low,.fsec.low{--c:#8a97a5}.fst.key,.fsec.key{--c:#005DAB}
+.fst:hover{background:color-mix(in srgb,var(--c) 20%,#fff)}.fst:focus-visible{outline:none;background:color-mix(in srgb,var(--c) 28%,#fff)}
+.fst .no{font-size:var(--t1);font-weight:800;color:var(--c)}.fst b{font-size:var(--t2);line-height:1.3}.fst .lvt{font-size:var(--t1);font-weight:700;color:color-mix(in srgb,var(--c) 85%,#000)}.fst .ct{margin-top:auto;font-size:var(--t1);color:var(--sub)}.fst .ct i{font-style:normal;font-weight:800;color:var(--ink);font-size:var(--t2)}
+#flList{display:flex;flex-direction:column;gap:8px}
+.fsec{--c:#8a97a5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;scroll-margin-top:10px}.fsec.key{border-color:var(--c);background:#ffffff}
+.fsec .hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.fsec h3{margin:0;font-size:var(--t4)}.fsec .no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:var(--t1)}.fsec .hd .lnk{margin-left:auto}
+.fsec.key .lv{background:#e8f0fb;color:var(--b)}.fsec .lv{font-size:var(--t1);padding:1px 9px}
+.fsec .bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;margin-top:8px}.fsec h4{margin:0 0 3px;font-size:var(--t1);color:var(--sub)}.fsec p{margin:0}.fsec ul{margin:3px 0 0;padding-left:18px}.fsec li{margin:2px 0}
+.fsec .lawt{font-weight:700;color:var(--b);margin-top:2px}.fsec .todo{background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:10px;padding:9px 12px}.fsec .todo h4{color:var(--ink)}
+.fbills{margin-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column}.fbills>div{padding:7px 0;border-bottom:1px solid #eef2f6;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.fbills span{font-size:var(--t1);color:var(--sub)}.fbills a{font-size:var(--t1);color:var(--b)}.fbills p{flex-basis:100%;font-size:var(--t2);color:#33404d;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.fcmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fcmp>div{background:#f4f7fa;border-radius:10px;padding:10px 12px}.fcmp b{display:block}.fcmp .ok{background:#e1f3e8}.fcase tr.key td{background:#fff6e6}.fcase tr.ok td{background:#eef8f1}.fcase tr.wait td{background:#fdf0ef}.fcase td:first-child{white-space:nowrap}#flGo{white-space:nowrap}
+@media (max-width:700px){.fcmp{grid-template-columns:minmax(0,1fr)}.fcase tr{display:block;padding:8px 10px;border-bottom:1px solid #e6ecf2}.fcase tr:first-child{display:none}.fcase td{display:block;border:0;padding:1px 0}.fcase td:nth-child(2){font-weight:700}.fcase td:nth-child(3)::before{content:"국회·정부: ";color:var(--sub)}.fcase td:nth-child(4)::before{content:"연천군: ";color:var(--sub)}.fcase tr.key,.fcase tr.key td{background:#fff6e6}.fcase tr.ok,.fcase tr.ok td{background:#eef8f1}.fcase tr.wait,.fcase tr.wait td{background:#fdf0ef}}
+.forder{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:o}.forder li{counter-increment:o;background:#f4f7fa;border-radius:10px;padding:10px 12px}.forder li::before{content:counter(o);display:block;font-weight:800;color:var(--b)}.forder b{display:block}.forder span{font-size:var(--t1);color:var(--sub)}
+@media (max-width:1000px){.fmap{display:flex;overflow-x:auto;scrollbar-width:thin}.fst{flex:0 0 138px}.forder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.fsec .bd{grid-template-columns:minmax(0,1fr);gap:8px}.fsec .hd .lnk{margin-left:0}#flCh tr{display:block;padding:8px 0;border-bottom:1px solid #e6ecf2}#flCh tr:first-child{display:none}#flCh td{display:block;border:0;padding:1px 0}#flCh td:last-child{color:var(--sub)}}
+
+.help h3{margin:18px 0 6px;font-size:var(--t4)}.help dl{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;margin:0}.help dt{font-weight:700}.help dd{margin:0;color:var(--sub,#444)}.help .flow{background:#f3f6fb;border-radius:10px;padding:10px 14px;font-weight:600}
+#toast.on{opacity:.95!important}
+
+/* 글자 크기 다섯 단계와 화면 정리 */
+:root{--t1:15px;--t2:17px;--t3:19px;--t4:21px;--t5:25px}
+@media (max-width:700px){:root{--t1:14.5px;--t2:16.5px;--t3:18px;--t4:19.5px;--t5:21px}}
+body{font-size:var(--t2);line-height:1.6;gap:12px}
+header p{font-size:var(--t1)}.tab{padding:9px 18px;min-height:46px}.btn{min-height:46px}.btn.tiny{min-height:38px;padding:5px 13px}
+.card{padding:18px 20px;gap:12px}.wtop{margin:-18px -20px 0;padding:14px 20px 12px}.runbar{margin:0 -20px;padding:10px 20px}
+.grid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}.wgrid{grid-template-columns:minmax(0,370px) minmax(0,1fr)}
+.tr.ch,.tr.op{grid-template-columns:140px minmax(0,1fr) minmax(0,1fr) 34px}.tr.im{grid-template-columns:104px minmax(0,1fr) 150px 34px}
+.tc{min-height:42px}.vw,.fbar select,.fbar .ck{min-height:40px}.lw{min-height:46px}
+.fg{gap:0}.fg>h3{padding-bottom:8px}.fg.now>h3{padding-right:360px}
+.fitem,details.fg .fitem+.fitem{margin:0}.fitem,.fitem.unseen{background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 4px;gap:6px 20px}
+.fitem .s{gap:2px 16px;margin-top:5px}.gist{margin-top:5px;-webkit-line-clamp:2}.fitem .dot{width:9px;height:9px}
+.fitem .btn.law,.bill .btn.law{background:#e8f0fb;color:var(--law)}.fitem .btn.law:hover,.bill .btn.law:hover{background:var(--law);color:#fff;filter:none}
+.bill{padding:14px 16px}#rules .bill ul{font-size:var(--t2);margin-top:6px}#rules .bill li{margin:3px 0}
+.tm{padding:12px 16px;box-shadow:none}.tm b{font-size:var(--t2)}.tm .n{align-items:baseline}.tm .n i{font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.jt{font-size:var(--t2)}.jt th{font-size:var(--t1)}.jt th,.jt td{padding:10px 12px}.jt td:first-child{color:var(--ink)}
+.olist{font-size:var(--t2);gap:6px}.help dl{grid-template-columns:250px minmax(0,1fr)!important;gap:10px 18px!important}
+body{background-attachment:fixed!important}#flow>p,#flow .fsec p{margin:0}.rgrid{gap:32px}ol.olist,ul.olist{padding-left:2em}
+@media (min-width:901px){#jik ol.olist,#flow ul.olist{display:block;columns:2;column-gap:48px}#jik ol.olist li,#flow ul.olist li{break-inside:avoid;padding:5px 0}}
+.rlive{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;background:#eef6f1;border-radius:12px;padding:14px 18px}.rlive b{font-size:var(--t3)}.rlive span{font-size:var(--t1);color:var(--sub)}.rlive ul{flex-basis:100%;margin:4px 0 0;padding-left:1.4em}.rlive.on{background:#fff3df}.rlive.on b{color:#7a4500}
+.bill.chgd{border-color:#d9a24a}.stg.hotx{background:var(--warn);color:#fff}.rchg{background:#fff7e9;border-radius:10px;padding:10px 14px;margin:8px 0;color:var(--ink)}#rules .rchg ul{margin:0}.rchg p{margin:6px 0 8px;font-size:var(--t1)}.rnote{margin:0;background:#fff3df;border-radius:10px;padding:12px 16px;color:#7a4500;font-weight:700}
+/* 흐름도 */
+#flow{gap:16px}#flow h2{font-size:var(--t5);letter-spacing:-.02em}#flow>h2{margin-top:22px;padding-top:26px;border-top:1px solid var(--line)}
+.fmap{gap:3px}.fst{min-height:158px;padding:14px 10px 12px 22px;border-top:0;gap:4px}.fst:first-child{padding-left:14px}
+.fst .no{font-size:var(--t1)}.fst b{font-size:var(--t2);line-height:1.35;letter-spacing:-.03em}.fst .lvt{font-size:var(--t1)}.fst .ct{font-size:var(--t1);line-height:1.35}.fst .ct i{font-size:var(--t4);display:block}
+.fst.on,.fst.on:hover{background:var(--c)}.fst.low.on{--c:#5c6b7a}.fst.on *{color:#fff!important}
+.fsec,.fsec.key{background:#fff;border:2px solid var(--c);border-radius:16px;padding:22px 24px}.fsec.low{--c:#5c6b7a}
+.fsec h3{font-size:var(--t5);letter-spacing:-.02em}.fsec .no{width:38px;height:38px;font-size:var(--t3)}.fsec .lv{font-size:var(--t1);padding:2px 12px}.fsec .lnk{font-size:var(--t2)}
+.fsec .bd{gap:28px;margin-top:14px}.fsec h4{font-size:var(--t1);margin-bottom:4px}.fsec .lawt{font-size:var(--t3);margin:4px 0 6px;line-height:1.45}
+.fsec .todo{padding:14px 18px;border-radius:12px}.fsec .todo h4{font-size:var(--t3);color:var(--c)}.fsec .todo li{margin:6px 0}
+.fcmp{gap:12px}.fcmp>div{padding:16px 18px;border-radius:12px}.fcmp b{font-size:var(--t3);margin-bottom:4px}
+.fcase td:first-child{font-variant-numeric:tabular-nums}.fcase td:nth-child(2){font-weight:700}
+.forder{gap:12px}.forder li{padding:16px 18px;border-radius:12px}.forder li::before{font-size:var(--t5);line-height:1.2}.forder b{font-size:var(--t3)}.forder span{font-size:var(--t2);color:#44515e}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.fst{flex:0 0 156px;min-height:150px}}
+@media (max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.card{padding:14px}.wtop{margin:-14px -14px 0;padding:12px 14px 10px}.tcs{margin:0 -14px;padding:2px 14px}.runbar{margin:0 -14px;padding:10px 14px}
+.fg.now>h3{padding-right:0}.gist{-webkit-line-clamp:3}.fsec,.fsec.key{padding:16px}.fsec .bd{gap:14px}.forder{grid-template-columns:minmax(0,1fr)}.help dl{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}.help dd{margin-bottom:12px!important}
+.tr.ch,.tr.im,.tr.op{grid-template-columns:minmax(0,1fr) 34px}.tr:not(.hd)>*{grid-column:1/-1}.tr:not(.hd)>:first-child{grid-column:1;grid-row:1}.tr:not(.hd)>.x{grid-column:2;grid-row:1}.jt th,.jt td{padding:8px 6px}#flCh tr{padding:12px 0}.fcase tr{padding:12px}#flCh td,.fcase td{padding:1px 0}.fst .no,.tm .n i{line-height:1.2}}
+/* 표는 선과 색 대신 같은 색의 투명도로 구분 */
+.jt{border-collapse:separate;border-spacing:0 3px;margin-top:-3px}.jt th,.jt td{border:0;background:rgba(0,93,171,.045)}.jt th{background:rgba(0,93,171,.17);color:#12385f}
+.jt tr:nth-child(odd) td{background:rgba(0,93,171,.10)}.jt td:first-child,.jt th:first-child{border-radius:8px 0 0 8px}.jt td:last-child,.jt th:last-child{border-radius:0 8px 8px 0}
+.jt.fcase tr td{background:rgba(0,93,171,.05)}.jt.fcase tr.key td{background:rgba(0,93,171,.24)}.jt.fcase tr.ok td{background:rgba(0,93,171,.14)}.jt.fcase tr.wait td{background:rgba(198,40,40,.08)}
+/* 공문형 개조식: □ → ○ → - */
+#flow h2::before{content:"□ "}#flow p{margin:0}.g1{padding-left:1.3em;text-indent:-1.3em}.g1::before{content:"○ ";display:inline-block;width:1.3em;text-indent:0}.g1 b{margin-right:.35em}.g1 b::after{content:":"}.g1>*{text-indent:0}
+.fsec .bd .g1+.g1{margin-top:6px}#flow .lawt{color:var(--b);font-weight:700}
+#flow .fsec ul{list-style:none;padding-left:2.4em;margin:4px 0 0}#flow .fsec .todo ul{padding-left:1.1em}#flow ul.olist{list-style:none;padding-left:1.3em}
+#flow .fsec li,#flow ul.olist li{position:relative}#flow .fsec li::before{content:"-";position:absolute;left:-.95em}#flow ul.olist li::before{content:"○";position:absolute;left:-1.3em}
+.fsec .todo h4::before{content:"○ "}#flow .gs{display:flex;flex-direction:column;gap:6px}
+.fst.low .no,.fst.low .lvt,.fst .ct{color:#4c5a68}
+.fcmp>div{background:rgba(0,93,171,.05)}.fcmp>div:nth-child(2){background:rgba(0,93,171,.11)}.fcmp .ok{background:rgba(0,93,171,.20)}
+.forder li{background:rgba(0,93,171,.05)}.forder li:nth-child(2){background:rgba(0,93,171,.08)}.forder li:nth-child(3){background:rgba(0,93,171,.11)}.forder li:nth-child(4){background:rgba(0,93,171,.14)}.forder li:nth-child(5){background:rgba(0,93,171,.17)}
+@media (max-width:700px){.fcase tr,.fcase tr.key,.fcase tr.ok,.fcase tr.wait{background:none!important;padding:0!important;border:0!important;margin:0 0 8px}.jt.fcase td,#flow #flCh td{padding:2px 14px;border-radius:0}.jt.fcase td:first-child,#flow #flCh td:first-child{padding-top:12px;border-radius:10px 10px 0 0}.jt.fcase td:last-child,#flow #flCh td:last-child{padding-bottom:12px;border-radius:0 0 10px 10px}#flow #flCh tr{border:0;padding:0;margin-bottom:8px}}
+/* 건수 칸: 유리창 느낌 */
+#rSum{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;padding:18px;border-radius:20px;background:radial-gradient(38% 120% at 8% 0%,rgba(0,93,171,.34),transparent 70%),radial-gradient(34% 130% at 52% 110%,rgba(0,184,148,.26),transparent 70%),radial-gradient(40% 130% at 96% 0%,rgba(31,111,209,.30),transparent 70%),#e6edf6}
+#rSum .tm{position:relative;overflow:hidden;cursor:default;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:18px 8px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.75);
+  background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.34) 55%,rgba(255,255,255,.5));-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 24px rgba(20,45,85,.13),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35)}
+#rSum .tm::before{content:"";position:absolute;inset:-60% auto auto -30%;width:75%;height:180%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);pointer-events:none}
+#rSum .tm b,#rSum .tm .n{position:relative}#rSum .tm .n{justify-content:center;margin:0}#rSum .tm .n span{color:#3d4b59}#rSum .tm .n i{font-size:36px}
+@media (max-width:1000px){#rSum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){#rSum{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}#rSum .tm{padding:14px 6px}#rSum .tm .n i{font-size:30px}}
+
+
+/* 미래 LAB 공통 디자인(일정·예산·회의록·뉴스와 같은 틀): 미래전략 로고, 파랑 #005DAB, 반투명 카드 */
+:root{--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.88);--gline:rgba(255,255,255,.75);--shadow:0 4px 18px rgba(20,40,70,.10)}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 700px at 8% -10%,#cfe0f6 0%,transparent 60%),radial-gradient(1000px 650px at 100% 110%,#cdeee3 0%,transparent 60%),linear-gradient(135deg,#e9f0f9 0%,#f3f6fa 50%,#eaf6f1 100%)}
+header{padding:8px 16px;background:var(--glass2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--gline);flex-wrap:nowrap}
+.mlogo{height:54px;width:auto;flex:none}
+header>.brand{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+header h1{font-size:23px;white-space:nowrap}header h1 .badge{align-items:center;gap:.28em;padding:2px 11px 3px}
+header h1 .mirae{background:linear-gradient(90deg,#0b2e66,#1f6fd1);-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1 .lab{background:linear-gradient(90deg,#1f6fd1,#00b894);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.03em}
+.tabs{background:none;padding:0;gap:8px}.tab{border:1.5px solid var(--gline);background:var(--glass2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:10px;padding:7px 16px;min-height:44px}
+.tab:hover{color:var(--ink)}.tab.on{background:#fff;border-color:var(--b);color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 14%,transparent)}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1px solid var(--gline)}
+.wtop{background:#fbfcfe;border-bottom-color:rgba(200,212,225,.7)}.runbar{background:rgba(255,255,255,.94)}
+input[type=text],input[type=date],input[type=search],select,textarea{border:1.5px solid var(--line)!important;background:#fff!important}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 16%,transparent)}
+.btn.soft{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700}.btn.soft:hover{border-color:#b9c4d0;filter:none}
+.btn.ai{background:linear-gradient(90deg,#1f6fd1,#00a884)}
+.vws{background:rgba(220,229,239,.75)}.vw.on{color:var(--b)}
+.tc{border:1.5px solid var(--line)}.tc i{background:#e8f0fb;color:var(--b)}
+.fitem,.fitem.unseen{background:transparent;border-top-color:rgba(190,203,218,.7)}.fitem .dot{background:#c62828}.fitem .nm{color:#0b2e66}
+.fg h3,.fg.now h3,#rules h3,.rules2 h3,.res h3{color:var(--ink)}.fg .nn{background:var(--b)}
+.fitem .btn.law,.bill .btn.law{background:#e8f0fb;color:var(--b)}.fitem .btn.law:hover,.bill .btn.law:hover{background:var(--b)}
+.lw{background:var(--glass2)}.bill,.lgbox,.lgi,.fsec,.fsec.key{background:var(--glass2)}.bill{border-color:rgba(205,216,228,.8)}
+.lw .h{background:#c62828}.jt td.gs{color:#c62828}
+.wnote,.empty,.fsum,.fai{background:rgba(232,240,250,.65)}
+.fst{background:color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.75))}
+#rSum{background:radial-gradient(38% 120% at 8% 0%,rgba(0,93,171,.32),transparent 70%),radial-gradient(40% 130% at 60% 110%,rgba(0,184,148,.24),transparent 70%),radial-gradient(40% 130% at 96% 0%,rgba(31,111,209,.28),transparent 70%),rgba(226,236,248,.8)}
+#rSum .tm .n i{color:var(--b)}#flow h2{align-items:baseline}
+@media (max-width:1000px){header p{display:none}}
+@media (max-width:700px){header{padding:6px 10px;gap:8px}.mlogo{height:32px}header h1{font-size:17px}header h1 .badge{padding:1px 8px 2px}.tabs{gap:6px;padding:3px}.tab{padding:7px 13px}#install{display:none}}
+
+
+/* 탭마다 같은 규칙: 제목 □ 21px · 목록은 가로줄로 구분 · 항목 ○, 세부 - · 표는 투명도 · 안내 상자와 태그 모양 하나 */
+#flow h2,#rules h3,.rules2 h3,.help h3,.fg h3,.lawhead h3,.card>h2{font-size:var(--t4)!important;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
+#rules h3,.rules2 h3,.help h3{margin:0}#rules h3::before,.rules2 h3::before,.help h3::before{content:"□ "}.fg h3::before{content:"□";margin-right:-2px}.help .flow{margin:0}#rJg td:nth-child(n+3),#rJg th,#rCom td:last-child,#rCom th{white-space:nowrap}
+#rules>h3:not(:first-child),.rules2>h3:not(:first-child),.help>h3{margin-top:14px;padding-top:24px;border-top:1px solid rgba(190,203,218,.7)}
+#flow>h2{margin-top:14px;padding-top:24px;border-top-color:rgba(190,203,218,.7)}
+#rules .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#rules .top .sp{flex:1}#rules .top .hint{margin:0}
+.help{gap:14px}.fsec h3{font-size:var(--t4)}.fsec .no{width:34px;height:34px}
+/* 목록 */
+.bl{gap:0}.bill,.bill.chgd{background:transparent;border:0;border-top:1px solid rgba(190,203,218,.7);border-radius:0;padding:14px 4px;gap:6px 20px}
+.bill .t{font-size:var(--t3);font-weight:700;color:#0b2e66}.bill .s{font-size:var(--t1)}.bill>*{grid-column:1}.bill>.acts{flex-direction:row;flex-wrap:nowrap;align-items:center;align-self:start;grid-column:2;grid-row:1/span 3;white-space:nowrap}.bill .acts a{font-size:var(--t1)}
+#rules .bill .s>ul,#rules .rchg ul{list-style:none;padding-left:1.1em;margin:8px 0 0}#rules .rchg ul{margin:0}#rules .bill li{position:relative;margin:4px 0}#rules .bill li::before{content:"-";position:absolute;left:-.95em}
+ul.olist{list-style:none!important;padding-left:1.3em!important}ul.olist li{position:relative}ul.olist li::before{content:"○";position:absolute;left:-1.3em}
+.fai ul{list-style:none;padding-left:1.1em}.fai li{position:relative;margin:4px 0}.fai li::before{content:"-";position:absolute;left:-.95em}.fbills>div{padding:12px 0;border-bottom-color:rgba(190,203,218,.5)}.fbills b{color:#0b2e66}
+/* 안내 상자 */
+.rlive,.rnote,.rchg,.wnote,.empty,.fsum,.fai,.unc,.help .flow,.lgbox{border:0!important;border-radius:12px;padding:14px 18px;font-size:var(--t2);font-weight:500;color:var(--ink);background:rgba(0,93,171,.07);text-align:left;margin-left:0;margin-right:0}
+.rlive.on,.rnote,.rchg,.unc{background:rgba(245,168,0,.14)}.rlive b,.rlive.on b{color:var(--ink);font-size:var(--t3)}.rchg p{color:var(--sub)}.fai.bad{background:rgba(198,40,40,.08)}
+.lgbox{margin-bottom:10px}.lgh{color:var(--ink)!important;font-size:var(--t3)!important}.lgsub{font-size:var(--t2)!important}.fut{font-size:var(--t2)!important;line-height:1.7}.lgi{border:0!important;background:rgba(255,255,255,.75)!important;padding:8px 14px!important}
+/* 태그 */
+.stg,.lv,.fsec .lv,.lw .h,.lw .tg,.fg .nn{border-radius:999px;border:0;font-size:var(--t1);font-weight:700;padding:1px 11px;line-height:1.55}.lw .tg{background:rgba(0,93,171,.08);color:#44515e}.lw .h{padding:1px 9px}.lw .tg{padding:1px 9px}
+.stg.hotx{background:rgba(245,168,0,.24);color:#7a4500}.lw .h{background:#fdecea;color:#b3261e}.lw .h.chgb{background:rgba(245,168,0,.24)!important;color:#7a4500}.fg .nn{background:#fdecea;color:#b3261e}.fitem .dot{background:#c62828}
+/* 고르는 칸 */
+.chips label{font-size:var(--t1);background:#fff;border:1.5px solid var(--line);padding:6px 13px}.lw{background:rgba(0,93,171,.05)}.lw.on{background:rgba(0,93,171,.16);color:#0b2e66}.laws{gap:3px}
+.tr{background:rgba(0,93,171,.05);border:0;border-radius:12px;padding:8px}.tr.hd{background:none}.drop{background:rgba(255,255,255,.6)}
+/* 사용법: 표와 같은 투명도 */
+.help dl{gap:3px 0!important}.help dt,.help dd{padding:10px 14px;background:rgba(0,93,171,.05);color:var(--ink)!important}.help dt{border-radius:8px 0 0 8px}.help dd{border-radius:0 8px 8px 0}
+.help dt:nth-of-type(even),.help dd:nth-of-type(even){background:rgba(0,93,171,.10)}
+.rsrc,.hint{color:var(--sub);font-size:var(--t1)}.rsrc,.pane p.hint{margin:0}
+@media (max-width:700px){.help dt{border-radius:8px 8px 0 0;padding-bottom:0}.help dd{border-radius:0 0 8px 8px;padding-top:2px;margin-bottom:4px!important}.bill>.acts{grid-column:1;order:3;grid-row:auto}.fsec .no{width:30px;height:30px}#rules .top .btn{width:100%}}
+
+
+/* 건수 칸: 표·안내 상자와 같은 투명도 칸 */
+#rSum{gap:8px;padding:0;background:none;border-radius:0}
+#rSum .tm{padding:14px 8px;border:0;border-radius:12px;background:rgba(0,93,171,.07);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}#rSum .tm::before{display:none}
+#rSum .tm .n i{font-size:30px}
+@media (max-width:700px){#rSum{gap:6px;padding:0}#rSum .tm .n i{font-size:26px}}
+
+html{-webkit-text-size-adjust:100%;height:auto}body{height:auto;min-height:100vh;display:block;padding:calc(8px + env(safe-area-inset-top)) 10px calc(84px + env(safe-area-inset-bottom));max-width:1180px;margin:0 auto;overflow:visible;overflow-wrap:break-word}
+body.is-home{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.is-home .bnav,body:not(.is-home) #home{display:none}
+:root{--t1:14.5px;--t2:16.5px;--t3:18px;--t4:19.5px;--t5:21px}
+header{margin-bottom:10px;padding:8px 12px;gap:10px}.mlogo{height:clamp(30px,10.5vw,50px);flex:0 1 auto;max-width:48%}header h1{font-size:clamp(16px,4.6vw,22px)!important;white-space:normal;flex-wrap:wrap;gap:2px 7px}
+header a.up{margin-left:auto;flex:none;color:var(--b);font-weight:700;font-size:14px;text-decoration:none;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;white-space:nowrap}
+.scr[hidden]{display:none!important}.scr{display:flex;flex-direction:column;gap:12px}
+#home{display:flex;flex-direction:column;gap:12px}#home h2{margin:6px 2px 0;font-size:var(--t3);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}#home h2 small{font-size:var(--t1);font-weight:500;color:var(--sub)}
+.tt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tt button{border:0;border-radius:12px;color:#fff;text-align:left;padding:11px 11px;min-height:66px;font-weight:800;font-size:clamp(15px,4.2vw,18px);line-height:1.3;cursor:pointer}.tt span{display:block;font-size:13px;font-weight:500;opacity:.92}
+.ig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ig button{border:1px solid var(--gline);background:var(--glass2);border-radius:14px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:700;font-size:clamp(14.5px,4vw,17px);cursor:pointer;box-shadow:0 2px 10px rgba(20,40,70,.06);min-height:104px;line-height:1.3}.ig i{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff}.ig svg{width:26px;height:26px}
+.top5{padding:14px}.top5 ol{margin:0;padding:0;list-style:none}.top5 li button{width:100%;text-align:left;border:0;border-top:1px solid rgba(190,203,218,.7);background:none;padding:11px 2px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.top5 li:first-child button{border-top:0}.top5 b{color:#0b2e66;font-size:var(--t2);line-height:1.4}.top5 span.hint{font-size:var(--t1)}.top5 .stg{margin:0}
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.crumb button{border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:700;padding:8px 13px;min-height:44px;cursor:pointer}.crumb b{font-size:var(--t4);letter-spacing:-.02em}.crumb span{margin-left:auto;color:var(--sub);font-size:var(--t1)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 4px calc(5px + env(safe-area-inset-bottom))}.bnav button{border:0;background:none;color:var(--sub);font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:10px;cursor:pointer;min-height:54px;white-space:nowrap}.bnav svg{width:23px;height:23px}.bnav .on{color:var(--b);background:#e8f0fb}
+.wtop{position:static!important;margin:0!important;padding:0!important;border:0!important;background:none!important;gap:9px}.card{padding:14px}
+.tcs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0!important;padding:0!important;overflow:visible!important}.tc{padding:6px 4px;min-height:44px;font-size:clamp(13.5px,3.9vw,16px);white-space:normal;line-height:1.25;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}.tc:first-child{grid-column:1/-1}.tc i{margin:0;font-size:12.5px}
+#wq{width:100%;min-height:46px;font-size:16.5px;padding:9px 12px;border-radius:10px}.frow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.frow .fact{position:static;margin-left:auto}.fbar .ck{font-size:16px}.fact .btn{min-height:42px}
+.fg.now>h3{padding-right:0}.gist{display:block;-webkit-line-clamp:none;overflow:visible}.gist.open{display:none}.fitem{grid-template-columns:minmax(0,1fr)}.fitem .acts .btn{min-height:44px;flex:1}.fitem .nm,.bill .t{overflow-wrap:anywhere}.fitem .s a,.fitem .s .lnk,.bill .acts a{min-height:36px;display:inline-flex;align-items:center}
+.wgrid{display:block}.laws{max-height:none;overflow:visible}.lw{flex-wrap:wrap}.lw .c{margin-left:auto}#lawDetail[hidden],#lawList[hidden]{display:none!important}
+.bill{grid-template-columns:minmax(0,1fr)}.bill>.acts{grid-column:1;grid-row:auto;order:3;flex-wrap:wrap;justify-content:flex-start;gap:4px 14px;white-space:normal}.bill .acts .btn{margin-left:auto;min-height:42px}.fut,.fut a{overflow-wrap:anywhere}
+.fmap{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible!important}.fst,.fst:first-child{clip-path:none;border-radius:12px;padding:10px 9px;min-height:122px;flex:none}.fst b{font-size:clamp(14px,4vw,17px)}.fst .lvt,.fst .no,.fst .ct{font-size:13px}.fst .ct i{font-size:18px}
+#flow .top{align-items:center}#flow .top .sp{display:none}#flTeam{margin-left:0}#flList,#flCase{scroll-margin-top:10px}.fsec .hd .lnk{margin-left:0;min-height:40px}.fbills a,.fbills .lnk{min-height:38px;display:inline-flex;align-items:center}.fbills p{display:block;-webkit-line-clamp:none}
+.jt td,.jt th{overflow-wrap:break-word}#rJg td:last-child,#rCom td:last-child{white-space:normal;width:7.2em}#rJg td:first-child,#rCom td:first-child{white-space:normal!important}.rgrid{gap:20px}
+#toast{bottom:calc(84px + env(safe-area-inset-bottom))!important;width:max-content;max-width:90vw;text-align:center}
+#flAll,#flow .lnk,summary{min-height:40px;display:inline-flex;align-items:center}.help>h3:first-child{border-top:0;margin-top:0;padding-top:0}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,93,171,.12)}
+@media (max-width:359px){header a.up{padding:8px}.mlogo{max-width:42%}.tt span{font-size:12px}}
+@media (min-width:600px){body{padding-left:18px;padding-right:18px}.tt{grid-template-columns:repeat(6,minmax(0,1fr))}.tt button{font-size:16px}.ig{grid-template-columns:repeat(5,minmax(0,1fr))}.tcs{grid-template-columns:repeat(4,minmax(0,1fr))}.tc:first-child{grid-column:auto}.fmap{grid-template-columns:repeat(5,minmax(0,1fr))}.fitem{grid-template-columns:minmax(0,1fr) auto}.fitem .acts .btn{flex:none}.fcmp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.fmap{grid-template-columns:repeat(9,minmax(0,1fr))}.bnav{left:50%;right:auto;transform:translateX(-50%);width:560px;border-radius:16px 16px 0 0;border:1px solid var(--line)}}
+</style></head>
+<body class="is-home">
+<header>
+  <style>
+.mL-st{transform-box:fill-box;transform-origin:50% 100%}
+.mL-sy{transform-box:fill-box}
+.mL-line{transform-box:fill-box;transform-origin:0 50%}
+@keyframes mLst1{0%,12.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}19.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b1{animation:mLst1 5.0s linear 1 both}
+@keyframes mLst2{0%,16.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}23.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b2{animation:mLst2 5.0s linear 1 both}
+@keyframes mLst3{0%,20.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}27.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b3{animation:mLst3 5.0s linear 1 both}
+@keyframes mLst4{0%,24.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}31.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b4{animation:mLst4 5.0s linear 1 both}
+@keyframes mLst5{0%,28.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}35.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b5{animation:mLst5 5.0s linear 1 both}
+@keyframes mLsy1{0%,12.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}19.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b1{animation:mLsy1 5.0s linear 1 both}
+@keyframes mLsy2{0%,17.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}24.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b2{animation:mLsy2 5.0s linear 1 both}
+@keyframes mLsy3{0%,22.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}29.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b3{animation:mLsy3 5.0s linear 1 both}
+@keyframes mLsy4{0%,27.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}34.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b4{animation:mLsy4 5.0s linear 1 both}
+@keyframes mLln{0%,0.00%{transform:scaleX(0);animation-timing-function:ease-out}9.00%,100%{transform:none}}
+.mL-play .mL-line{animation:mLln 5.0s linear 1 both}
+@keyframes mLsl{0%,0.00%{opacity:0;transform:translateY(6px);animation-timing-function:ease-out}9.00%,100%{opacity:1;transform:none}}
+.mL-play .mL-slg{animation:mLsl 5.0s linear 1 both}
+</style>
+<svg class="mL-play mlogo" viewBox="0 25 552 145" role="img" aria-label="미래전략 — 인구정책, 균형발전, 투자유치, 정책사업, 민군협력. 다함께 미래로 Yes, 연천!">
+  <defs>
+    <linearGradient id="mLtg" gradientUnits="userSpaceOnUse" x1="14" y1="60" x2="296" y2="170">
+      <stop offset="0" stop-color="#0b2e66"/><stop offset=".55" stop-color="#1f6fd1"/><stop offset="1" stop-color="#00b894"/>
+    </linearGradient>
+  </defs>
+  <path class="mL-wm mL-sy mL-b1" fill="url(#mLtg)" d="M72.524508 102.5H61.370508V158.864H72.524508ZM53.912508 103.82H20.516508V156.224H53.912508ZM31.670508 145.796V114.24799999999999H42.758508V145.796Z"/>
+  <path class="mL-wm mL-sy mL-b2" fill="url(#mLtg)" d="M133.680508 102.5V123.224H128.994508V102.764H118.698508V157.874H128.994508V133.784H133.680508V158.864H144.108508V102.5ZM99.360508 146.72V134.576H113.550508V103.82H88.998508V113.324H103.188508V125.204H88.998508V156.224H102.396508C107.082508 156.224 112.692508 155.63 116.058508 154.244V144.74C112.626508 146.06 107.346508 146.72 102.924508 146.72Z"/>
+  <path class="mL-wm mL-sy mL-b3" fill="url(#mLtg)" d="M194.110508 114.512V124.214H201.634508V144.278H212.788508V102.5H201.634508V114.512ZM178.138508 126.788 191.866508 136.622 198.136508 128.702 182.560508 117.94399999999999C183.088508 116.22800000000001 183.418508 114.446 183.550508 112.664H195.694508V103.16H159.790508V112.664H172.330508C171.340508 119.858 166.588508 126.392 158.998508 126.98599999999999V137.084C167.050508 136.886 173.782508 132.662 178.138508 126.788ZM173.716508 148.898V139.13H162.364508V158.864H213.580508V148.898Z"/>
+  <path class="mL-wm mL-sy mL-b4" fill="url(#mLtg)" d="M287.540508 117.02V107.582H280.940508V102.5H269.786508V137.612H280.940508V131.078H287.540508V121.64H280.940508V117.02ZM229.262508 115.634V136.226H253.748508C259.028508 136.226 264.242508 135.434 267.146508 134.18V125.666C264.176508 126.92 259.226508 127.646 254.144508 127.646H240.284508V123.686H262.922508V103.16H229.130508V111.74H251.900508V115.634ZM230.912508 148.898H269.588508V159.524H280.940508V139.59199999999998H230.912508Z"/>
+  <rect class="mL-line" x="16" y="82" width="276" height="5" rx="2.5" fill="url(#mLtg)"/>
+  <g class="mL-slg"><text x="18" y="70" font-size="27" font-weight="800" fill="#0053a5" font-family="Pretendard,'Malgun Gothic',sans-serif">다함께 미래로 <tspan fill="#00a73c">Yes,</tspan> <tspan fill="#616060">연천!</tspan></text></g>
+  <g>
+    <g class="mL-st mL-b1"><rect x="320" y="35" width="36" height="121" rx="6" fill="#0b2e66"/><text x="338" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="338" dy="0">인</tspan><tspan x="338" dy="22">구</tspan><tspan x="338" dy="22">정</tspan><tspan x="338" dy="22">책</tspan></text></g>
+    <g class="mL-st mL-b2"><rect x="366" y="35" width="36" height="121" rx="6" fill="#123d7e"/><text x="384" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="384" dy="0">균</tspan><tspan x="384" dy="22">형</tspan><tspan x="384" dy="22">발</tspan><tspan x="384" dy="22">전</tspan></text></g>
+    <g class="mL-st mL-b3"><rect x="412" y="35" width="36" height="121" rx="6" fill="#1a55a3"/><text x="430" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="430" dy="0">투</tspan><tspan x="430" dy="22">자</tspan><tspan x="430" dy="22">유</tspan><tspan x="430" dy="22">치</tspan></text></g>
+    <g class="mL-st mL-b4"><rect x="458" y="35" width="36" height="121" rx="6" fill="#2270cc"/><text x="476" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="476" dy="0">정</tspan><tspan x="476" dy="22">책</tspan><tspan x="476" dy="22">사</tspan><tspan x="476" dy="22">업</tspan></text></g>
+    <g class="mL-st mL-b5"><rect x="504" y="35" width="36" height="121" rx="6" fill="#2f8fe6"/><text x="522" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="522" dy="0">민</tspan><tspan x="522" dy="22">군</tspan><tspan x="522" dy="22">협</tspan><tspan x="522" dy="22">력</tspan></text></g>
+  </g>
+</svg>
+  <div class="brand"><h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 법제</h1></div><a class="up" href="../">업무도구</a></header>
+<main id="home">
+  <h2>팀별로 보기 <small>안 본 소식</small></h2><div class="tt" id="hTeams"></div>
+  <h2>법제 자료</h2><div class="ig"><button data-nav="news"><i style="background:#0b2e66"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg></i>새 소식</button><button data-nav="laws"><i style="background:#1a55a3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M8 20h8M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg></i>법률별 현황</button><button data-nav="flow"><i style="background:#1a7f43"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 3 4M7 18h7a3 3 0 0 0 3-4"/></svg></i>입법 흐름도</button><button data-nav="jg"><i style="background:#2270cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 11h4"/><path d="m10 16 1.5 1.5L15 14"/></svg></i>전결권한</button><button data-nav="help"><i style="background:#5c6b7a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></i>사용법</button></div>
+  <h2>지금 챙길 것 <small id="hCnt"></small></h2><div class="card top5" id="hNow"></div>
+</main>
+<div class="crumb" id="crumb" hidden style="margin-bottom:12px"><button id="cBack" type="button">← 처음 화면</button><b id="cTitle"></b><span id="wMeta"></span></div>
+<div class="scr" data-s="watch" hidden><section class="card" id="watch">
+  <div class="wtop"><div id="pick"><div class="tcs" id="teams" role="group" aria-label="팀 고르기"></div></div>
+    <input type="search" id="wq" placeholder="법률명·발의자·내용 찾기" aria-label="찾기">
+    <div class="frow" id="newsOnly"><div id="fHead" class="fbar"></div><div id="fAct" class="fact"></div></div>
+    <span hidden><button class="vw" data-v="news"></button><button class="vw" data-v="law"></button></span></div>
+  <div class="wnote" id="wNote" hidden></div>
+  <div id="vNews"><div id="feed"></div></div>
+  <div id="vLaw" hidden><div id="lawList"><div class="laws" id="laws"></div><details style="margin-top:14px"><summary class="hint" style="font-weight:700;min-height:40px">최근 14일 변동 전체 보기</summary><div id="wHist"></div></details></div>
+    <div id="lawDetail" hidden><div class="chips" id="lawOpt" style="margin-bottom:12px"><label><input type="checkbox" id="wPend" checked> 계류 중인 것만</label><label><input type="checkbox" id="wHot"> 상정 이후로 진전된 것만</label></div><div class="bl" id="bills"></div></div></div>
+</section></div>
+<div class="scr" data-s="flow" hidden><section class="pane card" id="flow" aria-label="입법 흐름도">
+  <div class="top"><h2>국회 입법 절차 및 연천군 의견 제출 시기</h2><button class="btn soft tiny" id="flGo" type="button" onclick="document.getElementById('flCase').scrollIntoView({behavior:'smooth'})">사례: 기회발전특구</button><span class="sp"></span><button class="lnk" id="flAll" type="button">아홉 단계 모두 펼치기</button><label class="hint" for="flTeam">법안 수 기준</label><select id="flTeam"></select></div>
+  <div class="fmap" id="flMap"></div>
+  <div class="gs">
+    <p class="g1"><b>내용 수정 가능 시기</b> 법안심사소위원회까지(법사위부터는 정책 내용 변경 곤란)</p>
+    <p class="g1"><b>정부 제출 법안</b> 국회 제출 전 부처 의견조회·입법예고(40일 이상) 단계에서 우선 제출</p>
+    <p class="hint">※ 단계를 누르면 해당 단계의 연천군 조치 사항 표시</p>
+  </div>
+  <div id="flList"></div>
+  <h2 id="flCase">사례: 기회발전특구 대상에 수도권 인구감소지역 반영</h2>
+  <div class="gs">
+    <p class="g1"><b>대상 법률</b> 「지방자치분권 및 지역균형발전에 관한 특별법」(「지방자치분권 및 지방행정체제개편에 관한 특별법」과 「국가균형발전 특별법」 통합 제정)</p>
+    <p class="g1"><b>핵심 조치</b> 소관위 단계에서 조문 수정안 제출</p>
+  </div>
+  <div class="fcmp">
+    <div><b>정부안 제23조제1항</b><span>신청 주체를 「수도권이 아닌 지역」의 시·도지사로 한정</span></div>
+    <div><b>연천군 등 4개 군 건의</b><span>「수도권(인구감소지역은 제외한다)이 아닌 지역」으로 수정(제2조제13호 정의 포함)</span></div>
+    <div class="ok"><b>확정된 법률</b><span>단서 신설: 수도권 내 인구감소지역 또는 접경지역으로서 지방시대위원회가 정하는 지역의 시·도지사도 신청 가능</span></div>
+  </div>
+  <table class="jt fcase"><tr><th>시기</th><th>입법 단계</th><th>국회·정부</th><th>연천군 조치</th></tr><tr class=""><td><b>2022. 11. 2.</b></td><td>국회 제출</td><td>정부안 제출(기회발전특구 대상을 「수도권이 아닌 지역」으로 한정)</td><td>11. 21. 대응방안 수립, 11. 22. 지역구 국회의원에게 건의·공동 대응 요청</td></tr><tr class=""><td><b>2022. 11. 14.</b></td><td>소관위 회부</td><td>행정안전위원회 회부</td><td>12. 12. 가평·강화·옹진군과 국회소통관 공동 기자회견(예외조항 신설 요청)</td></tr><tr class="key"><td><b>2023. 2.</b></td><td>검토보고서 작성·상정</td><td>전문위원 검토보고서 작성, 2. 16. 위원회 상정</td><td>2. 3. 산업통상자원부에 조문 수정안 첨부 건의, 행정안전위원장에게 건의서 전달(2. 13. 보도)</td></tr><tr class="ok"><td><b>2023. 3. 22.</b></td><td>소위·위원회 의결</td><td>법안심사 제1소위에서 대상 확대 수정(군 건의문), 위원회 대안 의결(정부안은 대안반영폐기)</td><td>건의 방향이 법안에 반영</td></tr><tr class=""><td><b>2023. 5. 25.</b></td><td>법사위·본회의</td><td>법사위 수정가결, 같은 날 본회의 의결</td><td>–</td></tr><tr class="ok"><td><b>2023. 6. 9.</b></td><td>공포</td><td>법률 제19430호 공포, 7. 10. 시행</td><td>신청할 법적 근거 확보</td></tr><tr class="wait"><td><b>2024. 3.</b></td><td>하위 지침</td><td>산업부 지정·운영 지침 시행(수도권 면적 상한 미규정)</td><td>2023. 11. 7. 경기북부 5개 시군 공동 건의, 2025. 5. 산업부에 수도권 지침 마련 건의</td></tr><tr class="wait"><td><b>2026년</b></td><td>하위 지침(계속)</td><td>수도권 지침 미마련</td><td>2. 23. 국회 기자회견, 3. 10. 산업부 방문 건의</td></tr></table>
+  <h2>의견 제출 방법</h2>
+  <table class="jt" id="flCh"></table>
+  <h2>연천군 처리 절차</h2>
+  <ol class="forder">
+    <li><b>확인</b><span>「국회 새 소식」에서 담당 팀 법안과 단계 확인</span></li>
+    <li><b>영향 판단</b><span>업무도구 「연천군 대응 확인」으로 1차 판단, 관련 부서 의견 수렴</span></li>
+    <li><b>의견서 작성</b><span>업무도구 「검토보고 만들기」로 조문별 수정 의견 정리</span></li>
+    <li><b>결재·제출</b><span>결재 후 마감 전 공문 발송, 의원실·부처 동시 전달</span></li>
+    <li><b>반영 확인</b><span>검토보고서·대안·공포문의 반영 여부 확인, 미반영 시 하위법령 단계에서 재제출</span></li>
+  </ol>
+  <h2>의견서 기재 사항</h2>
+  <ul class="olist" id="flDoc"></ul>
+  <p class="rsrc">※ 근거: 「국회법」 제58조·제59조·제64조·제81조·제82조의2·제86조·제93조의2·제95조·제98조·제123조, 「국회 입법예고에 관한 규칙」 제4조·제5조, 「지방자치법」 제182조, 「법제업무 운영규정」 제11조·제11조의3, 「행정절차법」 제43조·제44조, 「대한민국헌법」 제53조(법제처 국가법령정보, 2026. 12. 22. 확인). 신속처리안건은 기한 별도 적용. 법안 수는 국회 의안정보 진행 단계 기준(「소관위심사」는 법안심사소위원회에 포함). 의원실·전문위원실 전달과 처리 절차는 법정 절차가 아닌 실무 안내</p>
+</section></div>
+<div class="scr" data-s="jg" hidden><section class="pane card rules2" id="jg" aria-label="전결권한">
+  <div class="rgrid">
+    <div><h3>미래전략담당관 업무별 전결사항</h3>
+      <p class="rsrc">「연천군 사무전결 처리규칙」 별표(2026. 10. 2. 개정) · 「담당관」 = 과장 등 전결</p>
+      <p class="rnote" id="rJgChg" hidden></p>
+      <table class="jt" id="rJg"></table></div>
+    <div><h3>공통 전결사항(자주 쓰는 것)</h3>
+      <table class="jt" id="rCom"></table>
+      <p class="rsrc" style="margin-top:8px"><a href="https://www.law.go.kr/자치법규/연천군 사무전결 처리규칙" rel="noopener">사무전결 처리규칙 보기 ↗</a></p></div>
+  </div>
+</section></div>
+<div class="scr" data-s="help" hidden><section class="pane card help" id="help"><h3>휴대폰에서 볼 수 있는 것</h3><dl>
+<dt>새 소식</dt><dd>본회의를 앞둔 법안, 새 발의, 공포된 법령, 의견 등록 마감이 가까운 법안. 빨간 점은 이 휴대폰에서 아직 안 본 소식</dd>
+<dt>법률별 현황</dt><dd>법률을 누르면 국회에 있는 개정안, 시행 예정, 입법예고를 볼 수 있음</dd>
+<dt>입법 흐름도</dt><dd>국회 단계를 누르면 그때의 연천군 조치 사항이 나옴</dd>
+<dt>전결권한</dt><dd>미래전략담당관 업무별 전결과 공통 전결</dd>
+<dt>클로드로 보내기</dt><dd>법안 내용을 공유 창으로 보냄. 클로드 앱을 고르면 연천군 영향과 대응방안을 물을 수 있음. 공유 창이 없으면 복사됨</dd>
+<dt>자료 갱신</dt><dd>평일 근무시간에 업무용 PC가 하루 네 번 받아 올림</dd>
+<dt>업무도구에서만 되는 것</dt><dd>연천군 대응 확인, 개정안 분석과 한글 검토보고, 소관 조례 정비, 직제·분장사무</dd></dl></section></div>
+<nav class="bnav" aria-label="화면 이동"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>처음</button><button data-nav="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>새 소식</button><button data-nav="laws"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M8 20h8M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg>법률별</button><button data-nav="flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 3 4M7 18h7a3 3 0 0 0 3-4"/></svg>흐름도</button><button data-nav="jg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 11h4"/><path d="m10 16 1.5 1.5L15 14"/></svg>전결</button></nav>
+<div id="toast" role="status" style="position:fixed;left:50%;transform:translateX(-50%);background:#1d2733;color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40"></div>
+<script>/* 미래 LAB 법률안 분석 — 「팀별 국회 개정 현황」 탭
+   설치한 앱: 이 컴퓨터의 law_watch.py를 실행해 열린국회정보에서 22대 개정안을 모으고(law_watch.json) 읽어서 보여 준다.
+   팀·법률 목록은 아래 TEAMS가 기준(law_watch.py와 같게 유지). */
+{
+const $ = (id) => document.getElementById(id);
+const nb = (s) => (/^https?:/.test(s) ? s : s.replace(/(\d{4})-(\d\d)-(\d\d)/g, '$1‑$2‑$3'));
+const esc = (s) => nb(String(s == null ? '' : s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const errText = (e) => (e && (e.message || e.code)) || String(e);
+const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2600); };
+
+const TEAMS = [
+  ['공통', '공무원·행정 일반', ['지방공무원법', '지방자치법', '행정절차법', '행정기본법', '공무원연금법', '공직자윤리법', '공직자의 이해충돌 방지법', '부정청탁 및 금품등 수수의 금지에 관한 법률', '공공기관의 정보공개에 관한 법률', '민원 처리에 관한 법률', '공공기록물 관리에 관한 법률', '지방재정법', '지방회계법', '지방교부세법', '지방자치단체를 당사자로 하는 계약에 관한 법률']],
+  ['인구정책팀', '인구·인구감소지역·기금·기본사회·평화경제특구', ['인구감소지역 지원 특별법', '인구전략기본법', '지방자치단체 기금관리기본법', '고향사랑 기부금에 관한 법률', '평화경제특별구역의 지정 및 운영에 관한 법률', '기본사회 관련 법안']],
+  ['균형발전팀', '균형발전·특수상황지역', ['지방자치분권 및 균형성장에 관한 특별법', '접경지역 지원 특별법', '지역 개발 및 지원에 관한 법률', '수도권정비계획법']],
+  ['투자유치팀', '기업·산단·투자', ['산업입지 및 개발에 관한 법률', '기업도시개발 특별법', '경제자유구역의 지정 및 운영에 관한 특별법', '규제자유특구 및 지역특화발전특구에 관한 규제특례법', '주한미군 공여구역주변지역 등 지원 특별법', '접경지역 지원 특별법', '동물보호법']],
+  ['정책사업팀', '남북교류·평화협력', ['남북교류협력에 관한 법률', '남북협력기금법', '남북관계 발전에 관한 법률', '비무장지대 관련 법안']],
+  ['민군협력팀', '군사규제·민군상생', ['군사기지 및 군사시설 보호법', '국방·군사시설 사업에 관한 법률', '국방개혁에 관한 법률', '주한미군 공여구역주변지역 등 지원 특별법', '접경지역 지원 특별법']],
+];
+const st = { desktop: null, data: null, team: '전체', law: '지방공무원법', view: 'news', busy: false };
+const KEY = 'mlab-law-mobile-v1';
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { if (s.team) st.team = s.team; if (s.law) st.law = s.law; } } catch (e) { /* 그대로 */ }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ team: st.team, law: st.law, view: st.view })); } catch (e) { /* 그대로 */ } };
+
+/* ── 단계 표시 ── */
+const HOT = /본회의부의|체계자구|정부이송|본회의$/;
+const stageCls = (b) => (b.prom ? 'done' : b.status !== '계류의안' ? 'dead' : HOT.test(b.stage || '') ? 'hot' : /상정|심사|의결/.test(b.stage || '') ? 'mid' : '');
+const stageText = (b) => {
+  if (b.prom) return '공포 ' + b.prom;
+  if (b.stage === '본회의불부의') return '대안에 반영(본회의 처리 대기)';
+  if (b.status !== '계류의안') return b.cmtResult || b.stage || '처리';
+  return b.stage || '';
+};
+const advanced = (b) => b.status === '계류의안' && /상정|심사|의결|체계자구|본회의부의|정부이송/.test(b.stage || '');
+const lawsOf = (team) => (team === '전체' ? Array.from(new Set(TEAMS.flatMap((t) => t[2]))) : (TEAMS.find((t) => t[0] === team) || TEAMS[0])[2]);
+const billsOf = (law) => {
+  if (!st.data) return [];
+  for (const t of st.data.teams) for (const l of t.laws) if (l.law === law) return l.bills || [];
+  return [];
+};
+const lawOf = (law) => { if (!st.data) return null; for (const t of st.data.teams) for (const l of t.laws) if (l.law === law) return l; return null; };
+const histOf = (law) => ((st.data && st.data.history) || []).filter((h) => h.law === law);
+const count = (law) => { const b = billsOf(law); return { pend: b.filter((x) => x.status === '계류의안').length, hot: b.filter((x) => x.status === '계류의안' && HOT.test(x.stage || '')).length, prom: b.filter((x) => (x.prom || '') >= monthsAgo(6)).length, chg: histOf(law).length, yg: ((lawOf(law) || {}).yegoh || []).length, fut: (((lawOf(law) || {}).legal || {}).future || []).length }; };
+const monthsAgo = (n) => { const d = new Date(); d.setMonth(d.getMonth() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+/* ── 그리기 ── */
+/* 팀 단추: 새 소식과 법률 목록을 함께 거름 */
+const chips = () => {
+  const c = window.MLAB_FEED && st.data ? window.MLAB_FEED.counts() : {};
+  $('teams').innerHTML = [['전체', '모든 팀']].concat(TEAMS).map(([t, d]) => '<button class="tc' + (t === st.team ? ' on' : '') + '" data-t="' + esc(t) + '" title="' + esc(d) + '" aria-pressed="' + (t === st.team) + '">' + esc(t) + (c[t] ? '<i title="안 본 소식">' + c[t] + '</i>' : '') + '</button>').join('');
+};
+const setView = (v) => {
+  st.view = v; keep();
+  document.querySelectorAll('.vw').forEach((b) => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); });
+  $('vNews').hidden = $('fHead').hidden = v !== 'news'; $('vLaw').hidden = v !== 'law';
+};
+document.querySelectorAll('.vw').forEach((b) => { b.onclick = () => setView(b.dataset.v); });
+setView(st.view);
+const draw = () => {
+  $('wHist').innerHTML = st.data ? histBox(null) : '';
+  chips();
+  const laws = lawsOf(st.team);
+  if (!laws.includes(st.law)) st.law = laws[0];
+  $('laws').innerHTML = laws.map((l) => {
+    const k = count(l);
+    return '<button class="lw' + (l === st.law ? ' on' : '') + '" data-l="' + esc(l) + '">' + esc(l) + (k.hot ? ' <span class="h" title="법사위·본회의까지 간 법안">임박 ' + k.hot + '</span>' : '') +
+      (k.prom ? ' <span class="tg">공포 ' + k.prom + '</span>' : '') + (k.fut ? ' <span class="tg">시행예정 ' + k.fut + '</span>' : '') + (k.yg ? ' <span class="h">예고 ' + k.yg + '</span>' : '') + (k.chg ? ' <span class="h chgb">변동</span>' : '') + '<span class="c">' + (st.data ? '계류 ' + k.pend : '') + '</span></button>';
+  }).join('');
+  drawBills();
+  if (window.MLAB_FEED) window.MLAB_FEED.draw();
+  if (window.MLAB_FLOW) window.MLAB_FLOW.draw();
+  if (window.MLAB_RULES) window.MLAB_RULES.draw();
+};
+const nq = (s) => String(s || '').replace(/[ㆍ·•\s]/g, '');
+const drawBills = () => {
+  const law = st.law, q = $('wq').value.trim();
+  let list = billsOf(law);
+  if (q) {   // 찾을 때는 고른 팀의 모든 법률에서(전체면 모두)
+    list = [];
+    (st.data ? st.data.teams : []).forEach((t) => t.laws.forEach((l) => (l.bills || []).forEach((b) => { if ((st.team === '전체' || t.team === st.team) && nq(l.law + b.name + b.who + b.no + (b.sum || '')).includes(nq(q)) && !list.some((x) => x.no === b.no)) list.push(Object.assign({ _law: l.law }, b)); })));
+  }
+  if ($('wPend').checked) list = list.filter((b) => b.status === '계류의안' || (b.prom || '') >= monthsAgo(6));
+  if ($('wHot').checked) list = list.filter((b) => advanced(b) || (b.prom || '') >= monthsAgo(6));
+  const lawLink = law.endsWith('관련 법안') ? '' : '<a href="https://www.law.go.kr/법령/' + encodeURIComponent(law.replace(/·/g, 'ㆍ')) + '" rel="noopener">현행 법령 보기 ↗</a>';
+  const head = q ? '<div class="lawhead"><h3>「' + esc(q) + '」 찾은 결과 ' + list.length + '건</h3></div>'
+    : '<div class="lawhead"><h3>' + (law.endsWith('관련 법안') ? esc(law) : '「' + esc(law) + '」') + '</h3>' + lawLink + '<span class="hint">' + list.length + '건 · 최근 발의 순</span></div>';
+  if (!st.data) { $('bills').innerHTML = head + '<p class="wnote">국회 자료를 불러오는 중이에요.</p>'; return; }
+  $('bills').innerHTML = head + (q ? '' : legalBox(law)) + (list.length ? list.slice(0, 200).map((b) => {
+    const link = b.link && /^https:\/\//.test(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">의안 상세 ↗</a>' : '';
+    const pdf = b.pdf && /^https:\/\//.test(b.pdf) ? '<a href="' + esc(b.pdf) + '" rel="noopener">의안원문 PDF ↗</a>' : '';
+    const flow = [b.cmtPresent && '상정 ' + b.cmtPresent, b.cmtDone && '위원회 ' + b.cmtDone + ' ' + (b.cmtResult || ''), b.lawDone && '법사위 ' + b.lawDone + ' ' + (b.lawResult || ''), b.plenary && '본회의 ' + b.plenary + ' ' + (b.plenaryResult || ''), b.prom && '공포 ' + b.prom + ' 법률 제' + b.promNo + '호'].filter(Boolean).join(' → ');
+    return '<div class="bill"><div class="t"><span class="stg ' + stageCls(b) + '">' + esc(stageText(b)) + '</span>' + esc(b.name) + '</div>' +
+      '<div class="acts">' + link + pdf + '<button class="btn soft tiny" data-a="' + esc(b.no) + '" data-law="' + esc(b._law || law) + '">클로드로 보내기</button></div>' +
+      (b.gist ? '<p class="gist">' + esc(b.gist) + '</p>' : '') + '<div class="s">' + esc(b.no) + ' · ' + esc(b.who) + ' · 발의 ' + esc(b.date) + (b.cmt ? ' · ' + esc(b.cmt) : '') + (b._law ? ' · ' + esc(b._law) : '') + (flow ? '<br>' + esc(flow) : '') + '</div></div>';
+  }).join('') : '<p class="wnote">조건에 맞는 개정안이 없어요.</p>');
+};
+/* 법령(법제처)·정부입법(국민참여입법센터) 상자 */
+const lawLinkOf = (n) => 'https://www.law.go.kr/법령/' + encodeURIComponent(String(n).replace(/·/g, 'ㆍ'));
+const legalBox = (law) => {
+  const l = lawOf(law); if (!l) return '';
+  const g = l.legal || {};
+  const yg = (l.yegoh || []).length ? '<div class="lgbox"><div class="lgh">국회 입법예고 진행 중 <span class="hint">의견 등록 가능 · 국회입법예고</span></div>' + l.yegoh.map((y) => '<div class="fut"><span class="stg hot">~' + esc(y.to) + '</span>' + (y.link && /^https:\/\//.test(y.link) ? '<a href="' + esc(y.link) + '" rel="noopener">' + esc(y.name) + '</a>' : esc(y.name)) + ' <span class="hint">' + esc(y.no) + ' · ' + esc(y.who) + ' · ' + esc(y.cmt) + '</span></div>').join('') + '</div>' : '';
+  if (g.status === 'skip') return yg + histBox(law);
+  let x = '<div class="lgbox"><div class="lgh">법령 현황 <span class="hint">법제처 국가법령정보</span></div>';
+  if (g.status === 'name') x += '<div class="warn">현행 법률명 「' + esc(law) + '」을 찾지 못했어요 — 제명 변경·폐지 여부 확인' + (g.suggest && g.suggest.length ? ' (검색 결과: ' + g.suggest.map(esc).join(', ') + ')' : '') + '</div>';
+  if (g.status === 'error') x += '<div class="warn">법령 조회 실패: ' + esc(g.error || '') + '</div>';
+  if (g.current && g.current !== law) x += '<div class="hint">지금 시행 중인 법률명: 「' + esc(g.current) + '」</div>';
+  x += '<div class="lgrow">' + (g.items || []).map((i) => '<a class="lgi" href="' + lawLinkOf(i.name) + '" rel="noopener"><b>' + esc(i.kind) + '</b> 시행 ' + esc(i.eff) + '<span>공포 ' + esc(i.prom) + (i.type ? ' · ' + esc(i.type) : '') + '</span></a>').join('') + '</div>';
+  if ((g.future || []).length) x += '<div class="lgsub">공포됐지만 아직 시행 전</div>' + g.future.map((f) => '<div class="fut"><span class="stg mid">시행 ' + esc(f.eff) + '</span>' + esc(f.name) + ' <span class="hint">공포 ' + esc(f.prom) + (f.no ? ' 제' + esc(f.no) + '호' : '') + (f.type ? ' · ' + esc(f.type) : '') + '</span></div>').join('');
+  if ((g.rules || []).length) x += '<div class="lgsub">최근 1년 관련 행정규칙(고시·훈령·예규)</div>' + g.rules.map((r) => '<div class="fut"><a href="https://www.law.go.kr/행정규칙/' + encodeURIComponent(r.name) + '" rel="noopener">' + esc(r.name) + '</a> <span class="hint">' + esc(r.kind) + ' · ' + esc(r.org) + ' · 발령 ' + esc(r.date) + '</span></div>').join('');
+  const lm = st.data.lawmaking;
+  x += '<div class="lgsub">정부입법·정부 입법예고 <span class="hint">국민참여입법센터</span></div>';
+  if (lm !== 'ok') x += '<div class="hint">국민참여입법센터 연결 준비 중</div>';
+  else if (!(l.gov || []).length && !(l.notice || []).length) x += '<div class="hint">최근 1년 정부입법·입법예고 없음</div>';
+  else {
+    x += (l.notice || []).map((n) => '<div class="fut"><span class="stg hot">입법예고</span>' + esc(n.name) + ' <span class="hint">' + esc(n.org) + ' · ' + esc(n.from) + ' ~ ' + esc(n.to) + '</span></div>').join('');
+    x += (l.gov || []).map((n) => '<div class="fut"><span class="stg">' + esc(n.stage) + '</span>' + esc(n.name) + ' <span class="hint">' + esc(n.kind) + ' ' + esc(n.type) + ' · ' + esc(n.org) + ' · ' + esc(n.date) + '</span></div>').join('');
+  }
+  return yg + x + '</div>' + histBox(law);
+};
+const KIND = { new: ['새 발의', 'hot'], stage: ['단계 변동', 'mid'], prom: ['공포', 'done'], law: ['법령 공포', 'done'] };
+const histBox = (law) => {
+  const h = law ? histOf(law) : ((st.data && st.data.history) || []);
+  if (!h.length) return '';
+  return '<div class="lgbox"><div class="lgh">' + (law ? '최근 14일 변동' : '최근 14일 변동 — 전체') + '</div>' + h.slice().reverse().slice(0, law ? 30 : 60).map((c) => '<div class="fut"><span class="stg ' + KIND[c.kind][1] + '">' + KIND[c.kind][0] + '</span>' + esc(c.name) + ' <span class="hint">' + (law ? '' : esc(c.team) + ' · ') + esc(c.no || '') + ' · ' + (c.frm ? esc(c.frm) + ' → ' : '') + esc(c.to || '') + ' · ' + esc(c.at) + '</span></div>').join('') + '</div>';
+};
+$('teams').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) { st.team = b.dataset.t; if (!lawsOf(st.team).includes(st.law)) st.law = lawsOf(st.team)[0]; keep(); draw(); } };
+$('laws').onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) { st.law = b.dataset.l; $('wq').value = ''; keep(); draw(); } };
+['wPend', 'wHot'].forEach((id) => $(id).onchange = drawBills);
+$('wq').oninput = () => { clearTimeout(drawBills.h); drawBills.h = setTimeout(() => { drawBills(); if (window.MLAB_FEED) window.MLAB_FEED.draw(); }, 200); };
+
+/* 법안 내용을 클로드 앱으로 보내기(공유 창 → 안 되면 복사) */
+const analyze = async (no) => {
+  let bill = null; (st.data ? st.data.teams : []).forEach((t) => t.laws.forEach((l) => (l.bills || []).forEach((x) => { if (x.no === no) bill = x; })));
+  if (!bill) return;
+  const text = ['아래 국회 법률안이 경기도 연천군에 주는 영향과 대응방안을 공문형 개조식으로 정리해 줘. 숫자는 산출식과 함께 적고, 확인되지 않은 내용은 「가능성」으로 표현해 줘.', '', '[법률안] ' + bill.name, '[의안번호] ' + bill.no, '[제안] ' + bill.who + ' (' + bill.date + ')', '[소관위] ' + (bill.cmt || '-'), '[진행] ' + stageText(bill), bill.link && '[의안 상세] ' + bill.link, bill.sum && '\n[제안이유·주요내용]\n' + bill.sum].filter((x) => x !== undefined && x !== false && x !== null).join('\n');
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+    try { await navigator.share({ title: bill.name, text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); toast('복사했어요. 클로드 앱에 붙여 넣으세요.'); } catch (e) { toast('복사하지 못했어요. 「의안 상세」를 열어 주세요.'); }
+};
+
+$('bills').onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) analyze(b.dataset.a); };
+const setTeam = (t) => { st.team = t; if (!lawsOf(t).includes(st.law)) st.law = lawsOf(t)[0]; keep(); draw(); };
+const setLaw = (l) => { st.law = l; $('wq').value = ''; keep(); draw(); };
+window.MLAB_WATCH = { data: () => st.data, toast, analyze, chips, setTeam, setLaw, setView, teams: () => TEAMS, team: () => st.team, law: () => st.law, query: () => $('wq').value.trim(), reload: () => load() };
+const SRC = location.hostname.endsWith('github.io') ? '../../law/law_watch.json' : 'https://ryujuno.github.io/yeoncheon-briefing/law/law_watch.json';
+const load = async () => {
+  const n = $('wNote');
+  try {
+    const r = await fetch(SRC, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
+    st.data = await r.json(); n.hidden = true;
+    const m = /^\d{4}-(\d\d)-(\d\d) (.+)$/.exec(st.data.updated || ''); $('wMeta').textContent = m ? (+m[1]) + '. ' + (+m[2]) + '. ' + m[3] + ' 자료' : '';
+  } catch (e) { if (!st.data) { n.hidden = false; n.textContent = '국회 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로 고침해 주세요.'; } }
+  draw(); if (window.MLAB_SHELL) window.MLAB_SHELL.home();
+};
+load(); draw();
+}
+</script>
+<script>/* 미래 LAB 법률안 분석 — 국회 새 소식(뉴스처럼) + 연천군 대응 확인 */
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const errText = (e) => (e && (e.message || e.code)) || String(e);
+const K_SEEN = 'mlab-law-feed-seen-v2', K_OLD = 'mlab-law-feed-seen-v1', K_AI = 'mlab-law-feed-ai-v1', K_OPT = 'mlab-law-feed-opt-v1';
+const ld = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
+const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 그대로 */ } };
+const F = { seen: ld(K_SEEN, null), ai: ld(K_AI, {}), opt: Object.assign({ days: 30, only: false }, ld(K_OPT, {})), busy: {}, open: {}, more: {}, sample: null, desktop: null };
+F.first = !F.seen; F.seen = F.seen || {};
+const p2 = (n) => String(n).padStart(2, '0');
+const ymd = (d) => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+const md = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ''); return m ? (m[1] === String(new Date().getFullYear()) ? '' : m[1] + '. ') + (+m[2]) + '. ' + (+m[3]) + '.' : ''; };
+const dday = (s) => Math.round((new Date(s + 'T00:00:00') - new Date(ymd(new Date()) + 'T00:00:00')) / 864e5);
+const W = () => window.MLAB_WATCH || {};
+const https = (u) => /^https:\/\//.test(u || '');
+
+/* 법안이 지금 어디까지 왔는지 한 줄로 */
+const PASS = /가결/, MERGED = /불부의|대안반영|철회|폐기|부결/;
+const pending = (b) => b.status === '계류의안' && !MERGED.test((b.stage || '') + (b.cmtResult || ''));
+const lastMove = (b) => {
+  const e = [['발의', b.date], ['위원회 상정', b.cmtPresent], ['위원회 ' + (b.cmtResult || '처리'), b.cmtDone], ['법사위 ' + (b.lawResult || '처리'), b.lawDone], ['본회의 ' + (b.plenaryResult || '처리'), b.plenary], ['공포', b.prom]].filter((x) => x[1]);
+  return e.reduce((a, x) => (x[1] >= a[1] ? x : a), ['', '']);
+};
+/* 새 소식 묶음: now 지금 챙길 것 · fresh 새 발의·심사 진행 · done 정리된 것 */
+const items = () => {
+  const data = W().data && W().data(); if (!data) return [];
+  const from = daysAgo(F.opt.days), map = {}, moved = {};
+  (data.history || []).forEach((h) => { if (h.kind === 'stage' && h.no) moved[h.no] = h; });
+  data.teams.forEach((t) => t.laws.forEach((l) => {
+    const yg = {}; (l.yegoh || []).forEach((y) => { if (dday(y.to) >= 0) yg[y.no] = y; });
+    (l.bills || []).forEach((b) => {
+      const old = map[b.no]; if (old) { if (!old.teams.includes(t.team)) old.teams.push(t.team); if (yg[b.no]) delete yg[b.no]; return; }
+      const mv = lastMove(b), h = moved[b.no], when = h && h.at.slice(0, 10) > mv[1] ? h.at.slice(0, 10) : mv[1];
+      const x = { no: b.no, key: b.no, bill: b, law: l.law, teams: [t.team], move: mv, frm: h ? h.frm : '', when, yegoh: yg[b.no] }; delete yg[b.no];
+      if (b.prom) { if (b.prom >= daysAgo(14)) Object.assign(x, { g: 'now', rank: 3, tag: ['공포', 'done'] }); else if (b.prom >= from) Object.assign(x, { g: 'done', tag: ['공포', 'done'] }); }
+      else if (b.plenary && PASS.test(b.plenaryResult || '') && b.plenary >= daysAgo(60)) Object.assign(x, { g: 'now', rank: 2, tag: ['본회의 통과', 'hot'] });
+      else if (!pending(b)) { if (when >= from) Object.assign(x, { g: 'done', tag: [/철회/.test(b.stage || b.cmtResult || '') ? '철회' : '대안에 합쳐짐', 'dead'] }); }
+      else if (/본회의부의/.test(b.stage || '')) Object.assign(x, { g: 'now', rank: 0, tag: ['본회의 앞둠', 'hot'] });
+      else if (/체계자구|정부이송/.test(b.stage || '')) Object.assign(x, { g: 'now', rank: 4, tag: ['법사위 심사', 'hot'] });
+      else if (x.yegoh && dday(x.yegoh.to) <= 7) Object.assign(x, { g: 'now', rank: 1, tag: ['의견 마감 ' + (dday(x.yegoh.to) ? 'D-' + dday(x.yegoh.to) : '오늘'), 'mid'] });
+      else if (when >= from) Object.assign(x, { g: 'fresh', tag: b.date >= from ? ['새 발의', 'hot'] : ['심사 진행', 'mid'] });
+      if (x.g) map[b.no] = x;
+    });
+    Object.values(yg).forEach((y) => { if (map[y.no]) return; map[y.no] = { no: y.no, key: y.no, bill: { no: y.no, name: y.name, who: y.who, cmt: y.cmt, link: y.link, date: '' }, law: l.law, teams: [t.team], move: ['', ''], when: '', yegoh: y, g: dday(y.to) <= 7 ? 'now' : 'fresh', rank: 1, tag: ['의견 마감 ' + (dday(y.to) ? 'D-' + dday(y.to) : '오늘'), 'mid'] }; });
+    /* 법제처: 새로 공포된 법령 */
+    const lg = l.legal || {}, known = new Set((l.bills || []).filter((b) => b.prom).map((b) => b.prom + '|' + N(l.law)));
+    (lg.future || []).concat(lg.items || []).forEach((f) => {
+      if (!f.prom || f.prom < from) return;
+      const isLaw = !/시행(령|규칙)$/.test(f.name), key = 'L' + f.name + f.prom;
+      if (isLaw && known.has(f.prom + '|' + N(l.law))) return;
+      if (map[key]) { if (!map[key].teams.includes(t.team)) map[key].teams.push(t.team); return; }
+      const side = f.type === '타법개정';
+      map[key] = { no: key, key, isLaw: true, side, law: l.law, teams: [t.team], when: f.prom, eff: f.eff, move: ['공포', f.prom],
+        g: f.prom >= daysAgo(14) && (isLaw || !side) ? 'now' : 'done', rank: side ? 5 : 3, tag: ['공포', 'done'],
+        bill: { no: f.no ? '제' + f.no + '호' : '', name: f.name, who: '', gist: side ? '다른 법이 바뀌면서 함께 고쳐진 조문 정리(타법개정)' : (f.why || ''), sum: f.why || '', link: 'https://www.law.go.kr/법령/' + encodeURIComponent(f.name.replace(/·/g, 'ㆍ')) + (f.no ? '/(' + f.no + ',' + f.prom.replace(/-/g, '') + ')' : ''), stage: '공포', status: '공포', prom: f.prom } };
+    });
+  }));
+  return Object.values(map);
+};
+const N = (s) => String(s || '').replace(/[ㆍ·•\s]/g, '');
+const sk = (x) => x.key + '@' + (x.bill.stage || '');          // 단계가 바뀌면 다시 「새로 들어옴」
+const unseen = (x) => x.g !== 'done' && !F.seen[sk(x)];
+const see = (x) => { F.seen[sk(x)] = 1; sv(K_SEEN, F.seen); };
+/* 순서는 자료를 받은 때를 기준으로 굳힘 — 읽었다고 카드가 자리를 옮기지 않게 */
+const wasNew = (x) => (F.top && F.top.has(x.key) ? 1 : 0);
+const hay = (x) => N([x.law, x.bill.name, x.bill.who, x.bill.no, x.bill.sum, x.bill.gist].join(' '));
+const shown = () => {
+  const team = W().team ? W().team() : '전체', q = N(W().query ? W().query() : '');
+  return items().filter((x) => (team === '전체' || x.teams.includes(team)) && (!q || hay(x).includes(q)) && (!F.opt.only || unseen(x)));
+};
+const LV = { 상: 'bad', 중: 'warn', 하: 'good', 없음: '' };
+const BASIS = { sum: '제안이유·주요내용 기준', pdf: '의안원문 기준', meta: '법률안 이름만으로 판단' };
+
+const card = (x) => {
+  const b = x.bill, a = F.ai[x.key], nw = unseen(x), gist = String(b.gist || '').replace(/^(아울러|또한|한편),?\s*/, '').replace(/^([\s\S]{255,})$/, '$1…');
+  const step = x.isLaw ? '공포 ' + md(x.when) + (x.eff ? ' → <b>시행 ' + md(x.eff) + '</b>' : '')
+    : (x.frm && x.frm !== b.stage ? esc(stageName({ stage: x.frm })) + ' → <b>' + esc(stageName(b)) + '</b>' + (x.when ? ' ' + md(x.when) : '') : '<b>' + esc(x.move[0]) + '</b> ' + md(x.move[1])) + (b.date && x.move[0] !== '발의' ? ' · 발의 ' + md(b.date) : '');
+  const ygl = x.yegoh && https(x.yegoh.link) ? '<a href="' + esc(x.yegoh.link) + '" rel="noopener">의견 등록 ~' + md(x.yegoh.to) + ' ↗</a>' : '';
+  let ai = '';
+  if (F.busy[x.key]) ai = '<div class="fai"><span class="spin dk"></span>클로드가 연천군 영향과 대응방안을 보는 중…</div>';
+  else if (a && a.err) ai = '<div class="fai bad">확인하지 못했어요: ' + esc(a.err) + '</div>';
+  else if (a) ai = '<div class="fai"><div class="fl"><b>연천군 영향</b><span class="lv ' + (LV[a.level] || '') + '">' + esc(a.level || '-') + '</span>' + (a.team ? '<span class="hint">담당 ' + esc(a.team) + '</span>' : '') + '<span class="hint">' + (BASIS[a.basis] || '') + (a.at ? ' · ' + md(a.at) + ' 확인' : '') + '</span></div>' +
+    (a.impact ? '<p>' + esc(a.impact) + '</p>' : '') + (a.actions && a.actions.length ? '<ul>' + a.actions.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + '</div>';
+  const full = F.open[x.key] && b.sum ? '<div class="fsum">' + esc(b.sum) + (b.sum.length >= 1500 || (x.isLaw && b.sum.length >= 900) ? '…' : '') + '</div>' : '';
+  return '<article class="fitem' + (nw ? ' unseen' : '') + '" data-no="' + esc(x.key) + '"><div class="fmain"><div class="t">' + (nw ? '<i class="dot" role="img" aria-label="새로 들어옴" title="새로 들어옴"></i>' : '') + '<span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span><span class="nm">' + esc(b.name) + '</span></div>' +
+    (gist ? '<p class="gist' + (F.open[x.key] ? ' open' : '') + '">' + esc(gist) + '</p>' : '') + full +
+    '<div class="s"><span>' + step + '</span><span>' + esc(x.teams.join('·')) + '</span><span>' + esc([b.no, b.who].filter(Boolean).join(' · ')) + '</span>' + (b.sum ? '<button class="lnk" data-f="open">' + (F.open[x.key] ? '접기' : '내용 더 보기') + '</button>' : '') + (https(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">' + (x.isLaw ? '법령 보기' : '의안 상세') + ' ↗</a>' : '') + ygl + '</div></div>' +
+    (x.isLaw ? '' : '<div class="acts"><button class="btn law tiny" data-f="full">클로드로 보내기</button></div>') + ai + '</article>';
+};
+const stageName = (b) => ({ 본회의부의안건: '본회의 부의', 체계자구심사: '법사위 심사', 체계자구의결: '법사위 의결', 소관위접수: '위원회 접수', 소관위상정: '위원회 상정', 소관위심사: '위원회 심사', 소관위의결: '위원회 의결' }[b.stage] || b.stage || '');
+
+const GROUPS = [['now', '지금 챙길 것', '본회의를 앞두거나 통과한 법안, 2주 안에 공포된 법령, 의견 등록 마감 7일 전', 10], ['fresh', '새 발의·심사 진행', '', 8], ['done', '정리된 것', '다른 법안에 합쳐지거나 철회된 법안, 함께 고쳐진 시행령', 15]];
+const draw = () => {
+  const box = $('feed'); if (!box) return;
+  const data = W().data && W().data();
+  if (F.first && data) { const o = ld(K_OLD, {}), d7 = daysAgo(7); items().forEach((x) => { if (o[x.no] || (x.when || '') < d7) F.seen[sk(x)] = 1; }); sv(K_SEEN, F.seen); F.first = false; if (W().chips) W().chips(); }
+  if (data && F.topAt !== data.updated) { F.topAt = data.updated; F.top = new Set(items().filter(unseen).map((x) => x.key)); }
+  const list = shown(), q = W().query ? W().query() : '';
+  $('fHead').innerHTML = '<select id="fDays" aria-label="기간">' + [7, 14, 30, 60].map((d) => '<option value="' + d + '"' + (d === F.opt.days ? ' selected' : '') + '>최근 ' + d + '일</option>').join('') + '</select>' +
+    '<label class="ck"><input type="checkbox" id="fOnly"' + (F.opt.only ? ' checked' : '') + '> 안 본 것만</label>';
+  $('fAct').innerHTML = '<button class="btn soft tiny" id="fRead">모두 읽음</button>';
+  if (!data) box.innerHTML = '<p class="wnote">국회 자료를 받으면 새 소식이 여기에 쌓입니다.</p>';
+  else {
+    const html = GROUPS.map(([g, name, desc, max]) => {
+      const L = list.filter((x) => x.g === g).sort((a, b) => (g === 'now' ? wasNew(b) - wasNew(a) : 0) || (g === 'now' && a.rank !== b.rank ? a.rank - b.rank : 0) || (g === 'now' && a.rank === 1 ? a.yegoh.to.localeCompare(b.yegoh.to) : 0) || (b.when || '').localeCompare(a.when || ''));
+      if (!L.length) return g === 'now' && !q && !F.opt.only ? '<section class="fg"><h3>' + name + ' <span class="cnt">0</span></h3><p class="wnote">지금 급히 챙길 법안은 없어요.</p></section>' : '';
+      const nn = L.filter(unseen).length, lim = F.more[g] ? 999 : max;
+      const head = '<h3>' + name + ' <span class="cnt">' + L.length + '</span>' + (nn ? '<span class="nn">안 본 것 ' + nn + '</span>' : '') + '<span class="hint">' + (desc || '최근 ' + F.opt.days + '일') + '</span></h3>';
+      const body = L.slice(0, lim).map(card).join('') + (L.length > lim ? '<button class="more" data-more="' + g + '">' + (L.length - lim) + '건 더 보기</button>' : '');
+      return g === 'done' ? '<details class="fg" id="fDone"' + (F.doneOpen || q ? ' open' : '') + '><summary>' + head + '</summary>' + body + '</details>' : '<section class="fg ' + g + '">' + head + body + '</section>';
+    }).join('');
+    box.innerHTML = html || '<p class="wnote">' + (q ? '새 소식에는 「' + esc(q) + '」이 없어요. 「법률별 현황」에서는 전체 개정안을 찾습니다.' : '조건에 맞는 새 소식이 없어요.') + '</p>';
+    const dn = $('fDone'); if (dn) dn.ontoggle = () => { F.doneOpen = dn.open; };
+  }
+  $('fDays').onchange = (e) => { F.opt.days = +e.target.value; F.more = {}; sv(K_OPT, F.opt); draw(); };
+  $('fOnly').onchange = (e) => { F.opt.only = e.target.checked; sv(K_OPT, F.opt); draw(); };
+  $('fRead').onclick = () => { shown().forEach((x) => { F.seen[sk(x)] = 1; }); sv(K_SEEN, F.seen); redraw(); };
+};
+const redraw = () => { draw(); if (W().chips) W().chips(); };
+/* 팀별 안 본 소식 수(팀 단추에 표시) */
+const counts = () => { const c = { 전체: 0 }; items().forEach((x) => { if (unseen(x)) { c.전체++; x.teams.forEach((t) => { c[t] = (c[t] || 0) + 1; }); } }); return c; };
+
+document.addEventListener('click', (e) => {
+  const m = e.target.closest('[data-more]'); if (m) { F.more[m.dataset.more] = true; draw(); return; }
+  const btn = e.target.closest('[data-f]'); if (!btn) return;
+  const key = btn.closest('.fitem').dataset.no, x = items().find((i) => i.key === key); if (!x) return;
+  if (btn.dataset.f === 'open') { F.open[key] = !F.open[key]; see(x); redraw(); const b = document.querySelector('.fitem[data-no="' + CSS.escape(key) + '"] [data-f=open]'); if (b) b.focus({ preventScroll: true }); }
+  else { see(x); redraw(); if (W().analyze) W().analyze(x.no); }
+});
+
+window.MLAB_FEED = { draw, counts, now: () => items().filter((x) => x.g === 'now').sort((a, b) => (a.rank || 0) - (b.rank || 0) || (b.when || '').localeCompare(a.when || '')), show: (key) => { F.more.now = true; draw(); return document.querySelector('.fitem[data-no="' + CSS.escape(key) + '"]'); } };
+redraw();
+})();
+</script>
+<script>/* 미래 LAB 법률안 분석 — 「입법 흐름도」 탭: 국회 단계마다 연천군이 할 일
+   근거(법제처 국가법령정보, 2026. 12. 22. 확인): 「국회법」 제58조·제59조·제64조·제81조·제82조의2·제86조·제93조의2·제95조·제98조·제123조,
+   「국회 입법예고에 관한 규칙」 제4조·제5조, 「지방자치법」 제182조, 「법제업무 운영규정」 제11조·제11조의3, 「행정절차법」 제43조·제44조, 「대한민국헌법」 제53조 */
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const W = () => window.MLAB_WATCH || {};
+/* k: 단계 / lv: 의견 반영 여지(best 적기 · ok 가능 · low 제한적) */
+const ST = [
+  { k: 'pre', n: '발의 전', lv: 'ok', t: '의원실·부처의 법안 준비', law: '기한 없음',
+    d: ['법률안 제출권자: 의원 10명 이상 또는 정부'],
+    a: ['필요한 개정은 먼저 건의: 지역구 의원실·소관 부처에 건의서와 조문안을 함께 전달', '협의체 차원의 개정 건의도 가능(시장·군수·구청장협의회)'] },
+  { k: 'in', n: '소관위 회부·입법예고', lv: 'best', t: '의장의 소관 상임위원회 회부, 위원회의 법안 내용 예고', law: '예고기간: 일부개정 10일 이상, 제정·전부개정 15일 이상',
+    d: ['위원장·간사 협의로 예고기간 단축 가능 → 마감일 확인 필요', '지자체 영향 법안은 법제처가 관계 지자체에 통보, 소관 부처는 10일 이상 의견 청취'],
+    a: ['예고기간 내 소관위원회에 의견 제출(국회 입법예고 누리집 또는 공문)', '소관 부처 의견조회 공문 접수 시 기한 내 회신', '의견조회가 없어도 부처 담당 과에 의견 우선 전달'] },
+  { k: 'table', n: '소관위 상정·검토보고', lv: 'best', t: '법안 설명, 전문위원 검토보고, 대체토론', law: '회부 후 일부개정 15일, 제정·전부개정 20일 경과 후 상정',
+    d: ['전문위원 검토보고서는 상정 48시간 전까지 위원에게 배부', '제정·전부개정은 공청회 또는 청문회 개최 원칙'],
+    a: ['검토보고서 작성 전 소관위 전문위원실에 의견서 전달', '공청회 개최 시 진술인 추천·참석을 의원실과 협의', '검토보고서의 지자체 의견 반영 여부 확인'] },
+  { k: 'sub', n: '법안심사소위원회', lv: 'best', key: true, t: '조문별 수정 및 유사 법안 병합 심사', law: '없음(이견이 크면 안건조정위원회, 90일 이내)',
+    d: ['조문 문구가 확정되는 단계로, 내용 수정의 사실상 마지막 기회', '유사 법안은 위원장 대안으로 통합'],
+    a: ['소위 위원실에 조문별 수정안(현행·개정안·군 수정안·사유) 전달', '소관 부처가 소위에서 군 의견을 설명하도록 사전 협의', '여건이 같은 시·군과 공동 의견 제출'] },
+  { k: 'pass', n: '소관위 의결', lv: 'ok', t: '소위 심사 결과를 전체회의에서 의결', law: '없음(심사 종료 후 법제사법위원회 회부)',
+    d: ['의결 유형: 원안가결, 수정가결, 대안가결', '대안에 통합된 원래 법안은 「대안반영폐기」로 처리'],
+    a: ['의결된 수정안·대안을 확보하여 군 의견 반영 여부 확인', '미반영 시 의원실·부처와 후속 대응(하위법령 위임, 차기 개정) 협의'] },
+  { k: 'judi', n: '법사위 체계·자구 심사', lv: 'low', t: '다른 법률과의 충돌 여부, 문구의 적정성 심사', law: '회부 후 5일 경과 후 상정, 60일 초과 시 본회의 부의 요구 가능',
+    d: ['체계·자구 범위를 벗어난 심사 불가 → 정책 내용 변경 곤란'],
+    a: ['다른 법률과의 충돌, 인용 조문 오류, 시행일·경과조치에 한정하여 의견 전달'] },
+  { k: 'floor', n: '본회의', lv: 'low', t: '표결을 통한 국회 최종 의결', law: '심사보고서 제출 후 1일 경과 후 상정',
+    d: ['본회의 수정동의 요건: 의원 30명 이상 찬성'],
+    a: ['지역구 의원실에 군 입장 전달, 표결 결과 확인', '통과에 대비한 예산·조례·인력 준비 착수'] },
+  { k: 'prom', n: '정부 이송·공포', lv: 'low', t: '정부 이송 후 공포 또는 재의 요구', law: '이송 후 15일 이내 공포, 별도 시행일이 없으면 공포 후 20일 경과 시 시행',
+    d: ['대통령은 같은 기간 내 국회에 재의 요구 가능'],
+    a: ['공포일·시행일·부칙 확인 후 담당 팀에 공유', '조례·규칙 정비 대상 확인'] },
+  { k: 'rule', n: '시행령·시행규칙·조례', lv: 'best', t: '부처의 하위법령 제정·개정, 군의 조례 정비', law: '입법예고 40일 이상(자치법규 20일 이상), 기관 의견회신 10일 이상',
+    d: ['지원 대상·비율·절차를 하위법령에서 정하는 경우가 많아 추가 의견 제출 필요'],
+    a: ['시행령·시행규칙 입법예고 때 소관 부처에 의견 제출(국민참여입법센터 또는 공문)', '제출한 의견의 처리결과 통지 확인', '시행일에 맞춘 조례 개정'] },
+];
+const LV = { best: ['의견 제출 적기', 'good'], ok: ['의견 제출 가능', 'warn'], low: ['반영 곤란', ''] };
+const CH = [
+  ['국회 입법예고 의견', '소관 상임위원회', '예고기간 내 누리집 등록 또는 문서 제출(전문위원이 중요 의견을 위원회에 보고)', '「국회 입법예고에 관한 규칙」 제5조'],
+  ['소관 부처 의견조회 회신', '법안 소관 중앙부처', '지자체의 조직·인사·재정, 권한·의무, 조례 위임, 사무 위임에 관한 의원발의 법안은 부처가 10일 이상 의견 청취(국회 일정에 따라 단축 가능)', '「법제업무 운영규정」 제11조의3'],
+  ['협의체 공동 의견', '국회(서면) · 행정안전부장관', '시장·군수·구청장협의회 명의로 제출(행안부 제출 의견은 관계 부처가 2개월 이내 검토 결과 통보)', '「지방자치법」 제182조제4항부터 제6항까지'],
+  ['공청회 진술', '소관 상임위원회', '진술인으로 참석하여 의견 발표(진술인 선정은 위원회 권한)', '「국회법」 제64조'],
+  ['청원', '국회', '의원 소개 또는 국민동의를 받은 청원서 제출', '「국회법」 제123조'],
+  ['의원실·전문위원실 건의', '지역구 의원 · 소관위 간사 · 소위 위원', '건의서·조문별 수정안 전달 및 면담(법정 절차는 아니나 소위 위원에게 직접 전달 가능)', '실무'],
+];
+const DOC = ['검토 결론: 찬성 / 수정 후 찬성 / 반대', '조문 대비표: 현행 · 개정안 · 군 수정안', '연천군 영향: 대상 인원, 예산(산출식 포함), 조례 정비 여부', '수정 사유: 다른 법과의 형평, 인구감소지역·군사규제 지역의 사정', '차선안: 수용 곤란 시 시행령 위임, 부칙·경과조치', '담당자 및 붙임: 성명·전화번호, 통계·사례'];
+
+const MERGED = /불부의|대안반영|철회|폐기|부결/;
+const stageOf = (b) => {
+  if (b.prom) return '';
+  if (b.plenary && /가결/.test(b.plenaryResult || '')) return 'prom';
+  if (MERGED.test((b.stage || '') + (b.cmtResult || ''))) return '';
+  if (/정부이송/.test(b.stage || '')) return 'prom';
+  if (b.status !== '계류의안') return '';
+  return { 소관위접수: 'in', 소관위상정: 'table', 소관위심사: 'sub', 소관위의결: 'pass', 체계자구심사: 'judi', 체계자구의결: 'judi', 본회의부의안건: 'floor', 본회의: 'floor' }[b.stage] || '';
+};
+const S = { team: '전체', open: '', cur: 'sub', all: false };
+const group = () => {
+  const g = {}, seen = new Set(), data = W().data && W().data(); ST.forEach((s) => { g[s.k] = []; });
+  if (!data) return null;
+  data.teams.forEach((t) => { if (S.team !== '전체' && t.team !== S.team) return; t.laws.forEach((l) => {
+    (l.bills || []).forEach((b) => { if (seen.has(b.no)) return; seen.add(b.no); const k = stageOf(b); if (k) g[k].push({ no: b.no, name: b.name, who: b.who, gist: b.gist, link: b.link, date: b.date }); });
+    ((l.legal || {}).future || []).forEach((f) => { const id = 'L' + f.name + f.prom; if (seen.has(id) || /시행(령|규칙)$/.test(f.name)) return; seen.add(id); g.rule.push({ name: f.name, who: '공포 ' + f.prom + ' · 시행 ' + f.eff, gist: f.type === '타법개정' ? '다른 법이 바뀌면서 함께 고쳐진 개정' : f.why, date: f.prom }); });
+  }); });
+  Object.values(g).forEach((L) => L.sort((a, b) => (b.date || '').localeCompare(a.date || '')));
+  return g;
+};
+const li = (a) => '<ul>' + a.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+const draw = () => {
+  const g = group(), data = W().data && W().data(), cnt = (k) => (g && k !== 'pre' ? g[k].length : null);
+  const unit = (k) => (k === 'rule' ? '시행 예정 ' : '우리 법안 ');
+  $('flTeam').innerHTML = ['전체'].concat(data ? data.teams.map((t) => t.team) : []).map((t) => '<option' + (t === S.team ? ' selected' : '') + '>' + esc(t) + '</option>').join('');
+  $('flMap').innerHTML = ST.map((s, i) => '<button class="fst ' + s.lv + (s.key ? ' key' : '') + (!S.all && S.cur === s.k ? ' on' : '') + '" aria-pressed="' + (S.cur === s.k) + '" data-go="' + s.k + '"><span class="no">' + (i + 1) + '</span><b>' + esc(s.n).replace('심사소위', '심사<wbr>소위').replace(/·/g, '·<wbr>') + '</b><span class="lvt">' + (s.key ? '가장 중요' : LV[s.lv][0]) + '</span>' + (cnt(s.k) != null ? '<span class="ct">' + unit(s.k) + '<i>' + cnt(s.k) + '</i></span>' : '<span class="ct">건의 단계</span>') + '</button>').join('');
+  $('flList').innerHTML = ST.map((s, i) => {
+    if (!S.all && S.cur !== s.k) return '';
+    const L = g ? g[s.k] : [], op = S.open === s.k;
+    return '<section class="fsec ' + s.lv + (s.key ? ' key' : '') + '" id="fl-' + s.k + '"><div class="hd"><span class="no">' + (i + 1) + '</span><h3>' + esc(s.n) + '</h3><span class="lv ' + LV[s.lv][1] + '">' + LV[s.lv][0] + (s.key ? ' · 가장 중요' : '') + '</span>' +
+      (L.length ? '<button class="lnk" data-op="' + s.k + '" aria-expanded="' + op + '">' + unit(s.k) + L.length + '건 ' + (op ? '접기' : '보기') + '</button>' : '') + '</div>' +
+      '<div class="bd"><div><p class="g1"><b>주요 내용</b> ' + esc(s.t) + '</p><p class="g1"><b>법정 기한</b> <span class="lawt">' + esc(s.law) + '</span></p><p class="g1"><b>참고 사항</b></p>' + li(s.d) + '</div><div class="todo"><h4>연천군 조치 사항</h4>' + li(s.a) + '</div></div>' +
+      (op ? '<div class="fbills">' + L.slice(0, 30).map((b) => '<div><b>' + esc(b.name) + '</b><span>' + esc([b.no, b.who].filter(Boolean).join(' · ')) + '</span>' + (/^https:\/\//.test(b.link || '') ? '<a href="' + esc(b.link) + '" rel="noopener">의안 상세 ↗</a>' : '') + (b.no ? '<button class="lnk" data-an="' + esc(b.no) + '">클로드로 보내기</button>' : '') + (b.gist ? '<p>' + esc(b.gist) + '</p>' : '') + '</div>').join('') + (L.length > 30 ? '<p class="hint">※ 최근 발의 30건만 표시, 전체는 「팀별 국회 개정 현황 → 법률별 현황」에서 확인</p>' : '') + '</div>' : '') + '</section>';
+  }).join('');
+  $('flAll').textContent = S.all ? '한 단계씩 보기' : '아홉 단계 모두 펼치기';
+};
+$('flCh').innerHTML = '<tr><th>구분</th><th>제출처</th><th>제출 방법</th><th>근거</th></tr>' + CH.map((r) => '<tr><td><b>' + esc(r[0]) + '</b></td>' + r.slice(1).map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('');
+$('flDoc').innerHTML = DOC.map((x) => '<li>' + esc(x) + '</li>').join('');
+const center = () => { const m = $('flMap'), b = m.querySelector('.on'); if (b && m.scrollWidth > m.clientWidth) m.scrollLeft = b.offsetLeft - m.offsetLeft - (m.clientWidth - b.offsetWidth) / 2; };
+$('flTeam').onchange = (e) => { S.team = e.target.value; S.open = ''; draw(); };
+$('flow').addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]'), op = e.target.closest('[data-op]'), an = e.target.closest('[data-an]');
+  if (e.target.id === 'flAll') { S.all = !S.all; draw(); }
+  else if (go) { S.cur = go.dataset.go; const x = $('flMap').scrollLeft; draw(); $('flMap').scrollLeft = x; center();
+    if (S.all) $('fl-' + S.cur).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    else if (innerWidth < 1000) document.getElementById('flList').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+  else if (op) { S.open = S.open === op.dataset.op ? '' : op.dataset.op; draw(); const b = document.querySelector('[data-op="' + op.dataset.op + '"]'); if (b) b.focus({ preventScroll: true }); }
+  else if (an && W().analyze) W().analyze(an.dataset.an);
+});
+window.MLAB_FLOW = { draw };
+draw();
+})();
+</script>
+<script>{
+const $ = (id) => document.getElementById(id); const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const JG = [['남북교류협력사업 종합계획 추진 관리', '담당자', '군수'], ['남북교류협력위원회 구성', '담당자', '군수'], ['남북교류협력위원회 운영 일반', '담당자', '담당관'], ['평화경제특구 종합계획 수립', '담당자', '군수'], ['평화경제특구 추진 일반', '담당자', '담당관'],
+  ['북한이탈주민 정착지원 종합계획 수립', '담당자', '군수'], ['북한이탈주민 정착지원 추진 관리', '담당자', '담당관'], ['인구감소대응 종합계획 수립', '담당자', '군수'], ['인구감소대응 일반', '담당자', '담당관'], ['인구감소대응위원회 구성', '담당자', '군수'],
+  ['지방소멸대응기금 투자계획 수립', '담당자', '군수'], ['지방소멸대응기금 추진 관리', '담당자', '담당관'], ['인구유입시책 종합계획 수립', '담당자', '군수'], ['인구유입시책 추진 관리', '담당자', '담당관'], ['저출산 대책 관련 종합계획 수립', '담당자', '군수'],
+  ['저출산 대책업무 일반(총괄)', '담당자', '담당관'], ['기본사회 종합계획 수립', '담당자', '군수'], ['기본사회 업무 일반(총괄)', '담당자', '담당관'], ['기본사회위원회 구성', '담당자', '군수'], ['공모사업 확보를 위한 종합계획 수립', '담당자', '군수'],
+  ['공모사업 추진관리', '담당자', '담당관'], ['특수상황지역개발사업 종합계획 수립', '담당자', '군수'], ['균형발전 종합계획 수립', '담당자', '군수'], ['접경지역 종합계획 추진관리', '담당자', '담당관'], ['민간기관(기업) 연계 정책 수립', '담당자', '군수'],
+  ['상급기관 유치 추진 ➞ 공공기관 이전 및 유치 업무', '담당자', '군수'], ['민간투자사업 개발 및 유치 ➞ 민간기관(기업) 연계 정책 수립', '담당자', '군수'], ['대규모사업 투자유치 계획 수립', '담당자', '군수'], ['주한미군 공여구역주변지역 투자유치 업무(발전종합계획 등)', '담당자', '담당관'], ['정부 및 광역 주요 정책사업 연계 투자유치 전략 기획', '담당자', '군수'],
+  ['첨단산업 등 국가전략사업 투자유치 기반 조성', '담당자', '군수'], ['장기미집행 투자사업 관리', '담당자', '군수'], ['대규모 민간유치 사업 지원', '담당자', '군수'], ['투자사업 기금 조성 및 운용', '담당자', '군수'], ['공공기관 이전 및 유치 업무', '담당자', '군수'],
+  ['대규모사업 투자유치 계획 수립', '담당자', '군수'], ['주요 인프라 구축사업 추진계획 수립', '담당자', '군수'], ['대규모 정책사업 시설공사 계획 수립', '담당자', '군수'], ['군정 주요 정책사업에 대한 총괄 조정', '담당자', '군수'], ['군사협의에 관한 중요한 사무', '담당자', '군수'],
+  ['군사시설 출입허가신청 업무', '담당자', '담당관'], ['군사협의 민원에 관한 처리', '담당자', '담당관'], ['군사시설 일반', '담당자', '담당관'], ['군사시설 이전 관련사무', '팀장', '군수'], ['군경 위문 관련업무', '팀장', '군수'],
+  ['군사시설보호구역', '담당자', '군수'], ['국방 군사사업 재결', '담당자', '담당관'], ['주한미군 관련사무', '담당자', '담당관'], ['군사시설 행정위임 관리', '담당자', '군수']];
+const COMMON = [['각종 위원회 운영 — 위원장이 군수', '군수'], ['각종 위원회 운영 — 위원장이 부군수', '부군수'], ['각종 위원회 운영 — 위원장이 담당관·과장', '담당관'], ['의회 — 군정업무종합보고·주요정책 질문답변·행정사무감사 자료', '군수'], ['의회 — 담당관·과 업무보고서 작성', '담당관'], ['의회 — 그 밖의 일반자료 제출', '담당관'],
+  ['자치법규 제ㆍ개정ㆍ폐지 기본방침 결정', '군수'], ['자치법규 입법예고 등 의견조회', '담당관'], ['자치법규 사전보고 및 승인신청', '부군수'], ['재의요구, 제ㆍ개정ㆍ폐지 공포', '군수'], ['법령 질의회신 — 중요 / 경미', '국장 / 담당관'],
+  ['각종 고시ㆍ공고 — 중요 / 일반 / 경미', '군수 / 국장 / 담당관'], ['10인 이상 다수인 청원ㆍ진정ㆍ건의', '군수'], ['5인 이상 10인 미만 다수인 청원 등', '국장']];
+$('rJg').innerHTML = '<tr><th>단위업무</th><th>전결권자</th></tr>' + JG.map((r) => '<tr><td>' + esc(r[0]) + (r[1] !== '담당자' ? ' <span class="hint">(기안 ' + esc(r[1]) + ')</span>' : '') + '</td><td class="' + (r[2] === '군수' ? 'gs' : r[2] === '담당관' ? 'dg' : '') + '">' + esc(r[2]) + '</td></tr>').join('');
+$('rCom').innerHTML = '<tr><th>공통 사항</th><th>전결권자</th></tr>' + COMMON.map((r) => '<tr><td>' + esc(r[0]).replace(' — ', ': ') + '</td><td>' + esc(r[1]) + '</td></tr>').join('');
+}
+</script>
+<script>(() => {
+const $ = (id) => document.getElementById(id), W = window.MLAB_WATCH, F = window.MLAB_FEED, esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const COL = ['#5c6b7a', '#0b2e66', '#123d7e', '#1a55a3', '#2270cc', '#1f7ab5'], TITLE = { news: '새 소식', laws: '법률별 현황', law: '법률별 현황', flow: '입법 흐름도', jg: '전결권한', help: '사용법' };
+const pos = {}; let cur = '';
+const home = () => {
+  const c = W.data() ? F.counts() : {};
+  $('hTeams').innerHTML = W.teams().map((t, i) => '<button data-team="' + esc(t[0]) + '" style="background:' + COL[i] + '">' + esc(t[0].replace(/팀$/, '')) + '<span>' + (t[0] === '공통' ? '공무원' : '팀') + (W.data() ? ' · ' + (c[t[0]] || 0) + '건' : '') + '</span></button>').join('');
+  const L = W.data() ? F.now() : [];
+  $('hNow').innerHTML = !W.data() ? '<p class="hint">국회 자료를 불러오는 중이에요.</p>' : L.length ? '<ol>' + L.slice(0, 6).map((x) => '<li><button data-item="' + esc(x.key) + '"><span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span><b>' + esc(x.bill.name) + '</b><span class="hint">' + esc(x.teams.join('·')) + (x.bill.who ? ' · ' + esc(x.bill.who) : '') + '</span></button></li>').join('') + '</ol>' : '<p class="hint">지금 급히 챙길 법안은 없습니다.</p>';
+  $('hCnt').textContent = L.length ? L.length + '건' : '';
+};
+/* 주소(#)로 화면을 바꿔 휴대폰 뒤로 가기가 그대로 되게 함 */
+const go = (h, replace) => { if (('#' + h) === location.hash) return route(); if (replace) { history.replaceState(null, '', '#' + h); route(); } else location.hash = h; };
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1)), [k, arg] = h.split('='), v = TITLE[k] ? k : 'home';
+  if (cur) pos[cur] = scrollY;
+  document.body.classList.toggle('is-home', v === 'home');
+  const s = v === 'law' ? 'laws' : v;
+  document.querySelectorAll('.scr').forEach((e) => { e.hidden = e.dataset.s !== (s === 'laws' || s === 'news' ? 'watch' : s); });
+  document.querySelectorAll('.bnav button').forEach((b) => { const on = b.dataset.nav === s; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (v === 'home') home();
+  else { $('cTitle').textContent = TITLE[k]; $('crumb').hidden = false; $('cBack').textContent = v === 'law' ? '← 법률 목록' : '← 처음 화면'; }
+  $('crumb').hidden = v === 'home';
+  if (s === 'news' || s === 'laws') { W.setView(s === 'news' ? 'news' : 'law'); $('newsOnly').hidden = s !== 'news'; $('lawList').hidden = v === 'law'; $('lawDetail').hidden = v !== 'law'; $('pick').hidden = v === 'law'; $('lawOpt').hidden = v !== 'law' && !W.query(); if (v === 'law' && arg) W.setLaw(arg); if (s === 'laws' && v !== 'law' && W.query()) { $('lawList').hidden = true; $('lawDetail').hidden = false; } }
+  const key = h || 'home'; cur = key; scrollTo(0, moving ? 0 : pos[key] || 0); moving = false;
+};
+let moving = false;
+addEventListener('hashchange', route);
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-nav]'), t = e.target.closest('[data-team]'), it = e.target.closest('[data-item]'), lw = e.target.closest('#laws [data-l]');
+  if (g) { moving = true; if (g.dataset.nav === 'home') go(''); else go(g.dataset.nav); }
+  else if (t) { moving = true; W.setTeam(t.dataset.team); go('news'); }
+  else if (it) { moving = true; W.setTeam('전체'); $('wq').value = ''; go('news'); setTimeout(() => { const x = F.show(it.dataset.item); if (x) x.scrollIntoView({ block: 'start' }); }, 60); }
+  else if (lw) { moving = true; go('law=' + encodeURIComponent(lw.dataset.l)); }
+}, true);
+$('cBack').onclick = () => { if (location.hash.startsWith('#law=')) go('laws'); else go(''); };
+$('wq').addEventListener('input', () => setTimeout(() => { if (location.hash.startsWith('#laws')) { const q = W.query(); $('lawList').hidden = !!q; $('lawDetail').hidden = !q; $('lawOpt').hidden = !q; } }, 220));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - at > 18e5) { at = Date.now(); W.reload(); } }); let at = Date.now();
+window.MLAB_SHELL = { home: () => { if (document.body.classList.contains('is-home')) home(); } };
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+route();
+})();
+</script>
+</body></html>
