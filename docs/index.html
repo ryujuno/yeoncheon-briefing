@@ -861,7 +861,18 @@ const BEST_RE = /우수 ?사례|적극 ?행정|모범 ?사례|우수 ?기관|혁
 const isBest = x => x.cat === "우수사례" || (["중앙부처","경기도","연천군"].includes(x.cat) && BEST_RE.test(x.title));
 function bestItems(){
   const seen = new Set(), key = x => x.title.replace(/[^가-힣A-Za-z0-9]/g, "").slice(0, 40);
-  return D.items.filter(isBest).sort((a,b) => (a.cat === "우수사례") - (b.cat === "우수사례")).filter(x => { const k = key(x); return seen.has(k) ? false : seen.add(k); });
+  return D.items.filter(isBest).sort((a,b) => (a.cat === "우수사례") - (b.cat === "우수사례")).filter(x => { const k = key(x); return seen.has(k) ? false : seen.add(k); }).map(regroup());
+}
+/* 연천군 소식은 출처가 여럿이라 흔한 말(우수·선정·평가 등)을 빼고 핵심어가 비슷한 것끼리 다시 묶음 */
+function regroup(){
+  const G = [], bg = t => { t = t.replace(/^.{0,3}\[[^\]]*\]/, "").replace(/연천군?|행안부|행정안전부|농식품부|보건복지부|경기도|도지사|20\d\d|제\d+회|최?우수|기관|지방정부|지자체|시군|선정|주관|연속|평가|수상|표창|\d년/g, "").replace(/[^가-힣A-Za-z0-9]/g, ""); const o = new Set(); for (let i = 0; i < t.length - 1; i++) o.add(t.slice(i, i + 2)); return o; };
+  return x => {
+    if (!/연천/.test(x.title)) return x;
+    const b = bg(x.title), t = +new Date(x.date.slice(0,10));
+    for (const g of G){ let n = 0; b.forEach(w => { if (g.b.has(w)) n++; });
+      if (Math.abs(g.t - t) <= 5 * 864e5 && n / Math.max(1, Math.min(b.size, g.b.size)) >= 0.5) return {...x, grp: g.grp}; }
+    G.push({b, t, grp: x.id}); return {...x, grp: x.id};
+  };
 }
 const GG_CITY = /수원|용인|고양|화성|성남|부천|남양주|안산|평택|안양|시흥|파주|김포|의정부|경기 ?광주|하남|군포|오산|양주|이천|구리시|안성|포천|의왕|양평|여주|동두천|과천|가평|광명/;
 const BEST_SEC = ["연천군","인구감소·지방소멸·접경 등 소관 업무 관련","경기도·도내 시군","중앙부처·다른 지자체"];
