@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>미래 LAB 뉴스·보도자료</title>
-<meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·우수사례·연구기관·매일경제·AI 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받을 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
+<meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·우수사례·매일경제·AI 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받을 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#005DAB" media="(prefers-color-scheme: light)">
@@ -419,7 +419,7 @@ img.thumb{opacity:.92}
     <g class="mL-st mL-b5"><rect x="504" y="35" width="36" height="121" rx="6" fill="#2f8fe6"/><g transform="translate(0 -11.5)"><path fill="#fff" d="M528.304 69.0H525.6V79.112H528.304ZM524.016 69.16H515.536V76.936H524.016ZM518.208 74.648V71.44800000000001H521.3439999999999V74.648ZM518.832 77.88H516.0799999999999V82.664H528.496V80.232H518.832Z M525.328 95.864H528.0799999999999V91.0H515.8399999999999V93.288H525.328ZM515.088 96.424V98.728H520.64V101.288H523.376V98.728H528.9119999999999V96.424ZM518.64 99.816H515.8879999999999V104.664H528.2719999999999V102.408H518.64Z M523.92 113.8H521.024V112.76H518.2719999999999V113.8H515.04V115.752H523.92ZM525.712 113.0V114.696H524.384V116.92H525.712V117.784H524.384V120.008H525.712V120.728H528.3679999999999V113.0ZM523.728 118.52C523.728 116.92 521.856 116.088 519.648 116.088C517.4399999999999 116.088 515.568 116.92 515.568 118.52C515.568 120.12 517.4399999999999 120.952 519.648 120.952C521.856 120.952 523.728 120.12 523.728 118.52ZM518.096 118.52C518.096 118.136 518.688 117.928 519.648 117.928C520.608 117.928 521.1999999999999 118.136 521.1999999999999 118.52C521.1999999999999 118.904 520.608 119.112 519.648 119.112C518.688 119.112 518.096 118.904 518.096 118.52ZM525.744 121.976H518.768V121.208H516.144V126.664H528.3679999999999V121.208H525.744ZM518.768 124.648V123.88H525.744V124.648Z M525.712 135.0V136.2H523.9359999999999V138.456H525.712V139.336H523.9359999999999V140.824C523.216 141.0 522.192 141.096 521.136 141.096H518.144V140.136H523.184V135.16H515.4399999999999V137.24H520.528V138.184H515.472V143.176H520.992C522.2719999999999 143.176 523.584 143.016 524.288 142.776V141.592H525.712V143.512H528.3679999999999V135.0ZM516.0799999999999 146.248H525.616V148.824H528.3679999999999V143.992H516.0799999999999Z"/></g></g>
   </g>
 </svg>
-  <div class="brand"><h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 뉴스·보도자료</h1><p>미래전략담당관 소관 중앙부처·경기도·연천군·국회·우수사례·연구기관·매일경제·AI 동향을 모아 팀별로 나눔</p></div>
+  <div class="brand"><h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 뉴스·보도자료</h1><p>미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·우수사례·매일경제·AI 동향을 모아 팀별로 나눔</p></div>
 </header>
 </div>
 <div class="bar"><div class="wrap">
@@ -848,41 +848,18 @@ function applyMyKeywords(){
 
 function countFor(c){
   if (c === "공모사업") return D.items.filter(x => x.gongmo && teamOk(x)).length;
-  if (c === "우수사례") return bestItems().filter(teamOk).length;
   if (c === "예산서") return budgetItems().length;
   if (c === "키워드") return "";
   if (c === "북마크") return bms.length;
   if (c === "프로필") return P ? P.people.length : "";
   return D.items.filter(x => x.cat === c && teamOk(x)).length;
 }
-const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업","우수사례","연구기관"];
-/* 우수사례: 적극행정온·언론 수집분 + 중앙부처·경기도·연천군 보도자료 가운데 우수사례·적극행정 자료 */
-const BEST_RE = /우수 ?사례|적극 ?행정|모범 ?사례|우수 ?기관|혁신 ?사례/;
-const isBest = x => x.cat === "우수사례" || (["중앙부처","경기도","연천군"].includes(x.cat) && BEST_RE.test(x.title));
-function bestItems(){
-  const seen = new Set(), key = x => x.title.replace(/[^가-힣A-Za-z0-9]/g, "").slice(0, 40);
-  return D.items.filter(isBest).sort((a,b) => (a.cat === "우수사례") - (b.cat === "우수사례")).filter(x => { const k = key(x); return seen.has(k) ? false : seen.add(k); }).map(regroup());
-}
-/* 연천군 소식은 출처가 여럿이라 흔한 말(우수·선정·평가 등)을 빼고 핵심어가 비슷한 것끼리 다시 묶음 */
-function regroup(){
-  const G = [], bg = t => { t = t.replace(/^.{0,3}\[[^\]]*\]/, "").replace(/연천군?|행안부|행정안전부|농식품부|보건복지부|경기도|도지사|20\d\d|제\d+회|최?우수|기관|지방정부|지자체|시군|선정|주관|연속|평가|수상|표창|\d년/g, "").replace(/[^가-힣A-Za-z0-9]/g, ""); const o = new Set(); for (let i = 0; i < t.length - 1; i++) o.add(t.slice(i, i + 2)); return o; };
-  return x => {
-    if (!/연천/.test(x.title)) return x;
-    const b = bg(x.title), t = +new Date(x.date.slice(0,10));
-    for (const g of G){ let n = 0; b.forEach(w => { if (g.b.has(w)) n++; });
-      if (Math.abs(g.t - t) <= 5 * 864e5 && n / Math.max(1, Math.min(b.size, g.b.size)) >= 0.5) return {...x, grp: g.grp}; }
-    G.push({b, t, grp: x.id}); return {...x, grp: x.id};
-  };
-}
-const GG_CITY = /수원|용인|고양|화성|성남|부천|남양주|안산|평택|안양|시흥|파주|김포|의정부|경기 ?광주|하남|군포|오산|양주|이천|구리시|안성|포천|의왕|양평|여주|동두천|과천|가평|광명/;
-const BEST_SEC = ["연천군","인구감소·지방소멸·접경 등 소관 업무 관련","경기도·도내 시군","중앙부처·다른 지자체"];
-function bestSec(x){
-  if (/연천/.test(x.title) || x.cat === "연천군") return 0;
-  if (/인구|소멸|접경|기본사회|기본소득|귀농|귀촌|정주|청년|빈집|고향사랑|균형발전|투자유치|햇빛소득|반려|폐교|사회연대/.test(x.title) || (x.projects||[]).length || (x._teams.length && (x.kws||[]).some(k => k !== "공모"))) return 1;
-  if (x.cat === "경기도" || /경기/.test(x.source) || GG_CITY.test(x.title)) return 2;
-  return 3;
-}
-const REF_TABS = ["북마크","AI","매일경제","매경칼럼","예산서","키워드","프로필"];
+const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관"];
+/* 우수사례: 중앙부처 보도자료의 지방정부 우수사례 → 연천군 적용 가능성을 보는 참고 자료 */
+const isBest = x => x.cat === "우수사례";
+const BEST_SEC = ["미래전략담당관 소관 : 바로 검토할 사례","다른 부서에 공유할 사례","그 밖의 사례"];
+const bestSec = x => x.fit ? x.fit.lv : 2;
+const REF_TABS = ["북마크","우수사례","AI","매일경제","매경칼럼","예산서","키워드","프로필"];
 const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
 const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
@@ -934,14 +911,14 @@ function outline(x){
   const 개요 = `${who}, ${dot(x.date)} ${x.kind === "보도자료" ? "보도자료" : x.kind || "자료"} 「${x.title}」`;
   const 주요 = SENTS(x).slice(0,3);
   let 관련 = [];
-  if (x.action) 관련.push(x.action);
+  if (x.fit) 관련 = x.fit.pts.slice();
+  else if (x.action) 관련.push(x.action);
   else {
     if ((x.projects||[]).length) 관련.push(`민선9기 공약·2027 주요업무 「${x.projects.slice(0,2).join("」·「")}」 연계 검토 필요`);
     if (x.gongmo) 관련.push(x.gongmo.includes("신청 검토") ? "지자체 대상 공모로 연천군 응모 요건 확인 필요"
                        : x.gongmo.includes("비수도권") ? "비수도권 한정 여부 확인, 수도권 인구감소지역 예외 건의 검토 필요"
                        : "공모 대상·자격 확인 필요");
     if (x.yc && !관련.length) 관련.push("연천군 직접 관련 자료");
-    if (!관련.length && isBest(x)) 관련.push("다른 기관 우수사례로 연천군 적용 가능성 검토");
     if (!관련.length && x._teams.length) 관련.push(`${x._teams.join("·")} 소관 업무 관련 동향 확인`);
     if (!관련.length) 관련.push("직접 관련성 낮음, 동향 참고");
   }
@@ -1016,7 +993,7 @@ function SECS(x, noRel){
   const rel = noRel || x.cat === "AI" ? [] : outline(x).관련;
   const secs = (ov || facts) ? `<div class="sec"><span class="sh">개요</span><div class="sb">${ov ? `<p>${esc(ov)}</p>` : ""}${facts}</div></div>` : "";
   const secm = mains.length ? `<div class="sec"><span class="sh">주요내용</span><div class="sb"><ul class="pts">${mains.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : "";
-  const secr = rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p></div></div>` : "";
+  const secr = x.fit && rel.length ? `<div class="sec yc"><span class="sh">연천군 적용 검토</span><div class="sb"><ul class="pts">${rel.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p></div></div>` : "";
   return {b, html: secs + secm + secr};
 }
 function card(x, others){
@@ -1054,7 +1031,7 @@ function listView(items, intro){
     const own = x => (x.gongmo || "").includes("신청 검토") ? 1 : 0;
     reps.sort((a,b) => (a[0].due || "9").localeCompare(b[0].due || "9") || own(b[0]) - own(a[0]) || b[0].date.localeCompare(a[0].date));
   }
-  const bySec = tab === "우수사례" && !teamBoard && !sortImp;      // 우수사례: 연천군 → 소관 업무 → 경기도 → 그 밖
+  const bySec = tab === "우수사례" && !teamBoard && !sortImp;      // 우수사례: 우리 과 소관 → 다른 부서 → 그 밖
   if (bySec) reps.sort((a,b) => bestSec(a[0]) - bestSec(b[0]) || b[0].date.localeCompare(a[0].date));
   let bs = -1;
   let html = "", divided = false;
@@ -1181,6 +1158,8 @@ const pLines = t => String(t||"").split(/\n+/).map(x => x.trim()).filter(Boolean
 function mergeMyProfiles(){
   if (!P) return;
   for (const p of (LS("myProfiles") || [])) if (!P.people.some(q => q.id === p.id)) P.people.push(Object.assign({}, p, {added:true, mine:true}));
+  const colon = t => typeof t === "string" ? t.replace(/\s*[—―]\s*/g, " : ") : t;      // 긴 줄표 대신 쌍점(직접 추가한 인물도 같게)
+  for (const p of P.people){ for (const k of ["yc","points","career","now"]) if (Array.isArray(p[k])) p[k] = p[k].map(colon); for (const k of ["title","since","edu"]) p[k] = colon(p[k]); }
 }
 function profileForm(){
   const p = padd || {}, J = a => (a||[]).join("\n");
@@ -1256,7 +1235,7 @@ function profileBlock(p){
 function profileSpec(list){
   if (list.length === 1){
     const p = list[0];
-    return {title:`주요 인사 프로필(${p.title})`, yoji:[`${p.title} ${p.name.replace(/\(.*\)/,"")} — ${p.since}`, ...p.points.slice(0,1)],
+    return {title:`주요 인사 프로필(${p.title})`, yoji:[`${p.title} ${p.name.replace(/\(.*\)/,"")} : ${p.since}`, ...p.points.slice(0,1)],
       body:[{t:"sq", text:"인물 프로필"}, profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...p.points.map(t=>({t:"o", text:t})),
         {t:"note", text:"공개 보도·기관 누리집 기준. 보고 전 직위 최신 여부 확인 필요"}], attachments:[]};
   }
@@ -1298,7 +1277,7 @@ function bindProfiles(){
 const isMobile = () => matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1100px)").matches;
 const markMob = () => { document.body.classList.toggle("mob", isMobile()); document.body.classList.toggle("desk", !isMobile() && innerWidth >= 1200); };
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
-const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","우수사례","연구기관","AI","매일경제","매경칼럼","예산서","키워드","프로필","알림","북마크"];
+const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","우수사례","AI","매일경제","매경칼럼","예산서","키워드","프로필","알림","북마크"];
 let home = isMobile() && !location.hash;
 document.body.classList.toggle("is-home", home);
 const ICONS = {
@@ -1421,7 +1400,7 @@ async function bindNotify(){
 /* ───────── 팀별 보기(팀 → 출처별) ───────── */
 const TEAMS5 = ["인구정책팀","균형발전팀","투자유치팀","정책사업팀","민군협력팀"];
 const TEAM_HEX = {"인구정책팀":"var(--t1)","균형발전팀":"var(--t2)","투자유치팀":"var(--t3)","정책사업팀":"var(--t4)","민군협력팀":"var(--t5)"};
-const SRC = ["중앙부처","경기도","연천군","국회","우수사례","연구기관"];
+const SRC = ["중앙부처","경기도","연천군","국회","연구기관"];
 const curTeam = () => fTeams.size === 1 ? [...fTeams][0] : null;
 function renderTeamBar(){
   const cur = curTeam();
@@ -1456,7 +1435,9 @@ function teamBoardView(){
   const gsec = gm.length ? `<div class="panel"><div class="sech"><h3>공모사업 <span class="status">${gm.length}건</span></h3><button class="btn soft" data-src="공모사업">전체 보기 →</button></div>${gm.slice(0,5).map(miniRow).join("")}</div>` : "";
   const mk = mine.filter(x => x.cat === "매일경제" || x.cat === "매경칼럼").sort((a,b) => b._score - a._score);
   const msec = mk.length ? `<div class="panel ref"><div class="sech"><h3>참고 기사 · 매일경제·칼럼 <span class="status">${mk.length}건(관련도 높은 기사)</span></h3><button class="btn soft" data-src="매일경제">전체 보기 →</button></div>${mk.slice(0,3).map(miniRow).join("")}</div>` : "";
-  return head + gsec + SRC.map(sec).join("") + msec;
+  const bl = by("우수사례");
+  const bsec = bl.length ? `<div class="panel ref"><div class="sech"><h3>우수사례 · 연천군 적용 검토 <span class="status">${bl.length}건</span></h3><button class="btn soft" data-src="우수사례">전체 보기 →</button></div>${bl.slice(0,3).map(miniRow).join("")}</div>` : "";
+  return head + gsec + SRC.map(sec).join("") + bsec + msec;
 }
 function bindTeamBoard(){
   $("#main").querySelectorAll("[data-src]").forEach(b => b.onclick = () => { tab = b.dataset.src; teamBoard = false;
@@ -1484,8 +1465,8 @@ function render(){
   else if (tab === "예산서") html = budgetView();
   else if (tab === "공모사업") html = soonPanel() + listView(D.items.filter(x => x.gongmo).filter(pass),
       '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">중앙부처·경기도 보도자료 중 공모·모집(교육 제외) 자료입니다. 지자체가 신청할 수 있는 접수 중 공모가 마감 빠른 순으로 맨 위에 나옵니다(신청 전 공고문 확인). 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
-  else if (tab === "우수사례") html = listView(bestItems().filter(pass),
-      '<div class="panel"><h3>적극행정·우수사례</h3><div class="status">인사혁신처 「적극행정온」에 각 기관이 올린 우수사례와 언론 보도, 중앙부처·경기도·연천군 보도자료에서 모았습니다. 「사례자료」는 제목을 누르면 카드뉴스 등 원문이 열립니다.</div></div>');
+  else if (tab === "우수사례") html = listView(D.items.filter(isBest).filter(pass),
+      '<div class="panel"><h3>우수사례 연천군 적용 검토</h3><div class="status">중앙부처 보도자료 중 지방정부 우수사례만 골라, 이어 볼 군 업무와 사례 지역을 붙였습니다. 「연천군 적용 검토」는 핵심어로 자동 분류한 1차 의견입니다. 사례를 체크하고 「클로드에게 보내기」를 누르면 원문을 읽고 여건·예산까지 따진 적용 검토 보고서를 만들어 줍니다.</div></div>');
   else {
     const items = D.items.filter(x => x.cat === tab).filter(pass);
     if (tab === "매경칼럼") html = '<div class="panel"><h3>매일경제 사설·칼럼</h3><div class="status">매일경제 오피니언 면(사설·매경포럼·필동정담·기명 칼럼·기고)을 모았습니다. 요약은 매일경제 「핵심요약」을 개조식으로 다듬은 것입니다.</div></div>';
@@ -1760,7 +1741,7 @@ function pickedItems(){
     if (!items.length){ toast("업무보고에 넣을 자료를 선택하세요"); return null; }
     if (!confirm(`선택한 자료가 없어 「${tb || tab}」${tb ? "" : " 탭"}의 관련도 높은 ${items.length}건으로 만듭니다.`)) return null;
   }
-  const order = ["중앙부처","경기도","연천군","국회","우수사례","연구기관","매일경제","매경칼럼","AI"];
+  const order = ["중앙부처","경기도","연천군","국회","연구기관","우수사례","매일경제","매경칼럼","AI"];
   return items.sort((a,b) => order.indexOf(a.cat) - order.indexOf(b.cat) || b._score - a._score);
 }
 
@@ -1794,7 +1775,7 @@ function reportSpec(items){
       {t:"blank"}, {t:"sq", text:"주요 내용"}];
     const sents = SENTS(x);
     (sents.length ? sents : [x.desc || x.title]).slice(0, 6).forEach(t => bl.push({t:"o", text: t}));
-    bl.push({t:"blank"}, {t:"sq", text:"연천군 관련성"});
+    bl.push({t:"blank"}, {t:"sq", text: x.fit ? "연천군 적용 검토" : "연천군 관련성"});
     ox.관련.forEach(t => bl.push({t:"o", text: t}));
     bl.push({t:"note", text: srcLine(x)});
     return {title: short(x.title.replace(/\s+/g," "), 28), blocks: bl};
@@ -1822,6 +1803,7 @@ function claudePrompt(items){
   L.push("2. 아래 자료의 원문 링크를 열어 본문을 직접 읽고 요약해 줘. 원문 문장을 그대로 옮기지 말 것.");
   L.push("3. 구성 : 표지 → [보고 요지] 1~3줄 → □ 개요 → □ 주요내용 → □ 연천군 대응방안, 상세는 붙임 1, 2 …");
   L.push("4. 공문형 개조식(□ → ○ → - → *), 끝맺음 「~함」「~임」「~필요」, 날짜 「2026. 12. 21.」, 법령·사업명 「 」, 근거 없는 수치는 「확인 필요」, 언론 기사는 「언론 보도(공식 확인 전)」.");
+  if (items.some(isBest)) L.push("   ※ 우수사례 자료는 「연천군 적용 검토」로 작성 : □ 사례 개요(지역·사업비·추진 방법) → □ 성공 요인 → □ 연천군 여건 비교(인구·재정·기존 사업) → □ 적용 방안(소관 부서·재원·법적 근거·선행 절차) → □ 한계와 확인할 점. 적용이 어려운 사례는 어렵다고 쓰고 이유를 밝힐 것.");
   L.push("5. 결과는 한글(HWPX) 파일로 받게 해 줘(팀명·담당자는 ○○). 한글 파일을 만들 수 없으면 한글에 붙여 넣을 수 있게 위 구성대로 글로 정리해 줘.");
   L.push("");
   L.push(`[자료 ${items.length}건]`);
@@ -1831,6 +1813,7 @@ function claudePrompt(items){
     L.push(`   - 원문 : ${x.link}`);
     if (x._teams.length) L.push(`   - 관련 팀 : ${x._teams.join(", ")}`);
     if ((x.projects||[]).length) L.push(`   - 연계 사업(공약·2027 주요업무) : ${x.projects.join(", ")}`);
+    if (x.fit) L.push(`   - 앱의 1차 의견 : ${x.fit.pts.join(" / ")}`);
     if (x.gongmo) L.push(`   - 공모 : ${x.gongmo}${x.due ? ` / 마감 : ${x.due}` : ""}`);
   });
   return L.join("\n");
