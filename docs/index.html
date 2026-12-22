@@ -173,15 +173,32 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 .ol li::before{content:"-";position:absolute;left:2px;color:var(--sub)}
 .ol dd.rel{background:#eef4fb;border-radius:6px;padding:2px 8px}
 @media (max-width:640px){.ol{grid-template-columns:1fr}.ol dt{margin-top:2px}}
-.pcard{display:flex;gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.pcard{display:flex;gap:14px;border-top:1px solid var(--line);padding:20px 0}
 .pcard:first-of-type{border-top:0}
-.pchk input{width:18px;height:18px;accent-color:var(--b);margin-top:3px}
-.pbody{flex:1;min-width:0;font-size:14px}
-.ptitle{font-size:16px}.prole{color:var(--b);font-weight:600;margin-left:4px}
-.pline{margin-top:4px}.pline b,.psec{color:var(--b);font-weight:700}
-.psec{margin-top:8px;font-size:13px}
-.pbody ul{margin:2px 0 0;padding-left:18px}
-.psrc{margin-top:6px;font-size:12px;color:var(--sub)}.psrc a{color:var(--sub)}
+.pchk input{width:18px;height:18px;accent-color:var(--b);margin-top:4px}
+.pphoto{flex:0 0 96px;text-align:center}
+.pphoto button{font:inherit;cursor:pointer;background:none;border:0;padding:0;color:var(--sub)}
+.pphoto button:first-child{display:flex;align-items:center;justify-content:center;width:96px;height:128px;border:1px dashed var(--line);border-radius:8px;overflow:hidden;font-size:13px;line-height:1.5}
+.pphoto button:first-child:hover{border-color:var(--b);color:var(--b)}
+.pphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.pphoto .pphx{font-size:12px;margin-top:6px;text-decoration:underline;padding:4px}
+.pbody{flex:1;min-width:0;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.ptitle{font-size:19px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.prole{color:var(--b);font-weight:600;font-size:16px}
+.psince{color:var(--sub);font-size:14px;margin-top:2px}.pparty{margin-left:8px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px}
+.pdl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;margin:14px 0 0}
+.pdl dt{color:var(--sub);font-weight:600;font-size:14px;line-height:1.7}.pdl dd{margin:0}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;margin-top:16px}
+.pcols h4{margin:0 0 4px;font-size:15px;color:var(--b)}
+.pcols ul{margin:0;padding-left:18px}.pcols li{margin:4px 0}
+.psrc{margin-top:12px;font-size:13px;color:var(--sub)}.psrc a{color:var(--sub)}.psrc summary{cursor:pointer}.psrc div{margin:4px 0 0 14px}
+.pbtn{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media (max-width:760px){.pcard{display:grid;grid-template-columns:22px 84px minmax(0,1fr);gap:0 10px}.pbody{display:contents}.pphoto button:first-child{width:84px;height:112px}.pphoto{grid-row:1/3;grid-column:2}
+ .ptitle{grid-column:3;display:block;font-size:18px}.prole{display:block;font-size:15px}.psince{grid-column:3;align-self:start}.pparty{display:inline-block;margin:4px 0 0}.pdl,.pcols,.psrc,.pbtn{grid-column:1/-1}.pcols{grid-template-columns:minmax(0,1fr);gap:14px}.pbody,.pdl,.pcols{font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}}
+.bmk{float:right;font:inherit;font-size:22px;line-height:1;border:0;background:none;color:var(--sub);cursor:pointer;padding:8px;margin:-6px -8px 0 4px}
+.bmk.on{color:#d99400}.wkrow .bmk{float:none;order:3;align-self:flex-start;margin:4px 0 0}.wkrow .wk{flex:1;min-width:0}
+.bmwrap{position:relative}.bmwrap .bmk{position:absolute;right:0;top:6px;margin:0;z-index:1}.bmwrap .wkh{padding-right:36px}
+.bmset{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0}.bmset select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+.bmitem{margin-bottom:18px}.bmbar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px;color:var(--sub);margin:0 4px 6px}.bmbar .btn{margin-left:auto}.bmsoon{color:#c0392b;font-weight:700}
 .homebtn{display:none}
 .mob .homebtn{display:inline-flex;margin:0 0 8px;font-size:13px;padding:6px 12px}
 body.is-home .bar,body.is-home .dock{display:none}
@@ -256,12 +273,12 @@ header{padding-top:env(safe-area-inset-top)}
 .tabs .tgl{font-size:11.5px;color:var(--sub);align-self:center;white-space:nowrap;margin-right:2px;flex:0 0 auto}
 .panel.ref{background:#fafbfc}
 .hh small{font-size:12px;color:var(--sub);font-weight:500;margin-left:4px}
-.refs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
 .rtile{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 2px;font:600 12px var(--ui);color:var(--ink);cursor:pointer;min-height:44px}
 .rtile .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
 .rtile:active{transform:scale(.97)}
 @media(max-width:340px){.refs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(6,minmax(0,130px))}}
+@media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(7,minmax(0,130px))}}
 
 
 /* 매일경제 날짜 머리 */
@@ -420,6 +437,48 @@ let P = null, psel = new Set(), teamBoard = false;
 let D = null, tab = "중앙부처", fTeams = new Set(), fFlags = new Set(), q = "";
 const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
 let sel = new Set(LS("sel") || []);
+const LSX = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } };   // 저장 성공 여부를 돌려줌
+/* ───────── 북마크 : 기사 요약·링크 사본을 이 기기에 저장(수집 자료에서 빠져도 남음) ───────── */
+const BM_MAX = 200, BM_KEEP = 50, BM_DAYS = [30, 90, 180, 365];
+let bms = LS("bm") || [], bmDays = LS("bmDays") || 90, bmGone = 0;
+const bmHas = id => bms.some(b => b.x.id === id);
+const bmEnd = b => { const d = new Date(b.at + "T00:00:00"); d.setDate(d.getDate() + bmDays); return d; };
+const bmLeft = b => Math.round((bmEnd(b) - new Date().setHours(0,0,0,0)) / 864e5);
+function bmPrune(){ const n = bms.length; bms = bms.filter(b => b.keep || bmLeft(b) > 0); if (bms.length < n){ bmGone += n - bms.length; LSX("bm", bms); } }
+const bmItem = b => D.items.find(x => x.id === b.x.id) || b.x;
+function bmToggle(id){
+  if (bmHas(id)){ const old = bms; bms = bms.filter(b => b.x.id !== id); LSX("bm", bms); toast("북마크에서 뺐습니다"); return; }
+  if (bms.length >= BM_MAX) return toast(`북마크가 ${BM_MAX}건으로 가득 찼습니다. 지난 것을 빼고 다시 눌러 주세요`);
+  const x = D.items.find(x => x.id === id); if (!x) return;
+  const c = JSON.parse(JSON.stringify(x)); delete c._n;
+  const next = [{x: c, at: ymd(new Date()), keep: false}, ...bms];
+  if (!LSX("bm", next)) return toast("이 기기의 저장 공간이 부족해 북마크하지 못했습니다");
+  bms = next; toast(`북마크했습니다 (${bmDays}일 보관)`);
+}
+const STAR = x => `<button type="button" class="bmk ${bmHas(x.id) ? "on" : ""}" data-bm="${esc(x.id)}" aria-pressed="${bmHas(x.id)}" aria-label="${esc(x.title)} 북마크" title="북마크">${bmHas(x.id) ? "★" : "☆"}</button>`;
+function bookmarkView(){
+  bmPrune();
+  const day = d => `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`, kept = bms.filter(b => b.keep).length;
+  const list = bms.filter(b => !q || (b.x.title + " " + (b.x.desc || "") + " " + (b.x.source || "")).toLowerCase().includes(q.toLowerCase()));
+  const head = `<div class="panel"><h3>북마크</h3>
+    <div class="bmset"><label>보관 기간 <select id="bmDays">${BM_DAYS.map(n => `<option value="${n}" ${n===bmDays?"selected":""}>${n === 365 ? "1년" : n + "일"}</option>`).join("")}</select></label>
+      <span><b>${bms.length}</b> / ${BM_MAX}건</span><span>계속 보관 <b>${kept}</b> / ${BM_KEEP}건</span>
+      <button class="btn soft" id="bmCopy">목록 복사</button></div>
+    <div class="status">기간이 지나면 자동으로 지워집니다. 남길 기사는 「계속 보관」을 누르세요. 북마크는 이 기기에만 저장됩니다.${bmGone ? ` 이번에 기간이 지난 ${bmGone}건을 지웠습니다.` : ""}</div></div>`;
+  return head + (list.map(b => { const n = bmLeft(b);
+    return `<div class="bmitem"><div class="bmbar"><span>${day(new Date(b.at + "T00:00:00"))} 저장</span><span class="${!b.keep && n <= 7 ? "bmsoon" : ""}">${b.keep ? "계속 보관" : `${day(bmEnd(b))} 삭제 예정 · ${n}일 남음`}</span>
+      <button class="btn soft" data-bmkeep="${esc(b.x.id)}">${b.keep ? "보관 해제" : "계속 보관"}</button></div>${card(bmItem(b), [])}</div>`; }).join("")
+    || `<div class="empty">${bms.length ? "검색에 맞는 북마크가 없습니다." : "아직 북마크가 없습니다. 기사 옆 ☆를 누르면 여기에 모입니다."}</div>`);
+}
+function bindBookmark(){
+  $("#bmDays").onchange = e => { const old = bmDays; bmDays = +e.target.value; const n = bms.filter(b => !b.keep && bmLeft(b) <= 0).length;
+    if (n && !confirm(`보관 기간을 줄이면 ${n}건이 바로 지워집니다. 바꿀까요?`)) bmDays = old; else LSX("bmDays", bmDays); render(); };
+  $("#bmCopy").onclick = async () => { const t = bms.map(b => `${b.x.title}\n${b.x.source} ${b.x.date.slice(0,10)}\n${b.x.link}`).join("\n\n");
+    if (!t) return toast("복사할 북마크가 없습니다"); try { await navigator.clipboard.writeText(t); toast(`${bms.length}건을 복사했습니다`); } catch(e){ prompt("복사해서 쓰세요", t); } };
+  $("#main").querySelectorAll("[data-bmkeep]").forEach(bt => bt.onclick = () => { const b = bms.find(b => b.x.id === bt.dataset.bmkeep);
+    if (!b.keep && bms.filter(b => b.keep).length >= BM_KEEP) return toast(`계속 보관은 ${BM_KEEP}건까지입니다`);
+    if (b.keep){ b.keep = false; b.at = ymd(new Date()); } else b.keep = true; LSX("bm", bms); render(); });
+}
 let myKw = LS("myKw") || {};               // 이 기기에서 팀이 추가한 키워드 {팀:[...]}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -550,7 +609,7 @@ async function load(force){
   if (!D){ $("#main").innerHTML = '<div class="empty">자료를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; return; }
   try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"}); if (r.ok) P = await r.json(); } catch(e){}
   mergeMyProfiles();
-  applyMyKeywords();
+  applyMyKeywords(); bmPrune();
   $("#upd").textContent = "수집 " + D.generated_at; $("#upd").title = "앱을 열어 두면 10분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
   render();
 }
@@ -757,11 +816,12 @@ function countFor(c){
   if (c === "공모사업") return D.items.filter(x => x.gongmo && teamOk(x)).length;
   if (c === "예산서") return budgetItems().length;
   if (c === "키워드") return "";
+  if (c === "북마크") return bms.length;
   if (c === "프로필") return P ? P.people.length : "";
   return D.items.filter(x => x.cat === c && teamOk(x)).length;
 }
 const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관"];
-const REF_TABS = ["AI","매일경제","매경칼럼","예산서","키워드","프로필"];
+const REF_TABS = ["북마크","AI","매일경제","매경칼럼","예산서","키워드","프로필"];
 const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
 const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
@@ -772,7 +832,7 @@ function renderTabs(){
   $("#tabs").querySelectorAll("button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; teamBoard = false; try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
 }
 function renderFilters(){
-  if (tab === "키워드" || tab === "예산서" || tab === "프로필" || tab === "알림") { $("#filters").style.display = "none"; return; }
+  if (tab === "키워드" || tab === "예산서" || tab === "프로필" || tab === "알림" || tab === "북마크") { $("#filters").style.display = "none"; return; }
   $("#filters").style.display = "flex";
   const teams = Object.keys(D._teams);
   const flags = [["yc","연천 직결","제목에 「연천」이 들어간 자료(연천군 탭은 전부)"],["proj","연천 공약·핵심사업","민선9기 공약·2027 주요업무와 연결되는 자료"],["gm","공모","제목에 공모·모집 등이 있는 자료"],["imp","관련도 높음","소관 키워드·공약·공모 점수 6점 이상"]];
@@ -910,7 +970,7 @@ function card(x, others){
   const sameList = others.length ? `<ul class="same-list" id="sl-${x.id}">${others.map(o=>`<li><a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.source)} - ${esc(o.title)}</a> <span class="status">${o.date.slice(5,10)}</span></li>`).join("")}</ul>` : "";
   return `<div class="card ${x.yc?"yc":""}">
     <input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기">
-    <div class="body">
+    <div class="body">${STAR(x)}
       <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}${x._n > 1 ? `<span class="status">같은 소식 ${x._n}건</span>` : ""}${x.due ? `<span class="due">${dday(x.due) ? "D-" + dday(x.due) : "오늘"} · ${+x.due.slice(5,7)}. ${+x.due.slice(8,10)}. 마감</span>` : ""}${teams}</div>
       <div class="title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
       ${secHTML}${action}${more}
@@ -992,22 +1052,40 @@ function keywordView(){
 
 
 /* ───────── 주요 인사 프로필 ───────── */
+let pPhotos = LS("pphoto") || {};   // 직접 넣은 인물 사진(이 기기에만 저장) {id: JPEG 주소}
+// 고른 사진을 3:4(360×480)로 맞춰 저장. 위쪽(얼굴)을 살려 자름
+function pickPhoto(id){
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return;
+    try { setPhoto(id, await shrinkPhoto(f)); } catch(e){ toast("사진을 읽지 못했습니다. JPG나 PNG 파일로 다시 골라 주세요"); } };
+  inp.click();
+}
+function shrinkPhoto(f){ return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image(); im.onerror = no;
+  im.onload = () => { const W = 360, H = 480, k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(im, (W - w) / 2, (H - h) * 0.15, w, h); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.85)); };
+  im.src = u; }); }
+function setPhoto(id, data){ const next = Object.assign({}, pPhotos); if (data) next[id] = data; else delete next[id];
+  if (!LSX("pphoto", next)) return toast("이 기기의 저장 공간이 부족해 사진을 넣지 못했습니다");
+  pPhotos = next; const y = scrollY; render(); scrollTo(0, y); toast(data ? "사진을 넣었습니다" : "사진을 뺐습니다"); }
 let pgrp = "";   // 프로필 분류(빈 값은 전체)
 const pGroups = () => [...P.groups, ...[...new Set(P.people.map(p => p.group))].filter(g => !P.groups.includes(g))];
 const pShown = () => P.people.filter(p => !pgrp || p.group === pgrp);
 function profileView(){
   if (!P) return '<div class="empty">프로필 자료를 불러오지 못했습니다.</div>';
-  const card = p => `<div class="pcard"><label class="pchk"><input type="checkbox" class="psel" data-id="${esc(p.id)}" ${psel.has(p.id)?"checked":""}></label>
-    <div class="pbody"><div class="ptitle"><b>${esc(p.name)}</b> <span class="prole">${esc(p.title)}</span></div>
-    <div class="status">${esc(p.since)}${p.party && p.party !== "-" ? " · " + esc(p.party) : ""}</div>
-    <div class="pline"><b>현직</b> ${p.now.map(esc).join(" / ")}</div>
-    <div class="pline"><b>주요경력</b> ${p.career.map(esc).join(" / ")}</div>
-    <div class="psec">연천·소관 업무 관련</div><ul>${p.yc.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
-    <div class="psec">업무 연계 착안</div><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
-    <div class="psrc">${p.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> ${esc(s.date)}` : `${esc(s.name)} ${esc(s.date)}`).join(" · ")}</div>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`;
+  const no = v => !v || v === "-" || v === "확인 필요";
+  const row = (k, v) => { const l = (Array.isArray(v) ? v : [v]).filter(t => !no(t) && !/^세부 경력 확인 필요/.test(t)); return l.length ? `<dt>${k}</dt><dd>${l.map(t => `<div>${esc(t)}</div>`).join("")}</dd>` : ""; };
+  const card = p => { const ph = pPhotos[p.id];
+    return `<div class="pcard"><label class="pchk"><input type="checkbox" class="psel" data-id="${esc(p.id)}" ${psel.has(p.id)?"checked":""} aria-label="${esc(p.name)} 선택"></label>
+    <div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진">` : "<span>사진<br>넣기</span>"}</button>${ph ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div>
+    <div class="pbody"><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
+    <div class="psince">${esc(p.since)}${no(p.party) ? "" : `<span class="pparty">${esc(p.party)}</span>`}</div>
+    <dl class="pdl">${row("현직", p.now)}${row("출생", [p.birth, p.born].filter(v => !no(v)).join(" · "))}${row("학력", no(p.edu) ? "" : p.edu.split(/,\s*/))}${row("주요경력", p.career)}</dl>
+    <div class="pcols"><section><h4>연천·소관 업무 관련</h4><ul>${p.yc.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
+    <section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
+    <details class="psrc"><summary>출처 ${p.sources.length}건</summary>${p.sources.map(s => `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} ${esc(s.date)}</div>`).join("")}</details>
+    <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
   return `<div class="panel"><h3>미래전략담당관 업무 관련 주요 인사</h3>
-    <div class="status">${esc(P.note)} (정리 ${esc(P.updated)})</div>
+    <div class="status">${esc(P.note)} (정리 ${esc(P.updated)})<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 사진은 이 기기에만 저장됩니다.</div>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${pgrp ? "이 분류" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
     <div class="pgrps">${["", ...pGroups()].map(g => `<button class="${pgrp===g?"on":""}" data-pgrp="${esc(g)}">${esc(g||"전체")} <small>${g ? P.people.filter(p=>p.group===g).length : P.people.length}</small></button>`).join("")}</div></div>` + (padd ? profileForm() : "")
     + pGroups().filter(g => !pgrp || g === pgrp).map(g => `<div class="panel"><h3>${esc(g)}</h3>${P.people.filter(p=>p.group===g).map(card).join("")}</div>`).join("");
@@ -1088,7 +1166,7 @@ C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people
 }
 
 function profileBlock(p){
-  return {t:"profile", p:{name:p.name, birth:p.birth, born:p.born, edu:p.edu, party:p.party, now:p.now, career:p.career,
+  return {t:"profile", p:{photo:pPhotos[p.id], name:p.name, birth:p.birth, born:p.born, edu:p.edu, party:p.party, now:p.now, career:p.career,
     bills:p.yc, books:p.sources.map(s => `${s.name}(${s.date})`), labels:{bills:"연천 관련", books:"출    처"}}};
 }
 function profileSpec(list){
@@ -1096,13 +1174,13 @@ function profileSpec(list){
     const p = list[0];
     return {title:`주요 인사 프로필(${p.title})`, yoji:[`${p.title} ${p.name.replace(/\(.*\)/,"")} — ${p.since}`, ...p.points.slice(0,1)],
       body:[{t:"sq", text:"인물 프로필"}, profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...p.points.map(t=>({t:"o", text:t})),
-        {t:"note", text:"공개 보도·기관 누리집 기준, 사진 미포함. 보고 전 직위 최신 여부 확인 필요"}], attachments:[]};
+        {t:"note", text:"공개 보도·기관 누리집 기준. 보고 전 직위 최신 여부 확인 필요"}], attachments:[]};
   }
   return {title:"미래전략담당관 업무 관련 주요 인사 프로필",
     yoji:[`${(g => g.length > 3 ? g.length + "개 분야" : g.join(", "))([...new Set(list.map(p=>p.group))])} 주요 인사 ${list.length}명 프로필 정리`, "인구감소지역·지방재정·균형발전·접경권 사업 건의 대상별 연계 착안 포함"],
     body:[{t:"sq", text:"주요 인사 현황"}, {t:"table", rows:[["구분","내용"], ...list.map(p => [p.group, `${p.title} ${p.name.replace(/\(.*\)/,"")}\n(${p.since})`])]},
       {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...list.map(p => ({t:"o", label:p.name.replace(/\(.*\)/,""), text:p.points[0]})),
-      {t:"note", text:"공개 보도·기관 누리집 기준, 사진 미포함. 상세는 붙임 참조"}],
+      {t:"note", text:"공개 보도·기관 누리집 기준. 상세는 붙임 참조"}],
     attachments: list.map(p => ({title:`${p.title} 프로필`, blocks:[profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...p.points.map(t=>({t:"o", text:t}))]}))};
 }
 async function downloadProfiles(list){
@@ -1113,6 +1191,8 @@ async function downloadProfiles(list){
   await b.build(profileSpec(list), `${yymmdd()}_${nm}_v1.hwpx`);
 }
 function bindProfiles(){
+  $("#main").querySelectorAll("[data-pph]").forEach(b => b.onclick = () => pickPhoto(b.dataset.pph));
+  $("#main").querySelectorAll("[data-pphx]").forEach(b => b.onclick = () => setPhoto(b.dataset.pphx, null));
   $("#main").querySelectorAll("[data-pgrp]").forEach(b => b.onclick = () => { pgrp = b.dataset.pgrp; render(); });
   $("#main").querySelectorAll(".psel").forEach(c => c.onchange = () => { c.checked ? psel.add(c.dataset.id) : psel.delete(c.dataset.id); });
   $("#main").querySelectorAll("[data-pdl]").forEach(bt => bt.onclick = () => downloadProfiles(P.people.filter(p => p.id === bt.dataset.pdl)).catch(e => toast("실패: " + e.message)));
@@ -1133,7 +1213,7 @@ function bindProfiles(){
 const isMobile = () => matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1100px)").matches;
 const markMob = () => { document.body.classList.toggle("mob", isMobile()); document.body.classList.toggle("desk", !isMobile() && innerWidth >= 1200); };
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
-const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","매경칼럼","예산서","키워드","프로필","알림"];
+const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","매일경제","매경칼럼","예산서","키워드","프로필","알림","북마크"];
 let home = isMobile() && !location.hash;
 document.body.classList.toggle("is-home", home);
 const ICONS = {
@@ -1148,8 +1228,9 @@ const ICONS = {
   "매경칼럼":'<path d="M4 20h4l10-10-4-4L4 16zM13 7l4 4M4 4h7"/>',
   "예산서":'<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>',
   "키워드":'<path d="M3 12V4h8l9 9-8 8zM7.5 8.5h.01"/>',
+  "북마크":'<path d="M6 3h12v18l-6-4-6 4z"/>',
   "프로필":'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>'};
-const TILE_COLOR = {"중앙부처":"#0b2e66","경기도":"#123d7e","연천군":"#22B24B","국회":"#1a55a3","공모사업":"#e8833a","연구기관":"#2270cc","AI":"#6b4fd8","매일경제":"#c0392b","매경칼럼":"#8e3b2f","예산서":"#2f8fe6","키워드":"#5c6b7a","프로필":"#005DAB"};
+const TILE_COLOR = {"중앙부처":"#0b2e66","경기도":"#123d7e","연천군":"#22B24B","국회":"#1a55a3","공모사업":"#e8833a","연구기관":"#2270cc","AI":"#6b4fd8","매일경제":"#c0392b","매경칼럼":"#8e3b2f","예산서":"#2f8fe6","키워드":"#5c6b7a","북마크":"#c98a00","프로필":"#005DAB"};
 function weekItems(){
   const now = new Date(), from = new Date(now); from.setDate(now.getDate() - 6); from.setHours(0,0,0,0);
   const inWeek = x => new Date(x.date.slice(0,10) + "T00:00:00") >= from;
@@ -1175,8 +1256,8 @@ function homeView(){
   const rows = w.top.map(x => {
     const d = x.date.slice(0,10), dt = new Date(d + "T00:00:00"), gap = Math.round((new Date().setHours(0,0,0,0) - dt) / 864e5);
     const head = d === pd ? "" : `<div class="wkd">${md(dt)}(${"일월화수목금토"[dt.getDay()]})<small>${gap === 0 ? "오늘 · " : gap === 1 ? "어제 · " : ""}관련도 순</small></div>`; pd = d;
-    return head + `<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh"><span class="wkc" style="background:${TILE_COLOR[x.cat]}">${x.cat}</span>${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${x._teams.map(TEAMTAG).join("")}</div>
-      <div class="wkt">${esc(x.title)}</div>${SECS(x).html}</a>`;
+    return head + `<div class="bmwrap">${STAR(x)}<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh"><span class="wkc" style="background:${TILE_COLOR[x.cat]}">${x.cat}</span>${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${x._teams.map(TEAMTAG).join("")}</div>
+      <div class="wkt">${esc(x.title)}</div>${SECS(x).html}</a></div>`;
   }).join("");
   const tcount = t => D.items.filter(x => x._teams.includes(t)).length;
   const teamBtns = TEAMS5.map(t => `<button class="hteam" data-team-go="${t}" style="--tc:${TEAM_HEX[t]}"><b>${t.replace("팀","")}</b><span>팀 · ${tcount(t)}건</span></button>`).join("");
@@ -1272,7 +1353,7 @@ function pickTeam(t){
 }
 function goTeam(t){ fTeams = new Set([t]); teamBoard = true; home = false; location.hash = "팀:" + encodeURIComponent(t); }
 function miniRow(x){
-  return `<div class="wkrow"><label class="wkck"><input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기" aria-label="${esc(x.title)} 선택"></label><a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh">${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${(x.projects||[]).length?`<span class="wkp">${esc(x.projects[0])}</span>`:""}</div>
+  return `<div class="wkrow"><label class="wkck"><input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기" aria-label="${esc(x.title)} 선택"></label>${STAR(x)}<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh">${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${(x.projects||[]).length?`<span class="wkp">${esc(x.projects[0])}</span>`:""}</div>
     <div class="wkt">${esc(x.title)}</div>${SECS(x).html}</a></div>`;
 }
 function teamBoardView(){
@@ -1312,6 +1393,7 @@ function render(){
   let html = "";
   if (tab === "키워드") html = keywordView();
   else if (tab === "프로필") html = profileView();
+  else if (tab === "북마크") html = bookmarkView();
   else if (tab === "알림") html = notifyView();
   else if (tab === "예산서") html = budgetView();
   else if (tab === "공모사업") html = soonPanel() + listView(D.items.filter(x => x.gongmo).filter(pass),
@@ -1322,7 +1404,7 @@ function render(){
     html += (tab === "AI" ? aiPanel(items) : tab === "매일경제" ? picksHTML(mkPicks(7), "꼭 볼 매일경제 기사", "최근 7일 기사 중 군 업무 관련성으로 자동 선정(증시·부동산·연예 기사 제외)") : "") + listView(items);
   }
   $("#main").innerHTML = html;
-  bind(); if (tab === "프로필") bindProfiles(); if (tab === "알림") bindNotify();
+  bind(); if (tab === "프로필") bindProfiles(); if (tab === "알림") bindNotify(); if (tab === "북마크") bindBookmark();
   updSel();
 }
 function bindSel(){   // 같은 자료가 공모·출처 두 곳에 나오면 체크를 함께 맞춤
@@ -1348,6 +1430,10 @@ function bind(){
 function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#clearSel").innerHTML = `<span class="lg">선택 </span>해제${sel.size ? "(" + sel.size + ")" : ""}`; }
 
 $("#homeBtn").onclick = () => { fTeams = new Set(); teamBoard = false; if (location.hash) location.hash = ""; else { home = true; render(); } window.scrollTo(0,0); };
+$("#main").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-bm]"); if (!b) return; e.preventDefault(); bmToggle(b.dataset.bm);
+  if (tab === "북마크" && !home && !teamBoard) return render();
+  const on = bmHas(b.dataset.bm); $("#main").querySelectorAll("[data-bm]").forEach(o => { if (o.dataset.bm === b.dataset.bm){ o.classList.toggle("on", on); o.textContent = on ? "★" : "☆"; o.setAttribute("aria-pressed", on); } });
+  if (!home) renderTabs(); });
 $("#q").oninput = e => { q = e.target.value.trim(); render(); };
 $("#bellBtn").onclick = () => goTab("알림");
 $("#reload").onclick = () => (localOK ? loadLocal(true) : load(true).then(()=>toast("새로 불러왔습니다")));
@@ -1393,7 +1479,7 @@ function topParas(x){
 }
 
 class HwpxBuilder {
-  constructor(zip, S, sec){ const P = topParas(sec); this.zip = zip; this.S = S; this.head = sec.slice(0, P[0][0]); this.tail = sec.slice(P[P.length-1][1]); this.nid = 910000; this.out = []; }
+  constructor(zip, S, sec){ const P = topParas(sec); this.zip = zip; this.S = S; this.head = sec.slice(0, P[0][0]); this.tail = sec.slice(P[P.length-1][1]); this.nid = 910000; this.out = []; this.photos = []; }
   static async load(){
     // 서식: 한글 파일 그대로(웹판) 또는 base64로 담은 json(클로드 앱판)
     let zip;
@@ -1439,7 +1525,13 @@ class HwpxBuilder {
   }
   profile(p){
     const KEYS = {"성    명":"name","생년월일":"birth","출    생":"born","학    력":"edu","소    속":"party","현    직":"now","주요경력":"career","입법활동":"bills","저    서":"books"};
-    let s = this.S.PROFILE.replace(/<hp:run charPrIDRef="(\d+)"><hp:pic [\s\S]*?<\/hp:pic>(?:<hp:t\/>)?<\/hp:run>/, (m, c) => `<hp:run charPrIDRef="${c}"><hp:t>사  진</hp:t></hp:run>`);
+    let s = this.S.PROFILE.replace(/<hp:run charPrIDRef="(\d+)"><hp:pic [\s\S]*?<\/hp:pic>(?:<hp:t\/>)?<\/hp:run>/, (m, c) => {
+      if (!p.photo) return `<hp:run charPrIDRef="${c}"><hp:t>사  진</hp:t></hp:run>`;
+      const id = "photo" + (this.photos.push(p.photo));
+      return m.replace(/binaryItemIDRef="[^"]*"/, `binaryItemIDRef="${id}"`).replace(/40440/g, "27000").replace(/53940/g, "36000")
+        .replace("0.267062", "0.4").replace("0.267093", "0.400167").replace(/instid="\d+"/, `instid="${this.uid()}"`)
+        .replace(/<hp:shapeComment>[\s\S]*?<\/hp:shapeComment>/, "<hp:shapeComment>인물 사진</hp:shapeComment>");
+    });
     const labels = p.labels || {};
     let cur = null;
     s = s.replace(/<hp:tc [\s\S]*?<\/hp:tc>/g, tc => {
@@ -1460,7 +1552,7 @@ class HwpxBuilder {
     s = s.replace(/<hp:tc [\s\S]*?<\/hp:tc>/g, tc => {
       const lines = (tc.match(/<hp:p\b/g) || []).length;
       const rs = +(tc.match(/rowSpan="(\d+)"/) || [0,1])[1];
-      const h = Math.max(lines * 1700, rs * 1700);
+      const h = Math.max(lines * 1700, rs * 1700, tc.includes("<hp:pic") ? 15600 : 0);
       if (tc.includes('colAddr="0"')) tot += h;
       return tc.replace(/(<hp:cellSz width="\d+" height=")\d+/, (m, a) => a + h);
     });
@@ -1487,6 +1579,11 @@ class HwpxBuilder {
     (spec.attachments || []).forEach((a, i) => { this.box(a.label || `붙임 ${i+1}`, a.title); this.blank(); this.blocks(a.blocks || []); });
     const zip = this.zip;
     zip.remove("samples.json");
+    if (this.photos.length){
+      const hpf = await zip.file("Contents/content.hpf").async("string");
+      zip.file("Contents/content.hpf", hpf.replace("</opf:manifest>", this.photos.map((d, i) => `<opf:item id="photo${i+1}" href="BinData/photo${i+1}.jpg" media-type="image/jpg" isEmbeded="1"/>`).join("") + "</opf:manifest>"));
+      this.photos.forEach((d, i) => zip.file(`BinData/photo${i+1}.jpg`, d.split(",")[1], {base64: true}));
+    }
     zip.file("Contents/section0.xml", this.head + this.out.join("") + this.tail);
     zip.file("mimetype", await zip.file("mimetype").async("string"), {compression: "STORE"});
     const blob = await zip.generateAsync({type: "blob", mimeType: "application/hwp+zip", compression: "DEFLATE"});
@@ -1538,6 +1635,7 @@ function tidy(t){
 const SENTS = x => NORM(x).flatMap(t => String(t).split(/(?<=[다음함임])\.(?=[^\s\d.])/)).map(gaejo).map(tidy).filter(t => t.length > 4);
 function pickedItems(){
   let items = D.items.filter(x => sel.has(x.id));
+  bms.forEach(b => { if (sel.has(b.x.id) && !items.some(x => x.id === b.x.id)) items.push(b.x); });   // 수집 자료에서 빠진 북마크도 포함
   if (!items.length){
     const tb = teamBoard && curTeam();   // 팀별 화면이면 그 팀 자료에서 고름
     items = D.items.filter(x => (tb ? x._teams.includes(tb) : x.cat === tab) && pass(x)).sort((a,b)=>b._score-a._score).slice(0,5);
