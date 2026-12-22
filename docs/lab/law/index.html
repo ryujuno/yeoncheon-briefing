@@ -216,7 +216,7 @@ header p{font-size:var(--t1)}.tab{padding:9px 18px;min-height:46px}.btn{min-heig
 .card{padding:18px 20px;gap:12px}.wtop{margin:-18px -20px 0;padding:14px 20px 12px}.runbar{margin:0 -20px;padding:10px 20px}
 .grid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}.wgrid{grid-template-columns:minmax(0,370px) minmax(0,1fr)}
 .tr.ch,.tr.op{grid-template-columns:140px minmax(0,1fr) minmax(0,1fr) 34px}.tr.im{grid-template-columns:104px minmax(0,1fr) 150px 34px}
-.tc{min-height:42px}.vw,.fbar select,.fbar .ck{min-height:40px}.lw{min-height:46px}
+.tc small{font-weight:600;opacity:.65;margin-left:3px;font-size:var(--t1)}.tc{min-height:42px}.vw,.fbar select,.fbar .ck{min-height:40px}.lw{min-height:46px}
 .fg{gap:0}.fg>h3{padding-bottom:8px}.fg.now>h3{padding-right:360px}
 .fitem,details.fg .fitem+.fitem{margin:0}.fitem,.fitem.unseen{background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 4px;gap:6px 20px}
 .fitem .s{gap:2px 16px;margin-top:5px}.gist{margin-top:5px;-webkit-line-clamp:2}.fitem .dot{width:9px;height:9px}
@@ -495,6 +495,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,93,171,.12
 </section></div>
 <div class="scr" data-s="help" hidden><section class="pane card help" id="help"><h3>휴대폰에서 볼 수 있는 것</h3><dl>
 <dt>새 소식</dt><dd>본회의를 앞둔 법안, 새 발의, 공포된 법령, 의견 등록 마감이 가까운 법안. 빨간 점은 이 휴대폰에서 아직 안 본 소식</dd>
+<dt>공통(확인용)</dt><dd>공무원 공통 법률. 챙길 것과 안 본 소식에서 빠지고, 「공통」을 누르면 볼 수 있음</dd>
 <dt>법률별 현황</dt><dd>법률을 누르면 국회에 있는 개정안, 시행 예정, 입법예고를 볼 수 있음</dd>
 <dt>법률 선정 기준</dt><dd>팀 업무 키워드, 소관 조례의 근거 법률, 팀에서 요청한 법률</dd>
 <dt>입법 흐름도</dt><dd>국회 단계를 누르면 그때의 연천군 조치 사항이 나옴</dd>
@@ -515,14 +516,15 @@ const errText = (e) => (e && (e.message || e.code)) || String(e);
 const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2600); };
 
 const TEAMS = [
-  ['공통', '공무원·행정 일반', ['지방공무원법', '지방자치법', '행정절차법', '행정기본법', '공무원연금법', '공직자윤리법', '공직자의 이해충돌 방지법', '부정청탁 및 금품등 수수의 금지에 관한 법률', '공공기관의 정보공개에 관한 법률', '민원 처리에 관한 법률', '공공기록물 관리에 관한 법률', '지방재정법', '지방회계법', '지방교부세법', '지방자치단체를 당사자로 하는 계약에 관한 법률']],
-  ['인구정책팀', '인구·기금·기본사회·평화경제특구·남북교류·북한이탈주민', ['인구감소지역 지원 특별법', '인구전략기본법', '지방자치단체 기금관리기본법', '고향사랑 기부금에 관한 법률', '평화경제특별구역의 지정 및 운영에 관한 법률', '기본사회 관련 법안', '북한이탈주민의 보호 및 정착지원에 관한 법률', '남북교류협력에 관한 법률', '남북협력기금법', '남북관계 발전에 관한 법률', '농지법']],
+  ['인구정책팀', '인구·기금·기본사회·평화경제특구·남북교류·북한이탈주민', ['인구감소지역 지원 특별법', '인구전략기본법', '지방자치단체 기금관리기본법', '고향사랑 기부금에 관한 법률', '평화경제특별구역의 지정 및 운영에 관한 법률', '기본사회 관련 법안', '북한이탈주민의 보호 및 정착지원에 관한 법률', '남북교류협력에 관한 법률', '남북협력기금법', '남북관계 발전에 관한 법률']],
   ['균형발전팀', '균형발전·특수상황지역', ['지방자치분권 및 균형성장에 관한 특별법', '접경지역 지원 특별법', '지역 개발 및 지원에 관한 법률', '수도권정비계획법']],
   ['투자유치팀', '기업·산단·투자', ['산업입지 및 개발에 관한 법률', '기업도시개발 특별법', '경제자유구역의 지정 및 운영에 관한 특별법', '규제자유특구 및 지역특화발전특구에 관한 규제특례법', '주한미군 공여구역주변지역 등 지원 특별법', '접경지역 지원 특별법', '동물보호법', '외국인투자 촉진법', '사회기반시설에 대한 민간투자법', '방위산업 발전 및 지원에 관한 법률', '드론 활용의 촉진 및 기반조성에 관한 법률']],
   ['정책사업팀', '현충원·도시숲·시설 공사', ['국립묘지의 설치 및 운영에 관한 법률', '도시숲 등의 조성 및 관리에 관한 법률', '건설기술 진흥법']],
   ['민군협력팀', '군사규제·민군상생·비무장지대', ['군사기지 및 군사시설 보호법', '국방·군사시설 사업에 관한 법률', '국방개혁에 관한 법률', '비무장지대 관련 법안', '군인복지기본법', '제대군인지원에 관한 법률', '군용비행장·군사격장 소음 방지 및 피해 보상에 관한 법률', '주한미군 공여구역주변지역 등 지원 특별법', '접경지역 지원 특별법']],
+  ['공통', '공무원·행정 일반(확인용)', ['지방공무원법', '지방자치법', '행정절차법', '행정기본법', '공무원연금법', '공직자윤리법', '공직자의 이해충돌 방지법', '부정청탁 및 금품등 수수의 금지에 관한 법률', '공공기관의 정보공개에 관한 법률', '민원 처리에 관한 법률', '공공기록물 관리에 관한 법률', '지방재정법', '지방회계법', '지방교부세법', '지방자치단체를 당사자로 하는 계약에 관한 법률']],
 ];
-const st = { desktop: null, data: null, team: '전체', law: '지방공무원법', view: 'news', busy: false };
+const REF = '공통';   // 확인용: 챙길 것·안 본 소식·대응 확인에서 뺌(누르거나 찾으면 볼 수 있음)
+const st = { desktop: null, data: null, team: '전체', law: '인구감소지역 지원 특별법', view: 'news', busy: false };
 const KEY = 'mlab-law-mobile-v1';
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) { if (s.team) st.team = s.team; if (s.law) st.law = s.law; } } catch (e) { /* 그대로 */ }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ team: st.team, law: st.law, view: st.view })); } catch (e) { /* 그대로 */ } };
@@ -537,7 +539,7 @@ const stageText = (b) => {
   return b.stage || '';
 };
 const advanced = (b) => b.status === '계류의안' && /상정|심사|의결|체계자구|본회의부의|정부이송/.test(b.stage || '');
-const lawsOf = (team) => (team === '전체' ? Array.from(new Set(TEAMS.flatMap((t) => t[2]))) : (TEAMS.find((t) => t[0] === team) || TEAMS[0])[2]);
+const lawsOf = (team) => (team === '전체' ? Array.from(new Set(TEAMS.filter((t) => t[0] !== REF).flatMap((t) => t[2]))) : (TEAMS.find((t) => t[0] === team) || TEAMS[0])[2]);
 const billsOf = (law) => {
   if (!st.data) return [];
   for (const t of st.data.teams) for (const l of t.laws) if (l.law === law) return l.bills || [];
@@ -552,7 +554,7 @@ const monthsAgo = (n) => { const d = new Date(); d.setMonth(d.getMonth() - n); r
 /* 팀 단추: 새 소식과 법률 목록을 함께 거름 */
 const chips = () => {
   const c = window.MLAB_FEED && st.data ? window.MLAB_FEED.counts() : {};
-  $('teams').innerHTML = [['전체', '모든 팀']].concat(TEAMS).map(([t, d]) => '<button class="tc' + (t === st.team ? ' on' : '') + '" data-t="' + esc(t) + '" title="' + esc(d) + '" aria-pressed="' + (t === st.team) + '">' + esc(t.replace(/팀$/, '')) + (c[t] ? '<i title="안 본 소식">' + c[t] + '</i>' : '') + '</button>').join('');
+  $('teams').innerHTML = [['전체', '모든 팀']].concat(TEAMS).map(([t, d]) => '<button class="tc' + (t === st.team ? ' on' : '') + '" data-t="' + esc(t) + '" title="' + esc(d) + '" aria-pressed="' + (t === st.team) + '">' + esc(t.replace(/팀$/, '')) + (t === REF ? '<small> 확인용</small>' : c[t] ? '<i title="안 본 소식">' + c[t] + '</i>' : '') + '</button>').join('');
 };
 const setView = (v) => {
   st.view = v; keep();
@@ -688,6 +690,7 @@ const lastMove = (b) => {
   const e = [['발의', b.date], ['위원회 상정', b.cmtPresent], ['위원회 ' + (b.cmtResult || '처리'), b.cmtDone], ['법사위 ' + (b.lawResult || '처리'), b.lawDone], ['본회의 ' + (b.plenaryResult || '처리'), b.plenary], ['공포', b.prom]].filter((x) => x[1]);
   return e.reduce((a, x) => (x[1] >= a[1] ? x : a), ['', '']);
 };
+const REF = '공통';   // 확인용 묶음: 챙길 것·안 본 소식·대응 확인에서 뺌
 /* 새 소식 묶음: now 지금 챙길 것 · fresh 새 발의·심사 진행 · done 정리된 것 */
 const items = () => {
   const data = W().data && W().data(); if (!data) return [];
@@ -722,18 +725,18 @@ const items = () => {
         bill: { no: f.no ? '제' + f.no + '호' : '', name: f.name, who: '', gist: side ? '다른 법이 바뀌면서 함께 고쳐진 조문 정리(타법개정)' : (f.why || ''), sum: f.why || '', link: 'https://www.law.go.kr/법령/' + encodeURIComponent(f.name.replace(/·/g, 'ㆍ')) + (f.no ? '/(' + f.no + ',' + f.prom.replace(/-/g, '') + ')' : ''), stage: '공포', status: '공포', prom: f.prom } };
     });
   }));
-  return Object.values(map);
+  const all = Object.values(map); all.forEach((x) => { x.ref = x.teams.every((t) => t === REF); }); return all;
 };
 const N = (s) => String(s || '').replace(/[ㆍ·•\s]/g, '');
 const sk = (x) => x.key + '@' + (x.bill.stage || '');          // 단계가 바뀌면 다시 「새로 들어옴」
-const unseen = (x) => x.g !== 'done' && !F.seen[sk(x)];
+const unseen = (x) => x.g !== 'done' && !x.ref && !F.seen[sk(x)];
 const see = (x) => { F.seen[sk(x)] = 1; sv(K_SEEN, F.seen); };
 /* 순서는 자료를 받은 때를 기준으로 굳힘 — 읽었다고 카드가 자리를 옮기지 않게 */
 const wasNew = (x) => (F.top && F.top.has(x.key) ? 1 : 0);
 const hay = (x) => N([x.law, x.bill.name, x.bill.who, x.bill.no, x.bill.sum, x.bill.gist].join(' '));
 const shown = () => {
   const team = W().team ? W().team() : '전체', q = N(W().query ? W().query() : '');
-  return items().filter((x) => (team === '전체' || x.teams.includes(team)) && (!q || hay(x).includes(q)) && (!F.opt.only || unseen(x)));
+  return items().filter((x) => (team === '전체' ? !x.ref || q : x.teams.includes(team)) && (!q || hay(x).includes(q)) && (!F.opt.only || team === REF || unseen(x)));
 };
 const LV = { 상: 'bad', 중: 'warn', 하: 'good', 없음: '' };
 const BASIS = { sum: '제안이유·주요내용 기준', pdf: '의안원문 기준', meta: '법률안 이름만으로 판단' };
@@ -752,7 +755,7 @@ const card = (x) => {
   return '<article class="fitem' + (nw ? ' unseen' : '') + '" data-no="' + esc(x.key) + '"><div class="fmain"><div class="t">' + (nw ? '<i class="dot" role="img" aria-label="새로 들어옴" title="새로 들어옴"></i>' : '') + '<span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span><span class="nm">' + esc(b.name) + '</span></div>' +
     (gist ? '<p class="gist' + (F.open[x.key] ? ' open' : '') + '">' + esc(gist) + '</p>' : '') + full +
     '<div class="s"><span>' + step + '</span><span>' + esc(x.teams.join('·')) + '</span><span>' + esc([b.no, b.who].filter(Boolean).join(' · ')) + '</span>' + (b.sum ? '<button class="lnk" data-f="open">' + (F.open[x.key] ? '접기' : '내용 더 보기') + '</button>' : '') + (https(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">' + (x.isLaw ? '법령 보기' : '의안 상세') + ' ↗</a>' : '') + ygl + '</div></div>' +
-    (x.isLaw ? '' : '<div class="acts"><button class="btn law tiny" data-f="full">클로드로 보내기</button></div>') + ai + '</article>';
+    (x.isLaw || x.ref ? '' : '<div class="acts"><button class="btn law tiny" data-f="full">클로드로 보내기</button></div>') + ai + '</article>';
 };
 const stageName = (b) => ({ 본회의부의안건: '본회의 부의', 체계자구심사: '법사위 심사', 체계자구의결: '법사위 의결', 소관위접수: '위원회 접수', 소관위상정: '위원회 상정', 소관위심사: '위원회 심사', 소관위의결: '위원회 의결' }[b.stage] || b.stage || '');
 
@@ -765,12 +768,14 @@ const draw = () => {
   const list = shown(), q = W().query ? W().query() : '';
   $('fHead').innerHTML = '<select id="fDays" aria-label="기간">' + [7, 14, 30, 60].map((d) => '<option value="' + d + '"' + (d === F.opt.days ? ' selected' : '') + '>최근 ' + d + '일</option>').join('') + '</select>' +
     '<label class="ck"><input type="checkbox" id="fOnly"' + (F.opt.only ? ' checked' : '') + '> 안 본 것만</label>';
-  $('fAct').innerHTML = '<button class="btn soft tiny" id="fRead">모두 읽음</button>';
+  const ref = !!W().team && W().team() === REF;
+  $('fAct').innerHTML = ref ? '<span class="hint">확인용: 챙길 것과 대응 확인 대상에서 제외</span>' : '<button class="btn soft tiny" id="fRead">모두 읽음</button>';
   if (!data) box.innerHTML = '<p class="wnote">국회 자료를 받으면 새 소식이 여기에 쌓입니다.</p>';
   else {
-    const html = GROUPS.map(([g, name, desc, max]) => {
+    const html = GROUPS.map(([g, name0, desc, max]) => {
+      const name = ref && g === 'now' ? '처리 임박·최근 공포' : name0;
       const L = list.filter((x) => x.g === g).sort((a, b) => (g === 'now' ? wasNew(b) - wasNew(a) : 0) || (g === 'now' && a.rank !== b.rank ? a.rank - b.rank : 0) || (g === 'now' && a.rank === 1 ? a.yegoh.to.localeCompare(b.yegoh.to) : 0) || (b.when || '').localeCompare(a.when || ''));
-      if (!L.length) return g === 'now' && !q && !F.opt.only ? '<section class="fg"><h3>' + name + ' <span class="cnt">0</span></h3><p class="wnote">지금 급히 챙길 법안은 없어요.</p></section>' : '';
+      if (!L.length) return g === 'now' && !q && !F.opt.only ? '<section class="fg"><h3>' + name + ' <span class="cnt">0</span></h3><p class="wnote">' + (ref ? '처리를 앞둔 법안은 없어요.' : '지금 급히 챙길 법안은 없어요.') + '</p></section>' : '';
       const nn = L.filter(unseen).length, lim = F.more[g] ? 999 : max;
       const head = '<h3>' + name + ' <span class="cnt">' + L.length + '</span>' + (nn ? '<span class="nn">안 본 것 ' + nn + '</span>' : '') + '<span class="hint">' + (desc || '최근 ' + F.opt.days + '일') + '</span></h3>';
       const body = L.slice(0, lim).map(card).join('') + (L.length > lim ? '<button class="more" data-more="' + g + '">' + (L.length - lim) + '건 더 보기</button>' : '');
@@ -781,6 +786,7 @@ const draw = () => {
   }
   $('fDays').onchange = (e) => { F.opt.days = +e.target.value; F.more = {}; sv(K_OPT, F.opt); draw(); };
   $('fOnly').onchange = (e) => { F.opt.only = e.target.checked; sv(K_OPT, F.opt); draw(); };
+  if (ref) return;
   $('fRead').onclick = () => { shown().forEach((x) => { F.seen[sk(x)] = 1; }); sv(K_SEEN, F.seen); redraw(); };
 };
 const redraw = () => { draw(); if (W().chips) W().chips(); };
@@ -795,7 +801,7 @@ document.addEventListener('click', (e) => {
   else { see(x); redraw(); if (W().analyze) W().analyze(x.no); }
 });
 
-window.MLAB_FEED = { draw, counts, now: () => items().filter((x) => x.g === 'now').sort((a, b) => (a.rank || 0) - (b.rank || 0) || (b.when || '').localeCompare(a.when || '')), show: (key) => { F.more.now = true; draw(); return document.querySelector('.fitem[data-no="' + CSS.escape(key) + '"]'); } };
+window.MLAB_FEED = { draw, counts, now: () => items().filter((x) => x.g === 'now' && !x.ref).sort((a, b) => (a.rank || 0) - (b.rank || 0) || (b.when || '').localeCompare(a.when || '')), show: (key) => { F.more.now = true; draw(); return document.querySelector('.fitem[data-no="' + CSS.escape(key) + '"]'); } };
 redraw();
 })();
 </script>
@@ -861,7 +867,7 @@ const S = { team: '전체', open: '', cur: '', all: false };
 const group = () => {
   const g = {}, seen = new Set(), data = W().data && W().data(); ST.forEach((s) => { g[s.k] = []; });
   if (!data) return null;
-  data.teams.forEach((t) => { if (S.team !== '전체' && t.team !== S.team) return; t.laws.forEach((l) => {
+  data.teams.forEach((t) => { if (S.team === '전체' ? t.team === '공통' : t.team !== S.team) return; t.laws.forEach((l) => {
     (l.bills || []).forEach((b) => { if (seen.has(b.no)) return; seen.add(b.no); const k = stageOf(b); if (k) g[k].push({ no: b.no, name: b.name, who: b.who, gist: b.gist, link: b.link, date: b.date }); });
     ((l.legal || {}).future || []).forEach((f) => { const id = 'L' + f.name + f.prom; if (seen.has(id) || /시행(령|규칙)$/.test(f.name)) return; seen.add(id); g.rule.push({ name: f.name, who: '공포 ' + f.prom + ' · 시행 ' + f.eff, gist: f.type === '타법개정' ? '다른 법이 바뀌면서 함께 고쳐진 개정' : f.why, date: f.prom }); });
   }); });
@@ -932,7 +938,7 @@ const COL = ['#5c6b7a', '#0b2e66', '#123d7e', '#1a55a3', '#2270cc', '#1f7ab5'], 
 const pos = {}; let cur = '';
 const home = () => {
   const c = W.data() ? F.counts() : {};
-  $('hTeams').innerHTML = W.teams().map((t) => '<button data-team="' + esc(t[0]) + '">' + esc(t[0].replace(/팀$/, '')) + (W.data() ? '<span' + (c[t[0]] ? '' : ' class="z"') + '>' + (c[t[0]] || 0) + '</span>' : '') + '</button>').join('');
+  $('hTeams').innerHTML = W.teams().map((t) => '<button data-team="' + esc(t[0]) + '">' + esc(t[0].replace(/팀$/, '')) + (t[0] === '공통' ? '<span class="z">확인용</span>' : W.data() ? '<span' + (c[t[0]] ? '' : ' class="z"') + '>' + (c[t[0]] || 0) + '</span>' : '') + '</button>').join('');
   const L = W.data() ? F.now() : [];
   $('hNow').innerHTML = !W.data() ? '<div class="k">지금 챙길 것</div><p>국회 자료를 불러오는 중이에요.</p>' : '<div class="k">지금 챙길 것<strong>' + L.length + '</strong><span>안 본 소식 ' + (c['전체'] || 0) + '</span></div>' + (L.length ? '<ol>' + L.slice(0, 3).map((x) => '<li><button data-item="' + esc(x.key) + '"><span>' + esc(x.tag[0]) + ' · ' + esc(x.teams.join('·')) + '</span><b>' + esc(x.bill.name) + '</b></button></li>').join('') + '</ol><button class="all" data-nav="news">모두 보기<i style="font-style:normal">→</i></button>' : '<p>지금 급히 챙길 법안은 없습니다.</p>');
 };
