@@ -696,6 +696,23 @@ function picksHTML(P, title, note, foot){
     <ol class="picks">${P.map(({x,why}) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="pw"><span class="pk">${esc(why[2])}</span>${esc(why[3])} <span class="status">${esc(x.source)} · ${+x.date.slice(5,7)}. ${+x.date.slice(8,10)}.${x._n > 1 ? ` · 같은 소식 ${x._n}건` : ""}</span></div></li>`).join("") || "<li>고를 만한 기사가 없습니다.</li>"}</ol>${foot || ""}</div>`;
 }
 
+// ── 팀 분류: 기관 → 주제(제목) → 본문 순. AI처럼 어느 분야에나 붙는 말은 팀을 정하지 않음
+const SRC_TEAM = [[/인구전략위원회|저출산고령사회위원회|기본사회위원회/, "인구정책팀"], [/지방시대위원회/, "균형발전팀"]];
+const WIDE = /^(ai|a\.i\.?|인공지능|ax|디지털|데이터|정부|정책|사업|지원|투자|기업|산업|기술|개발|혁신|협력|미래|지역|국민|사회)$/i;
+function teamsOf(x, body){
+  const src = SRC_TEAM.find(([re]) => re.test(x.source + " " + (x.dept || "")));
+  const inTitle = t => (D.teams[t] || []).some(w => x.title.includes(w));
+  const nHit = t => (D.teams[t] || []).filter(w => (x.kws || []).includes(w)).length;
+  let base = [...x.teams];
+  if (src) base = [src[1], ...base.filter(t => t !== src[1] && inTitle(t))];
+  else if (/기본사회/.test(body)) base = ["인구정책팀", ...base.filter(t => t !== "인구정책팀" && t !== "투자유치팀")];
+  else if (base.length > 1 && base.some(inTitle)) base = base.filter(t => inTitle(t) || nHit(t) >= 2);   // 제목으로 정해진 팀이 있으면 본문에 한 번 스친 팀은 뺌
+  const add = [];
+  for (const [t, ws] of Object.entries(myKw)) if (!base.includes(t) && ws.some(w =>
+    !WIDE.test(w) && body.includes(w) && !(src || /기본사회/.test(body)))) add.push(t);
+  return {base, add};
+}
+
 function applyMyKeywords(){
   groupAI();
   addOpenCalls();
@@ -704,10 +721,8 @@ function applyMyKeywords(){
   D._teams = teams;
   for (const x of D.items){
     const body = x.title + " " + (x.desc || "") + " " + (x.summary || []).join(" ");
-    const add = [];
-    for (const [t, ws] of Object.entries(myKw)) if (ws.some(w => body.includes(w)) && !x.teams.includes(t)) add.push(t);
-    x._teams = x.teams.concat(add);
-    if (/기본사회/.test(body)) x._teams = ["인구정책팀", ...x._teams.filter(t => t !== "인구정책팀" && t !== "투자유치팀")];   // 기본사회는 인구정책팀 소관
+    const {base, add} = teamsOf(x, body);
+    x._teams = base.concat(add);
     x._score = x.score + add.length * 3;
     if (x.open) ;
     else if (x.cat !== "중앙부처" && x.cat !== "경기도") x.gongmo = null;          // 공모는 중앙부처·경기도 보도자료만
@@ -944,12 +959,12 @@ function keywordView(){
   const blocks = Object.entries(teams).map(([t, ws]) => {
     const base = new Set(D.teams[t] || []);
     return `<div class="panel"><h3><span class="tag team ${t}">${t}</span></h3>
-      <div class="kwrow">${ws.map(w => `<span class="kw ${base.has(w)?"":"mine"}">${esc(w)}${base.has(w)?"":`<span class="x" data-t="${t}" data-w="${esc(w)}">✕</span>`}</span>`).join("")}</div>
+      <div class="kwrow">${ws.map(w => `<span class="kw ${base.has(w)?"":"mine"}"${!base.has(w) && WIDE.test(w) ? ' style="opacity:.5;text-decoration:line-through" title="너무 넓은 말이라 분류에 쓰지 않음"' : ""}>${esc(w)}${base.has(w)?"":`<span class="x" data-t="${t}" data-w="${esc(w)}">✕</span>`}</span>`).join("")}</div>
       <div class="addkw"><input placeholder="${t} 키워드 추가 (쉼표로 여러 개)" data-t="${t}"><button class="btn" style="background:var(--navy);color:#fff" data-add="${t}">추가</button></div></div>`;
   }).join("");
   const mine = Object.entries(myKw).filter(([,w])=>w.length);
   return `<div class="panel"><h3>팀 키워드 추가</h3>
-    <div class="status">초록색이 이 기기에서 추가한 키워드입니다. 추가하면 바로 다시 분류됩니다.
+    <div class="status">초록색이 이 기기에서 추가한 키워드입니다. 추가하면 바로 다시 분류됩니다. AI·디지털·정책처럼 어느 분야에나 붙는 말은 추가해도 팀을 정하는 데 쓰지 않습니다.
     모든 팀·기기에 같이 쓰려면 「담당자에게 보내기」를 눌러 복사한 내용을 인구정책팀 류준호 주무관에게 보내 주세요(다음 수집부터 전체 반영).</div>
     <div style="margin-top:8px;display:flex;gap:6px"><button class="btn" style="background:var(--navy);color:#fff" id="kwExport" ${mine.length?"":"disabled"}>담당자에게 보내기(복사)</button></div></div>` + blocks;
 }
