@@ -172,6 +172,14 @@
   .soon .k{font-size:13px;font-weight:800;color:#a86b00}.soon .t{font-size:16px;font-weight:800;line-height:1.4;margin-top:2px}
   .soon .m{font-size:13px;color:var(--sub);margin-top:2px}
   @keyframes sIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .ev.vB{padding:0;overflow:hidden}
+  .vB .hdB{padding:10px 13px 9px}
+  .vB .hdB .tmB{font-size:15px;font-weight:800}
+  .vB .hdB .ttB{font-size:17px;font-weight:800;line-height:1.4;color:var(--ink);margin-top:2px}
+  .vB table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.92);font-size:14.5px;color:var(--ink)}
+  .vB th{width:58px;text-align:center;font-weight:800;padding:7px 4px;vertical-align:top;border-top:1px solid rgba(0,0,0,.08)}
+  .vB td{padding:7px 10px;line-height:1.5;border-top:1px solid rgba(0,0,0,.08);border-left:1px solid rgba(0,0,0,.08)}
+  .vB .tagB{display:inline-block;font-size:13px;font-weight:800;color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -373,17 +381,16 @@ function render(){
 }
 
 function card(e){
-  const c = el('div', 'ev' + (isPriv(e) ? ' priv' : '') + (e.cat === '담당관' ? ' dam' : ''));
+  const c = el('div', 'ev vB' + (isPriv(e) ? ' priv' : '') + (e.cat === '담당관' ? ' dam' : ''));
   c.setAttribute('style', sty(e));
-  const tm = e.allDay ? '종일' + (e.endDate && e.endDate !== e.date ? ' ~ ' + label(e.endDate) : '')
-                      : esc(e.start) + (e.end ? ' ~ ' + esc(e.end) : '');
-  const m = meta(e);
-  c.innerHTML = '<div class="l-tm">' + tm + '</div>' +
-    '<div class="l-tt">' + pvb(e) + '<span class="px">(' + esc(pfx(e)) + ')</span> ' + esc(bare(e)) + '</div>' +
-    (e.location ? '<div class="l-mt"><b>(장소)</b> ' + esc(e.location) + '</div>' : '') +
-    (m.att ? '<div class="l-mt"><b>(참석)</b> ' + esc(m.att) + '</div>' : '') +
-    (m.cont ? '<div class="l-mt"><b>(내용)</b> ' + esc(m.cont) + '</div>' : '') +
-    (e.desc ? '<div class="desc">' + esc(String(e.desc).trim()) + '</div>' : '');
+  const col = PCOL[e.cat] || PCOL['주요행사'], m = meta(e);
+  const tm = e.allDay ? '종일' + (e.endDate && e.endDate !== e.date ? ' ~ ' + label(e.endDate) : '') : esc(e.start) + (e.end ? ' ~ ' + esc(e.end) : '');
+  const rows = [['장소', e.location], ['참석', m.att], ['내용', m.cont]].filter(r => r[1]);
+  let h = '<div class="hdB"><div class="tmB">' + tm + '<span class="tagB" style="background:' + deep(col) + '">' + esc(pfx(e)) + '</span></div>' +
+          '<div class="ttB">' + pvb(e) + esc(bare(e)) + '</div></div>' +
+          (rows.length ? '<table>' + rows.map(r => '<tr><th style="background:' + tint(col, .1) + ';color:' + deep(col) + '">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>' : '');
+  if (e.desc) h += '<div class="desc">' + esc(String(e.desc).trim()) + '</div>';
+  c.innerHTML = h;
   if (e.desc) c.onclick = () => c.classList.toggle('open');
   return c;
 }
