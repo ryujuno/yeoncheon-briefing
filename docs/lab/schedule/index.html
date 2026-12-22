@@ -155,6 +155,23 @@
   .modal.on{display:flex}
   .mbox{background:#fff;border-radius:14px;max-width:580px;width:100%;max-height:85vh;overflow:auto;padding:18px}
   .mbox h3{margin:0 0 6px}.mbox pre{white-space:pre-wrap;font-family:inherit;background:#fafbfc;border:1px solid #dfe5ec;border-radius:10px;padding:12px;font-size:13px}
+  .alm h3{margin:0 0 4px;font-size:18px}.alm .hint{font-size:12.5px;color:var(--sub);margin:0 0 12px;line-height:1.5}
+  .alm .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #e6ebf0}
+  .alm .row>b{min-width:92px;font-size:14px}
+  .alm .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;color:var(--ink)}
+  .alm .chip[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff;font-weight:700}
+  .alm .sw{width:52px;height:30px;border-radius:999px;border:0;background:#c9d2db;position:relative;transition:.2s}
+  .alm .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+  .alm .sw[aria-pressed=true]{background:#1F9D55}.alm .sw[aria-pressed=true]::after{left:25px}
+  .alm .st{font-size:12.5px;color:var(--sub);margin-top:4px;width:100%}
+  .alm .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+  #bellBtn.on{background:#fff7e0;border-color:#F2A900;font-weight:700}
+  #soonWrap{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:30;width:min(560px,calc(100% - 20px));display:flex;flex-direction:column;gap:8px}
+  .soon{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #F2A900;border-radius:14px;padding:12px 12px 12px 14px;box-shadow:0 8px 28px rgba(10,20,30,.25);animation:sIn .3s ease}
+  .soon .bl{font-size:24px;line-height:1}.soon .w{flex:1;min-width:0}
+  .soon .k{font-size:13px;font-weight:800;color:#a86b00}.soon .t{font-size:16px;font-weight:800;line-height:1.4;margin-top:2px}
+  .soon .m{font-size:13px;color:var(--sub);margin-top:2px}
+  @keyframes sIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -225,6 +242,7 @@
     <div class="bar">
       <button class="btn" id="reload">↻ 새로고침</button>
       <a class="btn" id="webapp" target="_blank" rel="noopener">웹앱에서 열기 ↗</a>
+      <button class="btn" id="bellBtn">🔔 알림 끔</button>
       <span class="sp"></span>
       <button class="btn" id="lockBtn">잠그기</button>
     </div>
@@ -237,6 +255,8 @@
     <div class="legend" id="legend"></div>
     <div id="list"></div>
     <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+    <div class="modal" id="almModal"><div class="mbox alm" id="almBox"></div></div>
+    <div id="soonWrap"></div>
     <div class="foot" id="foot"></div>
   </section>
 </div>
@@ -297,7 +317,7 @@ async function load(pin, fromForm){
   store.set(pin);
   EVENTS = Array.isArray(res.events) ? res.events : [];
   UPDATED = res.updated || '';
-  showMain(); render();
+  showMain(); render(); try { checkAlm(); } catch(x){}
 }
 
 function inRange(e, from, to){ // from/to: 'YYYY-MM-DD' inclusive
@@ -484,6 +504,88 @@ $('pinGo').onclick = () => { const p = $('pinIn').value.trim(); if (!p) { $('pin
 $('pinIn').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('pinGo').click(); });
 $('reload').onclick = () => { const p = store.get(); p ? load(p) : showPin(); };
 $('lockBtn').onclick = () => { store.set(''); EVENTS = []; showPin('잠갔습니다. 다시 보려면 PIN을 넣어 주세요.'); };
+
+/* ── 알림 설정 ── */
+const AKEY = 'mlab_sched_alarm', DKEY = 'mlab_sched_alarm_done';
+const ADEF = { on:false, leads:[30], cats:['군수','담당관','팀','주요행사'], morning:true, sound:true };
+let ALM = (() => { try { return Object.assign({}, ADEF, JSON.parse(localStorage.getItem(AKEY) || '{}')); } catch(e){ return Object.assign({}, ADEF); } })();
+let DONE = (() => { try { return JSON.parse(localStorage.getItem(DKEY) || '{}'); } catch(e){ return {}; } })();
+const saveAlm = () => { try { localStorage.setItem(AKEY, JSON.stringify(ALM)); } catch(e){} bellLbl(); };
+const saveDone = () => { try { const cut = Date.now() - 3*864e5; Object.keys(DONE).forEach(k => { if (DONE[k] < cut) delete DONE[k]; }); localStorage.setItem(DKEY, JSON.stringify(DONE)); } catch(e){} };
+const CATNM = (c) => c === '군수' ? '군수님' : c;
+const evTime = (e) => { const [h,m] = String(e.start || '').split(':').map(Number); const d = parse(e.date); d.setHours(h||0, m||0, 0, 0); return d.getTime(); };
+const nPerm = () => !window.Notification ? '없음' : Notification.permission;
+function bellLbl(){ const b = $('bellBtn'); if (!b) return; b.classList.toggle('on', ALM.on);
+  b.textContent = ALM.on ? '🔔 알림 ' + ALM.leads.slice().sort((a,b)=>a-b).map(m => m >= 60 ? (m/60) + '시간' : m + '분').join('·') + ' 전' : '🔕 알림 끔'; }
+function beep(){ if (!ALM.sound) return; try { const a = new (window.AudioContext||window.webkitAudioContext)();
+  [0, .32].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .12; o.connect(g); g.connect(a.destination); o.start(a.currentTime + t); o.stop(a.currentTime + t + .22); }); } catch(x){}
+  try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch(x){} }
+function pop(k, e, sub){
+  const w = $('soonWrap'), box = el('div', 'soon'), c = PCOL[e.cat] || PCOL['주요행사'], m = meta(e);
+  box.innerHTML = '<div class="bl">⏰</div><div class="w"><div class="k">' + esc(k) + '</div>' +
+    '<div class="t" style="color:' + deep(c) + '">' + pvb(e) + '(' + esc(pfx(e)) + ') ' + esc(bare(e)) + '</div>' +
+    '<div class="m">' + esc([e.location ? '장소 ' + e.location : '', m.att ? '참석 ' + m.att : '', sub || ''].filter(Boolean).join(' · ')) + '</div></div>';
+  const x = el('button', 'btn', '닫기'); x.onclick = () => box.remove(); box.append(x); w.prepend(box);
+  setTimeout(() => box.remove(), 10*60000);
+  try { if (nPerm() === 'granted') new Notification('⏰ ' + k + ' (' + pfx(e) + ')', { body: bare(e) + (e.location ? ' · ' + e.location : ''), tag: k + e.title }); } catch(x){}
+  beep();
+}
+function checkAlm(){
+  if (!ALM.on || !EVENTS.length) return;
+  const now = Date.now(), T = ymd(new Date());
+  EVENTS.forEach(e => {
+    if (!ALM.cats.includes(e.cat)) return;
+    if (e.allDay) {
+      if (!ALM.morning) return;
+      const t8 = parse(T); t8.setHours(8, 30, 0, 0);
+      const key = 'M|' + T + '|' + e.date + '|' + e.title;
+      if (e.date <= T && (e.endDate || e.date) >= T && now >= t8.getTime() && now < t8.getTime() + 4*3600e3 && !DONE[key]) { DONE[key] = now; saveDone(); pop('오늘 종일 일정', e); }
+      return;
+    }
+    const st = evTime(e);
+    ALM.leads.forEach(L => {
+      const d = st - now, key = L + '|' + e.date + '|' + e.start + '|' + e.title;
+      if (d > 0 && d <= L*60000 && !DONE[key]) {
+        ALM.leads.filter(x => x > L).forEach(x => { DONE[x + '|' + e.date + '|' + e.start + '|' + e.title] = now; });
+        DONE[key] = now; saveDone();
+        pop(Math.max(1, Math.round(d/60000)) + '분 뒤 시작 · ' + e.start, e);
+      }
+    });
+  });
+}
+function reAlm(){ if ($('almModal').classList.contains('on')) openAlm(); }
+function openAlm(){
+  const b = $('almBox'), P = nPerm();
+  const lead = [10,30,60,120].map(m => '<button class="chip" data-l="' + m + '" aria-pressed="' + ALM.leads.includes(m) + '">' + (m >= 60 ? (m/60) + '시간' : m + '분') + ' 전</button>').join('');
+  const cats = ['군수','담당관','팀','주요행사'].map(c => '<button class="chip" data-c="' + c + '" aria-pressed="' + ALM.cats.includes(c) + '">' + CATNM(c) + '</button>').join('');
+  b.innerHTML = '<h3>🔔 알림 설정</h3><p class="hint">이 기기에만 저장됩니다. 미래 LAB 일정 화면(또는 업무도구)을 켜 둔 동안 알림이 뜹니다. 휴대폰 화면이 꺼져 있거나 창을 닫으면 울리지 않습니다.</p>' +
+    '<div class="row"><b>알림</b><button class="sw" id="aOn" aria-pressed="' + ALM.on + '" aria-label="알림 켜기"></button><span>' + (ALM.on ? '켜짐' : '꺼짐') + '</span></div>' +
+    '<div class="row"><b>미리 알림</b>' + lead + '<div class="st">여러 개 고를 수 있습니다(예: 1시간 전 + 10분 전).</div></div>' +
+    '<div class="row"><b>알림 받을 구분</b>' + cats + '</div>' +
+    '<div class="row"><b>종일 일정</b><button class="sw" id="aMor" aria-pressed="' + ALM.morning + '"></button><span>아침 8:30에 오늘 종일 일정 알림</span></div>' +
+    '<div class="row"><b>소리·진동</b><button class="sw" id="aSnd" aria-pressed="' + ALM.sound + '"></button></div>' +
+    '<div class="row"><b>바탕화면 알림</b>' + (P === 'granted' ? '<span>✅ 허용됨 — 다른 창을 보고 있어도 알림이 뜹니다.</span>' :
+       P === '없음' ? '<span>이 브라우저(카카오톡 안 브라우저 등)는 지원하지 않아 화면 안 알림만 뜹니다.</span>' :
+       P === 'denied' ? '<span>브라우저에서 막혀 있습니다. 주소창 왼쪽 자물쇠 → 알림 → 허용으로 바꿔 주세요.</span>' :
+       '<button class="btn pri" id="aPerm">알림 허용하기</button><div class="st">허용하면 다른 창을 보고 있어도 알림이 뜹니다.</div>') + '</div>' +
+    '<div class="acts"><button class="btn" id="aTest">시험 알림</button><button class="btn pri" id="aClose">닫기</button></div>';
+  b.querySelectorAll('[data-l]').forEach(x => x.onclick = () => { const m = +x.dataset.l; ALM.leads = ALM.leads.includes(m) ? ALM.leads.filter(y => y !== m) : ALM.leads.concat(m); if (!ALM.leads.length) ALM.leads = [m]; saveAlm(); openAlm(); });
+  b.querySelectorAll('[data-c]').forEach(x => x.onclick = () => { const c = x.dataset.c; ALM.cats = ALM.cats.includes(c) ? ALM.cats.filter(y => y !== c) : ALM.cats.concat(c); saveAlm(); openAlm(); });
+  $('aOn').onclick = () => { ALM.on = !ALM.on; saveAlm(); if (ALM.on && nPerm() === 'default') try { Notification.requestPermission().then(reAlm); } catch(x){} openAlm(); checkAlm(); };
+  $('aMor').onclick = () => { ALM.morning = !ALM.morning; saveAlm(); openAlm(); };
+  $('aSnd').onclick = () => { ALM.sound = !ALM.sound; saveAlm(); openAlm(); };
+  if ($('aPerm')) $('aPerm').onclick = () => { try { Notification.requestPermission().then(reAlm); } catch(x){} };
+  $('aTest').onclick = () => pop('시험 알림 · 이렇게 뜹니다', { cat:'담당관', title:'(담당관) 알림 시험', date: ymd(new Date()), location:'' });
+  $('aClose').onclick = () => $('almModal').classList.remove('on');
+  $('almModal').classList.add('on');
+}
+$('bellBtn').onclick = openAlm;
+$('almModal').onclick = (ev) => { if (ev.target === $('almModal')) $('almModal').classList.remove('on'); };
+bellLbl();
+setInterval(checkAlm, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAlm(); });
+// 알림이 켜져 있으면 10분마다 일정 다시 받기(새로 들어온 일정도 알림)
+setInterval(() => { const p = store.get(); if (ALM.on && p && !$('main').classList.contains('hide') && !document.querySelector('.modal.on')) load(p); }, 600000);
 
 const saved = store.get();
 saved ? load(saved) : showPin();
