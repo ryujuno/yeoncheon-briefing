@@ -175,6 +175,8 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 @media (max-width:640px){.ol{grid-template-columns:1fr}.ol dt{margin-top:2px}}
 .pcard{display:flex;gap:14px;border-top:1px solid var(--line);padding:20px 0}
 .pcard:first-of-type{border-top:0}
+.pdl dd .pd{position:relative;padding-left:.85em}.pdl dd .pd::before{content:"-";position:absolute;left:0}
+
 .pchk input{width:18px;height:18px;accent-color:var(--b);margin-top:4px}
 .ptop{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.pinfo{min-width:0;order:1}
 .pphoto{order:2;width:150px;margin:0 0 14px;text-align:center}
@@ -187,7 +189,7 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 .ptitle{font-size:19px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.prole{color:var(--b);font-weight:600;font-size:16px}
 .psince{color:var(--sub);font-size:14px;margin-top:2px}.pparty{margin-left:8px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px}
 .pdl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;margin:14px 0}
-.pdl dt{color:var(--sub);font-weight:600;font-size:14px;line-height:1.7}.pdl dd{margin:0}
+.pdl dt{color:var(--sub);font-weight:600;font-size:14px;line-height:1.7}.pdl dd{margin:0;line-height:1.8}
 .pcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding-top:4px}
 .pcols h4{margin:0 0 4px;font-size:15px;color:var(--b)}
 .pcols ul{margin:0;padding-left:18px}.pcols li{margin:4px 0}
@@ -1120,14 +1122,13 @@ const pShown = () => P.people.filter(p => !pgrp || p.group === pgrp);
 function profileView(){
   if (!P) return '<div class="empty">프로필 자료를 불러오지 못했습니다.</div>';
   const no = v => !v || v === "-" || v === "확인 필요";
-  const row = (k, v) => { const l = (Array.isArray(v) ? v : [v]).filter(t => !no(t) && !/^세부 경력 확인 필요/.test(t)); return l.length ? `<dt>${k}</dt><dd>${l.map(t => `<div>${esc(t)}</div>`).join("")}</dd>` : ""; };
+  const row = (k, v, dash) => { const l = (Array.isArray(v) ? v : [v]).filter(t => !no(t) && !/^세부 경력 확인 필요/.test(t)); return l.length ? `<dt>${k}</dt><dd>${l.map(t => `<div${dash ? ' class="pd"' : ""}>${esc(t).replace(/\d{4}\. \d{1,2}\.(?: \d{1,2}\.)?/g, m => m.replace(/ /g, "\u00a0"))}</div>`).join("")}</dd>` : ""; };
   const card = p => { const ph = photoOf(p.id), mine = !!pPhotos[p.id];
     return `<div class="pcard"><label class="pchk"><input type="checkbox" class="psel" data-id="${esc(p.id)}" ${psel.has(p.id)?"checked":""} aria-label="${esc(p.name)} 선택"></label>
     <div class="pbody"><div class="ptop"><div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진">` : "<span>사진<br>넣기</span>"}</button>${mine ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div><div class="pinfo"><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
     <div class="psince">${esc(p.since)}${no(p.party) ? "" : `<span class="pparty">${esc(p.party)}</span>`}</div>
-    <dl class="pdl">${row("현직", p.now)}${row("출생", [p.birth, p.born].filter(v => !no(v)).join(" · "))}${row("학력", no(p.edu) ? "" : p.edu.split(/,\s*/))}${row("주요경력", p.career)}</dl></div></div>
-    <div class="pcols"><section><h4>연천·소관 업무 관련</h4><ul>${p.yc.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>
-    <section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
+    <dl class="pdl">${row("생년월일", p.birth)}${row("출생", p.born)}${row("학력", no(p.edu) ? "" : eduList(p.edu), 1)}${row("현직", p.now, 1)}${row("주요경력", p.career, 1)}${row("연천 관련", p.yc, 1)}</dl></div></div>
+    <div class="pcols"><section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
     ${(p.links||[]).length ? `<div class="plinks"><span>바로 가기</span>${p.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
     <details class="psrc"><summary>출처 ${p.sources.length}건</summary>${p.sources.map(s => `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} ${esc(s.date)}</div>`).join("")}</details>
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
@@ -1213,8 +1214,8 @@ C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people
 }
 
 function profileBlock(p){
-  return {t:"profile", p:{photo:photoOf(p.id), name:p.name, birth:p.birth, born:p.born, edu:p.edu, party:p.party, now:p.now, career:p.career,
-    bills:p.yc, books:p.sources.map(s => `${s.name}(${s.date})`), labels:{bills:"연천 관련", books:"출    처"}}};
+  return {t:"profile", p:{photo:photoOf(p.id), name:p.name, birth:p.birth, born:p.born, edu:eduList(p.edu), now:p.now, career:p.career,
+    bills:p.yc, labels:{name:"이    름", bills:"연천 관련"}}};
 }
 function profileSpec(list){
   if (list.length === 1){
@@ -1530,6 +1531,9 @@ function topParas(x){
 const XT = s => XE(s).replace(/\d{4}\. \d{1,2}\.(?: \d{1,2}\.)?/g, m => m.replace(/ /g, "<hp:nbSpace/>"));
 // 표를 글자처럼 두면 쪽 끝에서 잘리므로, 문단에 붙은 표로 바꿔 다음 쪽으로 이어지게 함
 const flowTable = (s, how = "CELL") => s.replace('treatAsChar="1"', 'treatAsChar="0"').replace(/(<hp:tbl\b[^>]*?pageBreak=")[A-Z]+/, (m, a) => a + how);
+// 프로필 표 문단: 줄 간격 180%, 「- 」 문장은 둘째 줄을 「- 」 다음 글자에 맞춤(내어쓰기)
+const PF_LINE = 180, PF_HANG = 1224;
+const eduList = v => (Array.isArray(v) ? v : String(v || "").split(/,\s*/)).filter(Boolean);
 class HwpxBuilder {
   constructor(zip, S, sec){ const P = topParas(sec); this.zip = zip; this.S = S; this.head = sec.slice(0, P[0][0]); this.tail = sec.slice(P[P.length-1][1]); this.nid = 910000; this.out = []; this.photos = []; }
   static async load(){
@@ -1576,7 +1580,7 @@ class HwpxBuilder {
     this.out.push(this.fresh(s));
   }
   profile(p){
-    const KEYS = {"성    명":"name","생년월일":"birth","출    생":"born","학    력":"edu","소    속":"party","현    직":"now","주요경력":"career","입법활동":"bills","저    서":"books"};
+    const KEYS = {"성    명":"name","생년월일":"birth","출    생":"born","학    력":"edu","현    직":"now","주요경력":"career","입법활동":"bills"}, DASHED = {edu:1, now:1, career:1, bills:1};
     let s = this.S.PROFILE.replace(/<hp:run charPrIDRef="(\d+)"><hp:pic [\s\S]*?<\/hp:pic>(?:<hp:t\/>)?<\/hp:run>/, (m, c) => {
       if (!p.photo) return `<hp:run charPrIDRef="${c}"><hp:t>사  진</hp:t></hp:run>`;
       const id = "photo" + (this.photos.push(p.photo));
@@ -1585,15 +1589,17 @@ class HwpxBuilder {
         .replace(/<hp:shapeComment>[\s\S]*?<\/hp:shapeComment>/, "<hp:shapeComment>인물 사진</hp:shapeComment>");
     });
     const labels = p.labels || {};
+    this.pf = true;
+    s = s.replace(/paraPrIDRef="73"/g, 'paraPrIDRef="78"').replace(/<hp:tr>(?:(?!<\/hp:tr>)[\s\S])*?<hp:t>\((?:소    속|저    서)\)<\/hp:t>[\s\S]*?<\/hp:tr>/g, "");   // 소속·출처 줄은 쓰지 않음
     let cur = null;
     s = s.replace(/<hp:tc [\s\S]*?<\/hp:tc>/g, tc => {
       const t = (tc.match(/<hp:t>([^<]*)<\/hp:t>/g) || []).map(x => x.slice(6, -7)).join("");
       const lab = t.trim().match(/^\((.*)\)$/);
       if (lab){ cur = KEYS[lab[1]]; return cur && labels[cur] ? tc.replace(/<hp:t>\([^<]*\)<\/hp:t>/, `<hp:t>(${XE(labels[cur])})</hp:t>`) : tc; }
       if (cur && tc.includes('colAddr="1"')){
-        const v = p[cur] ?? ""; const lines = Array.isArray(v) ? v : [v];
+        const v = p[cur] ?? "", dash = DASHED[cur]; const lines = (Array.isArray(v) ? v : [v]).map(l => dash && l ? "- " + l : l);
         const pm = tc.match(/(<hp:p\b[^>]*>)<hp:run charPrIDRef="(\d+)">/);
-        const paras = lines.map(l => `${pm[1]}<hp:run charPrIDRef="${pm[2]}"><hp:t>${XT(l)}</hp:t></hp:run></hp:p>`).join("");
+        const paras = lines.map(l => `${dash ? pm[1].replace('paraPrIDRef="78"', 'paraPrIDRef="79"') : pm[1]}<hp:run charPrIDRef="${pm[2]}"><hp:t>${XT(l)}</hp:t></hp:run></hp:p>`).join("");
         cur = null;
         return tc.replace(/<hp:subList([^>]*)>[\s\S]*<\/hp:subList>/, (m, a) => `<hp:subList${a}>${paras}</hp:subList>`);
       }
@@ -1605,8 +1611,9 @@ class HwpxBuilder {
       const ph = tc.includes('colAddr="2"');
       tc = tc.replace(/rowAddr="\d+"/, `rowAddr="${i}"`).replace(/rowSpan="\d+"/, `rowSpan="${ph ? trs.length : 1}"`);
       if (ph) return tc.replace('vertAlign="CENTER"', 'vertAlign="TOP"').replace(/(<hp:cellMargin [^>]*top=")\d+/, (m, a) => a + 400);
-      if (i === 0) tc = tc.replace(/(<hp:cellMargin [^>]*top=")\d+/, (m, a) => a + 500);          // 첫 줄이 위 테두리에 붙지 않게
-      if (i === trs.length - 1) tc = tc.replace(/(<hp:cellMargin [^>]*bottom=")\d+/, (m, a) => a + 500);
+      // 칸이 바뀌어도 줄 간격이 같아 보이게 위아래 여백을 줄 사이(12pt × 80%)만큼 나눠 줌
+      tc = tc.replace(/(<hp:cellMargin [^>]*top=")\d+(" bottom=")\d+/, (m, a, b) => a + (i === 0 ? 700 : 480) + b + (i === trs.length - 1 ? 700 : 480));
+      if (i === trs.length - 1) tc = tc.replace(/borderFillIDRef="\d+"/, `borderFillIDRef="${tc.includes('colAddr="0"') ? 32 : 35}"`);   // 맨 아래 테두리
       return tc;
     }); });
     s = s.slice(0, s.indexOf("<hp:tr>")) + rows.join("") + s.slice(s.lastIndexOf("</hp:tr>") + 8);
@@ -1616,7 +1623,7 @@ class HwpxBuilder {
     s = s.replace(/<hp:tc [\s\S]*?<\/hp:tc>/g, tc => {
       const lines = (tc.match(/<hp:p\b/g) || []).length;
       const rs = +(tc.match(/rowSpan="(\d+)"/) || [0,1])[1];
-      const h = Math.max(lines * 1700, rs * 1700, tc.includes("<hp:pic") ? 15600 : 0);
+      const h = Math.max(lines * 2160, tc.includes("<hp:pic") ? 15600 : 0);
       if (tc.includes('colAddr="0"')) tot += h;
       return tc.replace(/(<hp:cellSz width="\d+" height=")\d+/, (m, a) => a + h);
     });
@@ -1643,6 +1650,14 @@ class HwpxBuilder {
     (spec.attachments || []).forEach((a, i) => { this.box(a.label || `붙임 ${i+1}`, a.title); this.blank(); this.blocks(a.blocks || []); });
     const zip = this.zip;
     zip.remove("samples.json");
+    if (this.pf){
+      const hd = await zip.file("Contents/header.xml").async("string");
+      const base = hd.match(/<hh:paraPr id="73"[\s\S]*?<\/hh:paraPr>/)[0].replace(/(<hh:lineSpacing type="PERCENT" value=")\d+/g, (m, a) => a + PF_LINE);
+      let k = 0;   // 앞쪽(case) 값은 뒤쪽(default) 값의 절반으로 적는 한글 규칙
+      const hang = base.replace('id="73"', 'id="79"').replace(/<hc:intent value="0"/g, () => `<hc:intent value="-${k++ ? PF_HANG * 2 : PF_HANG}"`);
+      zip.file("Contents/header.xml", hd.replace('<hh:paraProperties itemCnt="78">', '<hh:paraProperties itemCnt="80">')
+        .replace("</hh:paraProperties>", base.replace('id="73"', 'id="78"') + hang + "</hh:paraProperties>"));
+    }
     if (this.photos.length){
       const hpf = await zip.file("Contents/content.hpf").async("string");
       zip.file("Contents/content.hpf", hpf.replace("</opf:manifest>", this.photos.map((d, i) => `<opf:item id="photo${i+1}" href="BinData/photo${i+1}.jpg" media-type="image/jpg" isEmbeded="1"/>`).join("") + "</opf:manifest>"));
