@@ -343,6 +343,10 @@ ul.olist{list-style:none!important;padding-left:1.3em!important}ul.olist li{posi
 #rSum .tm{padding:14px 8px;border:0;border-radius:12px;background:rgba(0,93,171,.07);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}#rSum .tm::before{display:none}
 #rSum .tm .n i{font-size:30px}
 @media (max-width:700px){#rSum{gap:6px;padding:0}#rSum .tm .n i{font-size:26px}}
+/* 한눈 요약 */
+.bf{margin:8px 0 6px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:start;background:rgba(0,93,171,.055);border-radius:12px;padding:12px 16px}.bf dt{font-size:var(--t1);font-weight:800;color:#5a6877;white-space:nowrap;line-height:1.65}.bf dt.ch{color:#005dab}.bf dd{margin:0;min-width:0}.bf ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}.bf li{position:relative;padding-left:15px;font-size:var(--t2);line-height:1.55;color:var(--ink)}.bf li::before{content:"";position:absolute;left:1px;top:.65em;width:6px;height:6px;border-radius:50%;background:#005dab}.bf .why{font-size:var(--t1);line-height:1.6;color:#4c5a68}.bf .mo{display:inline-block;margin:5px 0 0 15px;font-size:var(--t1);color:var(--sub)}.bf mark{background:rgba(0,184,148,.2);color:inherit;font-weight:700;border-radius:4px;padding:0 3px}.bf strong{color:#b3261e;font-weight:800}.bf .why mark,.bf .why strong{background:none;color:inherit;font-weight:600;padding:0}
+.fitem .t+.bf{margin-top:10px}
+@media (max-width:700px){.bf{grid-template-columns:minmax(0,1fr);gap:3px;padding:11px 13px}.bf dt:not(.ch){margin-top:6px}}
 /* ── 태블릿 전용 배치 ── */
 #fHero{display:none}
 @media (min-width:701px) and (max-width:1000px),(min-width:701px) and (max-width:1400px) and (pointer:coarse){
@@ -630,7 +634,7 @@ const drawBills = () => {
     const flow = [b.cmtPresent && '상정 ' + b.cmtPresent, b.cmtDone && '위원회 ' + b.cmtDone + ' ' + (b.cmtResult || ''), b.lawDone && '법사위 ' + b.lawDone + ' ' + (b.lawResult || ''), b.plenary && '본회의 ' + b.plenary + ' ' + (b.plenaryResult || ''), b.prom && '공포 ' + b.prom + ' 법률 제' + b.promNo + '호'].filter(Boolean).join(' → ');
     return '<div class="bill"><div class="t"><span class="stg ' + stageCls(b) + '">' + esc(stageText(b)) + '</span>' + esc(b.name) + '</div>' +
       '<div class="acts">' + link + pdf + '<button class="btn soft tiny" data-a="' + esc(b.no) + '" data-law="' + esc(b._law || law) + '">클로드로 보내기</button></div>' +
-      (b.gist ? '<p class="gist">' + esc(b.gist) + '</p>' : '') + '<div class="s">' + (b.kw ? '키워드 ' + esc(b.kw.join('·')) + ' · ' : '') + esc(b.no) + ' · ' + esc(b.who) + ' · 발의 ' + esc(b.date) + (b.cmt ? ' · ' + esc(b.cmt) : '') + (b._law ? ' · ' + esc(b._law) : '') + (flow ? '<br>' + esc(flow) : '') + '</div></div>';
+      ((window.MLAB_FEED && b.brief && window.MLAB_FEED.briefBox(b.brief)) || (b.gist ? '<p class="gist">' + esc(b.gist) + '</p>' : '')) + '<div class="s">' + (b.kw ? '키워드 ' + esc(b.kw.join('·')) + ' · ' : '') + esc(b.no) + ' · ' + esc(b.who) + ' · 발의 ' + esc(b.date) + (b.cmt ? ' · ' + esc(b.cmt) : '') + (b._law ? ' · ' + esc(b._law) : '') + (flow ? '<br>' + esc(flow) : '') + '</div></div>';
   }).join('') : '<p class="wnote">조건에 맞는 개정안이 없어요.</p>');
 };
 /* 법령(법제처)·정부입법(국민참여입법센터) 상자 */
@@ -754,7 +758,7 @@ const items = () => {
       const side = f.type === '타법개정';
       map[key] = { no: key, key, isLaw: true, side, law: l.law, teams: [t.team], when: f.prom, eff: f.eff, move: ['공포', f.prom],
         g: f.prom >= daysAgo(14) && (isLaw || !side) ? 'now' : 'done', rank: side ? 5 : 3, tag: ['공포', 'done'],
-        bill: { no: f.no ? '제' + f.no + '호' : '', name: f.name, who: '', gist: side ? '다른 법이 바뀌면서 함께 고쳐진 조문 정리(타법개정)' : (f.why || ''), sum: f.why || '', link: 'https://www.law.go.kr/법령/' + encodeURIComponent(f.name.replace(/·/g, 'ㆍ')) + (f.no ? '/(' + f.no + ',' + f.prom.replace(/-/g, '') + ')' : ''), stage: '공포', status: '공포', prom: f.prom } };
+        bill: { no: f.no ? '제' + f.no + '호' : '', name: f.name, who: '', brief: side ? null : f.brief, gist: side ? '다른 법이 바뀌면서 함께 고쳐진 조문 정리(타법개정)' : (f.why || ''), sum: f.why || '', link: 'https://www.law.go.kr/법령/' + encodeURIComponent(f.name.replace(/·/g, 'ㆍ')) + (f.no ? '/(' + f.no + ',' + f.prom.replace(/-/g, '') + ')' : ''), stage: '공포', status: '공포', prom: f.prom } };
     });
   }));
   /* 목록에 없지만 업무 키워드가 있는 법안 */
@@ -778,6 +782,15 @@ const shown = () => {
   const team = W().team ? W().team() : '전체', q = N(W().query ? W().query() : '');
   return items().filter((x) => (team === '전체' ? !x.ref || q : x.teams.includes(team)) && (!q || hay(x).includes(q)) && (!F.opt.only || team === REF || x.g === 'cand' || unseen(x)));
 };
+/* 한눈 요약: 바뀌는 내용(항목) + 이유(한 줄). 업무 키워드·숫자는 강조 */
+const HOT_K = /(인구감소(?:관심)?지역|지방소멸|생활인구|고향사랑 ?기부금?|기본소득|기본사회|평화경제특구|남북교류|북한이탈주민|귀농|귀촌|접경지역|특수상황지역|지방교부세|미래대응기금|공여구역|기회발전특구|현충원|국립묘지|도시숲|폐철도|철도 유휴부지|민간인통제선|군사시설 ?보호구역|제대군인|비무장지대|지뢰)/g;
+const HOT_N = /(\d[\d,.]*\s*(?:분의\s*\d+|퍼센트|%|만\s?원|억\s?원|원|명|개월|년(?:\s*\d+월(?:\s*\d+일)?)?|일))/g;
+const mark = (t) => esc(t).replace(HOT_K, '<mark>$1</mark>').replace(HOT_N, '<strong>$1</strong>');
+const briefBox = (f, a) => {
+  const c = a && Array.isArray(a.change) && a.change.length ? a.change : f && f.c; if (!c || !c.length) return '';
+  const w = (a && a.why) || (f && (f.w || f.n)) || '';
+  return '<dl class="bf"><dt class="ch">바뀌는 내용</dt><dd><ul>' + c.map((t) => '<li>' + mark(t) + '</li>').join('') + '</ul>' + (f && f.m && !(a && a.change) ? '<span class="mo">그 밖에 ' + f.m + '건</span>' : '') + '</dd>' + (w ? '<dt>이유</dt><dd class="why">' + mark(w) + '</dd>' : '') + '</dl>';
+};
 const LV = { 상: 'bad', 중: 'warn', 하: 'good', 없음: '' };
 const BASIS = { sum: '제안이유·주요내용 기준', pdf: '의안원문 기준', meta: '법률안 이름만으로 판단' };
 
@@ -793,8 +806,8 @@ const card = (x) => {
     (a.impact ? '<p>' + esc(a.impact) + '</p>' : '') + (a.actions && a.actions.length ? '<ul>' + a.actions.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + '</div>';
   const full = F.open[x.key] && b.sum ? '<div class="fsum">' + esc(b.sum) + (b.sum.length >= 1500 || (x.isLaw && b.sum.length >= 900) ? '…' : '') + '</div>' : '';
   return '<article class="fitem' + (nw ? ' unseen' : '') + '" data-no="' + esc(x.key) + '"><div class="fmain"><div class="t">' + (nw ? '<i class="dot" role="img" aria-label="새로 들어옴" title="새로 들어옴"></i>' : '') + '<span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span><span class="nm">' + esc(b.name) + '</span></div>' +
-    (gist ? '<p class="gist' + (F.open[x.key] ? ' open' : '') + '">' + esc(gist) + '</p>' : '') + full +
-    '<div class="s"><span>' + step + '</span><span>' + esc(x.teams.join('·')) + '</span>' + (b.kw ? '<span class="kw">' + b.kw.map((k) => '<em>' + esc(k) + '</em>').join('') + '</span>' : '') + '<span>' + esc([b.no, b.who].filter(Boolean).join(' · ')) + '</span>' + (b.sum ? '<button class="lnk" data-f="open">' + (F.open[x.key] ? '접기' : '내용 더 보기') + '</button>' : '') + (https(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">' + (x.isLaw ? '법령 보기' : '의안 상세') + ' ↗</a>' : '') + ygl + '</div></div>' +
+    (briefBox(b.brief, a) || (gist ? '<p class="gist' + (F.open[x.key] ? ' open' : '') + '">' + esc(gist) + '</p>' : '')) + full +
+    '<div class="s"><span>' + step + '</span><span>' + esc(x.teams.join('·')) + '</span>' + (b.kw ? '<span class="kw">' + b.kw.map((k) => '<em>' + esc(k) + '</em>').join('') + '</span>' : '') + '<span>' + esc([b.no, b.who].filter(Boolean).join(' · ')) + '</span>' + (b.sum ? '<button class="lnk" data-f="open">' + (F.open[x.key] ? '접기' : b.brief ? '원문 보기' : '내용 더 보기') + '</button>' : '') + (https(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">' + (x.isLaw ? '법령 보기' : '의안 상세') + ' ↗</a>' : '') + ygl + '</div></div>' +
     (x.isLaw || x.ref ? '' : '<div class="acts"><button class="btn law tiny" data-f="full">클로드로 보내기</button></div>') + ai + '</article>';
 };
 const pickLine = () => '';
@@ -858,7 +871,7 @@ document.addEventListener('click', (e) => {
   else { see(x); redraw(); if (W().analyze) W().analyze(x.no); }
 });
 
-window.MLAB_FEED = { draw, counts, now: () => items().filter((x) => x.g === 'now' && !x.ref).sort((a, b) => (a.rank || 0) - (b.rank || 0) || (b.when || '').localeCompare(a.when || '')), show: (key) => { F.more.now = true; draw(); return document.querySelector('.fitem[data-no="' + CSS.escape(key) + '"]'); } };
+window.MLAB_FEED = { draw, counts, briefBox, now: () => items().filter((x) => x.g === 'now' && !x.ref).sort((a, b) => (a.rank || 0) - (b.rank || 0) || (b.when || '').localeCompare(a.when || '')), show: (key) => { F.more.now = true; draw(); return document.querySelector('.fitem[data-no="' + CSS.escape(key) + '"]'); } };
 redraw();
 })();
 </script>
