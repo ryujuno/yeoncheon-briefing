@@ -180,6 +180,11 @@
   .vB th{width:58px;text-align:center;font-weight:800;padding:7px 4px;vertical-align:top;border-top:1px solid rgba(0,0,0,.08)}
   .vB td{padding:7px 10px;line-height:1.5;border-top:1px solid rgba(0,0,0,.08);border-left:1px solid rgba(0,0,0,.08)}
   .vB .tagB{display:inline-block;font-size:13px;font-weight:800;color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  #loading{display:none;flex-direction:column;align-items:center;gap:12px;padding:46px 16px;margin:14px 0;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;text-align:center}
+  #loading.on{display:flex}
+  #loading .sp{width:38px;height:38px;border-radius:50%;border:4px solid #d7e3f1;border-top-color:var(--b);border-right-color:#22B24B;animation:ldr .8s linear infinite}
+  #loading b{font-size:17px;color:var(--ink)}#loading small{font-size:13px;color:var(--sub)}
+  @keyframes ldr{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -236,6 +241,8 @@
     <h1><span class="badge"><span class="mirae">미래</span> <span class="lab">LAB</span></span> 일정 현황판</h1>
   </header>
   <div class="gbar"></div>
+
+  <div id="loading" role="status" aria-live="polite"><div class="sp"></div><b>일정을 불러오는 중입니다…</b><small>잠시만 기다려 주세요 (5~10초 걸릴 수 있습니다)</small></div>
 
   <section id="pinBox" class="pin hide">
     <h2>🔒 일정 보기</h2>
@@ -304,8 +311,13 @@ const label = (s) => { const d = parse(s); return (d.getMonth()+1) + '. ' + d.ge
 function showPin(msg){ $('main').classList.add('hide'); $('pinBox').classList.remove('hide'); $('pinErr').textContent = msg || ''; $('pinIn').value = ''; setTimeout(() => $('pinIn').focus(), 50); }
 function showMain(){ $('pinBox').classList.add('hide'); $('main').classList.remove('hide'); }
 
-async function load(pin, fromForm){
+async function load(pin, fromForm, quiet){
   $('foot').textContent = '불러오는 중…';
+  const L = $('loading');
+  if (!quiet) { L.classList.add('on'); if (!fromForm) { $('pinBox').classList.add('hide'); if (!EVENTS.length) $('main').classList.add('hide'); } }
+  try { return await load_(pin, fromForm); } finally { L.classList.remove('on'); }
+}
+async function load_(pin, fromForm){
   let res;
   try {
     const r = await fetch(API, { method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -592,7 +604,7 @@ bellLbl();
 setInterval(checkAlm, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAlm(); });
 // 알림이 켜져 있으면 10분마다 일정 다시 받기(새로 들어온 일정도 알림)
-setInterval(() => { const p = store.get(); if (ALM.on && p && !$('main').classList.contains('hide') && !document.querySelector('.modal.on')) load(p); }, 600000);
+setInterval(() => { const p = store.get(); if (ALM.on && p && !$('main').classList.contains('hide') && !document.querySelector('.modal.on')) load(p, false, true); }, 600000);
 
 const saved = store.get();
 saved ? load(saved) : showPin();
