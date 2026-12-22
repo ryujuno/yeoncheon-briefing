@@ -57,6 +57,47 @@
   .pin .err{color:#c0392b;font-size:13px;min-height:20px;margin-bottom:6px}
   .pin .btn{width:100%;justify-content:center;padding:11px;font-size:16px}
   .hide{display:none!important}
+  /* ── 머리(업무도구와 같은 모양) ── */
+  header.hd2{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 2px 8px;position:relative}
+  header.hd2 .home{position:absolute;left:0;top:6px;font-size:18px;color:var(--b);text-decoration:none;padding:4px 8px}
+  header.hd2 .lg .mlogo{height:64px;width:auto;display:block}
+  header.hd2 h1{margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex:none}
+  .badge{display:inline-flex;align-items:center;gap:.2em;padding:2px 11px 3px;border-radius:9px;background:linear-gradient(90deg,#e6eefa,#e4f6f1);border:1px solid #cddcee;font-weight:900;font-size:19px}
+  .mirae{background:linear-gradient(90deg,#0b2e66,#1f6fd1);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lab{background:linear-gradient(90deg,#1f6fd1,#00b894);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.03em}
+  .gbar{height:4px;border-radius:4px;background:linear-gradient(90deg,#005DAB 0 50%,#22B24B 50% 100%);margin:0 0 12px}
+  @media (max-width:859px){
+    .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    /* 위 단추: 작고 가볍게 */
+    .bar .btn{padding:6px 10px;font-size:13px;background:rgba(255,255,255,.6)}
+    /* 아래 고정 탭 */
+    .tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;margin:0;background:rgba(255,255,255,.9);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(29,39,51,.1);border-radius:16px;padding:5px;box-shadow:0 8px 24px rgba(15,40,80,.14)}
+    .tabs button{font-size:15px;padding:11px 4px;border-radius:11px}
+    .tabs button[aria-selected=true]{background:linear-gradient(90deg,#005DAB,#1f6fd1);color:#fff;box-shadow:none}
+    /* 구분 단추 = 연한 색 칩 */
+    .legend{gap:6px;margin-bottom:6px}
+    .legend button{border:1.5px solid var(--lc);background:var(--lb);color:var(--ld);font-weight:700;font-size:13px;padding:4px 12px}
+    /* 날짜 머리 */
+    .day{margin:16px 2px 8px;font-size:15px;color:var(--ink)}
+    .day .cnt{background:#eef2f6;border-radius:999px;padding:1px 8px;color:var(--sub)}
+    .day.today{background:#F5A800;color:#5A3E00;border-radius:12px;padding:7px 12px;margin-left:0;margin-right:0}
+    .day.today .cnt{background:rgba(255,255,255,.6);color:#5A3E00}
+    .day.red{color:#E5484D}.day.blue{color:#1f6fd1}
+    .day .hn{font-size:12px;font-weight:700;color:#E5484D}
+    .dayg.today{background:#FFF8E1;border:2px solid #F5A800;border-radius:16px;padding:0 8px 4px;margin:12px -4px 0}
+    .dayg.today .day{margin:8px 0}
+    /* 일정 카드: 칸 전체를 구분 색으로(옆 줄 없음) */
+    .ev{display:block;border-radius:14px;padding:11px 13px;margin-bottom:8px;border:1px solid;border-left-width:1px;box-shadow:0 2px 10px rgba(15,40,80,.05);backdrop-filter:none}
+    .ev.dam{border-width:1.5px}
+    .ev .t1{font-size:16px;font-weight:600;line-height:1.45}
+    .ev .t1 .tmx{font-weight:800;margin-right:4px}
+    .ev .t1 .px{font-weight:800}
+    .ev .t1 .lc{font-weight:500;opacity:.85;font-size:14.5px}
+    .ev .m2{font-size:13.5px;-webkit-line-clamp:3;margin-top:4px}
+    .ev .till{font-size:12px;opacity:.8;margin-left:2px}
+    .ev .desc{background:rgba(255,255,255,.7);color:var(--ink)}
+  }
   .pc-only{display:none}
   /* ── PC(860px 이상): 주간 시간표·월간 달력 ── */
   @media (min-width:860px){
@@ -112,10 +153,59 @@
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <a class="home" href="../">◀ 미래 LAB</a>
-    <h1><small>미래 LAB</small>일정</h1>
+  <header class="hd2">
+    <a class="home" href="../" aria-label="미래 LAB 처음으로">◀</a>
+    <div class="lg"><style>
+.mL-st{transform-box:fill-box;transform-origin:50% 100%}
+.mL-sy{transform-box:fill-box}
+.mL-line{transform-box:fill-box;transform-origin:0 50%}
+@keyframes mLst1{0%,12.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}19.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b1{animation:mLst1 5.0s linear 1 both}
+@keyframes mLst2{0%,16.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}23.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b2{animation:mLst2 5.0s linear 1 both}
+@keyframes mLst3{0%,20.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}27.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b3{animation:mLst3 5.0s linear 1 both}
+@keyframes mLst4{0%,24.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}31.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b4{animation:mLst4 5.0s linear 1 both}
+@keyframes mLst5{0%,28.00%{transform:scaleY(0);opacity:0;animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}35.60%,100%{transform:scaleY(1);opacity:1}}
+.mL-play .mL-st.mL-b5{animation:mLst5 5.0s linear 1 both}
+@keyframes mLsy1{0%,12.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}19.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b1{animation:mLsy1 5.0s linear 1 both}
+@keyframes mLsy2{0%,17.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}24.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b2{animation:mLsy2 5.0s linear 1 both}
+@keyframes mLsy3{0%,22.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}29.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b3{animation:mLsy3 5.0s linear 1 both}
+@keyframes mLsy4{0%,27.00%{transform:translateY(14px);opacity:0;animation-timing-function:ease-out}34.60%,100%{transform:none;opacity:1}}
+.mL-play .mL-sy.mL-b4{animation:mLsy4 5.0s linear 1 both}
+@keyframes mLln{0%,0.00%{transform:scaleX(0);animation-timing-function:ease-out}9.00%,100%{transform:none}}
+.mL-play .mL-line{animation:mLln 5.0s linear 1 both}
+@keyframes mLsl{0%,0.00%{opacity:0;transform:translateY(6px);animation-timing-function:ease-out}9.00%,100%{opacity:1;transform:none}}
+.mL-play .mL-slg{animation:mLsl 5.0s linear 1 both}
+</style>
+<svg class="mL-play mlogo" viewBox="0 25 552 145" role="img" aria-label="미래전략 — 인구정책, 균형발전, 투자유치, 정책사업, 민군협력. 다함께 미래로 Yes, 연천!">
+  <defs>
+    <linearGradient id="mLtg" gradientUnits="userSpaceOnUse" x1="14" y1="60" x2="296" y2="170">
+      <stop offset="0" stop-color="#0b2e66"/><stop offset=".55" stop-color="#1f6fd1"/><stop offset="1" stop-color="#00b894"/>
+    </linearGradient>
+  </defs>
+  <path class="mL-wm mL-sy mL-b1" fill="url(#mLtg)" d="M72.524508 102.5H61.370508V158.864H72.524508ZM53.912508 103.82H20.516508V156.224H53.912508ZM31.670508 145.796V114.24799999999999H42.758508V145.796Z"/>
+  <path class="mL-wm mL-sy mL-b2" fill="url(#mLtg)" d="M133.680508 102.5V123.224H128.994508V102.764H118.698508V157.874H128.994508V133.784H133.680508V158.864H144.108508V102.5ZM99.360508 146.72V134.576H113.550508V103.82H88.998508V113.324H103.188508V125.204H88.998508V156.224H102.396508C107.082508 156.224 112.692508 155.63 116.058508 154.244V144.74C112.626508 146.06 107.346508 146.72 102.924508 146.72Z"/>
+  <path class="mL-wm mL-sy mL-b3" fill="url(#mLtg)" d="M194.110508 114.512V124.214H201.634508V144.278H212.788508V102.5H201.634508V114.512ZM178.138508 126.788 191.866508 136.622 198.136508 128.702 182.560508 117.94399999999999C183.088508 116.22800000000001 183.418508 114.446 183.550508 112.664H195.694508V103.16H159.790508V112.664H172.330508C171.340508 119.858 166.588508 126.392 158.998508 126.98599999999999V137.084C167.050508 136.886 173.782508 132.662 178.138508 126.788ZM173.716508 148.898V139.13H162.364508V158.864H213.580508V148.898Z"/>
+  <path class="mL-wm mL-sy mL-b4" fill="url(#mLtg)" d="M287.540508 117.02V107.582H280.940508V102.5H269.786508V137.612H280.940508V131.078H287.540508V121.64H280.940508V117.02ZM229.262508 115.634V136.226H253.748508C259.028508 136.226 264.242508 135.434 267.146508 134.18V125.666C264.176508 126.92 259.226508 127.646 254.144508 127.646H240.284508V123.686H262.922508V103.16H229.130508V111.74H251.900508V115.634ZM230.912508 148.898H269.588508V159.524H280.940508V139.59199999999998H230.912508Z"/>
+  <rect class="mL-line" x="16" y="82" width="276" height="5" rx="2.5" fill="url(#mLtg)"/>
+  <g class="mL-slg"><text x="18" y="70" font-size="27" font-weight="800" fill="#0053a5" font-family="Pretendard,'Malgun Gothic',sans-serif">다함께 미래로 <tspan fill="#00a73c">Yes,</tspan> <tspan fill="#616060">연천!</tspan></text></g>
+  <g>
+    <g class="mL-st mL-b1"><rect x="320" y="35" width="36" height="121" rx="6" fill="#0b2e66"/><text x="338" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="338" dy="0">인</tspan><tspan x="338" dy="22">구</tspan><tspan x="338" dy="22">정</tspan><tspan x="338" dy="22">책</tspan></text></g>
+    <g class="mL-st mL-b2"><rect x="366" y="35" width="36" height="121" rx="6" fill="#123d7e"/><text x="384" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="384" dy="0">균</tspan><tspan x="384" dy="22">형</tspan><tspan x="384" dy="22">발</tspan><tspan x="384" dy="22">전</tspan></text></g>
+    <g class="mL-st mL-b3"><rect x="412" y="35" width="36" height="121" rx="6" fill="#1a55a3"/><text x="430" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="430" dy="0">투</tspan><tspan x="430" dy="22">자</tspan><tspan x="430" dy="22">유</tspan><tspan x="430" dy="22">치</tspan></text></g>
+    <g class="mL-st mL-b4"><rect x="458" y="35" width="36" height="121" rx="6" fill="#2270cc"/><text x="476" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="476" dy="0">정</tspan><tspan x="476" dy="22">책</tspan><tspan x="476" dy="22">사</tspan><tspan x="476" dy="22">업</tspan></text></g>
+    <g class="mL-st mL-b5"><rect x="504" y="35" width="36" height="121" rx="6" fill="#2f8fe6"/><text x="522" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="522" dy="0">민</tspan><tspan x="522" dy="22">군</tspan><tspan x="522" dy="22">협</tspan><tspan x="522" dy="22">력</tspan></text></g>
+  </g>
+</svg>
+</div>
+    <h1><span class="badge"><span class="mirae">미래</span> <span class="lab">LAB</span></span> 일정 현황판</h1>
   </header>
+  <div class="gbar"></div>
 
   <section id="pinBox" class="pin hide">
     <h2>🔒 일정 보기</h2>
@@ -225,7 +315,8 @@ function render(){
   const lg = $('legend'); lg.textContent = '';
   CATS.forEach(([c, col]) => {
     const b = el('button'); b.setAttribute('aria-pressed', OFF.has(c) ? 'false' : 'true');
-    const d = el('span', 'dot'); d.style.background = col; b.append(d, document.createTextNode(c));
+    const pc = PCOL[c]; b.style.setProperty('--lc', tint(pc, .45)); b.style.setProperty('--lb', tint(pc, .14)); b.style.setProperty('--ld', deep(pc));
+    const d = el('span', 'dot'); d.style.background = pc; b.append(d, document.createTextNode(c));
     b.onclick = () => { OFF.has(c) ? OFF.delete(c) : OFF.add(c); render(); };
     lg.append(b);
   });
@@ -240,11 +331,16 @@ function render(){
     evs.forEach(e => { const k = e.date < from ? from : e.date; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); });
     [...groups.keys()].sort().forEach(k => {
       const items = groups.get(k);
-      const h = el('div', 'day' + (k === T ? ' today' : ''));
-      h.append(el('span', '', label(k) + (k === T ? ' · 오늘' : '')), el('span', 'cnt', items.length + '건'));
-      list.append(h);
-      items.sort((a,b) => (a.allDay ? '' : a.start || '').localeCompare(b.allDay ? '' : b.start || ''));
-      items.forEach(e => list.append(card(e)));
+      const dk = parse(k), hn = HOL[k] || '';
+      const box = el('div', 'dayg' + (k === T ? ' today' : ''));
+      const h = el('div', 'day' + (k === T ? ' today' : '') + (dk.getDay() === 0 || hn ? ' red' : dk.getDay() === 6 ? ' blue' : ''));
+      h.append(el('span', '', label(k) + (k === T ? ' · 오늘' : '')));
+      if (hn) h.append(el('span', 'hn', hn));
+      h.append(el('span', 'cnt', items.length + '건'));
+      box.append(h);
+      items.sort((a,b) => (b.allDay - a.allDay) || (a.start || '').localeCompare(b.start || '') || ORD[a.cat] - ORD[b.cat]);
+      items.forEach(e => box.append(card(e)));
+      list.append(box);
     });
   }
   const up = UPDATED ? new Date(UPDATED) : null;
@@ -252,21 +348,13 @@ function render(){
 }
 
 function card(e){
-  const c = el('div', 'ev'); c.style.setProperty('--c', COLOR[e.cat] || 'var(--c-ev)');
-  const tm = el('div', 'tm');
-  if (e.allDay) { tm.textContent = '종일'; if (e.endDate && e.endDate !== e.date) tm.append(el('small', '', '~' + label(e.endDate))); }
-  else { tm.textContent = e.start || ''; if (e.end) tm.append(el('small', '', '~' + e.end)); }
-  const bd = el('div', 'bd');
-  const raw = String(e.title || '');
-  const secret = /\(비공개\)|（비공개）/.test(raw);
-  const tt = el('div', 'tt');
-  tt.append(el('span', 'tag', e.team ? e.cat + '·' + e.team.replace(/팀$/, '') : e.cat));
-  tt.append(document.createTextNode(raw.replace(/\s*[（(]비공개[)）]\s*/g, ' ').trim()));
-  if (secret) tt.append(el('span', 'lock', '🔒 비공개'));
-  bd.append(tt);
-  if (e.location) { const m = el('div', 'meta'); m.append(el('span', '', '📍 ' + e.location)); bd.append(m); }
-  if (e.desc) bd.append(el('div', 'desc', String(e.desc).trim()));
-  c.append(tm, bd);
+  const c = el('div', 'ev' + (isPriv(e) ? ' priv' : '') + (e.cat === '담당관' ? ' dam' : ''));
+  c.setAttribute('style', sty(e));
+  const till = e.allDay ? (e.endDate && e.endDate !== e.date ? '<span class="till">~' + esc(label(e.endDate)) + '</span>' : '')
+                        : (e.end ? '<span class="till">~' + esc(e.end) + '</span>' : '');
+  c.innerHTML = '<div class="t1"><span class="tmx">' + (e.allDay ? '종일' : esc(e.start)) + '</span>' + till + ' ' + pvb(e) +
+    '<span class="px">(' + esc(pfx(e)) + ')</span> ' + esc(bare(e)) + (e.location ? ' <span class="lc">(' + esc(e.location) + ')</span>' : '') + '</div>' +
+    lines(e) + (e.desc ? '<div class="desc">' + esc(String(e.desc).trim()) + '</div>' : '');
   if (e.desc) c.onclick = () => c.classList.toggle('open');
   return c;
 }
