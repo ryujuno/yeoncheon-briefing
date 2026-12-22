@@ -197,7 +197,9 @@ body.is-home .bar,body.is-home .dock{display:none}
 .wkg{background:#fdeedd;color:#b5591a}.wky{background:#e3f6e8;color:#178a38}
 .wkt{font-weight:700;font-size:15px;margin-top:3px}
 .wks{font-size:13.5px;color:#3a4756;margin-top:3px;line-height:1.55}
-.wktm{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.wktm .tag.team{font-size:13px;padding:3px 10px;font-weight:700}
+.tmk{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.5;font-weight:600;color:#33475b;border:1px solid #c3cedb;border-radius:999px;padding:0 8px;white-space:nowrap}
+.tmk::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tc)}
+body.desk .tmk{font-size:13px}
 .wkd{display:flex;align-items:center;gap:8px;margin:18px 0 2px;font-size:16px;font-weight:800;color:var(--b)}.wkd small{font-weight:500;font-size:12.5px;color:var(--sub)}.wkd + .wk{border-top:2px solid var(--b)}
 .wk .sec{margin-top:8px}
 /* 기기별 최적화: 노치·홈바 안전 영역, iOS 입력 확대 방지, 아주 좁은 화면(폴드 접힘) */
@@ -279,9 +281,6 @@ header{padding-top:env(safe-area-inset-top)}
 .sec .pts{margin:0}
 @media (max-width:380px){.sec{grid-template-columns:1fr;gap:3px}.sec .sh{justify-self:start;padding:2px 8px}}
 
-.tteams{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px}
-.tteam{display:inline-flex;align-items:center;gap:5px;background:var(--tc);color:#fff;font-weight:800;font-size:13px;padding:3px 10px 3px 8px;border-radius:999px;letter-spacing:-.01em}
-.tteam::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
 .cmeta{font-size:12.5px;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .cmeta b{color:var(--ink);font-weight:700}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
@@ -297,7 +296,6 @@ details.more summary::after{content:" ▾"}details.more[open] summary::after{con
 @media (prefers-color-scheme: dark){
 .fact{background:#1b2a3d;border-color:#2d4360}
 .sec .sh{background:#1d2d42;color:#8fbaf5}.sec.yc .sh{background:#163a30;color:#7fe0bf}.fact i{color:#8fbaf5;border-color:#34506f}
-.tteam{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
 }
 
 /* ── PC 넓은 화면: 왼쪽 메뉴 + 카드 여러 줄 ── */
@@ -320,7 +318,6 @@ body.desk .dock{left:272px}
 body.desk main > .card{margin-bottom:12px;padding:16px 22px}
 body.desk .card .title{font-size:20px;margin:4px 0 8px}
 body.desk .card .cmeta{font-size:14px}
-body.desk .card .tteam{font-size:14.5px;padding:4px 12px 4px 9px}
 body.desk .sec{font-size:16.5px;grid-template-columns:96px 1fr;gap:12px;margin:8px 0}
 body.desk .sec .sh{font-size:13.5px;padding:4px 0}
 body.desk .fact{font-size:15px}body.desk .fact i{font-size:12.5px}
@@ -343,7 +340,7 @@ header.lab,.card,.panel,.tile,.rtile,.teambar,.tb,.chip,.btn.soft,.dock,.modal .
 .sum,.ol,.wks{color:#cdd7e2}
 .action,.ol dd.rel,.week .wkstat span,.src,.tag.same{background:#1d2d42}
 .tag,.kw{background:#243243;color:#cfd9e4}
-.tag.team{color:#fff}
+.tmk{color:#d3deea;border-color:#46566a}.tag.team{color:#fff}
 .tag.proj,.kw.mine{background:#163a30;color:#7fe0bf}
 .tag.gm{background:#3d1f1d;color:#ff9e94}
 .wkg{background:#3d2a17;color:#ffb877}.wky{background:#173822;color:#7fdc97}
@@ -677,6 +674,8 @@ function outlineHTML(x){
     + `<dt>(연천군 영향력)</dt><dd class="rel">${o.관련.map(esc).join("<br>")}</dd></dl>`;
 }
 
+// 팀 이름표 공통: 가는 테두리 + 팀 색 점, 「팀」 글자 생략
+const TEAMTAG = t => `<span class="tmk" style="--tc:${TEAM_HEX[t]||"var(--b)"}" title="${esc(t)}">${esc(t.replace(/팀$/,""))}</span>`;
 // 개요·주요내용·연천군 영향력 세 칸 요약(카드·휴대폰 7일 목록·팀별 화면 공통)
 function SECS(x, noRel){
   const S = SENTS(x);
@@ -690,7 +689,7 @@ function SECS(x, noRel){
   return {b, html: secs + secm + secr};
 }
 function card(x, others){
-  const teams = x._teams.map(t => `<span class="tteam" style="--tc:${TEAM_HEX[t]}">${t}</span>`).join("");
+  const teams = x._teams.map(TEAMTAG).join("");
   const projs = (x.projects||[]).map(p => `<span class="tag proj">★ ${esc(p)}</span>`).join("");
   const gm = x.gongmo ? `<span class="tag gm">공모 · ${esc(x.gongmo)}</span>` : "";
   const same = others.length ? `<span class="tag same" data-g="${x.id}">같은 내용 ${others.length}건 더</span>` : "";
@@ -703,8 +702,7 @@ function card(x, others){
   return `<div class="card ${x.yc?"yc":""}">
     <input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기">
     <div class="body">
-      ${teams ? `<div class="tteams">${teams}</div>` : ""}
-      <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}</div>
+      <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}${teams}</div>
       <div class="title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
       ${secHTML}${action}${more}
       ${(projs||gm||same) ? `<div class="tags">${projs}${gm}${same}</div>` : ""}${sameList}
@@ -960,9 +958,8 @@ function homeView(){
   const rows = w.top.map(x => {
     const d = x.date.slice(0,10), dt = new Date(d + "T00:00:00"), gap = Math.round((new Date().setHours(0,0,0,0) - dt) / 864e5);
     const head = d === pd ? "" : `<div class="wkd">${md(dt)}(${"일월화수목금토"[dt.getDay()]})<small>${gap === 0 ? "오늘 · " : gap === 1 ? "어제 · " : ""}관련도 순</small></div>`; pd = d;
-    return head + `<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh"><span class="wkc" style="background:${TILE_COLOR[x.cat]}">${x.cat}</span>${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}</div>
-      <div class="wkt">${esc(x.title)}</div>${SECS(x).html}
-      ${x._teams.length ? `<div class="wktm">${x._teams.map(t=>`<span class="tag team ${TEAM_CLS[t]||""}">${esc(t)}</span>`).join("")}</div>` : ""}</a>`;
+    return head + `<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh"><span class="wkc" style="background:${TILE_COLOR[x.cat]}">${x.cat}</span>${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${x._teams.map(TEAMTAG).join("")}</div>
+      <div class="wkt">${esc(x.title)}</div>${SECS(x).html}</a>`;
   }).join("");
   const tcount = t => D.items.filter(x => x._teams.includes(t)).length;
   const teamBtns = TEAMS5.map(t => `<button class="hteam" data-team-go="${t}" style="--tc:${TEAM_HEX[t]}"><b>${t.replace("팀","")}</b><span>팀 · ${tcount(t)}건</span></button>`).join("");
