@@ -45,7 +45,7 @@
 
 
 :root{--ink:#1d2733;--sub:#5c6b7a;--line:#dfe5ec;--b:#005DAB;--a:#22B24B;--bg:#f3f5f8;--card:#fff;
-  --t1:#0b2e66;--t2:#123d7e;--t3:#1a55a3;--t4:#2270cc;--t5:#2f8fe6;--red:#b3261e;
+  --t1:#0b2e66;--t2:#123d7e;--t3:#1a55a3;--t4:#2270cc;--t5:#1f78b4;--red:#b3261e;
   --shadow:0 6px 22px rgba(20,40,70,.12);
   --ui:"Pretendard","Noto Sans KR","맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color-scheme:light dark}
 *{box-sizing:border-box}
@@ -103,8 +103,8 @@ main{max-width:none;margin:0 auto;padding:12px clamp(14px,2vw,32px) 120px}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 .tag{font-size:12px;border-radius:6px;padding:1px 7px;background:#eef2f6;color:#334;font-weight:600}
 .tag.team{color:#fff}
-.tag.인구정책팀{background:var(--t1)}.tag.균형발전팀{background:var(--t2)}.tag.투자유치팀{background:var(--t3)}
-.tag.정책사업팀{background:var(--t4)}.tag.민군협력팀{background:var(--t5)}
+.tag.인구정책팀,.tag.team.t1{background:var(--t1)}.tag.균형발전팀,.tag.team.t2{background:var(--t2)}.tag.투자유치팀,.tag.team.t3{background:var(--t3)}
+.tag.정책사업팀,.tag.team.t4{background:var(--t4)}.tag.민군협력팀,.tag.team.t5{background:var(--t5)}
 .tag.proj{background:#e4f6f1;color:#0b6b4f}
 .tag.gm{background:#fdecea;color:var(--red)}
 .tag.same{background:#eef4fb;color:var(--b);cursor:pointer}
@@ -197,7 +197,9 @@ body.is-home .bar,body.is-home .dock{display:none}
 .wkg{background:#fdeedd;color:#b5591a}.wky{background:#e3f6e8;color:#178a38}
 .wkt{font-weight:700;font-size:15px;margin-top:3px}
 .wks{font-size:13.5px;color:#3a4756;margin-top:3px;line-height:1.55}
-.wktm{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.wktm{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.wktm .tag.team{font-size:13px;padding:3px 10px;font-weight:700}
+.wkd{display:flex;align-items:center;gap:8px;margin:18px 0 2px;font-size:16px;font-weight:800;color:var(--b)}.wkd small{font-weight:500;font-size:12.5px;color:var(--sub)}.wkd + .wk{border-top:2px solid var(--b)}
+.wk .sec{margin-top:8px}
 /* 기기별 최적화: 노치·홈바 안전 영역, iOS 입력 확대 방지, 아주 좁은 화면(폴드 접힘) */
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 header{padding-top:env(safe-area-inset-top)}
@@ -321,7 +323,7 @@ body.desk .card .cmeta{font-size:14px}
 body.desk .card .tteam{font-size:14.5px;padding:4px 12px 4px 9px}
 body.desk .sec{font-size:16.5px;grid-template-columns:96px 1fr;gap:12px;margin:8px 0}
 body.desk .sec .sh{font-size:13.5px;padding:4px 0}
-body.desk .fact{font-size:15px}.body.desk .fact i{font-size:12.5px}
+body.desk .fact{font-size:15px}body.desk .fact i{font-size:12.5px}
 body.desk .pts{font-size:16.5px}
 body.desk details.more summary{font-size:14px}
 body.desk .sum{font-size:15.5px}
@@ -591,7 +593,8 @@ const ENDS = [[/하였습니다$|했습니다$|하였다$|했다$|한다$|합니
   [/밝혔다$|밝혔습니다$/, "밝힘"], [/있었다$|있다$|있습니다$/, "있음"], [/없었다$|없다$|없습니다$/, "없음"],
   [/예정이다$|예정입니다$/, "예정임"], [/계획이다$|계획입니다$/, "계획임"],
   [/이었다$|였다$|이다$|입니다$/, "임"], [/(.)했다$/, "$1함"], [/(.)한다$/, "$1함"], [/([0-9]+[가-힣]{0,2})다$/, "$1임"], [/(었|았|였)다$/, "$1음"],
-  [/하다$/, "함"], [/크다$/, "큼"], [/어렵다$/, "어려움"], [/쉽다$/, "쉬움"], [/보인다$/, "보임"], [/(많|높|낮|같|않|좋|넓|깊|적)다$/, "$1음"], [/(는|은)다$/, "$1다"], [/([가-힣])다$/, (m, c) => { const k = c.charCodeAt(0) - 0xAC00; return k % 28 === 4 ? String.fromCharCode(0xAC00 + k - 4 + 16) : c + "임"; }]];
+  [/하다$/, "함"], [/크다$/, "큼"], [/어렵다$/, "어려움"], [/쉽다$/, "쉬움"], [/보인다$/, "보임"], [/(많|높|낮|같|않|좋|넓|깊|적)다$/, "$1음"], [/듣(?:는다|습니다)$/, "들음"], [/돕(?:는다|습니다)$/, "도움"], [/갖(?:는다|습니다)$/, "가짐"], [/만(?:든다|듭니다)$/, "만듦"], [/([가-힣])(?:는다|습니다)$/, "$1음"],
+  [/([가-힣])니다$/, (m, c) => { const k = c.charCodeAt(0) - 0xAC00; return k % 28 === 17 ? String.fromCharCode(0xAC00 + k - 1) : m; }], [/([가-힣])은다$/, "$1음"], [/([가-힣])다$/, (m, c) => { const k = c.charCodeAt(0) - 0xAC00; return k % 28 === 4 ? String.fromCharCode(0xAC00 + k - 4 + 16) : c + (k % 28 === 20 ? "음" : "임"); }]];
 function gaejo(t){
   t = String(t||"").replace(/\s+/g," ").trim().replace(/[.。]+$/,"").replace(/^[-·*ㅇ○□■▷◆]+\s*/,"");
   t = t.replace(/^\*?\s*담당자\s*:.*$/,"");
@@ -621,11 +624,11 @@ function BRIEF(x, S){
   const WD = "[월화수목금토일]";
   const clean = t => String(t).replace(/\s*\*?\s*담당자\s*:.*$/,"").replace(/^\[[^\]]{2,8}\]\s*/,"").replace(/\s*관련 보도자료 내용임$/,"").trim();
   S = S.map(clean).filter(t => t.length > 6 && t !== x.title);
-  const all = [x.title, ...S].join(" ");
+  const all = [x.title, ...NORM(x), ...S].join(" ");   // 일시·장소는 다듬기 전 문장에서 찾음
   const mon = +(x.date||"").slice(5,7);
   const f = [];
   // 일시: 행사(개최·열린·에서) 바로 앞 날짜를 우선
-  const DRE = new RegExp(`\\d{1,2}월\\s?\\d{1,2}일(?:\\s?\\(${WD}\\))?(?:\\s?(?:오전|오후)\\s?\\d{1,2}시(?:\\s?\\d{1,2}분)?|\\s?\\d{1,2}:\\d{2})?(?:\\s?(?:[~∼]|부터)\\s?(?:\\d{1,2}월\\s?)?\\d{1,2}일(?:\\s?\\(${WD}\\))?(?:까지)?)?|(?:'\\d{2}\\.\\s?)?\\d{1,2}\\.\\s?\\d{1,2}\\.?\\s?\\(${WD}\\)(?:\\s?\\d{1,2}:\\d{2})?|(?<=^|\\s)\\d{1,2}일\\s?\\(${WD}\\)(?:\\s?부터\\s?(?:오는\\s)?\\d{1,2}일\\s?\\(${WD}\\)\\s?까지)?|(?<=^|\\s)\\d{1,2}일(?:\\s?\\(${WD}\\))?(?=\\s[^\\s]*(?:에서|청사|센터))`, "g");
+  const DRE = new RegExp(`\\d{1,2}월\\s?\\d{1,2}일(?:\\s?\\(${WD}\\))?(?:\\s?(?:오전|오후)\\s?\\d{1,2}시(?:\\s?\\d{1,2}분)?|\\s?\\d{1,2}:\\d{2})?(?:\\s?(?:[~∼]|부터)\\s?(?:\\d{1,2}월\\s?)?\\d{1,2}일(?:\\s?\\(${WD}\\))?(?:까지)?)?|(?:'\\d{2}\\.\\s?)?\\d{1,2}\\.\\s?\\d{1,2}\\.?\\s?\\(${WD}\\)(?:\\s?\\d{1,2}:\\d{2})?(?:\\s?(?:[~∼]|부터)\\s?(?:\\d{1,2}\\.\\s?)?\\d{1,2}\\.?\\s?\\(${WD}\\)(?:까지)?)?|(?<=^|\\s)\\d{1,2}일\\s?\\(${WD}\\)(?:\\s?부터\\s?(?:오는\\s)?\\d{1,2}일\\s?\\(${WD}\\)\\s?까지)?|(?<=^|\\s)\\d{1,2}일(?:\\s?\\(${WD}\\))?(?=\\s[^\\s]*(?:에서|청사|센터))`, "g");
   let best = null;
   for (const m of all.matchAll(DRE)){
     const after = all.slice(m.index + m[0].length, m.index + m[0].length + 30);
@@ -651,14 +654,15 @@ function BRIEF(x, S){
   const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   const core = t => {
     let s = t.replace(/^(또한|한편|아울러|이와 함께|이에 따라|특히|이어|이날|이번에|이번)\s?,?\s*/,"");
-    s = s.replace(/^[^,"'「]{2,40}?(?:은|는)\s(?=\S)/, "");
-    if (dm) s = s.replace(new RegExp(rx(dm[0])+"\\s?(?:에|부터)?\\s?"),"");
-    if (pm) s = s.replace(new RegExp(rx(pm[0])+"\\s?(?:열린|개최된)?\\s?"),"");
+    const lead = /^(이번|이날|금번)/.test(t);                 // 주어(기관·직함·이번 행사)만 뗌, 「잇는」 같은 꾸밈말은 남김
+    s = s.replace(/^금번\s/,"").replace(lead ? /^[^,"'「‘]{1,30}?(?:은|는)\s(?=\S)/ : /^[^,"'「‘]{1,40}?(?:부|처|청|원|회|단|시|군|구|도|장|관|팀|소|사|터|에서|에|\))(?:은|는)\s(?=\S)/, "");
+    if (dm) s = s.replace(new RegExp(rx(dm[0])+"\\s?(?:에|부터|까지)?\\s?,?\\s?"),"");
+    if (pm && /에서$/.test(pm[0])) s = s.replace(new RegExp(rx(pm[0])+"\\s?(?:열린|개최된)?\\s?"),"");
     s = s.replace(/^(지난|오는|현지시간)\s/,"").replace(/^[,\s·-]+/,"").replace(/\s{2,}/g," ").trim();
     // 길면 첫 절에서 끊고 어미를 개조식으로
     if (s.length > 62){
-      const m = s.match(/^(.{18,60}?)(?:하고|하며|으며|이며|했으며|하였으며|되며|되고|고),\s/);
-      if (m) s = m[1].replace(/(하|되|이)$/,"") + (/(하고|하며|했으며|하였으며)$/.test(m[0].trim().replace(/,$/,"")) ? "함" : /(되며|되고)$/.test(m[0].trim().replace(/,$/,"")) ? "됨" : "임");
+      const m = s.match(/^(.{14,90}?)(하고|하며|했으며|하였으며|(?<!위)하여|되며|되고|이며|이고),\s/);
+      if (m) s = m[1] + (/^(하|했)/.test(m[2]) ? "함" : /^되/.test(m[2]) ? "됨" : "임");
     }
     return s.length >= 8 ? s : t;
   };
@@ -673,19 +677,24 @@ function outlineHTML(x){
     + `<dt>(연천군 영향력)</dt><dd class="rel">${o.관련.map(esc).join("<br>")}</dd></dl>`;
 }
 
+// 개요·주요내용·연천군 영향력 세 칸 요약(카드·휴대폰 7일 목록·팀별 화면 공통)
+function SECS(x, noRel){
+  const S = SENTS(x);
+  const b = BRIEF(x, S.length ? S : (x.desc ? [tidy(x.desc)] : []));
+  const facts = b.facts.length ? `<div class="facts">${b.facts.map(([k,v]) => `<span class="fact"><i>${k}</i>${esc(v)}</span>`).join("")}</div>` : "";
+  const [ov, ...mains] = b.points;
+  const rel = noRel || x.cat === "AI" ? [] : outline(x).관련;
+  const secs = (ov || facts) ? `<div class="sec"><span class="sh">개요</span><div class="sb">${ov ? `<p>${esc(ov)}</p>` : ""}${facts}</div></div>` : "";
+  const secm = mains.length ? `<div class="sec"><span class="sh">주요내용</span><div class="sb"><ul class="pts">${mains.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : "";
+  const secr = rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p></div></div>` : "";
+  return {b, html: secs + secm + secr};
+}
 function card(x, others){
   const teams = x._teams.map(t => `<span class="tteam" style="--tc:${TEAM_HEX[t]}">${t}</span>`).join("");
   const projs = (x.projects||[]).map(p => `<span class="tag proj">★ ${esc(p)}</span>`).join("");
   const gm = x.gongmo ? `<span class="tag gm">공모 · ${esc(x.gongmo)}</span>` : "";
   const same = others.length ? `<span class="tag same" data-g="${x.id}">같은 내용 ${others.length}건 더</span>` : "";
-  const S = SENTS(x);
-  const b = BRIEF(x, S.length ? S : (x.desc ? [tidy(x.desc)] : []));
-  const facts = b.facts.length ? `<div class="facts">${b.facts.map(([k,v]) => `<span class="fact"><i>${k}</i>${esc(v)}</span>`).join("")}</div>` : "";
-  const [ov, ...mains] = b.points;
-  const rel = x.cat === "AI" ? [] : outline(x).관련;
-  const secs = (ov || facts) ? `<div class="sec"><span class="sh">개요</span><div class="sb">${ov ? `<p>${esc(ov)}</p>` : ""}${facts}</div></div>` : "";
-  const secm = mains.length ? `<div class="sec"><span class="sh">주요내용</span><div class="sb"><ul class="pts">${mains.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : "";
-  const secr = rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p></div></div>` : "";
+  const {b, html: secHTML} = SECS(x);
   const fullDiff = b.full.length > b.points.length || b.full.some(t => !b.points.includes(t));
   const more = fullDiff ? `<details class="more"><summary>원문 요약 전체 보기</summary><ul class="sum">${b.full.slice(0,6).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>` : "";
   const action = x.action && x.kind !== "보도자료" ? `<div class="action"><b>연천군 대응</b> ${esc(x.action)}</div>` : "";
@@ -697,7 +706,7 @@ function card(x, others){
       ${teams ? `<div class="tteams">${teams}</div>` : ""}
       <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}</div>
       <div class="title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
-      ${secs}${secm}${secr}${action}${more}
+      ${secHTML}${action}${more}
       ${(projs||gm||same) ? `<div class="tags">${projs}${gm}${same}</div>` : ""}${sameList}
     </div>${thumb}</div>`;
 }
@@ -930,11 +939,13 @@ function weekItems(){
   const now = new Date(), from = new Date(now); from.setDate(now.getDate() - 6); from.setHours(0,0,0,0);
   const inWeek = x => new Date(x.date.slice(0,10) + "T00:00:00") >= from;
   const pr = D.items.filter(x => ["중앙부처","경기도","연천군"].includes(x.cat) && x.kind === "보도자료" && inWeek(x));
-  const seen = new Set(), top = [];
-  for (const x of pr.slice().sort((a,b) => (b._score + (b.yc?3:0) + (b.gongmo?3:0)) - (a._score + (a.yc?3:0) + (a.gongmo?3:0)))){
-    if (x.grp && seen.has(x.grp)) continue; if (x.grp) seen.add(x.grp);
+  const seen = new Set(), top = [], per = {};
+  const rank = x => x._score + (x.yc?3:0) + (x.gongmo?3:0);
+  for (const x of pr.slice().sort((a,b) => b.date.slice(0,10).localeCompare(a.date.slice(0,10)) || rank(b) - rank(a))){
+    if (x.grp && seen.has(x.grp)) continue;
     if (x._score <= 0 && !x.yc && !x.gongmo) continue;
-    top.push(x); if (top.length >= 10) break;
+    const d = x.date.slice(0,10); if ((per[d] || 0) >= 3) continue;
+    per[d] = (per[d] || 0) + 1; if (x.grp) seen.add(x.grp); top.push(x);
   }
   return {from, pr, top};
 }
@@ -945,10 +956,12 @@ function homeView(){
   const refTiles = REF_TABS.map(t => `<button class="rtile" data-go="${t}"><span class="ic" style="background:${TILE_COLOR[t]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[t]}</svg></span>${t === "매경칼럼" ? "칼럼" : t}</button>`).join("");
   const w = weekItems();
   const gm = w.pr.filter(x => x.gongmo).length, yc = w.pr.filter(x => x.yc).length;
+  let pd = "";
   const rows = w.top.map(x => {
-    const s1 = SENTS(x).slice(0,2).join(" / ") || tidy(x.desc || "");
-    return `<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh"><span class="wkc" style="background:${TILE_COLOR[x.cat]}">${x.cat}</span>${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}</div>
-      <div class="wkt">${esc(x.title)}</div>${s1 ? `<div class="wks">${esc(s1)}</div>` : ""}
+    const d = x.date.slice(0,10), dt = new Date(d + "T00:00:00"), gap = Math.round((new Date().setHours(0,0,0,0) - dt) / 864e5);
+    const head = d === pd ? "" : `<div class="wkd">${md(dt)}(${"일월화수목금토"[dt.getDay()]})<small>${gap === 0 ? "오늘 · " : gap === 1 ? "어제 · " : ""}관련도 순</small></div>`; pd = d;
+    return head + `<a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh"><span class="wkc" style="background:${TILE_COLOR[x.cat]}">${x.cat}</span>${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}</div>
+      <div class="wkt">${esc(x.title)}</div>${SECS(x).html}
       ${x._teams.length ? `<div class="wktm">${x._teams.map(t=>`<span class="tag team ${TEAM_CLS[t]||""}">${esc(t)}</span>`).join("")}</div>` : ""}</a>`;
   }).join("");
   const tcount = t => D.items.filter(x => x._teams.includes(t)).length;
@@ -957,7 +970,7 @@ function homeView(){
     <h2 class="hh">업무 자료 <small>출처별</small></h2><div class="home">${tiles}</div>
     <h2 class="hh">참고·도구 <small>팀 구분 없음</small></h2><div class="refs">${refTiles}</div>
     <div class="panel week"><h3>최근 7일 주요 보도자료</h3>
-      <div class="status">${md(w.from)} ~ ${md(new Date())} 중앙부처·경기도·연천군 보도자료 ${w.pr.length}건 중 관련도 높은 ${w.top.length}건</div>
+      <div class="status">${md(w.from)} ~ ${md(new Date())} 중앙부처·경기도·연천군 보도자료 ${w.pr.length}건 중 날짜별 관련도 높은 순 ${w.top.length}건</div>
       <div class="wkstat"><span><b>${w.pr.length}</b>보도자료</span><span><b>${gm}</b>공모</span><span><b>${yc}</b>연천 직결</span></div>
       ${rows || '<div class="status">최근 7일 관련 보도자료가 없습니다.</div>'}</div>`;
 }
@@ -1045,9 +1058,8 @@ function pickTeam(t){
 }
 function goTeam(t){ fTeams = new Set([t]); teamBoard = true; home = false; location.hash = "팀:" + encodeURIComponent(t); }
 function miniRow(x){
-  const s1 = SENTS(x).slice(0,2).join(" / ") || tidy(x.desc || "");
   return `<div class="wkrow"><label class="wkck"><input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기" aria-label="${esc(x.title)} 선택"></label><a class="wk" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="wkh">${esc(ORG(x))} · ${x.date.slice(5,10).replace("-",". ")}.${x.gongmo?'<span class="wkg">공모</span>':""}${x.yc?'<span class="wky">연천</span>':""}${(x.projects||[]).length?`<span class="wkp">${esc(x.projects[0])}</span>`:""}</div>
-    <div class="wkt">${esc(x.title)}</div>${s1 ? `<div class="wks">${esc(s1)}</div>` : ""}</a></div>`;
+    <div class="wkt">${esc(x.title)}</div>${SECS(x).html}</a></div>`;
 }
 function teamBoardView(){
   const t = curTeam();
@@ -1273,16 +1285,43 @@ const yymmdd = () => { const n = new Date(); return String(n.getFullYear()).slic
 const ORG = x => x.cat === "연천군" ? "연천군" : (x.dept || x.source);
 // 붙어 있는 문장(「…4개다.탄소중립…」) 나누고 개조식으로
 // 개조식 다듬기: 직함 괄호·앞머리 날짜 빼고, 긴 문장은 쉼표 단위로 끊음
+// 원문 줄 다듬기: 띄어쓰기 깨짐, 줄이 잘못 나뉜 것, ※ 참고 꼬리를 정리
+const UNIT = "(?:시(?![가-힣])|분(?![가-힣])|일|월|년|차|회|건|명|개|곳|억|조|만|천|대(?=\\s)|주간|단계|세|가구|호|km|㎞|%)";
+function fixSp(t){
+  return String(t || "").replace(/\s+/g, " ").replace(/[—―]+/g, " ").replace(/\s\*{1,3}(?=\s|$)/g, "")
+    .replace(/([‘“「｢(])\s+/g, "$1").replace(/\s+([”」｣),])/g, "$1").replace(/\s+’(?!\d)/g, "’")
+    .replace(new RegExp("(\\d)\\s+(?=" + UNIT + ")", "g"), "$1").replace(/(^|[\s‘「｢(])제\s(?=\d)/g, "$1제").replace(/첫 째/g, "첫째").replace(/(진행|추진|개최|제시|체결|시작|마련|확정|운영) (?=하[고며여]|했|한다|할 수)/g, "$1").replace(/(20\d\d년) \1/g, "$1")
+    .replace(/([월화수목금토일]\))\s+(?=부터|까지)/g, "$1").replace(/(\d일)\s+(?=\([월화수목금토일]\))/g, "$1")
+    .replace(/(^|[\s·‘「(])([가-힣]) · (?=[가-힣](?:[\s·]|$))/g, "$1$2·").replace(/(^|[\s·‘「(])([가-힣]·[가-힣]) · (?=[가-힣](?:[\s·]|$))/g, "$1$2·")
+    .replace(/\s(?=(?:했다|하였다|한다|됐다|되었다|된다|했습니다|하였습니다|합니다)[.]?$)/, "").replace(/([었았였했됐])\s다$/, "$1다")
+    .replace(/\s+/g, " ").trim();
+}
+const ORGH = "[가-힣]+(?:부|처|청|원|위원회|공단|공사)\\s?\\((?:부총리|장관|청장|처장|원장|위원장|부위원장|이사장|사장)";
+function NORM(x){
+  const L = (x.summary || []).flatMap(t => String(t).split(/\s*[◦◇◈〇]\s*|\s*[\uE000-\uF8FF]\s*/)).map(fixSp).filter(Boolean), out = [];
+  for (let t of L){
+    const p = out.length ? out[out.length-1] : "";
+    const open = p && ["‘’","「」","“”"].some(q => p.lastIndexOf(q[0]) > p.lastIndexOf(q[1]) && t.includes(q[1]) && !(t.indexOf(q[0]) >= 0 && t.indexOf(q[0]) < t.indexOf(q[1])));
+    if (open){ out[out.length-1] = fixSp(p + "-" + t); continue; }         // 붙임표에서 잘린 이름 잇기
+    const h = p && t.match(new RegExp("^((?:[가-힣]{2,5}\\s){1,2})(?=" + ORGH + ")"));
+    if (h){ out[out.length-1] = p + " " + h[1].trim(); t = t.slice(h[0].length); }   // 부제목 끝말이 다음 줄로 넘어간 것
+    const o = /^산하\s/.test(t) && p.match(/\s([가-힣]+(?:부|처|청))$/);
+    if (o){ out[out.length-1] = p.slice(0, -o[0].length); t = o[1] + " " + t; }
+    out.push(t);
+  }
+  return out.map(t => t.replace(/\s*※.*$/, "").replace(/^.{0,20}?[월화수목금토일]\)\s*(?:\d{1,2}:\d{2}\s*)?배포\s*(?:20\d\d\.\s*)?/, "")
+    .replace(/^【관련 국정과제】\s*\d+\.\s*(?:.*?\s(?=[가-힣]+(?:부|처|청)\s?(?:는|은|\(|와|과)\s?))?/, "").replace(/^.{0,50}사업개요 >.*$/, "").replace(/\s*1\. 회의 개요.*$/, "").replace(/^(?:위해|및|등)\s/, "").trim()).filter(t => t.length > 4);
+}
 function tidy(t){
   t = String(t || "")
     .replace(/\s*\((?:장관|차관|청장|원장|위원장|도지사|지사|군수|시장|처장|실장|본부장|대표|이사장|총장)\s*[^)]{0,10}\)/g, "")
-    .replace(/^(?:\d{1,2}월\s*)?\d{1,2}일\s*(?:\([월화수목금토일]\))?\s*(?:오전|오후)?\s*(?:\d{1,2}시)?\s*,?\s*/, "")
-    .replace(/(는|은)\s+(?:\d{1,2}월\s*)?\d{1,2}일\s*(?:\([월화수목금토일]\))?\s*(?:오전|오후)?\s*(?:\d{1,2}시)?\s*,?\s+/, "$1 ")
+    .replace(/^(?:\d{1,2}월\s*)?\d{1,2}일(?!\s*(?:\([월화수목금토일]\))?\s*(?:부터|까지|[~∼]))\s*(?:\([월화수목금토일]\))?\s*(?:오전|오후)?\s*(?:\d{1,2}시)?\s*,?\s*/, "")
+    .replace(/(는|은)\s+(?:\d{1,2}월\s*)?\d{1,2}일(?!\s*(?:\([월화수목금토일]\))?\s*(?:부터|까지|[~∼]))\s*(?:\([월화수목금토일]\))?\s*(?:오전|오후)?\s*(?:\d{1,2}시)?\s*,?\s+/, "$1 ")
     .replace(/\s*\([^()]{13,}\)/g, "")                       // 긴 괄호 설명은 생략
     .replace(/\s+/g, " ").trim();
   return gaejo(t);
 }
-const SENTS = x => (x.summary || []).flatMap(t => String(t).split(/(?<=[다음함임])\.(?=[^\s\d.])/)).map(gaejo).map(tidy).filter(t => t.length > 4);
+const SENTS = x => NORM(x).flatMap(t => String(t).split(/(?<=[다음함임])\.(?=[^\s\d.])/)).map(gaejo).map(tidy).filter(t => t.length > 4);
 function pickedItems(){
   let items = D.items.filter(x => sel.has(x.id));
   if (!items.length){
