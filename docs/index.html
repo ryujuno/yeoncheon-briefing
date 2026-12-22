@@ -1047,7 +1047,7 @@ function listView(items, intro){
   const groups = new Map();
   for (const x of items){ if (!groups.has(x.grp)) groups.set(x.grp, []); groups.get(x.grp).push(x); }
   const reps = [];
-  for (const g of groups.values()){ g.sort((a,b)=> b._score - a._score || (a.source.includes("보도자료")?-1:1)); reps.push([g[0], g.slice(1)]); }
+  for (const g of groups.values()){ g.sort((a,b)=> (b.rep||0) - (a.rep||0) || b._score - a._score || (a.source.includes("보도자료")?-1:1)); reps.push([g[0], g.slice(1)]); }
   const sortImp = fFlags.has("imp");
   const rel = x => (x._score >= 3 || x.yc || x.gongmo || (x.projects||[]).length) ? 1 : 0;
   reps.sort((a,b) => sortImp ? (b[0]._score - a[0]._score)
