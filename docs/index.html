@@ -380,6 +380,32 @@ body:not(.desk) .refs{grid-template-columns:repeat(9,minmax(0,1fr))}
 }
 @media (min-width:641px) and (max-width:860px){.teambar .tl{display:none}.teambar{justify-content:space-between}.mob .tb,.tb{padding:8px 9px;gap:4px}.teambar .tb i{display:none}.teambar{gap:5px}body:not(.desk) nav.tabs button{padding:8px 5px;font-size:14px}body:not(.desk) nav.tabs .tgl{display:none}}
 @media (min-width:761px) and (max-width:1199px){.ptop{grid-template-columns:minmax(0,1fr) 150px}}
+/* 프로필 구분(큰 구분 + 세부 구분) */
+.pgt{margin-top:14px;border-top:1px solid var(--line)}
+.pgr{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.pgs{display:flex;flex-wrap:wrap;gap:6px}
+.pgt button{border:0;background:color-mix(in srgb,var(--b) 9%,transparent);color:inherit;border-radius:9px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.pgt button.pgm{background:transparent;font-weight:800;padding-left:8px}
+.pgt button:hover{background:color-mix(in srgb,var(--b) 20%,transparent)}
+.pgt button.on{background:#1f5bb5;color:#fff}
+.pgt small{opacity:.7;font-weight:600}
+.phs{font-weight:700;color:var(--b)}.panel h3 .status{font-weight:500}
+body.desk .pgt button{font-size:15.5px}body.desk .pgr{grid-template-columns:132px minmax(0,1fr)}
+@media (max-width:640px){.pgt{display:flex;flex-wrap:wrap;gap:6px;border:0}.pgr{display:contents}.pgt button.pgm{background:color-mix(in srgb,var(--b) 9%,transparent);padding:8px 11px}.pgt button.pgm.on,.pgr.cur .pgm{background:#1f5bb5;color:#fff}
+  .pgs{display:none}.pgr.cur .pgs{display:flex;order:9;flex-basis:100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}}
+/* 예산서 */
+.bgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.panel.bgp{margin:0;grid-column:span var(--n)}@media (min-width:1251px){.panel.bgp:nth-child(3):last-child{grid-column:3/-1}}.bgg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.bgt{display:flex;flex-direction:column;gap:5px;padding:13px 14px;border-radius:11px;background:color-mix(in srgb,var(--b) 7%,transparent);color:inherit;text-decoration:none;min-width:0}
+.bgt:hover,.bgt:focus-visible{background:color-mix(in srgb,var(--b) 16%,transparent)}
+.bgo{font-size:12.5px;font-weight:800;color:var(--b)}.bgt b{font-size:16px;line-height:1.4;word-break:keep-all}
+.bgn{font-size:13.5px;line-height:1.5;color:var(--sub);word-break:keep-all}.bgn em{font-style:normal;font-weight:800;color:var(--ink)}
+.bgu{margin-top:auto;padding-top:5px;font-size:12.5px;color:var(--sub)}
+.sech{margin:22px 0 2px;font-size:18px}
+.sec .facts:first-child{margin-top:0}
+body.desk .bgt b{font-size:17.5px}body.desk .bgn{font-size:15px}body.desk .bgo,body.desk .bgu{font-size:13.5px}
+@media (max-width:1250px){.bgs{grid-template-columns:repeat(3,minmax(0,1fr))}.panel.bgp{grid-column:span min(var(--n),3)}.panel.bgp[style*=":4"]{grid-column:1/-1}.bgp[style*=":4"] .bgg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bgs,.bgp .bgg,.bgp[style*=":4"] .bgg{grid-template-columns:minmax(0,1fr)}.panel.bgp,.panel.bgp[style*=":4"]{grid-column:auto}}
 /* ── 다크 모드(휴대폰·PC 시스템 설정을 따름) ── */
 @media (prefers-color-scheme: dark){
 :root{--ink:#e7edf4;--sub:#a3b3c4;--line:#2c3b4d;--b:#3d8ff0;--bg:#0f1620;--card:#18222e;--red:#ff8a80;
@@ -1102,10 +1128,13 @@ function aiPanel(items){
   <details class="panel soonp"><summary>클로드·AI 영상에서 뽑은 업무 활용방안</summary><ul>${uses.map(([u,n])=>`<li>${esc(u)} <span class="status">(관련 영상 ${n}건)</span></li>`).join("") || "<li>관련 영상이 없습니다.</li>"}</ul></details>`;
 }
 function budgetView(){
-  const links = (D.budget_links||[]);
-  const groups = [...new Set(links.map(l=>l.group))];
-  const lk = groups.map(g => `<div class="panel"><h3>${esc(g)} 예산서</h3><ul>${links.filter(l=>l.group===g).map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.title)}</b></a><br><span class="status">${esc(l.note||"")}</span></li>`).join("")}</ul></div>`).join("");
-  return lk + listView(budgetItems().filter(pass), '<div class="meta"><b>예산 관련 보도자료·기사</b><span></span></div>');
+  const links = (D.budget_links||[]), groups = [...new Set(links.map(l=>l.group))];
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch(e){ return ""; } };
+  const tile = l => { const [org, name] = / [—―] /.test(l.title) ? l.title.split(/ [—―] /) : ["", l.title];
+    const m = /^([^(]+)\((.+)\)$/.exec(name), note = [m ? m[2] : "", l.note || ""].filter(Boolean);
+    return `<a class="bgt" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="bgo">${esc(org || l.group)}</span><b>${esc(m ? m[1] : name)}</b>${note.map(t => `<span class="bgn">${esc(t).replace(/(?:\d[\d,.]*조\s?)?\d[\d,.]*(?:조|억)\s?원/g, s => `<em>${s}</em>`)}</span>`).join("")}<span class="bgu">${esc(host(l.url))} ↗</span></a>`; };
+  const lk = `<div class="bgs">${groups.map(g => { const L = links.filter(l=>l.group===g); return `<section class="panel bgp" style="--n:${L.length}"><h3>${esc(g)} 예산서 <span class="status">${L.length}곳</span></h3><div class="bgg">${L.map(tile).join("")}</div></section>`; }).join("")}</div>`;
+  return lk + listView(budgetItems().filter(pass), '<h3 class="sech">예산 관련 보도자료·기사</h3>');
 }
 function keywordView(){
   const teams = D._teams;
@@ -1154,13 +1183,16 @@ function shrinkPhoto(f){ return new Promise((ok, no) => { const u = URL.createOb
 function setPhoto(id, data){ const next = Object.assign({}, pPhotos); if (data) next[id] = data; else delete next[id];
   if (!LSX("pphoto", next)) return toast("이 기기의 저장 공간이 부족해 사진을 넣지 못했습니다");
   pPhotos = next; const y = scrollY; render(); scrollTo(0, y); toast(data ? "사진을 넣었습니다" : "사진을 뺐습니다"); }
-let pgrp = "";   // 프로필 분류(빈 값은 전체)
+let pgrp = "";   // 프로필 분류: 빈 값은 전체, 「국회」는 큰 구분, 「국회|행정안전위원회」는 세부 구분
+const P_OLD = {"행정안전부":["중앙정부","행정안전부"], "관계부처·위원회":["중앙정부","관계부처"], "경기북부 국회의원":["국회","경기북부 의원"], "경기북부 시장·군수":["시장·군수","경기북부"], "접경 시장·군수":["시장·군수","접경(강원)"], "인구감소지역협의회":["시장·군수","인구감소지역협의회"]};
+const pSubs = g => [...new Set([...((P.subs || {})[g] || []), ...P.people.filter(p => p.group === g).map(p => p.sub || "기타")])];
+const pIn = (p, k) => { const [g, s] = k.split("|"); return !k || p.group === g && (!s || (p.sub || "기타") === s); };
 const pGroups = () => [...P.groups, ...[...new Set(P.people.map(p => p.group))].filter(g => !P.groups.includes(g))];
 // 담당 팀이 비어 있으면 모든 팀 공통 인사(군수·군의회·지역구 의원 등)
 const pTeams = p => Array.isArray(p.teams) ? p.teams.filter(t => TEAMS5.includes(t)) : [];
 const pHas = (p, t) => !t || !pTeams(p).length || pTeams(p).includes(t);
 const pPool = () => P.people.filter(p => pHas(p, curTeam()));
-const pShown = () => pPool().filter(p => !pgrp || p.group === pgrp);
+const pShown = () => pPool().filter(p => pIn(p, pgrp));
 function profileView(){
   if (!P) return '<div class="empty">프로필 자료를 불러오지 못했습니다.</div>';
   const no = v => !v || v === "-" || v === "확인 필요";
@@ -1179,9 +1211,10 @@ function profileView(){
     <div class="status">${curTeam() ? `담당 인사 ${pPool().filter(p=>pTeams(p).length).length}명을 먼저, 모든 팀 공통 인사 ${pPool().filter(p=>!pTeams(p).length).length}명을 뒤에 보여 줍니다.` : "「팀별로 보기」에서 팀을 누르면 그 팀 관련 인사만 볼 수 있습니다."}</div>
     <div class="status">${esc(P.note)} (정리 ${esc(P.updated)})<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${pgrp ? "이 분류" : curTeam() ? "이 팀" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
-    <div class="pgrps">${["", ...pGroups().filter(g => pPool().some(p => p.group === g))].map(g => `<button class="${pgrp===g?"on":""}" data-pgrp="${esc(g)}">${esc(g||"전체")} <small>${g ? pPool().filter(p=>p.group===g).length : pPool().length}</small></button>`).join("")}</div></div>` + (padd ? profileForm() : "")
-    + (curTeam() ? [p => pTeams(p).length, p => !pTeams(p).length] : [() => true]).map((ok, i) => pGroups().map(g => { const l = pShown().filter(p => p.group === g && ok(p));
-        return l.length ? `<div class="panel"><h3>${esc(g)}${i ? ' <span class="status">모든 팀 공통</span>' : ""}</h3>${l.map(card).join("")}</div>` : ""; }).join("")).join("");
+    <div class="pgt">${(() => { const n = k => pPool().filter(p => pIn(p, k)).length, B = (k, t, c) => `<button class="${c} ${pgrp===k?"on":""}" data-pgrp="${esc(k)}">${esc(t)} <small>${n(k)}</small></button>`;
+      return `<div class="pgr ${pgrp?"":"cur"}">${B("", "전체", "pgm")}</div>` + pGroups().filter(n).map(g => { const S = pSubs(g).filter(s => n(g+"|"+s)); return `<div class="pgr ${pgrp.split("|")[0]===g?"cur":""}">${B(g, g, "pgm")}<div class="pgs">${S.map(s => B(g+"|"+s, s, "")).join("")}</div></div>`; }).join(""); })()}</div></div>` + (padd ? profileForm() : "")
+    + (curTeam() ? [p => pTeams(p).length, p => !pTeams(p).length] : [() => true]).map((ok, i) => pGroups().map(g => pSubs(g).map(s => { const l = pShown().filter(p => pIn(p, g+"|"+s) && ok(p));
+        return l.length ? `<div class="panel"><h3>${esc(g)}<span class="phs">${esc(s)}</span><span class="status">${l.length}명${i ? " · 모든 팀 공통" : ""}</span></h3>${l.map(card).join("")}</div>` : ""; }).join("")).join("")).join("");
 }
 
 /* ───────── 프로필 인물 추가 ───────── */
@@ -1190,15 +1223,17 @@ const pLines = t => String(t||"").split(/\n+/).map(x => x.trim()).filter(Boolean
 function mergeMyProfiles(){
   if (!P) return;
   for (const p of (LS("myProfiles") || [])) if (!P.people.some(q => q.id === p.id)) P.people.push(Object.assign({}, p, {added:true, mine:true}));
+  for (const p of P.people) if (!p.sub && P_OLD[p.group] && !P.groups.includes(p.group)) [p.group, p.sub] = P_OLD[p.group];      // 예전 구분으로 저장한 인물
   const colon = t => typeof t === "string" ? t.replace(/\s*[—―]\s*/g, " : ") : t;      // 긴 줄표 대신 쌍점(직접 추가한 인물도 같게)
   for (const p of P.people){ for (const k of ["yc","points","career","now"]) if (Array.isArray(p[k])) p[k] = p[k].map(colon); for (const k of ["title","since","edu"]) p[k] = colon(p[k]); }
 }
 function profileForm(){
   const p = padd || {}, J = a => (a||[]).join("\n");
-  const groups = [...new Set([...P.groups, ...P.people.map(x => x.group), "연천군", "연구기관·기타"])];
+  const groups = [...new Set([...P.groups, ...P.people.map(x => x.group), "연구기관·기타"])];
   return `<div class="panel pform"><h3>${p.id ? "인물 고치기" : "인물 추가"}</h3>
     <div class="pfgrid">
       <label>구분<select id="pf_group">${groups.map(g => `<option ${g===p.group?"selected":""}>${esc(g)}</option>`).join("")}<option value="__new">직접 입력…</option></select><input id="pf_group_new" placeholder="새 구분 이름" style="display:none"></label>
+      <label>세부 구분<input id="pf_sub" list="pf_subs" value="${esc(p.sub||"")}" placeholder="예: 관계부처, 행정안전위원회"><datalist id="pf_subs">${[...new Set(groups.flatMap(pSubs))].map(s => `<option value="${esc(s)}">`).join("")}</datalist></label>
       <label>이름<input id="pf_name" value="${esc(p.name||"")}" placeholder="예: 홍길동(洪吉童)"></label>
       <label>직위<input id="pf_title" value="${esc(p.title||"")}" placeholder="예: 행정안전부 지방자치균형발전실장"></label>
       <label>임명·취임<input id="pf_since" value="${esc(p.since||"")}" placeholder="예: 2026. 12. 1. 임명"></label>
@@ -1220,7 +1255,7 @@ function readProfileForm(){
   const name = v("pf_name");
   if (!name || !group) { toast("구분과 이름은 꼭 넣어 주세요"); return null; }
   const id = padd && padd.id || ("p-" + Date.now().toString(36));
-  return {id, group, teams: [...document.querySelectorAll(".pf_team:checked")].map(c => c.value), name, title: v("pf_title"), since: v("pf_since"), party: v("pf_party") || "-", born: v("pf_born"), birth: "", edu: "",
+  return {id, group, sub: v("pf_sub"), teams: [...document.querySelectorAll(".pf_team:checked")].map(c => c.value), name, title: v("pf_title"), since: v("pf_since"), party: v("pf_party") || "-", born: v("pf_born"), birth: "", edu: "",
     now: pLines(v("pf_now")), career: pLines(v("pf_career")), yc: pLines(v("pf_yc")), points: pLines(v("pf_points")),
     sources: pLines(v("pf_src")).map(l => { const [n, d, u] = l.split("|").map(x => (x||"").trim()); return {name: n||"", date: d||"", url: u||""}; }),
     added: true};
@@ -1256,9 +1291,9 @@ async function deleteProfile(id){
 }
 function profileAskPrompt(p){
   return `미래 LAB 뉴스 앱 프로필에 인물을 추가해 줘.
-- 이름: ${p.name}${p.title ? `\n- 직위: ${p.title}` : ""}${p.group ? `\n- 구분: ${p.group}` : ""}
+- 이름: ${p.name}${p.title ? `\n- 직위: ${p.title}` : ""}${p.group ? `\n- 구분: ${p.group}${p.sub ? ` / ${p.sub}` : ""}` : ""}
 할 일: 최신 보도·기관 누리집으로 직위·임명일·학력·주요경력을 확인하고, 연천군(수도권 인구감소지역·접경권)·미래전략담당관 소관 업무와 관련된 발언·활동, 업무 연계 착안을 정리해서
-C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people 에 기존 항목과 같은 형식(id·group·teams(인구정책팀·균형발전팀·투자유치팀·정책사업팀·민군협력팀 중 해당 팀, 모두 해당이면 빈 목록)·name·title·since·birth·born·edu·party·now·career·yc·points·sources)으로 넣고 publish_app.py 로 올려 줘. 사진은 넣지 말고, 확인 안 된 내용은 「확인 필요」로 표시. 연천 관련 내용이 없으면 yc는 「해당없음」 한 줄로.`;
+C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people 에 기존 항목과 같은 형식(id·group·sub(세부 구분, 파일의 subs 목록에서 고름)·teams(인구정책팀·균형발전팀·투자유치팀·정책사업팀·민군협력팀 중 해당 팀, 모두 해당이면 빈 목록)·name·title·since·birth·born·edu·party·now·career·yc·points·sources)으로 넣고 publish_app.py 로 올려 줘. 사진은 넣지 말고, 확인 안 된 내용은 「확인 필요」로 표시. 연천 관련 내용이 없으면 yc는 「해당없음」 한 줄로.`;
 }
 
 function profileBlock(p){
