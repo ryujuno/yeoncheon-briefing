@@ -66,6 +66,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%A4%80%ED%98%B8_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%ED%95%9C%EC%A4%80%ED%98%B8"
     }
    ]
   },
@@ -126,6 +130,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%AF%BC%EC%9E%AC_%281971%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EB%AF%BC%EC%9E%AC%281971%29"
     }
    ]
   },
@@ -182,6 +190,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EC%9B%90_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EC%84%B1%EC%9B%90%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
     }
    ]
   },
@@ -235,6 +247,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%EC%A7%84_%281967%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EC%98%81%EC%A7%84%281967%29"
     }
    ]
   },
@@ -280,6 +296,14 @@
     {
      "t": "강명구 위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B0%95%EB%AA%85%EA%B5%AC_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
+    },
+    {
+     "t": "이해식 나무위키",
+     "u": "https://namu.wiki/w/%EC%9D%B4%ED%95%B4%EC%8B%9D"
+    },
+    {
+     "t": "강명구 나무위키",
+     "u": "https://namu.wiki/w/%EA%B0%95%EB%AA%85%EA%B5%AC%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
     }
    ]
   },
@@ -321,6 +345,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B4%91%EC%9E%AC_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%9D%B4%EA%B4%91%EC%9E%AC"
     }
    ]
   },
@@ -373,6 +401,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%83%9C%EB%85%84_%281965%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%ED%83%9C%EB%85%84"
     }
    ]
   },
@@ -428,6 +460,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%B6%94%EB%AF%B8%EC%95%A0"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%B6%94%EB%AF%B8%EC%95%A0"
     }
    ]
   },
@@ -470,7 +506,12 @@
      "url": "https://www.lawissue.co.kr/view.php?ud=202609281349111965d94aa4ada6_12"
     }
    ],
-   "links": []
+   "links": [
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%ED%95%98%EC%A2%85%EB%AA%A9"
+    }
+   ]
   },
   {
    "id": "son-imsung",
@@ -502,7 +543,12 @@
      "url": "https://www.m-economynews.com/news/article.html?no=72454"
     }
    ],
-   "links": []
+   "links": [
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%86%90%EC%9E%84%EC%84%B1"
+    }
+   ]
   },
   {
    "id": "nam-jongseop",
@@ -607,6 +653,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A0%95%ED%98%84_%281964%EB%85%84_6%EC%9B%94%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EB%B0%95%EC%A0%95%ED%98%84%281964%EB%85%84%206%EC%9B%94%29"
     }
    ]
   },
@@ -661,6 +711,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%ED%99%8D%EC%9D%B5%ED%91%9C_%281967%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%ED%99%8D%EC%9D%B5%ED%91%9C"
     }
    ]
   },
@@ -706,6 +760,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B0%95%EC%8B%A0%EC%B2%A0_%281968%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B0%95%EC%8B%A0%EC%B2%A0"
     }
    ]
   },
@@ -753,6 +811,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%99%8D%EA%B7%BC_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EB%B0%95%ED%99%8D%EA%B7%BC"
     }
    ]
   },
@@ -916,6 +978,10 @@
     {
      "t": "연천군의회",
      "u": "https://www.yca21.go.kr/member/profile.do?scode=00064"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EB%B0%95%EC%98%81%EC%B2%A0%281958%29"
     }
    ]
   },
@@ -1434,6 +1500,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%8D%95%EC%98%81"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%A0%95%EB%8D%95%EC%98%81"
     }
    ]
   },
@@ -1686,6 +1756,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%84%B1%ED%98%B8_%281962%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%A0%95%EC%84%B1%ED%98%B8%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
     }
    ]
   },
@@ -1734,6 +1808,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9A%A9%ED%83%9C_%281990%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EC%9A%A9%ED%83%9C"
     }
    ]
   },
@@ -1781,6 +1859,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A0%95_%281962%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EB%B0%95%EC%A0%95"
     }
    ]
   },
@@ -1823,6 +1905,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%9C%A4%ED%9B%84%EB%8D%95"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%9C%A4%ED%9B%84%EB%8D%95"
     }
    ]
   },
@@ -1874,6 +1960,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A7%80%ED%98%9C_%281978%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EB%B0%95%EC%A7%80%ED%98%9C%281978%29"
     }
    ]
   },
@@ -1925,6 +2015,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EA%B0%95"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%9D%B4%EC%9E%AC%EA%B0%95"
     }
    ]
   },
@@ -1971,6 +2065,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%ED%9A%8C_%281972%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EC%84%B1%ED%9A%8C%281972%29"
     }
    ]
   },
@@ -2017,6 +2115,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B8%B0%ED%97%8C_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%9D%B4%EA%B8%B0%ED%97%8C"
     }
    ]
   },
@@ -2063,6 +2165,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%ED%99%98_%281971%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EC%98%81%ED%99%98%281971%29"
     }
    ]
   },
@@ -2105,6 +2211,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EB%AF%BC%ED%9D%AC_%281960%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%B5%9C%EB%AF%BC%ED%9D%AC"
     }
    ]
   },
@@ -2151,6 +2261,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%91%EC%A3%BC_%28%EA%B5%B0%EC%9D%B8%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EB%B3%91%EC%A3%BC"
     }
    ]
   },
@@ -2197,6 +2311,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9A%A9%EB%AF%BC_%281976%EB%85%84%29"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EA%B9%80%EC%9A%A9%EB%AF%BC%281976%29"
     }
    ]
   },
@@ -2243,6 +2361,10 @@
     {
      "t": "위키백과",
      "u": "https://ko.wikipedia.org/wiki/%EC%9C%A4%ED%98%B8%EC%A4%91"
+    },
+    {
+     "t": "나무위키",
+     "u": "https://namu.wiki/w/%EC%9C%A4%ED%98%B8%EC%A4%91"
     }
    ]
   }
