@@ -105,7 +105,7 @@
   table.dt th{position:static;background:rgba(236,241,247,.95);font-size:12px}
   table.dt tfoot td{position:static;background:rgba(246,249,252,.95)}
   table.dt td.f{max-width:320px;white-space:normal}
-  @media (max-width:860px){table.dt th:nth-child(3),table.dt td:nth-child(3){display:none}}
+  @media (max-width:860px){table.dt th:nth-child(3),table.dt tbody td:nth-child(3){display:none}}
   td.pu{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--sub);line-height:1.3}
   td.pj{min-width:180px}
   .empty{color:var(--sub);padding:26px;text-align:center}
@@ -161,7 +161,7 @@
   @media (max-width:1100px){.lower{grid-template-columns:1fr}.tbl{max-height:none}}
   @media (max-width:860px){
     header{margin:8px 8px 4px;padding:8px 10px}nav,main{padding-left:10px;padding-right:10px}
-    .mlogo{height:40px}.brand h1{font-size:17px}.brand p{font-size:0;line-height:1}.brand .upd{margin:2px 0 0;font-size:11.5px}
+    .mlogo{height:32px}.brand h1{font-size:16px;flex-wrap:wrap;gap:2px 6px}.ttl{white-space:nowrap}.badge{padding:1px 8px 2px}.brand p{font-size:0;line-height:1}.brand .upd{margin:2px 0 0;font-size:11.5px}
     .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card.total{grid-column:span 2}
     .tot{grid-template-columns:1fr}
     .c-src,.c-pol{display:none}
@@ -173,11 +173,12 @@
     header{gap:8px;padding-top:8px}
     .who{width:100%;gap:6px}
     .who .pc{display:none}
-    .brand h1{white-space:nowrap}.who select{padding:5px 6px}.asof{white-space:nowrap}
+    html,body{overflow-x:clip}  /* 넘친 요소가 화면을 넓혀 아래 탭이 밀려나지 않게 */
+    .who select{padding:5px 6px}.asof{white-space:nowrap}
     .asof{flex:1;font-size:12px;padding:5px 8px}
     nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(20,40,70,.06);
       padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;flex-wrap:nowrap}
-    nav button{flex:1;border:0;background:transparent;backdrop-filter:none;box-shadow:none!important;border-radius:10px;padding:9px 4px;font-size:14px}
+    nav button{flex:1;border:0;background:transparent;backdrop-filter:none;box-shadow:none!important;border-radius:10px;padding:9px 2px;font-size:14px;white-space:nowrap;min-width:0}
     nav button.on{background:#eef4fb}
     .card .rate{font-size:24px}.card.total .rate{font-size:30px}
     .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
@@ -195,8 +196,9 @@
   .mlist{display:flex;flex-direction:column;gap:6px}
   .mrow{border:1px solid var(--gline);border-radius:10px;padding:8px 10px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .mrow.lowr{background:rgba(255,240,240,.7)}
+  .dl{padding:6px 0;border-top:1px solid var(--line)}.dl:first-child{border-top:0;padding-top:0}.dl:last-child{padding-bottom:0}
   .mrow .t{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
-  .mrow .t b{font-size:14.5px;line-height:1.35}
+  .mrow .t b{font-size:14.5px;line-height:1.35}.mrow .dl .t b{font-size:13.5px}.mrow .dl .t .r{font-size:14px}.dl .t .f{font-weight:400}
   .mrow .t .r{font-weight:900;font-size:16px;white-space:nowrap}
   .mrow .bar{margin:5px 0 4px}
   .mrow .v{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 6px;font-size:12.5px}
@@ -258,7 +260,7 @@
 </svg>
 
   <div class="brand">
-    <h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 예산 집행현황</h1>
+    <h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> <span class="ttl">예산 집행현황</span></h1>
     <p>미래전략담당관 세부사업 예산·집행액을 이호조 기준으로 봅니다. <b class="upd">매일 10시 갱신됩니다.</b></p>
   </div>
   <div class="who" id="who"></div>
@@ -507,6 +509,10 @@ function projDetail(name){
   if(!L.length)return '<div class="f" style="padding:6px 10px">이 사업의 통계목 자료가 없습니다(이호조 집행현황이 들어오면 보입니다).</div>';
   L.sort(function(a,b){return String(a.code).localeCompare(String(b.code))||String(a.sub).localeCompare(String(b.sub))});
   var tb=0,ts=0;L.forEach(function(x){tb+=x.budget;ts+=x.spent});
+  if(MOB){   // 휴대폰: 옆으로 넘치지 않게 과목마다 두 줄
+    return L.map(function(x){var r=pct(x.spent,x.budget),lw=x.budget>0&&LOW(r);
+      return '<div class="dl"><div class="t"><b>'+esc(x.item)+(isFocus(x.item)?' ★':'')+' <span class="f">'+esc(x.code)+(x.sub?' · '+esc(x.sub):'')+'</span></b><span class="r'+(lw?' low':'')+'">'+r.toFixed(1)+'%</span></div>'+
+        '<div class="v"><div><span>예산현액</span><b>'+u(x.budget)+'</b></div><div><span>집행액</span><b>'+u(x.spent)+'</b></div><div><span>실집행잔액</span><b>'+u(x.budget-x.spent)+'</b></div></div></div>'}).join('')}
   return '<table class="dt"><thead><tr><th>통계목</th><th>부기</th><th>재원 (예산현액/지출액, 원)</th><th class="n">예산현액</th><th class="n">집행액</th><th class="n">실집행잔액</th><th class="n">집행률</th></tr></thead><tbody>'+
     L.map(function(x){var r=pct(x.spent,x.budget),lw=x.budget>0&&LOW(r);return '<tr><td><span class="f">'+esc(x.code)+'</span> '+esc(x.item)+(isFocus(x.item)?' ★':'')+'</td><td>'+(x.sub?esc(x.sub):'<span class="f">–</span>')+'</td><td class="f">'+esc(x.funds||'')+'</td>'+
       '<td class="n">'+u(x.budget)+'</td><td class="n">'+u(x.spent)+'</td><td class="n">'+u(x.budget-x.spent)+'</td><td class="n'+(lw?' low':'')+'">'+r.toFixed(1)+'%</td></tr>'}).join('')+
