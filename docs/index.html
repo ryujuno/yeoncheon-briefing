@@ -131,6 +131,10 @@ main{max-width:none;margin:0 auto;padding:12px clamp(14px,2vw,32px) 120px}
 .dock .cnt{font-size:13px;color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
 .toast.on{opacity:.96}
+.savedbox{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:#fff;color:#14202e;border:1px solid #b9c6d6;border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.28);z-index:60;font-size:15px;line-height:1.5}
+.savedbox .sb-t{font-weight:700;font-size:16px;margin-bottom:8px}
+.savedbox .sb-r{display:flex;gap:10px;margin-top:4px}.savedbox .sb-r b{flex:0 0 68px}.savedbox .sb-r span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.savedbox .sb-b{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .status{font-size:12px;color:var(--sub)}
 .status span{margin-right:8px}
 .bad{color:var(--red)}
@@ -486,6 +490,20 @@ function showInstallBar(st){
     catch(e){ toast("설치하지 못했습니다: " + e.message); }
   };
 }
+// 저장 결과 안내 : 파일 이름과 저장 위치를 닫을 때까지 보여 줌
+const isPhone = () => /Android|iPhone|iPad/i.test((typeof navigator !== "undefined" && navigator.userAgent) || "");
+function savedNotice(fname, where, path){
+  const old = document.querySelector("#savedBox"); if (old && old.id === "savedBox") old.remove();
+  const d = document.createElement("div"); d.id = "savedBox"; d.className = "savedbox"; d.setAttribute("role", "status");
+  d.innerHTML = `<div class="sb-t">한글 파일 저장</div><div class="sb-r"><b>파일 이름</b><span>${esc(fname)}</span></div><div class="sb-r"><b>저장 위치</b><span>${esc(where)}</span></div>
+    <div class="sb-b">${path ? '<button class="btn" id="sbOpen">폴더 열기</button>' : ""}<button class="btn soft" id="sbClose">닫기</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#sbClose").onclick = () => d.remove();
+  if (path) d.querySelector("#sbOpen").onclick = () => DESK.shell.showItemInFolder(path).catch(() => toast("폴더를 열지 못했습니다"));
+}
+const DL_WHERE = () => isPhone()
+  ? "휴대폰의 「다운로드」 폴더 (갤럭시 : 내 파일 → 다운로드 / 아이폰 : 파일 → 다운로드)"
+  : "PC의 「다운로드」 폴더 (저장 창이 떴으면 그때 고른 폴더). 브라우저에서는 Ctrl+J로 확인";
 async function saveFile(blob, fname){
   // ① 설치한 앱: 해야할일 폴더(없으면 다운로드)에 바로 저장하고 폴더 열기
   if (DESK && DESK.fs && localOK){
@@ -498,16 +516,18 @@ async function saveFile(blob, fname){
       while (await DESK.fs.exists(path).catch(() => false)) path = `${dir}/${fname.replace(/_v\d+(\.hwpx)$/, `_v${n++}$1`)}`;
       await DESK.fs.writeFile(path, bytes);
       try { await DESK.shell.showItemInFolder(path); } catch(e){}
-      toast("저장 : " + path.replace("~/", ""));
-      return;
+      savedNotice(path.split("/").pop(), path.replace("~/", "").split("/").slice(0, -1).join(" → ").replace("Downloads", "다운로드") + " 폴더", path);
+      return true;
     } catch(e){ /* 아래 방법으로 */ }
   }
   // ② 클로드 안(브라우저·휴대폰 앱): 내려받기 확인창
   if (DL){
-    try { await DL.save({filename: fname, data: blob}); return; } catch(e){ if (/cancel|declin|abort/i.test(String(e && (e.code || e.message)))) return; }
+    try { await DL.save({filename: fname, data: blob}); savedNotice(fname, DL_WHERE()); return true; } catch(e){ if (/cancel|declin|abort/i.test(String(e && (e.code || e.message)))){ toast("저장을 취소했습니다"); return false; } }
   }
   // ③ 일반 브라우저
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+  savedNotice(fname, DL_WHERE());
+  return true;
 }
 function drawAppIcon(){
   const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
@@ -1086,7 +1106,6 @@ async function downloadProfiles(list){
   const b = await HwpxBuilder.load();
   const nm = list.length === 1 ? list[0].name.replace(/\(.*\)/,"") + " 프로필" : `주요 인사 프로필 ${list.length}명`;
   await b.build(profileSpec(list), `${yymmdd()}_${nm}_v1.hwpx`);
-  toast("저장했습니다");
 }
 function bindProfiles(){
   $("#main").querySelectorAll(".psel").forEach(c => c.onchange = () => { c.checked ? psel.add(c.dataset.id) : psel.delete(c.dataset.id); });
@@ -1567,7 +1586,7 @@ async function makeReport(){
   const b = await HwpxBuilder.load();
   const name = `${yymmdd()}_정책동향 업무보고(초안)_v1.hwpx`;
   await b.build(reportSpec(items), name);
-  $("#report").disabled = false; toast(name + " 저장");
+  $("#report").disabled = false;
 }
 
 // 클로드에게 보내기: 고른 자료와 작업 지침을 요청문으로 만들어 복사하고 클로드 새 채팅을 엶
