@@ -1526,6 +1526,10 @@ function topParas(x){
   return out;
 }
 
+// 본문 글: 「2026. 6. 4.」 같은 날짜는 묶음 빈칸으로 이어 줄 끝에서 갈라지지 않게 함
+const XT = s => XE(s).replace(/\d{4}\. \d{1,2}\.(?: \d{1,2}\.)?/g, m => m.replace(/ /g, "<hp:nbSpace/>"));
+// 표를 글자처럼 두면 쪽 끝에서 잘리므로, 문단에 붙은 표로 바꿔 다음 쪽으로 이어지게 함
+const flowTable = (s, how = "CELL") => s.replace('treatAsChar="1"', 'treatAsChar="0"').replace(/(<hp:tbl\b[^>]*?pageBreak=")[A-Z]+/, (m, a) => a + how);
 class HwpxBuilder {
   constructor(zip, S, sec){ const P = topParas(sec); this.zip = zip; this.S = S; this.head = sec.slice(0, P[0][0]); this.tail = sec.slice(P[P.length-1][1]); this.nid = 910000; this.out = []; this.photos = []; }
   static async load(){
@@ -1544,7 +1548,7 @@ class HwpxBuilder {
   sq(t){ this.out.push(this.fresh(this.S.SQ.replace(/<hp:t>[^<]*<\/hp:t>/, `<hp:t>${XE("□ " + t)}</hp:t>`))); }
   line(key, runs){
     const p = this.S[key].match(/^<hp:p\b[^>]*>/)[0];
-    this.out.push(this.fresh(p + runs.filter(r=>r[1]).map(([c,t]) => `<hp:run charPrIDRef="${c}"><hp:t>${XE(t)}</hp:t></hp:run>`).join("") + "</hp:p>"));
+    this.out.push(this.fresh(p + runs.filter(r=>r[1]).map(([c,t]) => `<hp:run charPrIDRef="${c}"><hp:t>${XT(t)}</hp:t></hp:run>`).join("") + "</hp:p>"));
   }
   o(text, label){ this.line("O", label ? [["73"," ㅇ "],["77",`(${String(label).replace(/^\(|\)$/g,"")})`],["73"," " + text]] : [["73"," ㅇ "],["73", text]]); }
   dash(t){ this.line("DASH", [["73", "   - " + t]]); }
@@ -1556,14 +1560,14 @@ class HwpxBuilder {
     const fill = (tr, cells, r) => "<hp:tr>" + tr.match(/<hp:tc [\s\S]*?<\/hp:tc>/g).map((tc, ci) => {
       const lines = String(cells[ci] ?? "").split("\n");
       const pm = tc.match(/(<hp:p\b[^>]*>)<hp:run charPrIDRef="(\d+)">/);
-      const paras = lines.map(l => `${pm[1]}<hp:run charPrIDRef="${pm[2]}"><hp:t>${XE(l)}</hp:t></hp:run></hp:p>`).join("");
+      const paras = lines.map(l => `${pm[1]}<hp:run charPrIDRef="${pm[2]}"><hp:t>${XT(l)}</hp:t></hp:run></hp:p>`).join("");
       return tc.replace(/<hp:subList([^>]*)>[\s\S]*<\/hp:subList>/, (m, a) => `<hp:subList${a}>${paras}</hp:subList>`)
                .replace(/rowAddr="\d+"/, `rowAddr="${r}"`)
                .replace(/(<hp:cellSz width="\d+" height=")\d+/, (m, a) => a + 1800 * Math.max(1, lines.length));
     }).join("") + "</hp:tr>";
     const html = rows.map((row, i) => fill(i ? trs[1] : trs[0], row, i)).join("");
     s = s.slice(0, s.indexOf("<hp:tr>")) + html + s.slice(s.lastIndexOf("</hp:tr>") + 8);
-    this.out.push(this.fresh(s.replace(/rowCnt="\d+"/, `rowCnt="${rows.length}"`)));
+    this.out.push(this.fresh(flowTable(s.replace(/rowCnt="\d+"/, `rowCnt="${rows.length}"`), "TABLE")));   // TABLE = 줄(셀) 단위로 넘김
   }
   box(label, title){
     let s = this.S.BOX.replace("<hp:t>붙임 1</hp:t>", `<hp:t>${XE(label)}</hp:t>`)
@@ -1589,12 +1593,24 @@ class HwpxBuilder {
       if (cur && tc.includes('colAddr="1"')){
         const v = p[cur] ?? ""; const lines = Array.isArray(v) ? v : [v];
         const pm = tc.match(/(<hp:p\b[^>]*>)<hp:run charPrIDRef="(\d+)">/);
-        const paras = lines.map(l => `${pm[1]}<hp:run charPrIDRef="${pm[2]}"><hp:t>${XE(l)}</hp:t></hp:run></hp:p>`).join("");
+        const paras = lines.map(l => `${pm[1]}<hp:run charPrIDRef="${pm[2]}"><hp:t>${XT(l)}</hp:t></hp:run></hp:p>`).join("");
         cur = null;
         return tc.replace(/<hp:subList([^>]*)>[\s\S]*<\/hp:subList>/, (m, a) => `<hp:subList${a}>${paras}</hp:subList>`);
       }
       return tc;
     });
+    // 사진 칸을 표 끝까지 하나로 합침(사진 아래 빈 칸 없앰)
+    const trs = s.match(/<hp:tr>[\s\S]*?<\/hp:tr>/g).filter(tr => !/^<hp:tr><hp:tc (?:(?!<\/hp:tc>)[\s\S])*colAddr="2"/.test(tr));
+    const rows = trs.map((tr, i) => { return tr.replace(/<hp:tc [\s\S]*?<\/hp:tc>/g, tc => {
+      const ph = tc.includes('colAddr="2"');
+      tc = tc.replace(/rowAddr="\d+"/, `rowAddr="${i}"`).replace(/rowSpan="\d+"/, `rowSpan="${ph ? trs.length : 1}"`);
+      if (ph) return tc.replace('vertAlign="CENTER"', 'vertAlign="TOP"').replace(/(<hp:cellMargin [^>]*top=")\d+/, (m, a) => a + 400);
+      if (i === 0) tc = tc.replace(/(<hp:cellMargin [^>]*top=")\d+/, (m, a) => a + 500);          // 첫 줄이 위 테두리에 붙지 않게
+      if (i === trs.length - 1) tc = tc.replace(/(<hp:cellMargin [^>]*bottom=")\d+/, (m, a) => a + 500);
+      return tc;
+    }); });
+    s = s.slice(0, s.indexOf("<hp:tr>")) + rows.join("") + s.slice(s.lastIndexOf("</hp:tr>") + 8);
+    s = s.replace(/rowCnt="\d+"/, `rowCnt="${rows.length}"`);
     // 줄 수에 맞춰 칸 높이 다시 잡기(서식의 고정 높이 때문에 빈칸이 크게 남는 것 방지)
     let tot = 0;
     s = s.replace(/<hp:tc [\s\S]*?<\/hp:tc>/g, tc => {
@@ -1605,7 +1621,7 @@ class HwpxBuilder {
       return tc.replace(/(<hp:cellSz width="\d+" height=")\d+/, (m, a) => a + h);
     });
     s = s.replace(/(<hp:tbl\b[\s\S]*?<hp:sz width="\d+" widthRelTo="ABSOLUTE" height=")\d+/, (m, a) => a + tot);
-    this.out.push(this.fresh(s));
+    this.out.push(this.fresh(flowTable(s)));
   }
   blocks(bl){ for (const b of bl){ const t = b.t;
     if (t==="sq") this.sq(b.text); else if (t==="o") this.o(b.text||"", b.label); else if (t==="dash") this.dash(b.text);
