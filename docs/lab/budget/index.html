@@ -302,25 +302,30 @@ function mlabHwpxBudget(o){
   var A=MLAB_HWPX,I=A.ids,BF=I.BF,CP=I.CP,PP=I.PP,pid=1;
   function X(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function P(pp,cp,t){return '<hp:p id="'+(pid++)+'" paraPrIDRef="'+pp+'" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="'+cp+'"><hp:t>'+X(t)+'</hp:t></hp:run></hp:p>'}
-  var won=o.mul===1,MG=won?283:567,NW=won?8200:6800,CW=won?4200:4750,RW=won?4200:4750;   // 칸 좌우 여백 2mm(원 단위는 숫자가 길어 1mm)
-  var W=[48190-NW*3-CW-RW,CW,NW,NW,NW,RW],RH=1600,rows=[],rc=0;
+  // 세부사업까지 뽑으면 맨 끝에 비고(팀명) 칸을 둠. 칸이 7개라 좌우 여백 1mm, 6개면 2mm(원 단위는 숫자가 길어 1mm)
+  var won=o.mul===1,D=!!o.detail,MG=won||D?283:567;
+  function nw(v,min){var s=Math.round(v/o.mul).toLocaleString('ko-KR'),d=s.replace(/\D/g,'').length;return Math.max(min,d*600+(s.length-d)*310+MG*2+100)}   // 가장 긴 숫자(합계)에 맞춘 칸 폭
+  var CW=won||D?4000:4750,BW=D?6300:0,HM=MG*2-566,N=[nw(o.T.budget,5300+HM),nw(o.T.spent,5300+HM),nw(o.T.budget-o.T.spent,6350+HM)];
+  if(!D){var mx=Math.max.apply(null,N);N=[mx,mx,mx]}
+  var NAME=48190-N[0]-N[1]-N[2]-CW*2-BW,NOCNT=D&&NAME<13000;   // 이름 칸이 너무 좁으면 사업수 칸을 뺌
+  var W=NOCNT?[NAME+CW].concat(N,[CW,BW]):[NAME,CW].concat(N,[CW],D?[BW]:[]),RH=1600,rows=[],rc=0;
   function cell(c,txt,bf,pp,cp,hd){return '<hp:tc name="" header="'+(hd?1:0)+'" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="'+bf+'"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'+
     P(pp,cp,txt)+'</hp:subList><hp:cellAddr colAddr="'+c+'" rowAddr="'+rc+'"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="'+W[c]+'" height="'+RH+'"/><hp:cellMargin left="'+MG+'" right="'+MG+'" top="141" bottom="141"/></hp:tc>'}
-  function row(v,kind){ // kind: head·tot·grp·item·det
+  function row(v,kind,memo){if(D)v=v.concat([memo||'']);if(NOCNT)v.splice(1,1);var cnt=NOCNT?-1:1; // kind: head·tot·grp·item·det
     var bf=kind==='head'?BF.head:kind==='tot'?BF.tot:kind==='grp'?BF.grp:BF.cell;
-    var h='<hp:tr>'+v.map(function(t,c){var pp=kind==='head'?PP.tc:c===0?(kind==='det'?PP.det:kind==='item'?PP.tl2:PP.tl):c===1?PP.tc:PP.tr;
+    var h='<hp:tr>'+v.map(function(t,c){var pp=kind==='head'?PP.tc:c===0?(kind==='det'?PP.det:kind==='item'?PP.tl2:PP.tl):c===cnt||(D&&c===W.length-1)?PP.tc:PP.tr;
       return cell(c,t,bf,pp,CP.tbl,kind==='head')}).join('')+'</hp:tr>';rows.push(h);rc++}
   var n=function(v){return Math.round(v/o.mul).toLocaleString('ko-KR')},pc=function(s,b){return b?(Math.round(s/b*1000)/10).toFixed(1):'0.0'};
-  row(['예산과목(목 · 세목)','사업수','예산현액','실집행액','실집행잔액','집행률'],'head');
+  row(['예산과목(목 · 세목)','사업수','예산현액','실집행액','실집행잔액','집행률'],'head','비고');
   row(['합계',String(o.nProj),n(o.T.budget),n(o.T.spent),n(o.T.budget-o.T.spent),pc(o.T.spent,o.T.budget)],'tot');
   o.groups.forEach(function(g){
     row([g.name,String(g.p),n(g.budget),n(g.spent),n(g.budget-g.spent),pc(g.spent,g.budget)],'grp');
     g.items.forEach(function(it){
       row([fcode(it.code)+' '+it.item,String(nProj(it.rows)),n(it.budget),n(it.spent),n(it.budget-it.spent),pc(it.spent,it.budget)],'item');
-      if(o.detail)it.rows.forEach(function(r){row(['- '+r.project+(r.sub?'('+r.sub+')':'')+' ['+r.team+']','',n(r.budget),n(r.spent),n(r.budget-r.spent),pc(r.spent,r.budget)],'det')});
+      if(o.detail)it.rows.forEach(function(r){row(['- '+r.project+(r.sub?'('+r.sub+')':''),'',n(r.budget),n(r.spent),n(r.budget-r.spent),pc(r.spent,r.budget)],'det',r.team===r.project?'':r.team)});
     });
   });
-  var tbl='<hp:tbl id="'+(1000000000+Math.floor(Math.random()*900000000))+'" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="TABLE" repeatHeader="1" rowCnt="'+rc+'" colCnt="6" cellSpacing="0" borderFillIDRef="'+BF.cell+'" noAdjust="0">'+
+  var tbl='<hp:tbl id="'+(1000000000+Math.floor(Math.random()*900000000))+'" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="TABLE" repeatHeader="1" rowCnt="'+rc+'" colCnt="'+W.length+'" cellSpacing="0" borderFillIDRef="'+BF.cell+'" noAdjust="0">'+
     '<hp:sz width="48190" widthRelTo="ABSOLUTE" height="'+(rc*RH)+'" heightRelTo="ABSOLUTE" protect="0"/>'+
     '<hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'+
     '<hp:outMargin left="0" right="0" top="0" bottom="1500"/><hp:inMargin left="'+MG+'" right="'+MG+'" top="141" bottom="141"/>'+rows.join('')+'</hp:tbl>';
@@ -950,12 +955,11 @@ function hwpxItems(detail,pick){
   var G={},order=[];list.forEach(function(it){var m=mokOf(it.code);if(!G[m]){G[m]={name:mokName(m),budget:0,spent:0,items:[],pr:{},p:0};order.push(m)}var g=G[m];g.budget+=it.budget;g.spent+=it.spent;g.items.push(it);it.rows.forEach(function(r){if(!g.pr[r.project]){g.pr[r.project]=1;g.p++}})});
   list.forEach(function(it){it.rows.sort(function(a,b){return teamList().indexOf(a.team)-teamList().indexOf(b.team)||b.budget-a.budget})});
   var mul=UNIT==='원'?1:UNIT==='백만원'?1e6:1000,n=function(v){return Math.round(v/mul).toLocaleString('ko-KR')},asof=ITEMS.asOf||DATA.asOf||'',who=ITEM_TEAM?ITEM_TEAM:'미래전략담당관';
-  var foc=FOCUS.map(function(f){var b=0,sp=0;R.forEach(function(r){if(key(r.item).indexOf(f.key)>=0){b+=r.budget;sp+=r.spent}});return b?'○ '+f.key+' 집행률 = '+n(sp)+' ÷ '+n(b)+' × 100 = '+pct(sp,b).toFixed(1)+'%':''}).filter(Boolean);
+  var foc=FOCUS.map(function(f){var b=0,sp=0;R.forEach(function(r){if(key(r.item).indexOf(f.key)>=0){b+=r.budget;sp+=r.spent}});return b?f.key+' '+pct(sp,b).toFixed(1)+'%':''}).filter(Boolean);
   var o={mul:mul,unit:UNIT,detail:detail,T:T,nProj:Object.keys(pr).length,groups:order.map(function(m){return G[m]}),
     title:'□ '+YEAR+'년 '+who+' 예산과목별 실집행현황'+(pick?'(선택 과목)':'')+(asof?'('+kdate(asof)+' 기준)':''),
     docTitle:YEAR+'년 '+who+' 예산과목별 실집행현황',
-    lines:[(mul>1?'○ 집행률 = 실집행액 ÷ 예산현액 × 100 = ':'○ 집행률 = ')+n(T.spent)+' ÷ '+n(T.budget)+' × 100 = '+pct(T.spent,T.budget).toFixed(1)+'%',
-      '○ 실집행잔액 = '+comma(T.budget)+' - '+comma(T.spent)+' = '+comma(T.budget-T.spent)+'원'].concat(foc),
+    lines:['○ 집행률 '+pct(T.spent,T.budget).toFixed(1)+'%, 실집행잔액 '+comma(T.budget-T.spent)+'원'].concat(foc.length&&list.length>1?['○ 중점 과목 집행률 : '+foc.join(', ')]:[]),
     notes:(pick?['※ 합계·집행률은 선택 과목 '+list.length+'개 기준']:[]).concat(['※ 출처 : 이호조 통계목별조회(실집행액표시)'+(asof?', '+kdate(asof)+' 기준':'')+(mul>1?'('+UNIT+' 미만 반올림)':'')])};
   var t=new Date(),yy=String(t.getFullYear()).slice(2)+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2);
   var fn=yy+'_'+who+' 예산과목별 실집행현황'+(pick?'(선택과목)':'')+(detail?'(세부사업)':'')+(asof?'('+asof.slice(2,4)+asof.slice(5,7)+asof.slice(8,10)+' 기준)':'')+'_v1.hwpx';
