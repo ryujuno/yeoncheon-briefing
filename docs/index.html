@@ -1186,7 +1186,8 @@ function setPhoto(id, data){ const next = Object.assign({}, pPhotos); if (data) 
 let pgrp = "";   // 프로필 분류: 빈 값은 전체, 「국회」는 큰 구분, 「국회|행정안전위원회」는 세부 구분
 const P_OLD = {"행정안전부":["중앙정부","행정안전부"], "관계부처·위원회":["중앙정부","관계부처"], "경기북부 국회의원":["국회","경기북부 의원"], "경기북부 시장·군수":["시장·군수","경기북부"], "접경 시장·군수":["시장·군수","접경(강원)"], "인구감소지역협의회":["시장·군수","인구감소지역협의회"]};
 const pSubs = g => [...new Set([...((P.subs || {})[g] || []), ...P.people.filter(p => p.group === g).map(p => p.sub || "기타")])];
-const pIn = (p, k) => { const [g, s] = k.split("|"); return !k || p.group === g && (!s || (p.sub || "기타") === s); };
+const pCross = g => (P.cross || []).includes(g);      // 여러 구분에서 뽑아 묶은 구분(예: 인구감소지역). 전체 목록에는 원래 자리에만 나옴
+const pIn = (p, k) => !k || [p.group + "|" + (p.sub || "기타"), ...(p.also || [])].some(x => x === k || x.split("|")[0] === k);
 const pGroups = () => [...P.groups, ...[...new Set(P.people.map(p => p.group))].filter(g => !P.groups.includes(g))];
 // 담당 팀이 비어 있으면 모든 팀 공통 인사(군수·군의회·지역구 의원 등)
 const pTeams = p => Array.isArray(p.teams) ? p.teams.filter(t => TEAMS5.includes(t)) : [];
@@ -1213,7 +1214,7 @@ function profileView(){
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${pgrp ? "이 분류" : curTeam() ? "이 팀" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
     <div class="pgt">${(() => { const n = k => pPool().filter(p => pIn(p, k)).length, B = (k, t, c) => `<button class="${c} ${pgrp===k?"on":""}" data-pgrp="${esc(k)}">${esc(t)} <small>${n(k)}</small></button>`;
       return `<div class="pgr ${pgrp?"":"cur"}">${B("", "전체", "pgm")}</div>` + pGroups().filter(n).map(g => { const S = pSubs(g).filter(s => n(g+"|"+s)); return `<div class="pgr ${pgrp.split("|")[0]===g?"cur":""}">${B(g, g, "pgm")}<div class="pgs">${S.map(s => B(g+"|"+s, s, "")).join("")}</div></div>`; }).join(""); })()}</div></div>` + (padd ? profileForm() : "")
-    + (curTeam() ? [p => pTeams(p).length, p => !pTeams(p).length] : [() => true]).map((ok, i) => pGroups().map(g => pSubs(g).map(s => { const l = pShown().filter(p => pIn(p, g+"|"+s) && ok(p));
+    + (curTeam() ? [p => pTeams(p).length, p => !pTeams(p).length] : [() => true]).map((ok, i) => pGroups().filter(g => pgrp ? pgrp.split("|")[0] === g : !pCross(g)).map(g => pSubs(g).filter(s => !pgrp.includes("|") || pgrp === g+"|"+s).map(s => { const l = pShown().filter(p => pIn(p, g+"|"+s) && ok(p));
         return l.length ? `<div class="panel"><h3>${esc(g)}<span class="phs">${esc(s)}</span><span class="status">${l.length}명${i ? " · 모든 팀 공통" : ""}</span></h3>${l.map(card).join("")}</div>` : ""; }).join("")).join("")).join("");
 }
 
@@ -1229,7 +1230,7 @@ function mergeMyProfiles(){
 }
 function profileForm(){
   const p = padd || {}, J = a => (a||[]).join("\n");
-  const groups = [...new Set([...P.groups, ...P.people.map(x => x.group), "연구기관·기타"])];
+  const groups = [...new Set([...P.groups.filter(g => !pCross(g)), ...P.people.map(x => x.group), "연구기관·기타"])];
   return `<div class="panel pform"><h3>${p.id ? "인물 고치기" : "인물 추가"}</h3>
     <div class="pfgrid">
       <label>구분<select id="pf_group">${groups.map(g => `<option ${g===p.group?"selected":""}>${esc(g)}</option>`).join("")}<option value="__new">직접 입력…</option></select><input id="pf_group_new" placeholder="새 구분 이름" style="display:none"></label>
