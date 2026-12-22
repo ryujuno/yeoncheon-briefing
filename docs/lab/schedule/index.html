@@ -187,6 +187,44 @@
   @keyframes ldr{to{transform:rotate(360deg)}}
   #upd{display:none;align-items:center;gap:6px;justify-content:center;font-size:12.5px;color:var(--b);font-weight:700;margin:-4px 0 8px}
   #upd.on{display:flex}#upd i{width:12px;height:12px;border-radius:50%;border:2px solid #cfe0f3;border-top-color:var(--b);animation:ldr .8s linear infinite}
+  /* 휴대폰 시간표 */
+  #pmode{display:flex;gap:0;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 10px;width:max-content}
+  #pmode button{border:0;background:transparent;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--sub)}
+  #pmode button[aria-pressed=true]{background:var(--b);color:#fff}
+  #pmode.hide{display:none}
+  @media (min-width:860px){#pmode{display:none}}
+  .dstrip{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr)) 30px;gap:3px;align-items:stretch;margin:0 0 10px}
+  .dstrip button{border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:10px;padding:5px 0 6px;color:var(--ink);font-size:12px;line-height:1.2;min-width:0}
+  .dstrip .dd{display:block;font-size:17px;font-weight:800}
+  .dstrip .dc{display:block;font-size:10.5px;color:var(--sub);height:13px}
+  .dstrip .sun{color:#E5484D}.dstrip .sat{color:#1f6fd1}
+  .dstrip .td{border-color:#F5A800;background:#FFF3CC}
+  .dstrip .on{background:var(--b);border-color:var(--b);color:#fff}.dstrip .on .dc{color:#dbe9ff}
+  .dstrip .ar{font-size:15px;font-weight:800;color:var(--b);padding:0}
+  .tthd{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;margin:4px 2px 8px;flex-wrap:wrap}
+  .tthd .hn{font-size:12px;color:#E5484D}.tthd .cnt{font-size:12px;font-weight:700;background:#eef2f6;border-radius:999px;padding:1px 8px;color:var(--sub)}
+  .tthd.today{background:#F5A800;color:#5A3E00;border-radius:12px;padding:7px 12px;margin:4px 0 8px}
+  .tt{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .tt .row{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid rgba(29,39,51,.07);position:relative}
+  .tt .row:first-child{border-top:0}
+  .tt .hl{font-size:12px;font-weight:700;color:var(--sub);text-align:right;padding:7px 6px 0 0;background:rgba(240,244,248,.7)}
+  .tt .cl{padding:4px 5px;min-height:46px;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .tt .row.blank .cl{min-height:24px;padding:0}.tt .row.blank .hl{padding-top:4px;font-size:11px;opacity:.6}
+  .tt .row.ad .hl{padding-top:9px;color:var(--b)}
+  .tt .row.now{background:rgba(255,248,225,.75)}
+  .tt .nowln{position:absolute;left:44px;right:0;height:0;border-top:2px solid #E5484D;z-index:2;pointer-events:none}
+  .tt .nowln span{position:absolute;right:4px;top:-9px;background:#E5484D;color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:0 5px}
+  .tte{border:1px solid;border-radius:10px;padding:6px 8px;min-width:0;cursor:pointer}
+  .tte .k{font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .tte .k .tg{font-size:11px;font-weight:800;color:#fff;border-radius:5px;padding:0 6px}
+  .tte .nm{font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;margin-top:2px}
+  .tte .lc{font-size:12.5px;color:var(--sub);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;margin-top:1px}
+  .tte.priv{outline:2px dashed #B3261E;outline-offset:-2px}
+  .tt .row.ad .cl{flex-direction:row;flex-wrap:wrap}.tt .row.ad .tte{flex:1 1 140px}
+  .ttnone{text-align:center;color:var(--sub);font-size:13px;padding:6px 0 10px}
+  @media (min-width:600px){.tt .cl.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tt .row{grid-template-columns:56px minmax(0,1fr)}.tt .nowln{left:56px}.tte .nm{font-size:15.5px}}
+  .tt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  @media (max-width:380px){.tte .nm{font-size:14px}.tt .row{grid-template-columns:40px minmax(0,1fr)}.tt .nowln{left:40px}}
 </style>
 </head>
 <body>
@@ -269,6 +307,7 @@
       <button role="tab" data-v="next" aria-selected="false">다가오는 일정</button>
     </div>
     <div id="upd"><i></i>최신 일정 확인 중…</div>
+    <div id="pmode" role="group" aria-label="보기 방식"><button data-pm="tt">🕘 시간표</button><button data-pm="list">☰ 목록</button></div>
     <div class="legend" id="legend"></div>
     <div id="list"></div>
     <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -358,6 +397,7 @@ function render(){
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.v === VIEW ? 'true' : 'false'));
   if (isPC() && (VIEW === 'week' || VIEW === 'month')) { renderPC(); return; }
   if (VIEW === 'month') VIEW = 'week';
+  pmodeUI();
   const today = new Date(); const T = ymd(today);
   const mon = new Date(today); mon.setDate(today.getDate() - ((today.getDay() + 6) % 7));
   const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
@@ -376,6 +416,7 @@ function render(){
     lg.append(b);
   });
 
+  if (!isPC() && PMODE === 'tt' && VIEW !== 'next') { renderTT(true); return; }
   const list = $('list'); list.textContent = '';
   const evs = EVENTS.filter(e => inRange(e, from, to) && !OFF.has(e.cat));
   if (!evs.length) {
@@ -525,7 +566,7 @@ $('modal').onclick = (ev) => { if (ev.target === $('modal')) $('modal').classLis
 let _w = isPC(); window.addEventListener('resize', () => { const n = isPC(); if (n !== _w) { _w = n; if (!$('main').classList.contains('hide')) render(); } });
 setInterval(() => { if (!$('main').classList.contains('hide') && !$('modal').classList.contains('on')) render(); }, 300000);
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  VIEW = b.dataset.v;
+  VIEW = b.dataset.v; if (VIEW === 'week') DSEL = null;
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
   render();
 });
@@ -615,6 +656,68 @@ setInterval(checkAlm, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkAlm(); });
 // 알림이 켜져 있으면 10분마다 일정 다시 받기(새로 들어온 일정도 알림)
 setInterval(() => { const p = store.get(); if (ALM.on && p && !$('main').classList.contains('hide') && !document.querySelector('.modal.on')) load(p, false, true); }, 600000);
+
+/* ── 휴대폰 시간표 보기 ── */
+let PMODE = (() => { try { return localStorage.getItem('mlab_sched_pmode') || 'tt'; } catch(e){ return 'tt'; } })();
+let DSEL = null;   // 이번 주 보기에서 고른 날(YYYY-MM-DD)
+function pmodeUI(){
+  const w = $('pmode'); if (!w) return;
+  w.classList.toggle('hide', VIEW === 'next');
+  w.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.pm === PMODE ? 'true' : 'false'));
+}
+document.querySelectorAll('#pmode button').forEach(b => b.onclick = () => { PMODE = b.dataset.pm; try { localStorage.setItem('mlab_sched_pmode', PMODE); } catch(e){} render(); });
+function ttCard(e){
+  const col = PCOL[e.cat] || PCOL['주요행사'];
+  const tm = e.allDay ? '종일' + (e.endDate && e.endDate !== e.date ? ' ~' + label(e.endDate) : '') : esc(e.start) + (e.end ? ' ~ ' + esc(e.end) : '');
+  return '<div class="tte' + (isPriv(e) ? ' priv' : '') + '" style="' + sty(e, .16) + '" data-i="' + reg(e) + '">' +
+    '<div class="k">' + tm + '<span class="tg" style="background:' + deep(col) + '">' + esc(pfx(e)) + '</span></div>' +
+    '<div class="nm">' + pvb(e) + esc(bare(e)) + '</div>' + (e.location ? '<div class="lc">📍 ' + esc(e.location) + '</div>' : '') + '</div>';
+}
+function renderTT(noLegend){
+  REG.length = 0;
+  const now = new Date(), T = ymd(now);
+  let day;
+  if (VIEW === 'today') day = T;
+  else { if (!DSEL) DSEL = T; day = DSEL; }
+  const d = parse(day), ev = onDay(d), ad = ev.filter(x => x.allDay), tm = ev.filter(x => !x.allDay);
+  let h = '';
+  if (VIEW === 'week') {
+    const mo = monday(d);
+    h += '<div class="dstrip"><button class="ar" data-dm="-1" aria-label="전날">◀</button>';
+    for (let i = 0; i < 7; i++) { const x = addD(mo, i), k = ymd(x), n = onDay(x).length;
+      h += '<button data-d="' + k + '" class="' + [k === day ? 'on' : '', k === T ? 'td' : '', red(x) ? 'sun' : x.getDay() === 6 ? 'sat' : ''].join(' ') + '">' +
+        WD[x.getDay()] + '<span class="dd">' + x.getDate() + '</span><span class="dc">' + (n ? n + '건' : '') + '</span></button>'; }
+    h += '<button class="ar" data-dm="1" aria-label="다음날">▶</button></div>';
+  }
+  const [rf, rt] = range();
+  h += '<div class="tthd' + (day === T ? ' today' : '') + '">' + label(day) + (day === T ? ' · 오늘' : '') + (hol(d) ? '<span class="hn">' + esc(hol(d)) + '</span>' : '') +
+       '<span class="cnt">' + ev.length + '건</span></div>';
+  if (day < rf || day > rt) h += '<div class="outr">※ 미래 LAB에서는 ' + label(rf) + '부터 ' + label(rt) + '까지만 보입니다.</div>';
+  let h0 = 8, h1 = 18;
+  tm.forEach(x => { const a = +String(x.start).slice(0,2), b = +String(x.end || x.start).slice(0,2); if (a < h0) h0 = a; if (a > h1) h1 = a; if (b > h1 && b <= 23) h1 = Math.max(h1, b - (String(x.end).slice(3) === '00' ? 1 : 0)); });
+  let g = '<div class="tt">';
+  g += '<div class="row ad"><div class="hl">종일</div><div class="cl">' + (ad.length ? ad.map(ttCard).join('') : '<div class="ttnone" style="padding:8px 0">종일 일정 없음</div>') + '</div></div>';
+  for (let j = h0; j <= h1; j++) {
+    const here = tm.filter(e => +String(e.start).slice(0,2) === j), isNow = day === T && j === now.getHours();
+    const nl = isNow ? '<div class="nowln" style="top:' + Math.round(now.getMinutes() / 60 * 100) + '%"><span>지금 ' + hm(now) + '</span></div>' : '';
+    g += '<div class="row' + (here.length ? '' : ' blank') + (isNow ? ' now' : '') + '"><div class="hl">' + String(j).padStart(2,'0') + ':00</div><div class="cl' + (here.length > 1 ? ' two' : '') + '">' + here.map(ttCard).join('') + '</div>' + nl + '</div>';
+  }
+  g += '</div>';
+  if (!ev.length) g += '<div class="empty">이날은 일정이 없습니다.</div>';
+  h += g;
+  const list = $('list'); list.innerHTML = h;
+  list.querySelectorAll('[data-i]').forEach(b => b.onclick = () => showEv(REG[+b.dataset.i]));
+  list.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { DSEL = b.dataset.d; renderTT(true); });
+  list.querySelectorAll('[data-dm]').forEach(b => b.onclick = () => { DSEL = ymd(addD(parse(DSEL), +b.dataset.dm)); renderTT(true); });
+  const up = UPDATED ? new Date(UPDATED) : null;
+  $('foot').textContent = '보기 전용 · 입력과 주간업무보고 올리기는 「웹앱에서 열기」' + (up && !isNaN(up) ? ' · 갱신 ' + (up.getMonth()+1) + '.' + up.getDate() + '. ' + hm(up) : '');
+}
+// 이번 주 시간표: 좌우로 밀어 하루씩 넘기기
+(() => { let x0 = null, y0 = 0;
+  $('list').addEventListener('touchstart', ev => { if (PMODE !== 'tt' || VIEW !== 'week' || isPC()) return; x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+  $('list').addEventListener('touchend', ev => { if (x0 == null) return; const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { DSEL = ymd(addD(parse(DSEL || ymd(new Date())), dx < 0 ? 1 : -1)); renderTT(true); } }, { passive: true });
+})();
 
 const saved = store.get();
 const cached = saved && cacheGet();
