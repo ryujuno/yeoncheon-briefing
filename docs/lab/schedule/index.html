@@ -134,9 +134,9 @@
   .nowln:before{content:"";position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:#E5484D}
   .blk2{position:relative;z-index:2;border-radius:8px;padding:5px 8px;border:1px solid;cursor:pointer;line-height:1.35;font-size:13px;transition:transform .12s,box-shadow .12s}
   .blk2:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(20,40,70,.15)}
-  .blk2 .t{font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .blk2 .t{font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
   .blk2 .tmx{font-weight:800}.px{font-weight:800}.lc{font-weight:500;opacity:.85}
-  .m2{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .m2{font-size:12px;line-height:1.4;opacity:.92;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
   .m2 b{font-weight:800}
   .pvb{display:inline-block;background:#B3261E;color:#fff;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px;margin-right:4px;vertical-align:1px;white-space:nowrap}
   .priv{outline:2px dashed #B3261E;outline-offset:-2px}
@@ -148,7 +148,7 @@
   .mc .n{font-size:13px;font-weight:700}.mc.red .n{color:#E5484D}.mc.blue .n{color:#1f6fd1}
   .mc.today .n:after{content:'오늘';margin-left:5px;font-size:10.5px;font-weight:800;color:#fff;background:#5A3E00;border-radius:999px;padding:1px 6px;vertical-align:1px}
   .mc .hn{font-size:11px;font-weight:700;color:#E5484D;margin-left:4px}
-  .mev{font-size:12px;font-weight:600;border-radius:5px;padding:1px 6px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid;cursor:pointer}
+  .mev{font-size:12px;font-weight:600;border-radius:5px;padding:1px 6px;margin-top:2px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;border:1px solid;cursor:pointer}
   .mev.priv{outline-width:1.5px}
   .outr{font-size:12px;color:var(--sub);margin:6px 2px}
   .modal{position:fixed;inset:0;background:rgba(10,20,30,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
