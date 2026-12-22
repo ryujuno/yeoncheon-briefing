@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>미래 LAB 뉴스·보도자료</title>
-<meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·우수사례·매일경제·AI 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받을 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
+<meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·AI·우수사례·매일경제 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 한글 업무보고 초안을 만들거나 클로드에게 보낼 요청문을 복사하고, 주요 인사 프로필을 한글로 받을 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#005DAB" media="(prefers-color-scheme: light)">
@@ -419,7 +419,7 @@ img.thumb{opacity:.92}
     <g class="mL-st mL-b5"><rect x="504" y="35" width="36" height="121" rx="6" fill="#2f8fe6"/><g transform="translate(0 -11.5)"><path fill="#fff" d="M528.304 69.0H525.6V79.112H528.304ZM524.016 69.16H515.536V76.936H524.016ZM518.208 74.648V71.44800000000001H521.3439999999999V74.648ZM518.832 77.88H516.0799999999999V82.664H528.496V80.232H518.832Z M525.328 95.864H528.0799999999999V91.0H515.8399999999999V93.288H525.328ZM515.088 96.424V98.728H520.64V101.288H523.376V98.728H528.9119999999999V96.424ZM518.64 99.816H515.8879999999999V104.664H528.2719999999999V102.408H518.64Z M523.92 113.8H521.024V112.76H518.2719999999999V113.8H515.04V115.752H523.92ZM525.712 113.0V114.696H524.384V116.92H525.712V117.784H524.384V120.008H525.712V120.728H528.3679999999999V113.0ZM523.728 118.52C523.728 116.92 521.856 116.088 519.648 116.088C517.4399999999999 116.088 515.568 116.92 515.568 118.52C515.568 120.12 517.4399999999999 120.952 519.648 120.952C521.856 120.952 523.728 120.12 523.728 118.52ZM518.096 118.52C518.096 118.136 518.688 117.928 519.648 117.928C520.608 117.928 521.1999999999999 118.136 521.1999999999999 118.52C521.1999999999999 118.904 520.608 119.112 519.648 119.112C518.688 119.112 518.096 118.904 518.096 118.52ZM525.744 121.976H518.768V121.208H516.144V126.664H528.3679999999999V121.208H525.744ZM518.768 124.648V123.88H525.744V124.648Z M525.712 135.0V136.2H523.9359999999999V138.456H525.712V139.336H523.9359999999999V140.824C523.216 141.0 522.192 141.096 521.136 141.096H518.144V140.136H523.184V135.16H515.4399999999999V137.24H520.528V138.184H515.472V143.176H520.992C522.2719999999999 143.176 523.584 143.016 524.288 142.776V141.592H525.712V143.512H528.3679999999999V135.0ZM516.0799999999999 146.248H525.616V148.824H528.3679999999999V143.992H516.0799999999999Z"/></g></g>
   </g>
 </svg>
-  <div class="brand"><h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 뉴스·보도자료</h1><p>미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·우수사례·매일경제·AI 동향을 모아 팀별로 나눔</p></div>
+  <div class="brand"><h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 뉴스·보도자료</h1><p>미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·AI·우수사례·매일경제 동향을 모아 팀별로 나눔</p></div>
 </header>
 </div>
 <div class="bar"><div class="wrap">
@@ -859,7 +859,7 @@ const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업
 const isBest = x => x.cat === "우수사례";
 const BEST_SEC = ["미래전략담당관 소관 : 바로 검토할 사례","다른 부서에 공유할 사례","그 밖의 사례"];
 const bestSec = x => x.fit ? x.fit.lv : 2;
-const REF_TABS = ["북마크","우수사례","AI","매일경제","매경칼럼","예산서","키워드","프로필"];
+const REF_TABS = ["북마크","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필"];
 const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
 const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
@@ -1277,7 +1277,7 @@ function bindProfiles(){
 const isMobile = () => matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1100px)").matches;
 const markMob = () => { document.body.classList.toggle("mob", isMobile()); document.body.classList.toggle("desk", !isMobile() && innerWidth >= 1200); };
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
-const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","우수사례","AI","매일경제","매경칼럼","예산서","키워드","프로필","알림","북마크"];
+const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필","알림","북마크"];
 let home = isMobile() && !location.hash;
 document.body.classList.toggle("is-home", home);
 const ICONS = {
