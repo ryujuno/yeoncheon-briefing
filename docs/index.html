@@ -242,8 +242,6 @@ header{padding-top:env(safe-area-inset-top)}
 /* 업무 자료 | 참고·도구 구분 */
 .tabs .tsep{width:1px;align-self:stretch;background:var(--line);margin:6px 6px;flex:0 0 auto}
 .tabs .tgl{font-size:11.5px;color:var(--sub);align-self:center;white-space:nowrap;margin-right:2px;flex:0 0 auto}
-.tabs button.minor{font-size:13.5px;color:var(--sub)}
-.tabs button.minor.on{color:var(--b)}
 .panel.ref{background:#fafbfc}
 .hh small{font-size:12px;color:var(--sub);font-weight:500;margin-left:4px}
 .refs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
@@ -309,10 +307,10 @@ body.desk .teambar{display:grid;grid-template-columns:1fr;gap:6px;margin:12px 0;
 body.desk .teambar .tb{width:100%;justify-content:flex-start;font-size:15px;padding:10px 12px}
 body.desk .teambar .tb span{margin-left:auto}
 body.desk nav.tabs{flex-direction:column;overflow:visible;border-bottom:0;margin-top:4px;gap:0}
-body.desk nav.tabs button{text-align:left;border-bottom:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+body.desk nav.tabs button{min-height:40px;text-align:left;border-bottom:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
 body.desk nav.tabs button.on{border-left-color:var(--b);background:color-mix(in srgb,var(--b) 10%,transparent)}
 body.desk nav.tabs .tsep{display:block;height:1px;width:100%;background:var(--line);margin:8px 0}
-body.desk nav.tabs .tgl{display:block;padding:2px 12px 4px;font-size:12px}
+body.desk nav.tabs .tgl{display:block;align-self:flex-start;padding:2px 12px 4px 15px;font-size:12px}
 body.desk .filters{padding-top:10px}
 body.desk .dock{left:272px}
 body.desk main > .card{margin-bottom:12px;padding:16px 22px}
@@ -556,7 +554,7 @@ function countFor(c){
 }
 const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관"];
 const REF_TABS = ["AI","매일경제","매경칼럼","예산서","키워드","프로필"];
-const GM_NOT = /교육|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
+const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
 const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
 
