@@ -568,6 +568,14 @@ function savedNotice(fname, where, path){
   d.querySelector("#sbClose").onclick = () => d.remove();
   if (path) d.querySelector("#sbOpen").onclick = () => DESK.shell.showItemInFolder(path).catch(() => toast("폴더를 열지 못했습니다"));
 }
+const WEB_URL = "https://ryujuno.github.io/yeoncheon-briefing/";
+function failNotice(fname, why){
+  savedNotice(fname, "저장되지 않음");
+  const d = document.querySelector("#savedBox"); if (!d) return;
+  d.querySelector(".sb-t").textContent = "파일을 저장하지 못했습니다";
+  const r = document.createElement("div"); r.className = "sb-r"; r.innerHTML = `<b>안내</b><span>${esc(why)}<br><a href="${WEB_URL}" target="_blank" rel="noopener">${WEB_URL}</a></span>`;
+  d.insertBefore(r, d.querySelector(".sb-b"));
+}
 const DL_WHERE = () => isPhone()
   ? "휴대폰의 「다운로드」 폴더 (갤럭시 : 내 파일 → 다운로드 / 아이폰 : 파일 → 다운로드)"
   : "PC의 「다운로드」 폴더 (저장 창이 떴으면 그때 고른 폴더). 브라우저에서는 Ctrl+J로 확인";
@@ -589,8 +597,25 @@ async function saveFile(blob, fname){
   }
   // ② 클로드 안(브라우저·휴대폰 앱): 내려받기 확인창
   if (DL){
-    try { await DL.save({filename: fname, data: blob}); savedNotice(fname, DL_WHERE()); return true; } catch(e){ if (/cancel|declin|abort/i.test(String(e && (e.code || e.message)))){ toast("저장을 취소했습니다"); return false; } }
+    // 클로드 앱은 한글 파일(.hwpx) 저장을 막으므로 압축(.zip)으로 감싸서 저장
+    let out = fname, data = blob;
+    try {
+      if (/\.hwpx$/i.test(fname)){
+        const z = new JSZip(); z.file(fname, await blob.arrayBuffer());
+        data = await z.generateAsync({type:"blob"}); out = fname.replace(/\.hwpx$/i, ".zip");
+      }
+      const r = await DL.save({filename: out, data});
+      if (r && r.status === "delivered") return true;
+      savedNotice(out, DL_WHERE() + (out !== fname ? " · 압축 파일입니다. 압축을 풀면 한글 파일이 나옵니다" : ""));
+      return true;
+    } catch(e){
+      const c = String(e && (e.code || e.message) || "");
+      if (/cancel|declin|abort/i.test(c)){ toast("저장을 취소했습니다"); return false; }
+      failNotice(fname, /rate_limited/.test(c) ? "저장 확인창이 이미 열려 있거나 연속으로 눌렀습니다. 잠시 뒤 다시 눌러 주세요." : "이 클로드 앱 화면에서는 파일을 저장할 수 없습니다. 아래 웹 주소에서 받아 주세요.");
+      return false;
+    }
   }
+  if (typeof window !== "undefined" && window.claude && window.claude.use){ failNotice(fname, "이 클로드 앱 화면에서는 파일을 저장할 수 없습니다. 아래 웹 주소에서 받아 주세요."); return false; }
   // ③ 일반 브라우저
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
   savedNotice(fname, DL_WHERE());
