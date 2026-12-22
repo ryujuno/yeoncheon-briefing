@@ -541,7 +541,7 @@ function applyMyKeywords(){
     x._teams = x.teams.concat(add);
     x._score = x.score + add.length * 3;
     if (x.cat !== "중앙부처" && x.cat !== "경기도") x.gongmo = null;          // 공모는 중앙부처·경기도 보도자료만
-    else if (!x.gongmo && /모집/.test(x.title) && /지원/.test(x.title) && !GM_NOT.test(x.title)){ x.gongmo = "대상 확인 필요"; x._score += 5; }  // 지원사업 모집
+    else if (!x.gongmo && /모집/.test(x.title) && !GM_NOT.test(x.title)){ x.gongmo = "대상 확인 필요"; x._score += 5; }  // 모집(교육 제외)
     if (x.cat === "AI") x._teams = [];                                   // AI는 팀 구분 없음
     else if ((x.cat === "매일경제" || x.cat === "매경칼럼") && x._score < 6) x._teams = [];          // 매일경제는 관련도 높은 기사만 팀에
   }
@@ -556,7 +556,7 @@ function countFor(c){
 }
 const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관"];
 const REF_TABS = ["AI","매일경제","매경칼럼","예산서","키워드","프로필"];
-const GM_NOT = /수강생|교육생|훈련생|연수생|참가자|참여자|서포터즈|기자단|봉사자|지원자|지원단|직원|인턴|채용|공모전|시상|수상|선정 ?결과|콘테스트/;   // 지원사업이 아닌 모집
+const GM_NOT = /교육|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
 const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
 
@@ -1101,7 +1101,7 @@ function render(){
   else if (tab === "알림") html = notifyView();
   else if (tab === "예산서") html = budgetView();
   else if (tab === "공모사업") html = listView(D.items.filter(x => x.gongmo).filter(pass),
-      '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">중앙부처·경기도 보도자료 중 제목에 공모·대상지 모집·수요조사·지원사업 모집 등이 있는 자료입니다. 「지자체 대상 - 연천 신청 검토」를 먼저 확인하고, 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
+      '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">중앙부처·경기도 보도자료 중 제목에 공모·대상지 모집·수요조사·모집(교육 제외) 등이 있는 자료입니다. 「지자체 대상 - 연천 신청 검토」를 먼저 확인하고, 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
   else {
     const items = D.items.filter(x => x.cat === tab).filter(pass);
     if (tab === "매경칼럼") html = '<div class="panel"><h3>매일경제 사설·칼럼</h3><div class="status">매일경제 오피니언 면(사설·매경포럼·필동정담·기명 칼럼·기고)을 모았습니다. 요약은 매일경제 「핵심요약」을 개조식으로 다듬은 것입니다.</div></div>';
