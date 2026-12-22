@@ -548,7 +548,7 @@ async function load(force){
     }catch(e){}
   }
   if (!D){ $("#main").innerHTML = '<div class="empty">자료를 불러오지 못했습니다. 인터넷 연결을 확인하세요.</div>'; return; }
-  try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "default"}); if (r.ok) P = await r.json(); } catch(e){}
+  try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"}); if (r.ok) P = await r.json(); } catch(e){}
   mergeMyProfiles();
   applyMyKeywords();
   $("#upd").textContent = "수집 " + D.generated_at; $("#upd").title = "앱을 열어 두면 10분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
