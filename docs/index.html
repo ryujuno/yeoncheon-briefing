@@ -881,7 +881,7 @@ const isBest = x => x.cat === "우수사례";
 const BEST_SEC = ["미래전략담당관 소관 : 바로 검토할 사례","다른 부서에 공유할 사례","그 밖의 사례"];
 const bestSec = x => x.fit ? x.fit.lv : 2;
 const REF_TABS = ["군수님말씀","매일경제","매경칼럼","AI","우수사례","예산서","프로필","키워드","북마크"];
-const tabLabel = t => t === "매경칼럼" ? "매경 칼럼" : t;
+const tabLabel = t => t;
 const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
 const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
