@@ -198,6 +198,8 @@ body.is-home .bar,body.is-home .dock{display:none}
 .wkt{font-weight:700;font-size:15px;margin-top:3px}
 .wks{font-size:13.5px;color:#3a4756;margin-top:3px;line-height:1.55}
 .tmk{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.5;font-weight:600;color:#33475b;border:1px solid #c3cedb;border-radius:999px;padding:0 8px;white-space:nowrap}
+.picks{margin:8px 0;padding-left:22px}.picks li{padding:8px 0;border-top:1px solid var(--line);line-height:1.5}.picks li:first-child{border-top:0}.picks li::marker{font-weight:800;color:var(--b)}
+.picks a{color:inherit;font-weight:700;text-decoration:none}.pw{font-size:13px;margin-top:2px}.pk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;border:1px solid var(--b);color:var(--b);font-weight:700;font-size:12px}
 .soonp summary{cursor:pointer;font-weight:700;color:var(--b)}
 .soon{list-style:none;margin:6px 0 0;padding:0}.soon li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.soon li:first-child{border-top:0}
 .soon .when{flex:0 0 138px;color:var(--b);font-weight:700;font-size:12.5px}.soon a{color:inherit}
@@ -580,7 +582,91 @@ function addOpenCalls(){
 }
 
 // 팀 추가 키워드: 이 기기에서 바로 다시 분류
+// ── AI 뉴스: 같은 소식 묶기 + 꼭 볼 기사 ──────────────────────
+const AI_SYN = [[/anthropic|앤스로픽|앤쓰로픽/gi,"앤트로픽"],[/claude/gi,"클로드"],[/opus|오푸스/gi,"오퍼스"],[/sonnet|소넷/gi,"소네트"],[/openai/gi,"오픈ai"],[/chatgpt/gi,"챗gpt"],[/행안부/g,"행정안전부"],[/나스닥\s*100/g,"나스닥100"],[/걷어\s*차기/g,"걷어차기"],[/공개|론칭|선보여/g,"출시"]];
+const AI_STOP = new Set("ai 인공지능 기자 뉴스 단독 속보 종합 the and for of to in with is 위해 대한 통해 관련 이상 최대 신규 이유 방법 vs 클로드 앤트로픽".split(" "));
+function aiToks(t){
+  for (const [a,b] of AI_SYN) t = t.replace(a, b);
+  t = t.toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)/g, " ").replace(/[|｜].*$/, "");
+  return [...new Set((t.match(/\d+(?:\.\d+)+|[a-z][a-z0-9.\-]*[a-z0-9]|[가-힣a-z0-9]+/g) || [])
+    .map(w => w.length > 3 ? w.replace(/(으로|에서|에게|까지|부터|하는|하며|했다|한다)$/, "") : w)
+    .map(w => w.length > 2 ? w.replace(/(은|는|이|가|을|를|의|에|도|로|와|과)$/, "") : w).filter(w => w.length > 1 && !AI_STOP.has(w)))];
+}
+// 표현은 달라도 같은 사건인 것(제목 규칙)
+const AI_EVENT = [
+  [/실험실.*(해킹|유출|뚫|반출)|(해킹|유출).*실험실/, () => "lab-hack"],
+  [/(정부 실험실|행정혁신).*(우수|특교세|최우수)/, () => "lab-award"],
+  [/나스닥\s*100/, () => "nasdaq"],
+  [/리셀러|파트너 네트워크|클로드.{0,6}(국내|판매).*(판매|나선)/, () => "reseller"],
+  [/헌법|협업 규(범|칙)|클로드 새 규칙/, () => "constitution"],
+  [/(?:오퍼스|소네트|클로드|모델).*?(\d\.\d)|신모델 2종|새 클로드 2종/, (m, t) => /출시|공개|동시|출격|동결|새 모델|신모델|새 클로드|넘었다/.test(t) && !/예측|비교|프로덕션|커서|팁/.test(t) ? "launch" : ""],
+  [/사다리|기술 독점|(사전\s?학습|사전 훈련|학습|훈련|연구).*(차단|막는|막나|제한|금지|제동|봉쇄|빗장|지원 차단)|(차단|막는다|막으면|제한).*(논란|반발|비판|발끈|불똥)|디클로드|클로드 (불매|끊기)|구독.*(취소|해지)/, () => "restrict"]
+];
+function aiEvent(x){
+  let t = x.title; for (const [a,b] of AI_SYN.slice(0,-1)) t = t.replace(a, b);
+  for (const [re, f] of AI_EVENT){ const m = t.match(re); if (m){ const k = f(m, t); if (k) return k; } }
+  return "";
+}
+function groupAI(){
+  if (D._aiDone) return; D._aiDone = true;
+  const A = D.items.filter(x => x.cat === "AI" && x.kind !== "유튜브").sort((a,b) => a.date.localeCompare(b.date));
+  const T = new Map(), df = {};
+  for (const x of A){ const t = aiToks(x.title); T.set(x, t); t.forEach(k => df[k] = (df[k] || 0) + 1); }
+  const w = k => Math.max(0.15, Math.min(Math.log(1 + A.length / df[k]), 5) - 0.9);
+  const vec = g => { const v = {}; let n = 0; for (const k in g.c){ v[k] = g.c[k] / g.m.length * w(k); n += v[k] * v[k]; } return [v, Math.sqrt(n) || 1]; };
+  const sim = (a, b) => { const [va, na] = vec(a), [vb, nb] = vec(b); let d = 0, sh = 0; for (const k in va) if (vb[k]){ d += va[k] * vb[k]; if (w(k) > 1.2) sh++; } return sh >= 2 ? d / (na * nb) : 0; };
+  const day = s => new Date(s.replace(" ", "T")).getTime() / 864e5;
+  const add = (g, h) => { g.m.push(...h.m); for (const k in h.c) g.c[k] = (g.c[k] || 0) + h.c[k]; };
+  let G = [];
+  for (const x of A){
+    const h = {m:[x], c:Object.fromEntries(T.get(x).map(k => [k,1])), d0:day(x.date), ev:aiEvent(x)};
+    if (h.ev){ const e = G.find(g => g.ev === h.ev && h.d0 - g.d0 <= 5); if (e){ add(e, h); continue; } G.push(h); continue; }
+    let best = null, bs = 0;
+    for (const g of G) if (!g.ev && h.d0 - g.d0 <= 3){ const s = sim(g, h); if (s > bs){ bs = s; best = g; } }
+    if (best && bs >= 0.38) add(best, h); else G.push(h);
+  }
+  for (let again = true, n = 0; again && n < 3; n++){          // 같은 사건이 여러 묶음으로 갈라진 것 합치기
+    again = false;
+    for (let i = 0; i < G.length; i++) for (let j = G.length - 1; j > i; j--)
+      if (Math.abs(G[i].d0 - G[j].d0) <= 3 && !(G[i].ev && G[j].ev) && sim(G[i], G[j]) >= (G[i].ev || G[j].ev ? 0.45 : 0.40)){ add(G[i], G[j]); G[i].ev = G[i].ev || G[j].ev; G.splice(j, 1); again = true; }
+  }
+  for (const g of G){
+    // 대표: 묶음 내용을 가장 잘 담은 제목(긴 제목·해설·속보성 말머리는 뒤로)
+    const sc = x => T.get(x).reduce((s,k) => s + (g.c[k] || 0) / g.m.length * w(k), 0) / Math.sqrt(T.get(x).length || 1) - (/^\[|\?|외$/.test(x.title) ? 0.4 : 0) - (/^[가-힣]{2,8}(시|군|구|특례시),/.test(x.title) ? 0.8 : 0) - (/^[^가-힣]{8}/.test(x.title) ? 0.8 : 0) + (x.summary && x.summary.length ? 0.1 : 0);
+    g.m.sort((a,b) => sc(b) - sc(a) || b.date.localeCompare(a.date));
+    g.m.forEach((x,i) => { x.grp = "ai-" + g.m[0].id; x._dup = i > 0; x._n = g.m.length; });
+    g.m[0]._last = g.m.map(x => x.date).sort().pop();
+  }
+  D._aiCut = D.items.filter(x => x._dup).length;
+  D.items = D.items.filter(x => !x._dup);                       // 중복 기사는 한 건만 남김
+}
+const AI_WHY = [
+  [/정부 실험실|행정혁신.*(지자체|지방정부)/, 8, "공공 AI", "「AI 정부 실험실」 등 군 AI 행정과 직접 관련"],
+  [/(실험실|공공|행정|정부).*(해킹|유출)|개인정보 유출|취약점/, 6, "보안", "행정자료를 AI에 넣을 때 보안 점검에 참고"],
+  [/정부 실험실|ai\s?챔피언|공공 ?ai|공공 ?ax|ai ?행정|행정혁신|행안부|행정안전부|지방정부|지자체|공무원|공공기관|국정원|인사처/i, 5, "공공 AI", "군 AI 행정·AX 추진과 직접 관련"],
+  [/(클로드|챗gpt|제미나이|오퍼스|소네트|오푸스|소넷).*(출시|공개|도입|탑재|추가|개시)|(출시|공개).*(클로드|챗gpt|오퍼스|오푸스)/i, 4, "업무 도구", "쓰고 있는 AI 도구의 기능·요금 변화"],
+  [/제한|차단|금지|중단|약관|헌법/, 3, "이용 규칙", "AI 이용 조건이 바뀌는 내용"],
+  [/과업|사용 데이터|고용|생산성|활용 (?:절반|현황)/, 3, "활용 동향", "직원 AI 활용교육 자료로 참고"]
+];
+const AI_LOW = /주가|특징주|나스닥|상장|코인|예측|급등|급락|하락|주식|서학개미|리셀러|판매 나|파트너 네트워크|\[카드뉴스\]|게임|생물학|월급|급여|계좌|칩 설계|가상 결혼/;
+const AI_PR = /(배출|수상|인증 취득|블루 인증|우수 지자체 선정|최우수|장려상|표창|품질인증)/;
+function aiPicks(n){
+  const now = Date.now(), out = [], cnt = {};
+  const L = D.items.filter(x => x.cat === "AI" && x.kind !== "유튜브" && !x._dup).map(x => {
+    const age = (now - new Date((x._last || x.date).replace(" ", "T"))) / 864e5;
+    const why = AI_WHY.find(r => r[0].test(x.title));
+    let s = (why ? why[1] : 0) + Math.min(5, Math.log2(x._n || 1) * 1.5) - age * 0.5;
+    if (/연천/.test(x.title)) s += 10;
+    if (AI_LOW.test(x.title)) s -= 6;
+    if (AI_PR.test(x.title) && !/연천|지자체 \d+곳/.test(x.title)) s -= 4;
+    return {x, s, why, age};
+  }).filter(o => o.why && o.age <= 7 && o.s > 1).sort((a,b) => b.s - a.s);
+  for (const o of L){ if ((cnt[o.why[2]] || 0) >= 2) continue; cnt[o.why[2]] = (cnt[o.why[2]] || 0) + 1; out.push(o); if (out.length >= n) break; }
+  return out;
+}
+
 function applyMyKeywords(){
+  groupAI();
   addOpenCalls();
   const teams = JSON.parse(JSON.stringify(D.teams));
   for (const [t, ws] of Object.entries(myKw)) { teams[t] = teams[t] || []; ws.forEach(w => { if (!teams[t].includes(w)) teams[t].push(w); }); }
@@ -757,7 +843,7 @@ function card(x, others){
   return `<div class="card ${x.yc?"yc":""}">
     <input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} title="업무보고에 넣기">
     <div class="body">
-      <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}${x.due ? `<span class="due">${dday(x.due) ? "D-" + dday(x.due) : "오늘"} · ${+x.due.slice(5,7)}. ${+x.due.slice(8,10)}. 마감</span>` : ""}${teams}</div>
+      <div class="cmeta"><b>${esc(x.source)}</b>${x.dept && x.dept!==x.source?`<span>${esc(x.dept)}</span>`:""}<span>${esc(x.date.slice(0,10))}</span>${x.kind?`<span>· ${esc(x.kind)}</span>`:""}${x._n > 1 ? `<span class="status">같은 소식 ${x._n}건</span>` : ""}${x.due ? `<span class="due">${dday(x.due) ? "D-" + dday(x.due) : "오늘"} · ${+x.due.slice(5,7)}. ${+x.due.slice(8,10)}. 마감</span>` : ""}${teams}</div>
       <div class="title"><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></div>
       ${secHTML}${action}${more}
       ${(projs||gm||same) ? `<div class="tags">${projs}${gm}${same}</div>` : ""}${sameList}
@@ -811,9 +897,11 @@ const AI_USE = [
 function aiPanel(items){
   const vids = items.filter(x => x.kind === "유튜브");
   const uses = AI_USE.map(([re, use]) => [use, vids.filter(v => re.test(v.title + " " + (v.desc||""))).length]).filter(u=>u[1]);
-  const news = items.filter(x => x.kind !== "유튜브").slice(0,5);
-  return `<div class="panel"><h3>이번 달 클로드·AI 영상에서 뽑은 업무 활용방안</h3><ul>${uses.map(([u,n])=>`<li>${esc(u)} <span class="status">(관련 영상 ${n}건)</span></li>`).join("") || "<li>관련 영상이 없습니다.</li>"}</ul>
-  <h3 style="margin-top:10px">주요 AI 뉴스</h3><ul>${news.map(n=>`<li><a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span class="status">${esc(n.source)} ${n.date.slice(5,10)}</span></li>`).join("")}</ul></div>`;
+  const P7 = aiPicks(7);
+  return `<div class="panel"><h3>꼭 볼 AI 기사 ${P7.length}건</h3><div class="status">최근 7일 기사 중 군 업무 관련성과 보도량으로 자동 선정(주가·홍보성 기사 제외)</div>
+    <ol class="picks">${P7.map(({x,why}) => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><div class="pw"><span class="pk">${esc(why[2])}</span>${esc(why[3])} <span class="status">${esc(x.source)} · ${+x.date.slice(5,7)}. ${+x.date.slice(8,10)}.${x._n > 1 ? ` · 같은 소식 ${x._n}건` : ""}</span></div></li>`).join("") || "<li>고를 만한 기사가 없습니다.</li>"}</ol>
+    ${D._aiCut ? `<div class="status">중복 기사 ${D._aiCut}건은 한 건으로 줄여 보여 줍니다.</div>` : ""}</div>
+  <details class="panel soonp"><summary>클로드·AI 영상에서 뽑은 업무 활용방안</summary><ul>${uses.map(([u,n])=>`<li>${esc(u)} <span class="status">(관련 영상 ${n}건)</span></li>`).join("") || "<li>관련 영상이 없습니다.</li>"}</ul></details>`;
 }
 function budgetView(){
   const links = (D.budget_links||[]);
