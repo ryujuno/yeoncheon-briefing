@@ -1735,6 +1735,7 @@ class HwpxBuilder {
     let s = this.S.BOX.replace("<hp:t>붙임 1</hp:t>", `<hp:t>${XE(label)}</hp:t>`)
       .replace(/(<hp:run charPrIDRef="59"><hp:t>)[^<]*(<\/hp:t>)/, (m,a,b) => a + XE(title) + b)
       .replace('pageBreak="0"', 'pageBreak="1"');
+    if (label.length > 5) s = s.replace('cellSz width="6865"', 'cellSz width="8265"').replace('cellSz width="40770"', 'cellSz width="39370"');   // 붙임 100번부터 한 줄로
     this.out.push(this.fresh(s));
   }
   profile(p){
