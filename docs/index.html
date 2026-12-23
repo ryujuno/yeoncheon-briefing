@@ -278,7 +278,7 @@ header{padding-top:env(safe-area-inset-top)}
 @media(max-width:340px){.hteams{grid-template-columns:repeat(2,minmax(0,1fr))}.hteam{padding:10px}.hteam b{font-size:16px}}
 @media(min-width:600px){.hteams{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .appbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eef6ff;border:1px solid #b9d6f5;border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:13.5px}
-.appbar span{flex:1;min-width:200px}
+.appbar span{flex:1;min-width:200px}.appbar a.btn{text-decoration:none}
 /* 업무 자료 | 참고·도구 구분 */
 .tabs .tsep{width:1px;align-self:stretch;background:var(--line);margin:6px 6px;flex:0 0 auto}
 .tabs .tgl{font-size:11.5px;color:var(--sub);align-self:center;white-space:nowrap;margin-right:2px;flex:0 0 auto}
@@ -548,8 +548,18 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setT
 const LOCAL_DIR = "~/yeoncheon_data_system/news_app";
 let DESK = null, DL = null, localOK = false;
 const inClaude = () => typeof claude !== "undefined" && claude && typeof claude.use === "function";
+// 클로드 안에서 연 화면은 올려 둔 사본이라 자동 갱신이 안 됨 → 최신 자료는 웹 앱에서 보도록 안내
+const isCopy = () => inClaude() && !localOK && !/(^|\.)github\.io$|^localhost$/.test(location.hostname);
+function showCopyBar(st){
+  if (!isCopy() || !D) return;
+  const b = appBar(`<span><b>이 클로드 앱은 ${esc(D.generated_at)} 사본이라 갱신되지 않습니다.</b> 최신 자료는 웹 앱에서 1시간마다 갱신됩니다.</span>
+    <a class="btn" href="https://ryujuno.github.io/yeoncheon-briefing/" target="_blank" rel="noopener">최신 자료 열기</a>${st === "prompt" || st === "denied" ? '<button class="btn soft" id="useLocal">수집 PC 연결</button>' : ""}`);
+  const u = b.querySelector("#useLocal");
+  if (u) u.onclick = async () => { try { if (st === "denied") await DESK.permissions.manage(); await loadLocal(true); } catch(e){ toast("연결하지 못했습니다: " + e.message); } };
+}
 async function initClaudeApp(){
   if (!inClaude()) return;
+  showCopyBar("");
   claude.use("downloads").then(d => { DL = d; }).catch(() => {});
   try { DESK = await claude.use("desktop"); } catch(e){ DESK = null; }
   if (!DESK) return;
@@ -558,12 +568,7 @@ async function initClaudeApp(){
     let st = "unavailable";
     try { st = await DESK.permissions.state("full-access"); } catch(e){}
     if (st === "granted") await loadLocal(false);
-    else showLocalBar(st);
-  } else {
-    try {
-      const st = await DESK.install.state();
-      if (st === "available" || st === "installed") showInstallBar(st);
-    } catch(e){}
+    else showCopyBar(st);
   }
 }
 async function loadLocal(fromClick){
@@ -585,27 +590,6 @@ function appBar(html){
   let b = $("#appbar");
   if (!b){ b = document.createElement("div"); b.id = "appbar"; b.className = "appbar"; document.querySelector(".bar .wrap").prepend(b); }
   b.innerHTML = html; return b;
-}
-function showLocalBar(st){
-  if (st === "unavailable" || LS("hideLocalBar")) return;
-  const b = appBar(`<span>수집 PC(자료를 1시간마다 모으는 컴퓨터)에서만 필요한 연결입니다. 이 PC가 수집 PC라면 파일 접근을 허용하세요.</span>
-    <button class="btn" id="useLocal">${st === "denied" ? "권한 설정 열기" : "PC 최신 자료 연결"}</button>
-    <button class="btn soft" id="hideLocal">수집 PC 아님 · 숨기기</button>`);
-  b.querySelector("#hideLocal").onclick = () => { LS("hideLocalBar", true); b.remove(); toast("이 PC에서는 다시 표시하지 않습니다"); };
-  b.querySelector("#useLocal").onclick = async () => {
-    try {
-      if (st === "denied"){ await DESK.permissions.manage(); }
-      await loadLocal(true);
-    } catch(e){ toast("연결하지 못했습니다: " + e.message); }
-  };
-}
-function showInstallBar(st){
-  const b = appBar(`<span>${st === "installed" ? "이 PC에 앱이 설치돼 있습니다." : "PC 앱으로 설치하면 1시간마다 최신 자료를 바로 보고, 한글 파일이 폴더에 바로 저장됩니다."}</span>
-    <button class="btn" id="instApp">${st === "installed" ? "앱 열기" : "앱으로 설치"}</button>`);
-  b.querySelector("#instApp").onclick = async () => {
-    try { const r = st === "installed" && DESK.install.open ? await DESK.install.open() : await DESK.install.request(); if (r === "installed" || r === "opened") b.remove(); }
-    catch(e){ toast("설치하지 못했습니다: " + e.message); }
-  };
 }
 // 저장 결과 안내 : 파일 이름과 저장 위치를 닫을 때까지 보여 줌
 const isPhone = () => /Android|iPhone|iPad/i.test((typeof navigator !== "undefined" && navigator.userAgent) || "");
@@ -681,7 +665,7 @@ function drawAppIcon(){
 }
 
 const ageMin = () => D ? (Date.now() - new Date(D.generated_at.replace(" ", "T") + ":00+09:00")) / 60000 : 1e9;   // 수집한 지 몇 분 됐는지
-function showUpd(state){ $("#upd").textContent = "수집 " + D.generated_at + (localOK ? " (이 PC)" : "") + (state ? " · " + state : ""); }
+function showUpd(state){ $("#upd").textContent = "수집 " + D.generated_at + (localOK ? " (이 PC)" : isCopy() ? " (사본)" : "") + (state && !isCopy() ? " · " + state : ""); }
 async function load(force){
   for (const u of DATA_URLS){
     try{
@@ -695,7 +679,7 @@ async function load(force){
   try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"}); if (r.ok) P = await r.json(); } catch(e){}
   mergeMyProfiles();
   applyMyKeywords(); bmPrune();
-  $("#upd").textContent = "수집 " + D.generated_at; $("#upd").title = "앱을 열어 두면 10분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
+  showUpd(""); $("#upd").title = "앱을 열어 두면 10분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
   render();
 }
 
@@ -1649,7 +1633,7 @@ $("#main").addEventListener("click", e => { const b = e.target.closest && e.targ
   if (!home) renderTabs(); });
 $("#q").oninput = e => { q = e.target.value.trim(); render(); };
 $("#bellBtn").onclick = () => goTab("알림");
-$("#reload").onclick = () => (localOK ? loadLocal(true) : load(true).then(()=>toast("새로 불러왔습니다")));
+$("#reload").onclick = () => (localOK ? loadLocal(true) : isCopy() ? (showCopyBar(""), toast("이 화면은 사본입니다. 「최신 자료 열기」를 눌러 주세요")) : load(true).then(()=>toast("새로 불러왔습니다")));
 $("#clearSel").onclick = () => { sel.clear(); LS("sel",[]); render(); };
 $("#report").onclick = () => makeReport().catch(e => { console.error(e); $("#report").disabled = false; toast("만들기 실패: " + e.message); });
 
