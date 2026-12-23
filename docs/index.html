@@ -452,6 +452,16 @@ body.desk .bar .wrap>nav.tabs{flex:1 1 auto;display:flex}
 body.desk nav.tabs button{flex:1 0 auto;max-height:44px}
 
 .pguide{margin-top:4px}.pguide summary{cursor:pointer;color:var(--b);font-size:13px;font-weight:600}.pguide .status{margin-top:4px}
+/* 왼쪽 팀 단추와 아래 메뉴: 글자·굵기·숫자·줄 높이·글자 시작 위치를 똑같이 */
+body.desk{--mh:clamp(23px,calc((100vh - 240px) / 21),42px);--mf:14.5px}
+@media (max-width:1750px),(max-height:1250px){body.desk{--mf:13.5px}}
+@media (max-height:780px){body.desk{--mh:clamp(22px,calc((100vh - 197px) / 21),30px);--mf:13px}}
+body.desk .bar .teambar .tb,body.desk .bar nav.tabs button{font-size:var(--mf);font-weight:700;line-height:1.2;height:var(--mh);min-height:0;max-height:none;padding-top:0;padding-bottom:0;flex:none;box-sizing:border-box}
+body.desk .bar .teambar .tb{gap:11px}
+body.desk .bar .teambar .tb[data-tm=""]{padding-left:31px}
+body.desk .bar .teambar .tb span,body.desk .bar nav.tabs button .n{font-size:12px;font-weight:600}
+body.desk .bar nav.tabs button{padding-right:21px}
+
 .hot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px;font-size:.92em}
 .hot b{background:#c2410c;color:#fff;border-radius:6px;padding:2px 8px;font-size:.92em}
 .hot span{color:#9a3412;font-weight:600}
