@@ -355,15 +355,17 @@
   body.desk .tsum{position:relative}body.desk .tsum .exn{position:absolute;right:16px;top:13px;margin:0}body.desk .tbm .mfind{margin-top:0}
   @media (max-width:300px){.tg{padding:8px 5px}.tgs{gap:5px}.tg span{letter-spacing:-.08em}.tg:not(:first-child) span i{display:none}}
   tr.grp td{background:#e6eff9;border-top:1px solid #c5d5e8}
-  /* 비밀번호 창(일정 현황판과 같은 배치·크기) */
-  body.lk header{flex-direction:column;align-items:center;gap:6px;margin:14px 14px 0;padding:0 0 9px;border-radius:0;position:relative}
-  body.lk header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--b) 50%,var(--a) 50%)}
-  body.lk .mlogo{height:58px!important}body.lk .brand{flex:none;align-items:center}body.lk .brand h1{font-size:22px;flex-wrap:nowrap}body.lk .brand p,body.lk .who{display:none}
-  body.lk .lock{max-width:340px;margin:50px auto;border-radius:16px;padding:24px 20px!important;box-shadow:0 6px 24px rgba(15,40,80,.08)}
-  body.lk .lock h2{display:block;margin:0 0 6px;font-size:19px}body.lk .lock p{margin:0 0 14px;font-size:13px;color:var(--sub)}
-  body.lk .lock input{font-size:22px;letter-spacing:.4em;text-align:center;padding:10px;border:1px solid #c9d4e0;border-radius:10px;margin-bottom:10px}
-  body.lk .lock .err{font-size:13px;min-height:20px;margin-bottom:6px}body.lk .lock .go{width:100%;padding:11px;font-size:16px;border-radius:10px}
-  body.lk .ldbox{max-width:340px;margin-left:auto;margin-right:auto}
+  /* 비밀번호 창(의회 답변과 같은 모양) */
+  body.lk header{display:none}
+  body.lk main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 14px;box-sizing:border-box}
+  body.lk{padding-bottom:0!important}
+  body.lk .lock{width:100%;max-width:432px!important;box-sizing:border-box;margin:0;border-radius:22px;padding:24px 28px 20px!important;box-shadow:none;text-align:center}
+  body.lk .lock h1{margin:0;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}body.lk .lock .badge{padding:4px 10px 5px;border-radius:9px}
+  body.lk .lock p{margin:11px 0 12px;font-size:16px;color:var(--sub)}
+  body.lk .lock input{height:58px;font-size:26px;letter-spacing:.4em;text-indent:.4em;text-align:center;padding:0 10px;border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+  body.lk .lock .go{width:100%;height:42px;padding:0;font-size:16px;border-radius:12px}
+  body.lk .lock .err{font-size:14px;min-height:22px;margin-top:10px}
+  body.lk .ldbox{width:100%;max-width:432px;margin:0;box-sizing:border-box}
   /* 팀 타일·단추: 흰 카드, 고른 팀은 옅은 하늘색. 숫자에는 바탕을 넣지 않음 */
   .tg{font:inherit;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 9px 9px;min-height:62px;text-align:left;display:grid;gap:2px;align-content:space-between;min-width:0;cursor:pointer}
   .tg span{font-size:13px;font-weight:600;color:#4a5b6e;white-space:nowrap;letter-spacing:-.04em}
@@ -683,13 +685,13 @@ function place(on){
 }
 function railT(h){$('railT').innerHTML=h?'<div class="rbox"><h2>팀별로 보기</h2>'+h+'</div>':''}
 function showLock(msg){
+  msg=msg&&String(msg).replace(/담당관 PIN/g,'PIN').replace(/PIN이/g,'비밀번호가').replace(/PIN을/g,'비밀번호를').replace(/PIN은/g,'비밀번호는').replace(/PIN/g,'비밀번호');
   FIX=null;setTimeout(fixBar,0);
   place(false);  PIN='';$('tabs').style.display='none';$('who').innerHTML='';
   document.body.classList.add('lk');
-  $('panel').innerHTML='<section class="step lock"><h2>🔒 예산 보기</h2><p>PIN을 넣어 주세요. 열 때마다 새로 넣습니다.</p>'+
-    '<input id="pinIn" class="pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="12" aria-label="PIN" onkeydown="if(event.key===\'Enter\')tryLogin(this.value)">'+
-    '<div class="err" role="alert">'+(msg?'<span class="warn">'+esc(msg)+'</span>':'')+'</div>'+
-    '<button class="go" onclick="tryLogin($(\'pinIn\').value)">열기</button></section>';
+  $('panel').innerHTML='<section class="step lock"><h1><span class="badge"><span class="mirae">미래</span> <span class="lab">LAB</span></span> 예산 집행현황</h1><p>비밀번호 네 자리 입력</p>'+
+    '<input id="pinIn" class="pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="12" aria-label="비밀번호 네 자리" onkeydown="if(event.key===\'Enter\')tryLogin(this.value)">'+
+    '<button class="go" onclick="tryLogin($(\'pinIn\').value)">열기</button>'+'<div class="err" role="alert">'+(msg?'<span class="warn">'+esc(msg)+'</span>':'')+'</div>'+'</section>';
   setTimeout(function(){var i=$('pinIn');if(i)i.focus()},50);
 }
 function tryLogin(pin,silent){
