@@ -445,6 +445,8 @@
   @media (min-width:1001px) and (max-height:860px){body.desk #rail{gap:9px;padding-top:10px}.rbox .tts{gap:8px}.rbox .tt{min-height:46px;padding:6px 11px 8px;gap:3px 6px}}
   @media (min-width:1001px) and (max-height:730px){.rbox .tts{gap:6px}.rbox .tt{min-height:41px;padding:4px 11px 6px;gap:2px 6px}body.desk nav button{padding:6px 12px}}
   @media (min-width:1001px) and (max-width:1200px){body.desk .tsum dl>div{container-type:inline-size;padding:5px 10px 6px!important}body.desk .tsum dl>div:not(.rr) dd{font-size:min(19px,12cqw)!important}body.desk .tsum dl{grid-template-columns:.75fr 1fr 1fr 1fr!important}}
+  .upd:empty{display:none!important}
+  @media (max-width:759px){.who select{flex:1 1 0!important;padding-left:12px!important}.brand .upd{font-size:12px;padding:1px 10px}}
 </style>
 </head>
 <body>
@@ -500,7 +502,7 @@
 
   <div class="brand">
     <h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> <span class="ttl">예산 집행현황</span></h1>
-    <p><span class="sb">미래전략담당관 세부사업 예산·실집행액을 이호조 기준으로 봅니다. </span><b class="upd">매일 10시 갱신됩니다.</b></p>
+    <p><span class="sb">미래전략담당관 세부사업 예산·실집행액을 이호조 기준으로 봅니다. </span><b class="upd" id="upd"></b></p>
   </div>
   <div class="who" id="who"></div>
 </header>
@@ -666,12 +668,13 @@ function load(year){
   return run('getBudget',PIN,year||'').then(function(d){return d.excl?d:run('getItems',PIN,d.year).then(function(it){ITEMS=dropDepositItems(it);return dropDeposit(d,it)},function(){return d})}).then(function(d){DATA=d;YEAR=d.year;drawWho();render()})
     .catch(function(m){$('panel').innerHTML='<div class="loading warn">'+esc(m)+'</div>'});
 }
+function updTxt(a){a=String(a||'');if(!a)return '갱신 기록 없음';return a.slice(0,4)+'. '+(+a.slice(5,7))+'. '+(+a.slice(8,10))+'. '+(a.length>10?a.slice(11,16)+' ':'')+'갱신'}
 function drawWho(){
+  $('upd').textContent=updTxt(DATA.asOf);$('upd').title='이호조 집행현황을 조회한 시각';
   place(true);
   var ys=(DATA.years||[]).slice();if(YEAR&&ys.indexOf(YEAR)<0)ys.push(YEAR);ys.sort();
   $('who').innerHTML='<select title="연도" onchange="TEAM=\'\';ITEM_TEAM=\'\';QTEAM=\'\';ITEMS=null;QUICK=null;QEDIT=false;load(this.value)">'+ys.map(function(y){return '<option'+(y===YEAR?' selected':'')+' value="'+y+'">'+y+'년</option>'}).join('')+'</select>'+
     '<select title="금액 단위" onchange="UNIT=this.value;pref(\'mlab_bud_unit\',UNIT);render()">'+['원','천원','백만원'].map(function(x){return '<option'+(x===UNIT?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+
-    '<span class="asof">'+(MOB?'':'기준 ')+(DATA.asOf?'<b>'+esc(MOB?(+DATA.asOf.slice(5,7))+'.'+(+DATA.asOf.slice(8,10))+'. '+DATA.asOf.slice(11,16):DATA.asOf)+'</b>'+(MOB&&!tab()?'':' 이호조'):'<b style="color:var(--sub)">아직 없음</b>')+'</span>'+
     (APP.inst?'<button class="mini pc" onclick="appInstall()" title="Claude에 앱으로 설치하면 한글 파일이 내려받기 폴더에 바로 저장됩니다">'+(APP.inst==='installed'?'설치한 앱 열기':'앱으로 설치')+'</button>':'')+
     '<button class="mini" onclick="ITEMS=null;QUICK=null;load(YEAR)" title="새로고침">'+(MOB?'↻':'새로고침')+'</button>'+
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
