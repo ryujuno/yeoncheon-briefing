@@ -311,30 +311,17 @@
   /* 팀 단추 */
   .tt{border:1px solid var(--line);background:#fff;border-radius:12px}
   .tt .bar{background:#e6edf5}
-  .tt.on{background:var(--c);border-color:var(--c);color:#fff}.tt.on .tn i{background:#fff}.tt.on .bar{background:rgba(255,255,255,.3)}.tt.on .bar i{background:#fff}
-  .tt.on b.low,.tg b.low{background:#fff;color:var(--bad)!important;border-radius:6px;padding:0 5px;justify-self:start}
   /* 휴대폰 팀 타일 */
   .tgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}
-  .tg{font:inherit;border:1px solid var(--c);background:var(--c);color:#fff;border-radius:14px;padding:8px 9px;min-height:58px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3px;min-width:0;cursor:pointer}
-  .tg span{font-size:14px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}.tg b{font-size:14.5px;font-weight:800;line-height:1.35}
-  .tg:first-child{grid-column:span 2}.tg:first-child span{font-size:16px}.tg:first-child b{font-size:17px}
-  .tgs.has .tg:not(.on){background:#fff;color:var(--ink);border-color:var(--line)}.tgs.has .tg:not(.on) b.low{padding:0}
   .tg:focus-visible,nav button:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 45%,transparent);outline-offset:1px}
   .msum{border-color:var(--line);border-radius:14px;padding:10px 12px}
   .msum .v{background:none;border:0;border-radius:0;gap:6px;overflow:visible;margin-top:6px}.msum .v>div{background:#eef4fb;border-radius:10px;padding:5px 2px}
   .msum .v span{background:none;padding:0 5px}.msum .v b{color:var(--b);padding-top:0;padding-bottom:0}
   .msum .r{font-size:26px;color:var(--b)}
   @media (max-width:1000px),(max-width:1400px) and (pointer:coarse){section.flat{padding:0!important}nav{background:#fff;box-shadow:none}nav button.on{background:#eef4fb;color:var(--b)}header{margin-bottom:0}.hh .chip{min-height:34px}}
-  /* 태블릿 세로: 색이 찬 팀 타일 한 줄 */
-  @media (min-width:760px) and (max-width:1000px){
-    .tts:not(.has) .tt{background:var(--c);border-color:var(--c);color:#fff}.tts:not(.has) .tt .tn i{display:none}.tts:not(.has) .tt .bar{background:rgba(255,255,255,.3)}.tts:not(.has) .tt .bar i{background:#fff}
-    .tts:not(.has) .tt b.low{background:#fff;border-radius:6px;padding:0 5px;justify-self:start}
-    .tt{border-radius:14px}.tt .tn{font-size:15px;font-weight:800}
-  }
   @media (min-width:1001px){
     .tbs .tts{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:10px}
     .tbs .tsum dl{grid-template-columns:1fr 1fr!important}.tbs .tsum dl>div{padding:7px 9px!important}.tbs .tsum dd{font-size:16px!important}.tbs .tsum .rr{grid-column:1/-1}.tbs .tsum .rr dd{font-size:28px!important}.tbs .tsum dl>div:last-child{grid-column:1/-1}
-    .tt.on b.low{justify-self:end}
   }
   /* PC: 왼쪽 고정 메뉴 */
   body.desk{padding-left:272px}
@@ -366,8 +353,28 @@
     body:not(.desk) .tbs .tsum dl{grid-template-columns:1fr!important;gap:5px}body:not(.desk) .tbs .tsum dl>div{display:flex!important;justify-content:space-between;align-items:center;grid-column:auto!important;padding:4px 10px!important}body:not(.desk) .tbs .tsum .rr dd{font-size:24px!important}
     body:not(.desk) .tbs .tts{gap:4px;padding:8px}body:not(.desk) .tbs .tt{min-height:44px;padding:4px 10px 6px}}
   body.desk .tsum{position:relative}body.desk .tsum .exn{position:absolute;right:16px;top:13px;margin:0}body.desk .tbm .mfind{margin-top:0}
-  @media (max-width:300px){.tg{padding:8px 5px}.tgs{gap:5px}.tg span{letter-spacing:-.06em}}
+  @media (max-width:300px){.tg{padding:8px 5px}.tgs{gap:5px}.tg span{letter-spacing:-.08em}.tg:not(:first-child) span i{display:none}}
   tr.grp td{background:#e6eff9;border-top:1px solid #c5d5e8}
+  /* 비밀번호 창(일정 현황판과 같은 배치·크기) */
+  body.lk header{flex-direction:column;align-items:center;gap:6px;margin:14px 14px 0;padding:0 0 9px;border-radius:0;position:relative}
+  body.lk header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--b) 50%,var(--a) 50%)}
+  body.lk .mlogo{height:58px!important}body.lk .brand{flex:none;align-items:center}body.lk .brand h1{font-size:22px;flex-wrap:nowrap}body.lk .brand p,body.lk .who{display:none}
+  body.lk .lock{max-width:340px;margin:50px auto;border-radius:16px;padding:24px 20px!important;box-shadow:0 6px 24px rgba(15,40,80,.08)}
+  body.lk .lock h2{display:block;margin:0 0 6px;font-size:19px}body.lk .lock p{margin:0 0 14px;font-size:13px;color:var(--sub)}
+  body.lk .lock input{font-size:22px;letter-spacing:.4em;text-align:center;padding:10px;border:1px solid #c9d4e0;border-radius:10px;margin-bottom:10px}
+  body.lk .lock .err{font-size:13px;min-height:20px;margin-bottom:6px}body.lk .lock .go{width:100%;padding:11px;font-size:16px;border-radius:10px}
+  body.lk .ldbox{max-width:340px;margin-left:auto;margin-right:auto}
+  /* 팀 타일·단추: 흰 카드, 고른 팀은 옅은 하늘색. 숫자에는 바탕을 넣지 않음 */
+  .tg{font:inherit;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 9px 9px;min-height:62px;text-align:left;display:grid;gap:2px;align-content:space-between;min-width:0;cursor:pointer}
+  .tg span{font-size:13px;font-weight:600;color:#4a5b6e;white-space:nowrap;letter-spacing:-.04em}
+  .tg b{font-size:16.5px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+  .tg em{display:block;height:4px;border-radius:2px;background:#e6edf5;overflow:hidden}.tg em i{display:block;height:100%;border-radius:2px;background:var(--b)}.tg b.low+em i{background:var(--bad)}
+  .tg:first-child{grid-column:span 2}.tg:first-child b{font-size:21px;line-height:1.05}
+  .tg.on,.tt.on{background:#e3eefa;border-color:var(--b);box-shadow:inset 0 0 0 1px var(--b)}.tg.on span,.tt.on .tn{color:var(--b);font-weight:800}
+  .tt.on .bar,.tg.on em{background:#c9dbee}
+  .tt .bar i{background:var(--b)}.tt b.low+.bar i{background:var(--bad)}
+  .tt .tn i{display:none}
+  @media (max-width:300px){.tg:not(:first-child) b{font-size:14px;letter-spacing:-.05em}}
 </style>
 </head>
 <body>
@@ -556,6 +563,7 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function
 /* PC는 왼쪽 메뉴(뉴스 화면과 같은 틀)에 조건·팀·탭을 모음. 잠금 화면과 휴대폰·태블릿은 원래 자리 */
 function desk(){return document.body.classList.contains('desk')}
 function place(on){
+  if(on)document.body.classList.remove('lk');
   on=!!on&&!MOB;document.body.classList.toggle('desk',on);
   if(on){$('railW').appendChild($('who'));$('railN').appendChild($('tabs'))}
   else{$('railT').innerHTML='';$('hd').appendChild($('who'));$('hd').parentNode.insertBefore($('tabs'),$('hd').nextSibling)}
@@ -563,10 +571,11 @@ function place(on){
 function railT(h){$('railT').innerHTML=h?'<div class="rbox"><h2>팀별로 보기</h2>'+h+'</div>':''}
 function showLock(msg){
   place(false);  PIN='';$('tabs').style.display='none';$('who').innerHTML='';
-  $('panel').innerHTML='<section class="step lock"><h2 style="justify-content:center">🔒 담당관 PIN을 넣어 주세요</h2>'+
-    '<input id="pinIn" class="pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="담당관 PIN" onkeydown="if(event.key===\'Enter\')tryLogin(this.value)">'+
-    '<p class="hint">'+(msg?'<span class="warn">'+esc(msg)+'</span>':'예산 집행현황은 미래전략담당관만 볼 수 있습니다. 열 때마다 PIN을 넣어야 합니다.')+'</p>'+
-    '<button class="go" style="margin-top:10px;width:100%" onclick="tryLogin($(\'pinIn\').value)">열기</button></section>';
+  document.body.classList.add('lk');
+  $('panel').innerHTML='<section class="step lock"><h2>🔒 예산 보기</h2><p>PIN을 넣어 주세요. 열 때마다 새로 넣습니다.</p>'+
+    '<input id="pinIn" class="pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="12" aria-label="PIN" onkeydown="if(event.key===\'Enter\')tryLogin(this.value)">'+
+    '<div class="err" role="alert">'+(msg?'<span class="warn">'+esc(msg)+'</span>':'')+'</div>'+
+    '<button class="go" onclick="tryLogin($(\'pinIn\').value)">열기</button></section>';
   setTimeout(function(){var i=$('pinIn');if(i)i.focus()},50);
 }
 function tryLogin(pin,silent){
@@ -719,7 +728,7 @@ function mSum(name,n,b,sp){var r=pct(sp,b);
     '<div class="v"><div><span>예산현액</span><b>'+u(b)+'</b></div><div><span>실집행액</span><b>'+u(sp)+'</b></div><div><span>실집행잔액</span><b>'+u(b-sp)+'</b></div></div>'+exNote()+'</div>'}
 function mTiles(cur,rows,set){   // 휴대폰: 뉴스 첫 화면과 같은 팀 타일
   var S=sumBy(rows);
-  function bt(t,l,x,c){var p=pct(x.spent,x.budget);return '<button class="tg'+(cur===t?' on':'')+'" style="--c:'+c+'" onclick="'+set(t)+'"><span>'+l+'</span><b class="'+(x.budget>0&&LOW(p)?'low':'')+'">'+p.toFixed(1)+'%</b></button>'}
+  function bt(t,l,x,c){var p=pct(x.spent,x.budget);return '<button class="tg'+(cur===t?' on':'')+'" style="--c:'+c+'" onclick="'+set(t)+'"><span>'+l+'</span><b class="'+(x.budget>0&&LOW(p)?'low':'')+'">'+p.toFixed(1)+'%</b><em><i style="width:'+Math.min(100,p)+'%"></i></em></button>'}
   return '<h3 class="hh">팀별로 보기 <span class="f">집행률</span></h3><div class="tgs'+(cur?' has':'')+'">'+bt('','전체',S.total,'#005DAB')+teamList().filter(function(t){return S.team[t]}).map(function(t){return bt(t,esc(t.replace(/팀$/,'')),S.team[t],tc(t))}).join('')+'</div>'}
 function mHead(s){
   var T=sumBy(DATA.rows.filter(function(r){return !TEAM||r.team===TEAM})).total,lowN=DATA.rows.filter(function(r){return (!TEAM||r.team===TEAM)&&r.budget>0&&LOW(pct(r.spent,r.budget))}).length;
