@@ -683,7 +683,7 @@ tr.warnrow td{background:#fff7e0}
 #mapIntro.fin .mi-top,#mapIntro.fin .mi-stage,#mapIntro.fin .mi-bot{opacity:.12;filter:blur(3px);transform:scale(.97)}
 #mapIntro .mi-fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;font-family:var(--fT);font-weight:900;font-size:clamp(30px,4.6vw,58px);line-height:1.25;color:#fff;text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 #mapIntro .mi-fin span{opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s}#mapIntro .mi-fin b{color:#ffd166;font-weight:900}
-#mapIntro.fin .mi-fin span{opacity:1;transform:none}#mapIntro.fin .mi-fin span+span{transition-delay:.6s}
+#mapIntro.fin .mi-fin span{opacity:1;transform:none;transition-delay:.2s}#mapIntro.fin .mi-fin span+span{transition-delay:.7s}
 
 /* 마지막 문구 색: 「담대한 도전으로」 연천군 상징색(파랑·초록·노랑·빨강), 「새로운 연천을」 노을 그라데이션, 문장부호는 흰색 */
 #mapIntro .mi-fin{--finGap:30px;gap:var(--finGap);font-weight:700;letter-spacing:-.02em}
@@ -692,6 +692,31 @@ tr.warnrow td{background:#fff7e0}
 #mapIntro .mi-fin .g1{background-image:linear-gradient(90deg,#4fa9ff 0%,#3fb7c9 50%,#3ec27a 100%)}
 #mapIntro .mi-fin .g2{background-image:linear-gradient(90deg,#ffd166 0%,#ff9f6b 55%,#ff7a8a 100%)}
 #mapIntro .mi-fin span{text-shadow:none;filter:drop-shadow(0 4px 22px rgba(0,0,0,.35))}
+
+/* 사업명 모아보기 */
+#mapIntro.names .mi-top,#mapIntro.names .mi-stage,#mapIntro.names .mi-bot{opacity:.1;filter:blur(3px);transform:scale(.97)}
+#mapIntro .mi-names{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px 36px 60px;opacity:0;pointer-events:none;transition:opacity .9s}
+#mapIntro.names .mi-names{opacity:1}
+#mapIntro .mn-h{font-family:var(--fT);font-weight:900;font-size:clamp(22px,2.6vw,32px)}#mapIntro .mn-h b{color:#ffd166}
+#mapIntro .mn-cols{display:flex;gap:clamp(14px,2.4vw,36px);align-items:flex-start;justify-content:center;width:min(1240px,100%)}
+#mapIntro .mn-col{flex:1 1 0;min-width:0;max-width:420px;background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:16px;padding:12px 14px}
+#mapIntro .mn-g{display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(14px,1.4vw,17px);margin-bottom:6px}#mapIntro .mn-g i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}#mapIntro .mn-g b{margin-left:auto;color:var(--c);font-family:var(--fT)}
+#mapIntro .mn-col ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+#mapIntro .mn-col li{font-size:clamp(11.5px,1.08vw,14px);line-height:1.42;color:rgba(240,244,252,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(6px)}
+#mapIntro .mn-col li small{color:rgba(232,238,248,.5);font-size:.85em;margin-left:4px}
+#mapIntro.names .mn-col li{animation:miIn .5s var(--d) ease-out forwards}
+#mapIntro.fin .mi-names{opacity:0;transition:opacity .5s}
+@media (max-width:760px){#mapIntro .mn-cols{flex-direction:column;gap:6px}#mapIntro .mn-col li{font-size:11px;line-height:1.3}}
+
+/* 짧은 판(같은 날 다시 열 때) */
+#mapIntro.quick .mia{animation:miDraw .9s var(--d) ease-out forwards,miFill .6s calc(var(--d) + .4s) ease-out forwards}
+#mapIntro.quick .mil{animation:miFade .5s var(--d) ease-out forwards}
+#mapIntro.quick .mip-d{animation:miDrop .45s var(--d) cubic-bezier(.2,1.4,.4,1) both}
+#mapIntro.quick .mip-g{animation:miGlowA 1s var(--d) ease-out forwards}
+#mapIntro.quick .mip-r{animation:miRing .9s var(--d) ease-out}
+#mapIntro.quick .mi-top{animation:miUp .6s 0s both}#mapIntro.quick .mi-side{animation:miUp .6s .3s both}
+#mapIntro.quick .mi-leg div{animation:miIn .4s var(--d) ease-out forwards}
+#mapIntro.quick .mi-bot{transition:opacity .5s,transform .5s}
 
 .mtable td:first-child,.mtable th:first-child{white-space:nowrap}.mtable td.fx,.mtable th:last-child{text-align:left}
 .mapsvg .emd{fill-opacity:.42;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}.mapsvg .emd:hover{fill-opacity:.6}.mapsvg .emd.on{fill-opacity:.72}.mapsvg .emd.dim{fill-opacity:.12}
@@ -2274,20 +2299,23 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='hlogo'&&(e.k
 
 
 /* ───── 시작 화면: 사업 위치 지도 애니메이션(창마다 한 번) ───── */
-const MI={el:null,done:false,got:false,t0:0,timer:null};
+const MI={el:null,done:false,got:false,t0:0,timer:null,full:true};
 function mapIntroStart(){
   try{if(sessionStorage.getItem('ycMapIntro')==='1')return}catch(e){}
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // 그날 처음 열 때만 전체판(사업명·마지막 문구), 같은 날 다시 열면 짧은 판
+  const today=new Date().toISOString().slice(0,10);try{MI.full=localStorage.getItem('ycMapIntroDay')!==today;localStorage.setItem('ycMapIntroDay',today)}catch(e){MI.full=true}
+  const sp=MI.full?1:.35;
   if(!document.getElementById('miFont')){const l=document.createElement('link');l.id='miFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=IBM+Plex+Sans+KR:wght@500;700&display=swap';document.head.appendChild(l)}
   const P=MPJ,ring=r=>'M'+r.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
-  const areas=EMD.map((e,i)=>`<path class="mia" style="--c:${EMD_COL[e.n]||'#9fb3c8'};--d:${(i*0.16).toFixed(2)}s" d="${e.r.map(ring).join('')}"/>`).join('');
-  const labels=EMD.map((e,i)=>{const [x,y]=P.f(e.c[0],e.c[1]);return `<text class="mil" style="--d:${(2.0+i*0.08).toFixed(2)}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(e.n)}</text>`}).join('');
+  const areas=EMD.map((e,i)=>`<path class="mia" style="--c:${EMD_COL[e.n]||'#9fb3c8'};--d:${(i*0.16*sp).toFixed(2)}s" d="${e.r.map(ring).join('')}"/>`).join('');
+  const labels=EMD.map((e,i)=>{const [x,y]=P.f(e.c[0],e.c[1]);return `<text class="mil" style="--d:${((2.0+i*0.08)*sp).toFixed(2)}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(e.n)}</text>`}).join('');
   const el=document.createElement('div');el.id='mapIntro';el.setAttribute('role','dialog');el.setAttribute('aria-label','사업 위치 지도 시작 화면');
   el.innerHTML=`<div class="mi-top"><div class="mi-k">연천군 사업 위치도</div><div class="mi-t">미래전략담당관 총괄 사업 <b>추진</b> 현황</div></div>
   <div class="mi-stage"><svg viewBox="-20 -20 ${P.W+40} ${P.H+40}" aria-hidden="true"><defs><filter id="miGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g class="mi-areas">${areas}</g><g>${labels}</g><g id="miPts"></g></svg>
   <div class="mi-side"><div class="mi-big"><span id="miN">0</span><small>건</small></div><div class="mi-sub">총사업비 <b id="miC">0</b>억원</div><div id="miLeg" class="mi-leg"></div></div></div>
-  <div class="mi-bot" id="miBot"></div><div class="mi-fin" aria-live="polite"><span><i class="g1">담대한 도전으로,</i></span> <span><i class="g2">새로운 연천을</i>.</span></div><button type="button" class="mi-skip" id="miSkip">건너뛰기</button>`;
-  document.body.appendChild(el);MI.el=el;MI.t0=performance.now();
+  <div class="mi-bot" id="miBot"></div><div class="mi-names" id="miNames" aria-hidden="true"></div><div class="mi-fin" aria-live="polite"><span><i class="g1">담대한 도전으로</i></span> <span><i class="g2">새로운 연천을</i></span></div><button type="button" class="mi-skip" id="miSkip">건너뛰기</button>`;
+  if(!MI.full)el.classList.add('quick');document.body.appendChild(el);MI.el=el;MI.t0=performance.now();
   requestAnimationFrame(()=>el.classList.add('on'));
   el.querySelector('#miSkip').onclick=()=>mapIntroEnd(true);
   document.addEventListener('keydown',mapIntroKey);
@@ -2300,23 +2328,30 @@ function mapIntroData(){
   const L=progList(),items=mapItems(),gi=id=>{const i=L.findIndex(x=>x.id===id);return i<0?99:i};
   const pts=items.filter(o=>o.xy&&!o.wide).sort((a,b)=>gi(a.id)-gi(b.id)||b.lat-a.lat);
   const all=items.length,cost=Math.round(items.reduce((t,o)=>t+mapCost(o.p),0)/100);
-  const wait=Math.max(0,2700-(performance.now()-MI.t0));
-  const g=MI.el.querySelector('#miPts'),step=Math.min(150,4200/Math.max(pts.length,1));
+  const wait=Math.max(0,(MI.full?2700:900)-(performance.now()-MI.t0));
+  const g=MI.el.querySelector('#miPts'),step=MI.full?Math.min(150,4200/Math.max(pts.length,1)):Math.min(45,1300/Math.max(pts.length,1));
   let html='',k=0,prev=null,gap=0;
-  pts.forEach(o=>{if(prev!==null&&o.id!==prev)gap+=500;prev=o.id;const [x,y]=MPJ.f(o.lng,o.lat),d=((wait+k*step+gap)/1000).toFixed(2);k++;
+  pts.forEach(o=>{if(prev!==null&&o.id!==prev)gap+=MI.full?500:120;prev=o.id;const [x,y]=MPJ.f(o.lng,o.lat),d=((wait+k*step+gap)/1000).toFixed(2);k++;
     html+=`<g class="mip" style="--c:${o.col};--d:${d}s"><circle class="mip-r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16"/><circle class="mip-g" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" filter="url(#miGlow)"/><circle class="mip-d" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/></g>`});
   g.innerHTML=html;
   const groups=L.map(x=>({x,n:items.filter(o=>o.id===x.id).length})).filter(q=>q.n);
   const leg=MI.el.querySelector('#miLeg');let acc=0;
-  leg.innerHTML=groups.map(q=>{const s=pts.filter(o=>o.id===q.x.id),d=((wait+(pts.indexOf(s[0])>=0?pts.indexOf(s[0]):0)*step+acc)/1000).toFixed(2);acc+=500;return `<div style="--c:${mapColor(q.x.id)};--d:${d}s"><i></i>${esc(q.x.name)} <b>${q.n}건</b></div>`}).join('');
-  const dur=wait+k*step+gap+800;
+  leg.innerHTML=groups.map(q=>{const s=pts.filter(o=>o.id===q.x.id),d=((wait+(pts.indexOf(s[0])>=0?pts.indexOf(s[0]):0)*step+acc)/1000).toFixed(2);acc+=MI.full?500:120;return `<div style="--c:${mapColor(q.x.id)};--d:${d}s"><i></i>${esc(q.x.name)} <b>${q.n}건</b></div>`}).join('');
+  const dur=wait+k*step+gap+(MI.full?800:300);
   const tick=(ts)=>{if(!MI.el)return;const p=Math.min(1,Math.max(0,(performance.now()-MI.t0-wait)/(dur-wait)));
     MI.el.querySelector('#miN').textContent=Math.round(all*p);MI.el.querySelector('#miC').textContent=fmt(Math.round(cost*p));if(p<1)requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
   const wide=items.filter(o=>o.wide).length,none=items.filter(o=>!o.wide&&!o.xy).length,nemd=new Set(pts.map(o=>o.emd).filter(Boolean)).size;
   setTimeout(()=>{if(!MI.el)return;const b=MI.el.querySelector('#miBot');b.innerHTML=`<b>${nemd}개 읍·면 ${pts.length}개소 추진</b>${wide?` · 군 전역 ${wide}건`:''}`;b.classList.add('on')},dur);
-  setTimeout(()=>{if(!MI.el)return;MI.el.classList.add('fin')},dur+2600);
-  setTimeout(()=>mapIntroEnd(),dur+2600+6200);
+  if(!MI.full){setTimeout(()=>mapIntroEnd(),dur+1500);return}
+  // 사업군별 사업명 모아보기
+  const nm=MI.el.querySelector('#miNames');let ni=0;
+  nm.innerHTML=`<div class="mn-h">추진 사업 <b>${all}</b>건</div><div class="mn-cols">`+groups.map(q=>{const a=items.filter(o=>o.id===q.x.id).sort((x,y)=>(+x.p.no||999)-(+y.p.no||999));
+    return `<div class="mn-col" style="--c:${mapColor(q.x.id)}"><div class="mn-g"><i></i>${esc(q.x.name)} <b>${a.length}건</b></div><ol>${a.map(o=>`<li style="--d:${(0.25+(ni++)*0.035).toFixed(2)}s">${esc(o.p.name)}${o.wide?' <small>군 전역</small>':o.emd?` <small>${esc(o.emd)}</small>`:''}</li>`).join('')}</ol></div>`}).join('')+'</div>';
+  const tN=dur+2200,tF=tN+Math.max(3600,900+ni*35+1500);
+  setTimeout(()=>{if(!MI.el)return;MI.el.classList.add('names')},tN);
+  setTimeout(()=>{if(!MI.el)return;MI.el.classList.remove('names');MI.el.classList.add('fin')},tF);
+  setTimeout(()=>mapIntroEnd(),tF+6200);
 }
 function mapIntroEnd(skip){
   if(!MI.el)return;const el=MI.el;MI.el=null;clearTimeout(MI.timer);document.removeEventListener('keydown',mapIntroKey);
