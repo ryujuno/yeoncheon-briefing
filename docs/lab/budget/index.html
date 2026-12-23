@@ -477,6 +477,13 @@
   }
   @media (max-width:759px){.lt:not(.w) th{width:26.5%}.lt:not(.w) th:first-child{width:27%}.lt:not(.w) th:last-child{width:20%}.q3 .c{padding-left:3px;padding-right:5px}}
   @media (max-width:375px){.c{padding:5px 4px}.lt:not(.w) tr.nu td.n{padding-left:1.5px!important;padding-right:1.5px!important}.lt:not(.w) tr.nu td.q0{padding-left:6px!important}.lt:not(.w) tr.nu td.q3{padding-right:6px!important}.lt:not(.w) th{padding-left:4px!important;font-size:11.5px!important}}
+  /* 고정 머리: 항목 이름 + 합계 */
+  #fx{display:none;position:fixed;top:0;z-index:15;background:#0f3f7d;color:#fff;border-radius:0 0 12px 12px;box-shadow:0 4px 14px rgba(10,35,70,.28);padding:calc(5px + env(safe-area-inset-top)) 0 7px;font-variant-numeric:tabular-nums}
+  #fx .fc{display:flex;justify-content:space-between;padding:0 11px 2px;font-size:12px;opacity:.92}#fx .fc span{opacity:.8}
+  #fx .fg{display:flex}#fx .fg>div{flex:none;box-sizing:border-box;padding:0 9px 0 4px;text-align:right;min-width:0}
+  #fx .fg span{display:block;font-size:11.5px;color:#c9dcf3;white-space:nowrap;letter-spacing:-.03em}
+  #fx .fg b{display:block;font-size:var(--z,15px);font-weight:800;line-height:1.25;white-space:nowrap;letter-spacing:-.03em;overflow:hidden}
+  #fx .fg b.low{color:#ffd0cc!important}
 </style>
 </head>
 <body>
@@ -671,6 +678,7 @@ function place(on){
 }
 function railT(h){$('railT').innerHTML=h?'<div class="rbox"><h2>팀별로 보기</h2>'+h+'</div>':''}
 function showLock(msg){
+  FIX=null;setTimeout(fixBar,0);
   place(false);  PIN='';$('tabs').style.display='none';$('who').innerHTML='';
   document.body.classList.add('lk');
   $('panel').innerHTML='<section class="step lock"><h2>🔒 예산 보기</h2><p>PIN을 넣어 주세요. 열 때마다 새로 넣습니다.</p>'+
@@ -710,7 +718,7 @@ function drawWho(){
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
     (INFO&&INFO.usePin?'<button class="mini" onclick="logout()" title="잠그기">'+(MOB?'🔒':'잠그기')+'</button>':'');
 }
-function render(){if(!PIN||!DATA)return;tabNames();setPace();railT('');({dash:renderDash,item:renderItem,quick:renderQuick,imp:renderImp})[VIEW]($('panel'))}
+function render(){if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');({dash:renderDash,item:renderItem,quick:renderQuick,imp:renderImp})[VIEW]($('panel'))}
 
 function sumBy(rows){
   var t={},T={budget:0,spent:0,n:0};
@@ -754,7 +762,7 @@ function drawTable(bodyOnly){
   var s=sumBy(rows).total,lowN=DATA.rows.filter(function(r){return r.budget>0&&LOW(pct(r.spent,r.budget))}).length;
   var h=mHead(s);
   if(!(bodyOnly&&$('tblB')))$('tblS').innerHTML=side()?'<div class="tbw">'+h+'<div id="tblB"></div></div></div>':h+'<div id="tblB"></div>';
-  if(MOB){$('tblB').innerHTML=mTable(rows)+(tab()?'':exNote());ltFit();return}
+  if(MOB){var FT=sumBy(DATA.rows.filter(function(r){return !TEAM||r.team===TEAM})).total;setFix(TEAM||YEAR+'년 합계',FT.budget,FT.spent,u(FT.budget-FT.spent),LOW(pct(FT.spent,FT.budget)));$('tblB').innerHTML=mTable(rows)+(tab()?'':exNote());ltFit();return}
   h='';
   h+='<div class="tbl"><table><thead><tr><th class="c-tm">팀</th><th class="c-pol">정책사업 › 단위사업</th><th>세부사업</th>'+
     ['국비','균특','도비','군비','기타·변경'].map(function(l,i){return SRC[i]?'<th class="n c-src"'+(i===4?' title="예산액 − (본예산 국비+균특+도비+군비): 이월·추경 변경, 지방소멸대응기금·특교세 등"':'')+'>'+l+'</th>':''}).join('')+
@@ -844,6 +852,21 @@ function mHead(s){
 /* 목록 표: 머리줄은 한 번, 숫자는 세로로 맞춤. 접힌 화면은 이름 아래 숫자(두 줄), 펼친 화면은 한 줄 */
 var MQW=window.matchMedia?window.matchMedia('(min-width:600px)'):null;
 if(MQW&&MQW.addEventListener)MQW.addEventListener('change',function(){if(MOB&&DATA&&(VIEW==='dash'||VIEW==='item'))render()});
+var FIX=null;   // {cap, v:[예산현액, 실집행액, 잔액, 집행률], low}
+function setFix(cap,b,sp,rest,low){FIX={cap:cap,v:[u(b),u(sp),rest,pct(sp,b).toFixed(1)+'%'],low:low}}
+function fixBar(){
+  var t=MOB&&INFO&&DATA&&FIX&&VIEW!=='imp'?document.querySelector('.lt'):null,x=$('fx'),r=t&&t.getBoundingClientRect();
+  if(!t||r.top>=0||r.bottom<130){if(x)x.style.display='none';return}
+  if(!x){x=document.createElement('div');x.id='fx';x.setAttribute('aria-hidden','true');document.body.appendChild(x)}
+  var th=t.querySelectorAll('thead th'),k=th.length-4,k2=th.length+'|'+Math.round(r.width)+'|'+FIX.cap+FIX.v.join()+(th[k+2]||{}).textContent;
+  x.style.display='block';x.style.left=r.left+'px';x.style.width=r.width+'px';
+  if(x._k===k2)return;x._k=k2;
+  x.innerHTML='<div class="fc"><b>'+esc(FIX.cap)+'</b><span>'+UNIT+'</span></div><div class="fg">'+[].map.call(th,function(h,i){return '<div style="width:'+h.offsetWidth+'px">'+(i<k?'':'<span>'+esc(h.textContent)+'</span><b'+(i===th.length-1&&FIX.low?' class="low"':'')+'>'+FIX.v[i-k]+'</b>')+'</div>'}).join('')+'</div>';
+  var B=x.querySelectorAll('.fg b'),z=tab()?18:15;function ov(){return [].some.call(B,function(e){return e.scrollWidth>e.clientWidth})}
+  for(x.style.setProperty('--z',z+'px');z>9&&ov();){z-=.5;x.style.setProperty('--z',z+'px')}
+}
+window.addEventListener('scroll',function(){if(!fixBar.q){fixBar.q=1;requestAnimationFrame(function(){fixBar.q=0;fixBar()})}},{passive:true});
+window.addEventListener('resize',function(){setTimeout(fixBar,180)});
 function wide(){return tab()}   // 폭 760px 아래는 모두 두 줄(이름 / 숫자 네 칸)
 /* 태블릿(폭 760px 이상, 손가락으로 쓰는 화면): 합계·팀 단추 + 다섯 칸 목록. 가로로 들면 왼쪽/오른쪽으로 나뉨(CSS) */
 var MQT=window.matchMedia?window.matchMedia('(min-width:760px)'):null;
@@ -875,7 +898,7 @@ function paint(t){if(!t)return;var k=-1,on=false;[].forEach.call(t.tBodies[0].ro
   if(c.contains('grp')||c.contains('mg')||c.contains('mg5')){on=false;return}
   if(c.contains('nmr')||c.contains('pr')||c.contains('it')||c.contains('qr')||(c.contains('nu')&&t.classList.contains('w'))){k++;on=true}
   if(on)c.add('k'+k%4)})}
-function ltFit(){var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th,.c'),f=wide()?16:15;
+function ltFit(){setTimeout(fixBar,0);var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th,.c'),f=wide()?16:15;
   function over(){for(var i=0,g=document.createRange();i<c.length;i++){if(c[i].className==='c'){g.selectNodeContents(c[i]);if(g.getBoundingClientRect().width>c[i].clientWidth-4)return true}else if(c[i].scrollWidth>c[i].clientWidth+1)return true}return false}
   t.style.setProperty('--fs',f+'px');while(f>9&&over()){f-=1;t.style.setProperty('--fs',f+'px')}
   [].forEach.call(t.querySelectorAll('.n0'),function(o){var d=o.firstChild,g=o.children[1],z=15;function ov(){return d.scrollWidth>d.clientWidth}
@@ -1031,6 +1054,7 @@ function drawQuickTable(R){
     (pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'</div>'+
     '<span class="sp"></span><button class="mini" onclick="qEdit()">대상 사업·목표 설정</button></div>';
   var gl=nx&&nx.rate!=null?nx:null;
+  {var qa=0,qs=0;R.forEach(function(r){if(!QTEAM||r.team===QTEAM){qa+=r.target;qs+=r.spent}});var qg=gl?qa*gl.rate/100-qs:qa-qs;setFix(QTEAM||YEAR+'년 신속집행',qa,qs,gl&&qg<=0?'달성':u(qg),qa>0&&qLow(pct(qs,qa)))}
   if(side()){   // PC·태블릿: 팀 단추 한 줄 + 목록
     var tm={},A={b:0,s:0};R.forEach(function(r){var x=tm[r.team]=tm[r.team]||{b:0,s:0};x.b+=r.target;x.s+=r.spent;A.b+=r.target;A.s+=r.spent});
     function bt(t,l,x,c){var p=pct(x.s,x.b);return '<button class="tt'+(QTEAM===t?' on':'')+'" style="--c:'+c+'" onclick="QTEAM=\''+t+'\';drawQuickTable()"><span class="tn"><i></i>'+l+'</span><b class="'+(x.b>0&&qLow(p)?'low':'')+'">'+p.toFixed(1)+'%</b><span class="bar"><i style="width:'+Math.min(100,p)+'%"></i></span></button>'}
@@ -1172,6 +1196,7 @@ function renderItem(p){
       '<div class="mfind"><input id="iq" type="search" placeholder="과목·사업명 찾기" value="'+esc(ITEM_Q)+'" oninput="ITEM_Q=this.value;drawItemList()">'+FC+'<button class="mini pri" onclick="hwpxPick(false)" title="고른 과목의 표를 한글 파일로">'+(side()?'한글로 내려받기':'한글 출력')+'</button>'+(MOB?'':'<button class="mini" onclick="hwpxPick(true)" title="세목 아래 세부사업(부기)까지">세부사업까지 한글로</button><button class="mini" onclick="list_all()">모두 펼치기</button><button class="mini" onclick="ITEM_OPEN={};drawItemList()">모두 접기</button>')+'</div>'+
       (T5?'':mTiles(ITEM_TEAM,ITEMS.rows,setT))+'<div id="itB"></div>'+(T5?'</div></div>':'')+'</section><h3 class="mh">중점 과목 팀별 집행</h3>'+h.slice(c0,f1)+'</div><section class="step" id="ichS"></section>'+
       '<section class="step">'+h.slice(h.indexOf('<details class="xin"'),h.indexOf('</details>')+10)+'</section>'}
+  setFix(ITEM_TEAM||YEAR+'년 합계',T.budget,T.spent,u(T.budget-T.spent),LOW(pct(T.spent,T.budget)));
   p.innerHTML=h;drawItemList();drawItemChart();drawItemImport(false);
 }
 /* 예산과목 목(편성목): 세목 번호 앞 세 자리 */
