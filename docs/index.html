@@ -445,6 +445,11 @@ body.desk nav.tabs button .n{margin-left:auto}
 body.desk nav.tabs button.on{font-weight:800;color:var(--b)}
 body.desk #filters{padding:12px clamp(14px,2vw,32px) 0}
 body.desk .bar{scrollbar-width:thin}
+/* 왼쪽 메뉴: 화면 높이에 맞춰 남는 공간을 줄 간격으로 나눠 가짐(모자라면 최소 높이) */
+body.desk .bar .wrap{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}
+body.desk .bar .wrap>*{flex:none}
+body.desk .bar .wrap>nav.tabs{flex:1 1 auto;display:flex}
+body.desk nav.tabs button{flex:1 0 auto;max-height:44px}
 
 .pguide{margin-top:4px}.pguide summary{cursor:pointer;color:var(--b);font-size:13px;font-weight:600}.pguide .status{margin-top:4px}
 .hot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px;font-size:.92em}
@@ -458,12 +463,12 @@ body.desk .bar{scrollbar-width:thin}
 @media (max-width:1750px),(max-height:900px){
 body.desk{padding-left:240px}
 body.desk .bar{width:240px}body.desk .dock{left:240px}
-body.desk main > .card{padding:11px 18px;margin-bottom:9px}
-body.desk .card .title,body.desk .wkrow .wkt{font-size:17px;line-height:1.45;margin:2px 0 5px}
+body.desk main > .card{padding:17px 22px;margin-bottom:15px}
+body.desk .card .title,body.desk .wkrow .wkt{font-size:17px;line-height:1.5;margin:6px 0 10px}
 body.desk .card .cmeta,body.desk .wkrow .wkh{font-size:13px}
 body.desk .panel .sech h3{font-size:16px}
-body.desk .sec{font-size:14.5px;grid-template-columns:84px 1fr;gap:10px;margin:5px 0}body.desk .sec .sh{font-size:12.5px;padding:3px 0}
-body.desk .pts{font-size:14.5px}body.desk .fact{font-size:13.5px}body.desk .fact i{font-size:11.5px}
+body.desk .sec{font-size:14.5px;grid-template-columns:86px 1fr;gap:14px;margin:10px 0;line-height:1.7}body.desk .sec .sh{font-size:12.5px;padding:3px 0}
+body.desk .pts{font-size:14.5px;line-height:1.65}body.desk .pts li{margin:0 0 5px}body.desk .fact{font-size:13.5px}body.desk .fact i{font-size:11.5px}
 body.desk details.more summary{font-size:13px}body.desk .sum{font-size:14px}
 body.desk .picks li{font-size:16.5px;padding:8px 0}body.desk .picks a{font-size:16.5px}body.desk .picks .pw,body.desk .picks .pw .status{font-size:13px}
 body.desk .spq p{font-size:17px}body.desk .spl{font-size:15px}
@@ -474,7 +479,7 @@ body.desk .dock .btn{min-height:36px;padding-top:6px;padding-bottom:6px;font-siz
 body.desk .bar .wrap{padding:10px 12px 14px}
 body.desk .searchrow{gap:6px}body.desk .searchrow input{font-size:13px;padding:7px 11px;min-height:34px}
 body.desk .searchrow .btn.icon{min-height:32px;height:32px;width:32px;min-width:32px;padding:0}body.desk .searchrow .upd{font-size:11.5px}
-body.desk .teambar{gap:4px;margin:7px 0;padding:7px 8px}body.desk .teambar .tb{font-size:13.5px;padding:4px 10px;min-height:30px}
+body.desk .teambar{gap:6px;margin:9px 0;padding:9px 9px}body.desk .teambar .tb{font-size:13.5px;padding:4px 10px;min-height:32px}
 body.desk nav.tabs{margin-top:0}body.desk nav.tabs button{min-height:27px;padding:3px 10px;font-size:13.5px}
 body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;padding:0 10px 2px 13px}
 }
