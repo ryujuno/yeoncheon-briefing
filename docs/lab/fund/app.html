@@ -644,7 +644,41 @@ tr.warnrow td{background:#fff7e0}
 .mtwo{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:900px){.mtwo{grid-template-columns:1fr}}
 .mlist{list-style:none;margin:0;padding:0}.mlist li{padding:8px 10px;border-radius:10px}.mlist li:nth-child(odd){background:rgba(31,56,100,.035)}
 .maddr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.maddr input{flex:1;min-width:200px}.mbulk{margin:0 0 8px}
-.geof{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}#mMsg:empty{display:none}.mtable td:first-child,.mtable th:first-child{white-space:nowrap}.mtable td.fx,.mtable th:last-child{text-align:left}
+.geof{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}#mMsg:empty{display:none}
+/* ───── 시작 화면(사업 위치 지도) ───── */
+#mapIntro{--fT:'Noto Serif KR','Nanum Myeongjo',serif;--fB:'IBM Plex Sans KR','Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;font-family:var(--fB);position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 90% at 50% 40%,#16305a 0%,#0b1a33 55%,#070f1f 100%);color:#e8eef8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 24px 46px;opacity:0;transition:opacity .45s}
+#mapIntro.on{opacity:1}#mapIntro.out{opacity:0;transform:scale(1.04);transition:opacity .6s,transform .7s;pointer-events:none}
+#mapIntro .mi-top{text-align:center;animation:miUp .8s .1s both}
+#mapIntro .mi-k{font-size:14px;letter-spacing:.18em;color:rgba(232,238,248,.6);font-weight:700}
+#mapIntro .mi-t{font-size:clamp(22px,3.2vw,34px);font-weight:800;margin-top:6px}#mapIntro .mi-t b{color:#ffd166}
+#mapIntro .mi-stage{display:flex;align-items:center;gap:clamp(16px,3vw,48px);width:min(1180px,100%);justify-content:center}
+#mapIntro svg{width:min(760px,60vw,calc((100vh - 275px) * 1.03));height:auto;overflow:visible}
+#mapIntro .mia{fill:var(--c);fill-opacity:0;stroke:rgba(255,255,255,.85);stroke-width:2;stroke-dasharray:4000;stroke-dashoffset:4000;animation:miDraw 1.3s var(--d) ease-out forwards,miFill .8s calc(var(--d) + .7s) ease-out forwards}
+#mapIntro .mil{font-size:24px;font-weight:800;fill:rgba(255,255,255,.9);text-anchor:middle;paint-order:stroke;stroke:rgba(11,26,51,.55);stroke-width:4px;opacity:0;animation:miFade .6s var(--d) ease-out forwards}
+#mapIntro .mip{opacity:0;animation:miFade .01s var(--d) forwards}
+#mapIntro .mip-d{fill:var(--c);stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:miDrop .55s var(--d) cubic-bezier(.2,1.4,.4,1) both}
+#mapIntro .mip-g{fill:var(--c);opacity:.0;animation:miGlowA 1.4s var(--d) ease-out forwards}
+#mapIntro .mip-r{fill:none;stroke:var(--c);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0;animation:miRing 1.1s var(--d) ease-out}
+#mapIntro .mi-side{min-width:230px;animation:miUp .8s .5s both}
+#mapIntro .mi-big{font-size:clamp(54px,7vw,88px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}#mapIntro .mi-big small{font-size:22px;font-weight:700;margin-left:6px;color:rgba(232,238,248,.75)}
+#mapIntro .mi-sub{font-size:20px;margin-top:8px;color:rgba(232,238,248,.8);font-variant-numeric:tabular-nums}#mapIntro .mi-sub b{color:#fff;font-size:26px}
+#mapIntro .mi-leg{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+#mapIntro .mi-leg div{display:flex;align-items:center;gap:10px;font-size:16px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,transparent);opacity:0;transform:translateX(-10px);animation:miIn .5s var(--d) ease-out forwards}
+#mapIntro .mi-leg i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}#mapIntro .mi-leg b{margin-left:auto;font-size:18px}
+#mapIntro .mi-bot{min-height:28px;text-align:center;font-size:clamp(16px,1.8vw,21px);color:rgba(232,238,248,.85);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}#mapIntro .mi-bot.on{opacity:1;transform:none}#mapIntro .mi-bot b{color:#ffd166}
+#mapIntro .mi-skip{position:absolute;right:22px;bottom:20px;font:inherit;font-size:14px;color:rgba(232,238,248,.8);background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:8px 16px;cursor:pointer}#mapIntro .mi-skip:hover{background:rgba(255,255,255,.16)}
+@media (max-width:760px){#mapIntro .mi-stage{flex-direction:column;gap:8px}#mapIntro svg{width:min(92vw,calc((100vh - 330px) * 1.03))}#mapIntro .mi-side{min-width:0;text-align:center}#mapIntro .mi-leg{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}#mapIntro .mi-leg div{font-size:13px;padding:5px 9px}}
+@keyframes miDraw{to{stroke-dashoffset:0}}@keyframes miFill{to{fill-opacity:.8}}@keyframes miFade{to{opacity:1}}
+@keyframes miDrop{0%{transform:translateY(-40px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes miGlowA{0%{opacity:0}30%{opacity:.9}100%{opacity:.45}}
+@keyframes miRing{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+@keyframes miUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes miIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#mapIntro{display:none}}
+
+#mapIntro .mi-t,#mapIntro .mi-big,#mapIntro .mi-sub b,#mapIntro .mil,#mapIntro .mi-leg b,#mapIntro .mi-t b{font-family:var(--fT);font-weight:900}
+
+.mtable td:first-child,.mtable th:first-child{white-space:nowrap}.mtable td.fx,.mtable th:last-child{text-align:left}
 .mapsvg .emd{fill-opacity:.42;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}.mapsvg .emd:hover{fill-opacity:.6}.mapsvg .emd.on{fill-opacity:.72}.mapsvg .emd.dim{fill-opacity:.12}
 .mapsvg .emdl{font-size:16px;font-weight:800;fill:rgba(31,41,55,.78);paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3.5px}
 .mapsvg .ml{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.mapsvg .ml-river{stroke:#3b82f6;stroke-opacity:.45;stroke-width:1.6}.mapsvg .ml-river.big{stroke-opacity:.7;stroke-width:3.2}
@@ -1060,7 +1094,7 @@ function vCards(){
   <div class="small num">집행 ${fmt(c.spent)} / 배분 ${fmt(c.alloc)}백만원 · <b>${fmt(c.rate,1)}%</b>${p.updatedAt?` <span class="muted">· 최종 수정 ${esc(ymd(String(p.updatedAt).slice(0,10)))}${p.updatedBy?' · '+esc(who(p.updatedBy)):''}</span>`:''}</div>
   ${(()=>{const im=impactOf(p);return im?`<div class="impact small">전체 집행률 중 이 사업 몫 <b>${fmt(im.now,2)}%p</b> · 남은 ${fmt(im.rem)}백만원 모두 집행 시 전체 <b>+${fmt(im.full,2)}%p</b> · 1억원당 +${fmt(im.per100,2)}%p</div>`:''})()}
   <details data-det="${esc(p.id)}"${open?' open':''}><summary>관리카드 내용</summary><div class="body">
-  <h4>□ 사업개요</h4><dl><dt>위치</dt><dd>${txt(p.location)}${p.area==='군 전역'?' <span class="small muted">(군 전역)</span>':hasXY(p)?' <span class="small muted">(지도 표시됨)</span>':''}</dd><dt>사업기간</dt><dd>${txt(p.period)}</dd>${p.schedule?`<dt>추진 일정</dt><dd>${esc(p.schedule)}</dd>`:''}${p.progressRate!==''&&p.progressRate!=null?`<dt>공정률</dt><dd>${esc(fmt(p.progressRate,1))}%${p.rateAsOf?' <span class="small muted">('+esc(ym(p.rateAsOf))+' 기준)</span>':''}</dd>`:''}<dt>사업비</dt><dd>${txt(costLine(p))}</dd><dt>사업내용</dt><dd>${txt(p.content)}</dd></dl>
+  <h4>□ 사업개요</h4><dl><dt>위치</dt><dd>${txt(p.location)}${p.area==='지도 제외'?' <span class="small muted">(지도 제외)</span>':p.area==='군 전역'?' <span class="small muted">(군 전역)</span>':hasXY(p)?' <span class="small muted">(지도 표시됨)</span>':''}</dd><dt>사업기간</dt><dd>${txt(p.period)}</dd>${p.schedule?`<dt>추진 일정</dt><dd>${esc(p.schedule)}</dd>`:''}${p.progressRate!==''&&p.progressRate!=null?`<dt>공정률</dt><dd>${esc(fmt(p.progressRate,1))}%${p.rateAsOf?' <span class="small muted">('+esc(ym(p.rateAsOf))+' 기준)</span>':''}</dd>`:''}<dt>사업비</dt><dd>${txt(costLine(p))}</dd><dt>사업내용</dt><dd>${txt(p.content)}</dd></dl>
   <h4>□ 기금 집행현황 <span class="small muted">(단위: 백만원, %)</span></h4><div class="scroll"><table class="kpi"><thead><tr><th>배분연도</th><th class="r">배분액(A)</th><th class="r">집행액(B)</th><th class="r">집행률(B/A)</th></tr></thead><tbody>
   ${yrs(p).map(y=>`<tr><td>${esc(y.year||'-')}</td><td class="r num">${fmt(y.alloc)}</td><td class="r num">${fmt(y.spent)}</td><td class="r num">${fmt(pct(n(y.spent),n(y.alloc)),1)}</td></tr>`).join('')}
   <tr><td><b>총계</b></td><td class="r num">${fmt(c.alloc)}</td><td class="r num">${fmt(c.spent)}</td><td class="r num"><b>${fmt(c.rate,2)}</b></td></tr></tbody></table></div>
@@ -1415,7 +1449,7 @@ async function geoLookup(addr){if(!window.YC_WEB||!YC_WEB.call)throw new Error('
 function mapYears(p){const s=new Set();(p.byYear||[]).forEach(y=>{const v=parseInt(y.year);if(v>2000)s.add(v)});const m=String(p.period||'').match(/20\d\d/g);
   if(m){const a=+m[0],b=Math.min(+m[m.length-1],a+15);for(let y=a;y<=b;y++)s.add(y)}return s}
 const mapCost=p=>n(p.costTotal)||n(p.alloc);
-function mapItems(){const L=progList();return S.allProjects.map(p=>{const id=progOf(p),x=L.find(q=>q.id===id)||{name:id};const xy=hasXY(p),wide=p.area==='군 전역';
+function mapItems(){const L=progList();return S.allProjects.filter(p=>p.area!=='지도 제외').map(p=>{const id=progOf(p),x=L.find(q=>q.id===id)||{name:id};const xy=hasXY(p),wide=p.area==='군 전역';
   return {p,id,x,col:mapColor(id),xy,wide,lat:+p.lat,lng:+p.lng,emd:xy&&!wide?emdOf(+p.lng,+p.lat):''}})}
 function mapOn(){const L=progList().map(x=>x.id);return S.map.progs?S.map.progs.filter(i=>L.includes(i)):L}
 function mapFiltered(){const on=mapOn(),y=S.map.year;return mapItems().filter(o=>on.includes(o.id)&&(!y||mapYears(o.p).has(+y)))}
@@ -1985,7 +2019,7 @@ function openCard(id){
   <div class="fg">${F('사업명','name')}${F('담당 부서(팀)','dept','text','list="deptList"')}<datalist id="deptList">${[...new Set(S.projects.map(x=>x.dept).filter(Boolean))].map(d=>`<option value="${esc(d)}">`).join('')}</datalist>${isFund()?`<label class="f">계정<select id="f_account"><option${p.account==='기초'?' selected':''}>기초</option><option${p.account==='광역'?' selected':''}>광역</option></select></label>`:`<input type="hidden" id="f_account" value="${esc(p.account||'전체')}">`}${F('배분연도','years','text','placeholder="예: ’25."')}${F('연번','no','number','step="1"')}</div>
   <div class="fg">${F('위치(주소)','location')}${F('사업기간','period','text','placeholder="예: 2025. 3. ~ 2026. 6."')}${F('담당자(연락처)','manager')}${F('담당자 내선번호(이 번호로 들어온 사람만 수정)','mgrExt','text','inputmode="numeric" maxlength="5" placeholder="예: 2025"'+(ISADMIN?'':' readonly'))}</div>
   <div class="fg">${F('총사업비(백만원)','costTotal','number','step="any" min="0"')}${F('국비','costNat','number','step="any" min="0"')}${F('도비','costProv','number','step="any" min="0"')}${F('군비','costLocal','number','step="any" min="0"')}</div>
-  <div class="fg"><label class="f">좌표(위도, 경도)<input id="f_coord" value="${hasXY(p)?esc(p.lat+', '+p.lng):''}" placeholder="예: 38.1009, 127.0830 · 주소로 찾기 가능"></label><label class="f">지도 표시<select id="f_area"><option value="">지점(지도에 점으로)</option><option value="군 전역"${p.area==='군 전역'?' selected':''}>군 전역(지도에 찍지 않음)</option></select></label><div class="f geof"><button type="button" id="geoBtn">주소로 좌표 찾기</button><span class="small muted" id="geoMsg" role="status">${hasXY(p)?esc('좌표 저장됨'+(p.geoSrc?' · '+p.geoSrc:'')):'구간 사업(도로·폐선 등)은 대표 지점 한 곳'}</span></div></div>
+  <div class="fg"><label class="f">좌표(위도, 경도)<input id="f_coord" value="${hasXY(p)?esc(p.lat+', '+p.lng):''}" placeholder="예: 38.1009, 127.0830 · 주소로 찾기 가능"></label><label class="f">지도 표시<select id="f_area"><option value="">지점(지도에 점으로)</option><option value="군 전역"${p.area==='군 전역'?' selected':''}>군 전역(지도에 찍지 않음)</option><option value="지도 제외"${p.area==='지도 제외'?' selected':''}>지도 제외(선정 중 등)</option></select></label><div class="f geof"><button type="button" id="geoBtn">주소로 좌표 찾기</button><span class="small muted" id="geoMsg" role="status">${hasXY(p)?esc('좌표 저장됨'+(p.geoSrc?' · '+p.geoSrc:'')):'구간 사업(도로·폐선 등)은 대표 지점 한 곳'}</span></div></div>
   <div class="fg">${F('공정률(%) · 시설사업','progressRate','number','step="any" min="0" max="100" placeholder="성과지표가 없으면 공정률로 성과를 봄"')}${F('추진 일정(착공·준공 예정 등)','schedule','text','placeholder="예: 착공 ’27. 3. / 준공 ’28. 12."')}</div>
   ${A('사업내용','content')}
   <fieldset><legend>${isFund()?'기금 집행현황(배분연도별, 백만원)':'집행현황(연도별 '+esc(TERM(S.prog).basis)+'·집행액, 백만원)'}</legend><div class="rows" id="yRows">${(isNew?[{year:new Date().getFullYear(),alloc:'',spent:''}]:yrs(p)).map(yRow).join('')}</div><div class="acts" style="margin-top:8px"><button type="button" id="yAdd">배분연도 추가</button></div></fieldset>
@@ -2224,8 +2258,59 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#hl
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='hlogo'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showIntro()}});
 
 
+/* ───── 시작 화면: 사업 위치 지도 애니메이션(창마다 한 번) ───── */
+const MI={el:null,done:false,got:false,t0:0,timer:null};
+function mapIntroStart(){
+  try{if(sessionStorage.getItem('ycMapIntro')==='1')return}catch(e){}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!document.getElementById('miFont')){const l=document.createElement('link');l.id='miFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&family=IBM+Plex+Sans+KR:wght@500;700&display=swap';document.head.appendChild(l)}
+  const P=MPJ,ring=r=>'M'+r.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+  const areas=EMD.map((e,i)=>`<path class="mia" style="--c:${EMD_COL[e.n]||'#9fb3c8'};--d:${(i*0.09).toFixed(2)}s" d="${e.r.map(ring).join('')}"/>`).join('');
+  const labels=EMD.map((e,i)=>{const [x,y]=P.f(e.c[0],e.c[1]);return `<text class="mil" style="--d:${(1.1+i*0.05).toFixed(2)}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(e.n)}</text>`}).join('');
+  const el=document.createElement('div');el.id='mapIntro';el.setAttribute('role','dialog');el.setAttribute('aria-label','사업 위치 지도 시작 화면');
+  el.innerHTML=`<div class="mi-top"><div class="mi-k">연천군 사업 위치도</div><div class="mi-t">미래전략담당관 총괄 사업 <b>추진</b> 현황</div></div>
+  <div class="mi-stage"><svg viewBox="-20 -20 ${P.W+40} ${P.H+40}" aria-hidden="true"><defs><filter id="miGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g class="mi-areas">${areas}</g><g>${labels}</g><g id="miPts"></g></svg>
+  <div class="mi-side"><div class="mi-big"><span id="miN">0</span><small>건</small></div><div class="mi-sub">총사업비 <b id="miC">0</b>억원</div><div id="miLeg" class="mi-leg"></div></div></div>
+  <div class="mi-bot" id="miBot"></div><button type="button" class="mi-skip" id="miSkip">건너뛰기</button>`;
+  document.body.appendChild(el);MI.el=el;MI.t0=performance.now();
+  requestAnimationFrame(()=>el.classList.add('on'));
+  el.querySelector('#miSkip').onclick=()=>mapIntroEnd(true);
+  document.addEventListener('keydown',mapIntroKey);
+  MI.timer=setTimeout(()=>{if(!MI.got)mapIntroEnd()},9000);
+  if(S.allProjects&&S.allProjects.length)mapIntroData();
+}
+function mapIntroKey(e){if(e.key==='Escape'&&MI.el)mapIntroEnd(true)}
+function mapIntroData(){
+  if(!MI.el||MI.got||!S.allProjects||!S.allProjects.length)return;if(!(S.programs&&(S.programs.list||[]).length)&&performance.now()-MI.t0<3000){setTimeout(mapIntroData,300);return}MI.got=true;clearTimeout(MI.timer);
+  const L=progList(),items=mapItems(),gi=id=>{const i=L.findIndex(x=>x.id===id);return i<0?99:i};
+  const pts=items.filter(o=>o.xy&&!o.wide).sort((a,b)=>gi(a.id)-gi(b.id)||b.lat-a.lat);
+  const all=items.length,cost=Math.round(items.reduce((t,o)=>t+mapCost(o.p),0)/100);
+  const wait=Math.max(0,1500-(performance.now()-MI.t0));
+  const g=MI.el.querySelector('#miPts'),step=Math.min(90,2300/Math.max(pts.length,1));
+  let html='',k=0,prev=null,gap=0;
+  pts.forEach(o=>{if(prev!==null&&o.id!==prev)gap+=260;prev=o.id;const [x,y]=MPJ.f(o.lng,o.lat),d=((wait+k*step+gap)/1000).toFixed(2);k++;
+    html+=`<g class="mip" style="--c:${o.col};--d:${d}s"><circle class="mip-r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16"/><circle class="mip-g" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" filter="url(#miGlow)"/><circle class="mip-d" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/></g>`});
+  g.innerHTML=html;
+  const groups=L.map(x=>({x,n:items.filter(o=>o.id===x.id).length})).filter(q=>q.n);
+  const leg=MI.el.querySelector('#miLeg');let acc=0;
+  leg.innerHTML=groups.map(q=>{const s=pts.filter(o=>o.id===q.x.id),d=((wait+(pts.indexOf(s[0])>=0?pts.indexOf(s[0]):0)*step+acc)/1000).toFixed(2);acc+=260;return `<div style="--c:${mapColor(q.x.id)};--d:${d}s"><i></i>${esc(q.x.name)} <b>${q.n}건</b></div>`}).join('');
+  const dur=wait+k*step+gap+500;
+  const tick=(ts)=>{if(!MI.el)return;const p=Math.min(1,Math.max(0,(performance.now()-MI.t0-wait)/(dur-wait)));
+    MI.el.querySelector('#miN').textContent=Math.round(all*p);MI.el.querySelector('#miC').textContent=fmt(Math.round(cost*p));if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+  const wide=items.filter(o=>o.wide).length,none=items.filter(o=>!o.wide&&!o.xy).length,nemd=new Set(pts.map(o=>o.emd).filter(Boolean)).size;
+  setTimeout(()=>{if(!MI.el)return;const b=MI.el.querySelector('#miBot');b.innerHTML=`<b>${nemd}개 읍·면 ${pts.length}개소 추진</b> · 군 전역 ${wide}건${none?` · 위치 미입력 ${none}건`:''} 별도`;b.classList.add('on')},dur);
+  setTimeout(()=>mapIntroEnd(),dur+1900);
+}
+function mapIntroEnd(skip){
+  if(!MI.el)return;const el=MI.el;MI.el=null;clearTimeout(MI.timer);document.removeEventListener('keydown',mapIntroKey);
+  try{sessionStorage.setItem('ycMapIntro','1')}catch(e){}
+  el.classList.add('out');setTimeout(()=>el.remove(),skip?250:700);
+}
+
 /* ───── 저장소 연결(비밀번호 확인 뒤 시작) ───── */
 async function startApp(){
+  try{mapIntroStart()}catch(e){}
   if(S.acc==='2027')S.acc='기초';
   if(!window.YC_WEB){const cn=document.getElementById('claudeNote');if(cn)cn.hidden=false}
   const conn=$('#conn');
@@ -2237,14 +2322,14 @@ async function startApp(){
   try{const user=await window.claude.use('user');S.user=user;const w=user?await user.can('data.write'):null;if(w===false)S.canWrite=false;if(user){try{S.uid=await user.id()}catch(e){}}}catch(e){}
   const fail=()=>{clearTimeout(timer);S.failed=true;conn.textContent='저장소 연결이 끊겼습니다. 화면을 다시 열어 주십시오.'};
   db.collection('projects').onSnapshot(snap=>{
-    S.allProjects=snap.docs.map(d=>({...d.data(),id:d.id}));applyProg();
+    S.allProjects=snap.docs.map(d=>({...d.data(),id:d.id}));applyProg();try{mapIntroData()}catch(e){}
     if(!snap.metadata.fromCache){S.confirmed=true;clearTimeout(timer);conn.textContent=(S.canWrite?'저장소(구글 시트) 연결됨 · 다른 직원 화면에는 30초 안에 반영됩니다':'저장소 연결됨 · 열람 전용')+(MYEXT?' · 내선 '+MYEXT+(ISADMIN?'(총괄: 전체 수정)':'(담당자: 담당 사업만 수정)'):'')}
     if(!dlg.open||S.view)render();
     if(!snap.metadata.fromCache)recordTrend();
   },fail);
   db.collection('plan').onSnapshot(snap=>{S.plan=snap.docs.map(d=>({...d.data(),id:d.id}));if(!snap.metadata.fromCache)S.planOk=true;render()},fail);
   db.doc('ref/fund27').onSnapshot(snap=>{S.fund27=snap.exists?snap.data():null;render()},fail);
-  db.collection('settings').onSnapshot(snap=>{S.setDocs={};snap.docs.forEach(d=>S.setDocs[d.id]=d.data());S.programs=S.setDocs.programs||{list:[]};applyProg();render()},fail);
+  db.collection('settings').onSnapshot(snap=>{S.setDocs={};snap.docs.forEach(d=>S.setDocs[d.id]=d.data());S.programs=S.setDocs.programs||{list:[]};applyProg();render();try{mapIntroData()}catch(e){}},fail);
   try{db.collection('trend').onSnapshot(snap=>{S.trend=snap.docs.map(d=>d.data());if(S.view==='summary')render()},()=>{})}catch(e){}
   try{db.collection('photo').orderBy('at','desc').limit(500).onSnapshot(snap=>{S.photos=snap.docs.map(d=>d.data());if(S.view==='cards'||S.view==='mine')render()},()=>{})}catch(e){}
   try{db.collection('hist').orderBy('at','desc').limit(300).onSnapshot(snap=>{S.hist=snap.docs.map(d=>({...d.data(),hid:d.id}));resolveNames();if(S.view==='cards')render()},()=>{})}catch(e){}
