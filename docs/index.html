@@ -384,18 +384,15 @@ body:not(.desk) .refs{grid-template-columns:repeat(9,minmax(0,1fr))}
 @media (min-width:641px) and (max-width:860px){.teambar .tl{display:none}.teambar{justify-content:space-between}.mob .tb,.tb{padding:8px 9px;gap:4px}.teambar .tb i{display:none}.teambar{gap:5px}body:not(.desk) nav.tabs button{padding:8px 5px;font-size:14px}body:not(.desk) nav.tabs .tgl{display:none}}
 @media (min-width:761px) and (max-width:1199px){.ptop{grid-template-columns:minmax(0,1fr) 150px}}
 /* 프로필 구분(큰 구분 + 세부 구분) */
-.pgt{margin-top:14px;border-top:1px solid var(--line)}
-.pgr{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
-.pgs{display:flex;flex-wrap:wrap;gap:6px}
-.pgt button{border:0;background:color-mix(in srgb,var(--b) 9%,transparent);color:inherit;border-radius:9px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
-.pgt button.pgm{background:transparent;font-weight:800;padding-left:8px}
+/* 프로필 분류: 큰 구분은 한 줄, 세부 구분은 고른 것만 아래 줄에 */
+.pgt{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}.pgr{display:contents}
+.pgt button{border:0;background:color-mix(in srgb,var(--b) 9%,transparent);color:inherit;border-radius:9px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.pgt button.pgm{font-weight:800}
 .pgt button:hover{background:color-mix(in srgb,var(--b) 20%,transparent)}
-.pgt button.on{background:#1f5bb5;color:#fff}
+.pgt button.on,.pgr.cur .pgm{background:#1f5bb5;color:#fff}
 .pgt small{opacity:.7;font-weight:600}
-.phs{font-weight:700;color:var(--b)}.panel h3 .status{font-weight:500}
-body.desk .pgt button{font-size:15.5px}body.desk .pgr{grid-template-columns:132px minmax(0,1fr)}
-@media (max-width:640px){.pgt{display:flex;flex-wrap:wrap;gap:6px;border:0}.pgr{display:contents}.pgt button.pgm{background:color-mix(in srgb,var(--b) 9%,transparent);padding:8px 11px}.pgt button.pgm.on,.pgr.cur .pgm{background:#1f5bb5;color:#fff}
-  .pgs{display:none}.pgr.cur .pgs{display:flex;order:9;flex-basis:100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}}
+.pgs{display:none;flex-wrap:wrap;gap:6px}.pgr.cur .pgs{display:flex;order:9;flex-basis:100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+@media (max-width:640px){.pgt button{padding:8px 11px}}
 /* 예산서 */
 .bgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .panel.bgp{margin:0;grid-column:span var(--n)}@media (min-width:1251px){.panel.bgp:nth-child(3):last-child{grid-column:3/-1}}.bgg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
@@ -441,6 +438,15 @@ nav.tabs button .n{color:#8394a6}
 img.thumb{opacity:.92}
 }
 
+.tic{display:none}
+body.desk .tic{display:inline-flex;width:20px;height:20px;border-radius:6px;align-items:center;justify-content:center;flex:none;margin-right:9px}
+body.desk nav.tabs button{justify-content:flex-start;color:var(--ink,#1c2733);font-weight:600}
+body.desk nav.tabs button .n{margin-left:auto}
+body.desk nav.tabs button.on{font-weight:800;color:var(--b)}
+body.desk #filters{padding:12px clamp(14px,2vw,32px) 0}
+body.desk .bar{scrollbar-width:thin}
+
+.pguide{margin-top:4px}.pguide summary{cursor:pointer;color:var(--b);font-size:13px;font-weight:600}.pguide .status{margin-top:4px}
 .hot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px;font-size:.92em}
 .hot b{background:#c2410c;color:#fff;border-radius:6px;padding:2px 8px;font-size:.92em}
 .hot span{color:#9a3412;font-weight:600}
@@ -452,12 +458,6 @@ img.thumb{opacity:.92}
 @media (max-width:1750px),(max-height:900px){
 body.desk{padding-left:240px}
 body.desk .bar{width:240px}body.desk .dock{left:240px}
-body.desk .bar .wrap{padding:10px 12px 14px}
-body.desk .searchrow{gap:6px}body.desk .searchrow input{font-size:13px;padding:7px 11px;min-height:34px}
-body.desk .searchrow .btn.icon{min-height:32px;height:32px;width:32px;min-width:32px;padding:0}body.desk .searchrow .upd{font-size:11.5px}
-body.desk .teambar{gap:4px;margin:7px 0;padding:7px 8px}body.desk .teambar .tb{font-size:13.5px;padding:4px 10px;min-height:30px}
-body.desk nav.tabs{margin-top:0}body.desk nav.tabs button{min-height:27px;padding:3px 10px;font-size:13.5px}
-body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;padding:0 10px 2px 13px}
 body.desk main > .card{padding:11px 18px;margin-bottom:9px}
 body.desk .card .title,body.desk .wkrow .wkt{font-size:17px;line-height:1.45;margin:2px 0 5px}
 body.desk .card .cmeta,body.desk .wkrow .wkh{font-size:13px}
@@ -470,7 +470,15 @@ body.desk .spq p{font-size:17px}body.desk .spl{font-size:15px}
 body.desk .bgt b{font-size:16px}body.desk .bgn{font-size:14px}
 body.desk .dock .btn{min-height:36px;padding-top:6px;padding-bottom:6px;font-size:13.5px}
 }
-@media (max-height:780px){body.desk nav.tabs button{min-height:23px;padding:1px 10px;font-size:13px}body.desk .teambar .tb{min-height:26px;padding:2px 10px;font-size:13px}body.desk .teambar{gap:3px;margin:5px 0;padding:5px 8px}body.desk nav.tabs .tsep{margin:2px 0}}
+@media (max-width:1750px),(max-height:1250px){
+body.desk .bar .wrap{padding:10px 12px 14px}
+body.desk .searchrow{gap:6px}body.desk .searchrow input{font-size:13px;padding:7px 11px;min-height:34px}
+body.desk .searchrow .btn.icon{min-height:32px;height:32px;width:32px;min-width:32px;padding:0}body.desk .searchrow .upd{font-size:11.5px}
+body.desk .teambar{gap:4px;margin:7px 0;padding:7px 8px}body.desk .teambar .tb{font-size:13.5px;padding:4px 10px;min-height:30px}
+body.desk nav.tabs{margin-top:0}body.desk nav.tabs button{min-height:27px;padding:3px 10px;font-size:13.5px}
+body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;padding:0 10px 2px 13px}
+}
+@media (max-height:780px){body.desk .bar .wrap{padding:7px 12px 6px}body.desk nav.tabs button{min-height:23px;padding:1px 10px;font-size:13px}body.desk .teambar .tb{min-height:26px;padding:2px 10px;font-size:13px}body.desk .teambar{gap:3px;margin:5px 0;padding:5px 8px}body.desk nav.tabs .tsep{margin:2px 0}}
 </style>
 </head>
 <body>
@@ -933,8 +941,9 @@ const NO_TEAM = new Set(["AI","매일경제","매경칼럼","우수사례"]);   
 const teamOk = x => !fTeams.size || NO_TEAM.has(x.cat) || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
 
+const TABIC = t => ICONS[t] ? `<i class="tic" style="background:${TILE_COLOR[t]}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]}</svg></i>` : "";
 function renderTabs(){
-  const btn = (t, cls) => `<button class="${cls} ${t===tab?"on":""}" data-t="${t}">${tabLabel(t)}<span class="n">${countFor(t)}</span></button>`;
+  const btn = (t, cls) => `<button class="${cls} ${t===tab?"on":""}" data-t="${t}">${TABIC(t)}${tabLabel(t)}<span class="n">${countFor(t)}</span></button>`;
   $("#tabs").innerHTML = WORK_TABS.map(t => btn(t, "")).join("") + '<span class="tsep" aria-hidden="true"></span><span class="tgl">참고·도구</span>' + REF_TABS.map(t => btn(t, "minor")).join("");
   { const n = $("#tabs"), on = n.querySelector("button.on"); if (on && n.scrollWidth > n.clientWidth) n.scrollLeft = on.offsetLeft - n.offsetLeft - 40; }   // 휴대폰: 지금 보는 메뉴가 보이게
   $("#tabs").querySelectorAll("button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; teamBoard = false; try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
@@ -992,7 +1001,7 @@ function outline(x){
                        : x.gongmo.includes("비수도권") ? "비수도권 한정 여부 확인, 수도권 인구감소지역 예외 건의 검토 필요"
                        : "공모 대상·자격 확인 필요");
     if (x.yc && !관련.length) 관련.push("연천군 직접 관련 자료");
-    if (!관련.length && x._teams.length) 관련.push(`${x._teams.join("·")} 소관 업무 관련 동향 확인`);
+    if (!관련.length && x._teams.length) 관련.push(HOT(x) ? `${x._teams.join("·")} 핵심 업무 관련 : 연천군 적용·대응방안 검토 필요` : `${x._teams.join("·")} 소관 업무 관련 동향 확인`);
     if (!관련.length) 관련.push("직접 관련성 낮음, 동향 참고");
   }
   return {개요, 주요, 관련};
@@ -1060,6 +1069,7 @@ const TEAMTAG = t => `<span class="tmk" style="--tc:${TEAM_HEX[t]||"var(--b)"}" 
 // 개요·주요내용·연천군 영향력 세 칸 요약(카드·휴대폰 7일 목록·팀별 화면 공통)
 // 연천군 영향이 큰 자료 → 까닭을 돌려줌(없으면 ""). 단순 행사·기탁 소식까지 강조되지 않도록 좁게 잡음
 const HOT_NOT = /기탁|기부|후원|성금|봉사|수상|표창|시상|공모전|축제|공연|전시|행사|패트롤|소식\]|워크숍|워크샵|연수|간담회|위문|인사 ?발령|부고|발굴|개소 ?\d+주년|골프장|방문|칼럼|메시지|예방\.\.\./;
+const HOT_KEY = /인구 ?(?:정책|전략|감소|소멸)|저출생|저출산|생활인구|지방 ?소멸|지방 ?우대|균형 ?(?:발전|성장)|지방시대|5극 ?3특|공공기관[^,]{0,12}이전|혁신도시|기회발전특구|평화경제특구|기본 ?(?:사회|소득)|특수상황지역|접경|민통선|민간인 ?통제|군사시설 ?보호|군사 ?규제|미활용 ?군용지|DMZ|비무장지대|남북 ?교류|귀농|귀촌|청년마을|(?<!지)방산(?!림)|반려동물 ?(?:테마|추모|산업)|고향사랑/;
 function HOT(x){
   if (NO_TEAM.has(x.cat) || x.open) return "";
   if (/신청 검토/.test(x.gongmo || "")) return "공모 신청 검토";
@@ -1068,7 +1078,8 @@ function HOT(x){
   if ((x.kws || []).includes("지방우대") && x._score >= 6) return "지방우대 관련";
   if (x.cat === "연천군") return pj && x._score >= 12 ? "군 핵심사업" : "";
   if (/연천/.test(x.title)) return "연천군 직접 관련";
-  return pj && x._score >= 6 ? "공약·주요업무 관련" : "";
+  if (pj && x._score >= 6) return "공약·주요업무 관련";
+  return (x.cat === "중앙부처" || x.cat === "경기도") && HOT_KEY.test(x.title) && !/유의하여|사실이 ?아|해명|설명자료/.test(x.title) ? "팀 핵심 업무 관련" : "";
 }
 const HOTBOX = x => { const h = HOT(x); return h ? `<div class="hot"><b>영향 높음</b><span>${h}</span><span class="hotgo" role="button" tabindex="0" data-hot="${x.id}">클로드에게 보내 대응방안 만들기 →</span></div>` : ""; };
 function SECS(x, noRel){
@@ -1245,7 +1256,7 @@ function profileView(){
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
   return `<div class="panel"><h3>${curTeam() ? esc(curTeam()) + " 관련 주요 인사" : "미래전략담당관 업무 관련 주요 인사"}</h3>
     <div class="status">${curTeam() ? `담당 인사 ${pPool().filter(p=>pTeams(p).length).length}명을 먼저, 모든 팀 공통 인사 ${pPool().filter(p=>!pTeams(p).length).length}명을 뒤에 보여 줍니다.` : "「팀별로 보기」에서 팀을 누르면 그 팀 관련 인사만 볼 수 있습니다."}</div>
-    <div class="status">${esc(P.note)} (정리 ${esc(P.updated)})<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div>
+    <details class="pguide"><summary>이용 안내 · 정리 ${esc(P.updated)}</summary><div class="status">${esc(P.note)}<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div></details>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${pgrp ? "이 분류" : curTeam() ? "이 팀" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
     <div class="pgt">${(() => { const n = k => pPool().filter(p => pIn(p, k)).length, B = (k, t, c) => `<button class="${c} ${pgrp===k?"on":""}" data-pgrp="${esc(k)}">${esc(t)} <small>${n(k)}</small></button>`;
       return `<div class="pgr ${pgrp?"":"cur"}">${B("", "전체", "pgm")}</div>` + pGroups().filter(n).map(g => { const S = pSubs(g).filter(s => n(g+"|"+s)); return `<div class="pgr ${pgrp.split("|")[0]===g?"cur":""}">${B(g, g, "pgm")}<div class="pgs">${S.map(s => B(g+"|"+s, s, "")).join("")}</div></div>`; }).join(""); })()}</div></div>` + (padd ? profileForm() : "")
@@ -1380,7 +1391,10 @@ function bindProfiles(){
 /* ───────── 휴대폰 첫 화면(아이콘 메뉴 + 최근 7일 요약) ───────── */
 const sideMenu = () => innerWidth > 1100 || (innerWidth >= 1000 && innerWidth > innerHeight);   // PC·태블릿 가로는 왼쪽 메뉴
 const isMobile = () => !sideMenu() && matchMedia("(max-width: 640px), (pointer: coarse) and (max-width: 1100px)").matches;
-const markMob = () => { document.body.classList.toggle("mob", isMobile()); document.body.classList.toggle("desk", sideMenu()); };
+const markMob = () => { document.body.classList.toggle("mob", isMobile()); document.body.classList.toggle("desk", sideMenu());
+  const f = $("#filters"), m = $("#main");                                 // 거르기 단추: PC는 기사 목록 위, 휴대폰·태블릿은 메뉴 아래
+  if (!f || !m || !m.before) return;
+  if (sideMenu()){ if (f.nextElementSibling !== m) m.before(f); } else { const w = document.querySelector(".bar .wrap"); if (f.parentElement !== w) w.append(f); } };
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
 const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필","군수님말씀","알림","북마크"];
 let home = isMobile() && !location.hash;
