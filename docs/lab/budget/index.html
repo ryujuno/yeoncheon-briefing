@@ -17,11 +17,10 @@
     --ui:"Pretendard","Noto Sans KR","맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
   *{box-sizing:border-box}
   html,body{margin:0}
-  :root{--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.78);--gline:rgba(255,255,255,.7);--shadow:0 4px 18px rgba(20,40,70,.10)}
-  body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 700px at 8% -10%,#cfe0f6 0%,transparent 60%),radial-gradient(1000px 650px at 100% 110%,#cdeee3 0%,transparent 60%),linear-gradient(135deg,#e9f0f9 0%,#f3f6fa 50%,#eaf6f1 100%)}
-  .glass{background:var(--glass);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid var(--gline);box-shadow:var(--shadow)}
-  body{font-family:var(--ui);color:var(--ink);background:transparent;word-break:keep-all;line-height:1.45;font-size:15px;font-variant-numeric:tabular-nums}
-  header{display:flex;align-items:center;gap:14px;padding:8px 16px;margin:10px 24px 4px;flex-wrap:wrap;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--gline);border-radius:14px;box-shadow:var(--shadow)}
+  :root{--glass:#fff;--glass2:#fff;--gline:#dfe5ec;--shadow:none}
+  .glass{background:var(--glass);border:1px solid var(--gline);box-shadow:var(--shadow)}
+  body{font-family:var(--ui);color:var(--ink);background:var(--bg);word-break:keep-all;line-height:1.45;font-size:15px;font-variant-numeric:tabular-nums}
+  header{display:flex;align-items:center;gap:14px;padding:8px 16px;margin:10px 24px 4px;flex-wrap:wrap;background:transparent}
   .mlogo{height:54px;width:auto;flex:none}
   .brand{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
   .brand h1{margin:0;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
@@ -35,10 +34,10 @@
   .asof{background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:var(--ink)}
   .asof b{color:var(--b)}
   nav{display:flex;gap:6px;padding:6px 24px;flex-wrap:wrap;align-items:center}
-  nav button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--gline);background:var(--glass2);backdrop-filter:blur(6px);border-radius:10px;padding:7px 14px;cursor:pointer;color:var(--sub)}
+  nav button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--gline);background:var(--glass2);border-radius:10px;padding:7px 14px;cursor:pointer;color:var(--sub)}
   nav button.on{border-color:var(--b);color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 14%,transparent)}
   main{padding:4px 24px 20px}
-  section.step{background:var(--glass);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid var(--gline);box-shadow:var(--shadow);border-radius:14px;padding:12px 14px;margin-bottom:12px;min-width:0}
+  section.step{background:var(--glass);border:1px solid var(--gline);box-shadow:var(--shadow);border-radius:14px;padding:12px 14px;margin-bottom:12px;min-width:0}
   .step h2{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--b);color:#fff;font-size:12px;font-weight:700;flex:none}
   .mini{font:inherit;font-size:13px;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;color:inherit}
@@ -56,7 +55,7 @@
 
   /* 카드 */
   .cards{display:grid;grid-template-columns:minmax(330px,1.9fr) repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}
-  .card{background:var(--glass);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid var(--gline);box-shadow:var(--shadow);border-radius:14px;padding:10px 12px;min-width:0;position:relative}
+  .card{background:var(--glass);border:1px solid var(--gline);box-shadow:var(--shadow);border-radius:14px;padding:10px 12px;min-width:0;position:relative}
   .card.team{cursor:pointer}
   .card.team:hover{background:var(--glass2)}
   .card.team.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 30%,transparent);border-color:var(--b);background:var(--glass2)}
@@ -86,12 +85,12 @@
   .chip.wrap{white-space:normal;flex:1 1 auto;border-radius:10px}
   .tbl{overflow:auto;border:1px solid var(--gline);border-radius:10px;background:rgba(255,255,255,.28);max-height:max(300px,calc(100vh - 410px))}
   table{border-collapse:collapse;width:100%;font-size:13px}
-  th{position:sticky;top:0;background:rgba(236,241,247,.9);backdrop-filter:blur(6px);color:var(--sub);text-align:left;padding:6px 7px;font-weight:700;z-index:1;white-space:nowrap}
+  th{position:sticky;top:0;background:rgba(236,241,247,.9);color:var(--sub);text-align:left;padding:6px 7px;font-weight:700;z-index:1;white-space:nowrap}
   th.s{cursor:pointer}th.s:hover{color:var(--ink)}
   td{border-top:1px solid rgba(200,212,225,.6);padding:5px 7px;vertical-align:middle}
   td.n,th.n{text-align:right;white-space:nowrap}
   td.src{font-size:12px;color:var(--sub)}
-  tfoot td{position:sticky;bottom:0;background:rgba(246,249,252,.9);backdrop-filter:blur(6px);font-weight:700;border-top:2px solid var(--line)}
+  tfoot td{position:sticky;bottom:0;background:rgba(246,249,252,.9);font-weight:700;border-top:2px solid var(--line)}
   .pj{font-weight:700}
   .pu{font-size:12px;color:var(--sub)}
   .tm{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px}
@@ -182,7 +181,7 @@
     html,body{overflow-x:clip}  /* 넘친 요소가 화면을 넓혀 아래 탭이 밀려나지 않게 */
     .who select{padding:5px 6px}.asof{white-space:nowrap}
     .asof{flex:1;font-size:12px;padding:5px 8px}
-    nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(20,40,70,.06);
+    nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.9);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(20,40,70,.06);
       padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px;flex-wrap:nowrap}
     nav button{flex:1;border:0;background:transparent;backdrop-filter:none;box-shadow:none!important;border-radius:10px;padding:9px 2px;font-size:14px;white-space:nowrap;min-width:0}
     nav button.on{background:#eef4fb}
@@ -252,7 +251,7 @@
   }
   /* 휴대폰 카드 목록 */
   .mlist{display:flex;flex-direction:column;gap:6px}
-  .mrow{border:1px solid var(--gline);border-radius:10px;padding:8px 10px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .mrow{border:1px solid var(--gline);border-radius:10px;padding:8px 10px;background:var(--glass);}
   .mrow.lowr{background:rgba(255,240,240,.7)}
   .dl{padding:6px 0;border-top:1px solid var(--line)}.dl:first-child{border-top:0;padding-top:0}.dl:last-child{padding-bottom:0}
   .mrow .t{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
@@ -284,10 +283,96 @@
   .mdet>.f+.dl{border-top:0;padding-top:0}
   .mh{font-size:15px;margin:14px 4px 6px}
   .msum{background:var(--glass2);border:1px solid var(--gline);border-radius:10px;padding:8px 10px;font-size:13px}
+  /* ── 뉴스·보도자료 화면과 같은 모양 ── */
+  #rail{display:none}.ng{display:none}
+  .step h2:not(:has(.num))::before,.tsum h2::before,h3.mh::before,.hh::before{content:"";flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px #d6e6f7;margin:0 6px 0 4px;vertical-align:.08em}
+  .lock h2::before{display:none!important}
+  section.flat{background:transparent;border:0;padding:0}
+  .hh{display:flex;align-items:center;gap:4px;margin:14px 2px 8px;font-size:15.5px}.hh .f{font-weight:400}.hh .chip{font-weight:600}
+  h3.mh{font-size:15.5px}
+  .low{color:var(--bad)!important}
+  tr.lowr td,.lt tr.lowr td,.mrow.lowr{background:#fff}
+  .tbl{background:#fff;border-color:var(--line)}th{background:#eef4fb;color:#33475f}tfoot td{background:#f6f9fc}
+  .lt th{background:#eef4fb;border-bottom-color:var(--line)}
+  tr.pr:hover td,tr.it:hover td{background:#f5f9fd}
+  .chip,.mini,.mfind input,.mfind select,.who select{border-width:1px;border-color:var(--line)}
+  .mini.pri{background:var(--b);border-color:var(--b);color:#fff;font-weight:800}
+  .pl{display:inline-flex;align-items:center;gap:4px;border:1px solid #cfdae6;border-radius:999px;padding:0 7px;font-size:11.5px;font-weight:600;line-height:1.55;color:#33475f;white-space:nowrap;vertical-align:.1em}.pl i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+  .lt.t5 .pl{font-size:12.5px}
+  .kv span,.msum .v span,.dl .v span,.ml .v span,.mrow .v span{border-bottom:0}
+  /* 합계: 하늘색 숫자 칸 */
+  .tsum{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .tsum h2{margin:0 0 9px;font-size:16.5px}.tsum h2 em{font-style:normal;font-weight:400;font-size:13px;color:var(--sub);margin-left:4px}
+  .tsum dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px;background:none;border-radius:0}
+  .tsum dl>div{display:block!important;background:#eef4fb;border:0!important;border-radius:10px;padding:8px 12px!important}
+  .tsum dt{font-size:13px;color:#4a5b6e}.tsum dd{font-size:21px!important;font-weight:900;color:var(--b);letter-spacing:-.02em;line-height:1.25}
+  .tsum .rr dd{font-size:26px!important;line-height:1.05}
+  .tsum .exn{margin-top:6px}
+  /* 팀 단추 */
+  .tt{border:1px solid var(--line);background:#fff;border-radius:12px}
+  .tt .bar{background:#e6edf5}
+  .tt.on{background:var(--c);border-color:var(--c);color:#fff}.tt.on .tn i{background:#fff}.tt.on .bar{background:rgba(255,255,255,.3)}.tt.on .bar i{background:#fff}
+  .tt.on b.low,.tg b.low{background:#fff;color:var(--bad)!important;border-radius:6px;padding:0 5px;justify-self:start}
+  /* 휴대폰 팀 타일 */
+  .tgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}
+  .tg{font:inherit;border:1px solid var(--c);background:var(--c);color:#fff;border-radius:14px;padding:8px 9px;min-height:58px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3px;min-width:0;cursor:pointer}
+  .tg span{font-size:14px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}.tg b{font-size:14.5px;font-weight:800;line-height:1.35}
+  .tg:first-child{grid-column:span 2}.tg:first-child span{font-size:16px}.tg:first-child b{font-size:17px}
+  .tgs.has .tg:not(.on){background:#fff;color:var(--ink);border-color:var(--line)}.tgs.has .tg:not(.on) b.low{padding:0}
+  .tg:focus-visible,nav button:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 45%,transparent);outline-offset:1px}
+  .msum{border-color:var(--line);border-radius:14px;padding:10px 12px}
+  .msum .v{background:none;border:0;border-radius:0;gap:6px;overflow:visible;margin-top:6px}.msum .v>div{background:#eef4fb;border-radius:10px;padding:5px 2px}
+  .msum .v span{background:none;padding:0 5px}.msum .v b{color:var(--b);padding-top:0;padding-bottom:0}
+  .msum .r{font-size:26px;color:var(--b)}
+  @media (max-width:1000px),(max-width:1400px) and (pointer:coarse){section.flat{padding:0!important}nav{background:#fff;box-shadow:none}nav button.on{background:#eef4fb;color:var(--b)}header{margin-bottom:0}.hh .chip{min-height:34px}}
+  /* 태블릿 세로: 색이 찬 팀 타일 한 줄 */
+  @media (min-width:760px) and (max-width:1000px){
+    .tts:not(.has) .tt{background:var(--c);border-color:var(--c);color:#fff}.tts:not(.has) .tt .tn i{display:none}.tts:not(.has) .tt .bar{background:rgba(255,255,255,.3)}.tts:not(.has) .tt .bar i{background:#fff}
+    .tts:not(.has) .tt b.low{background:#fff;border-radius:6px;padding:0 5px;justify-self:start}
+    .tt{border-radius:14px}.tt .tn{font-size:15px;font-weight:800}
+  }
+  @media (min-width:1001px){
+    .tbs .tts{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:10px}
+    .tbs .tsum dl{grid-template-columns:1fr 1fr!important}.tbs .tsum dl>div{padding:7px 9px!important}.tbs .tsum dd{font-size:16px!important}.tbs .tsum .rr{grid-column:1/-1}.tbs .tsum .rr dd{font-size:28px!important}.tbs .tsum dl>div:last-child{grid-column:1/-1}
+    .tt.on b.low{justify-self:end}
+  }
+  /* PC: 왼쪽 고정 메뉴 */
+  body.desk{padding-left:272px}
+  body.desk #rail{display:flex;flex-direction:column;gap:12px;position:fixed;left:0;top:0;bottom:0;width:272px;padding:14px;overflow:auto;border-right:1px solid var(--line);background:var(--bg);z-index:10}
+  body.desk header{margin:10px 24px 2px;padding:4px 2px}body.desk main{padding-top:6px}
+  body.desk .who{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+  body.desk .who select{grid-column:span 3;height:38px;font-size:14px;border-radius:10px}
+  body.desk .who .asof{grid-column:1/-1;background:none;border:0;padding:0 2px;font-size:12.5px;color:var(--sub);white-space:nowrap}
+  body.desk .who .mini{grid-column:span 2;text-align:center;border-radius:10px;padding:6px 2px;white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink)}
+  .rbox{background:#fff;border:1.5px solid var(--b);border-radius:14px;padding:9px 10px 10px}.rbox h2{margin:0 0 7px;font-size:14px;color:var(--b)}
+  .rbox .tts{display:grid;grid-auto-flow:row;gap:6px;margin:0!important}
+  .rbox .tt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;min-height:43px;padding:6px 12px 7px}
+  .rbox .tt .tn{font-size:15px}.rbox .tt b{font-size:14.5px;font-weight:800}.rbox .tt .bar{grid-column:1/-1;height:4px;margin:0}
+  .rbox .tt:hover{border-color:var(--c)}
+  body.desk nav{flex-direction:column;align-items:stretch;gap:0;padding:0}
+  body.desk nav button{border:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;background:none;text-align:left;padding:9px 12px;font-size:15px;box-shadow:none}
+  body.desk nav button:hover{background:#e9eff6}
+  body.desk nav button.on{border-left-color:var(--b);background:#dbe5ef;color:var(--b)}
+  body.desk .ng{display:block;font-size:12px;color:var(--sub);margin:8px 0 2px;padding:9px 14px 0;border-top:1px solid var(--line)}
+  body.desk .tbw{grid-template-columns:minmax(0,1fr);gap:12px}body.desk .tbs{position:static}
+  body.desk .tsum dl{grid-template-columns:repeat(4,minmax(0,1fr))!important}body.desk .tsum .rr,body.desk .tsum dl>div:last-child{grid-column:auto}
+  body.desk .tsum dl>div{padding:8px 14px!important}body.desk .tsum dd{font-size:21px!important}body.desk .tsum .rr dd{font-size:26px!important}
+  body.desk .tbm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  @media (max-width:1200px){body.desk{padding-left:236px}body.desk #rail{width:236px;padding:10px}body.desk header{margin-left:16px;margin-right:16px}body.desk main{padding-left:16px;padding-right:16px}}
+  @media (max-height:800px){body.desk #rail{gap:9px;padding-top:10px}.rbox .tt{min-height:36px;padding:3px 12px 5px;gap:0 8px}.rbox .tts{gap:4px}body.desk nav button{padding:7px 12px}body.desk .ng{margin-top:4px;padding-top:6px}.mlogo{height:46px}}
+  .lt .dot:has(~ b .pl){display:none}
+  .hh:first-child{margin-top:8px}
+  @media (min-width:1001px){body:not(.desk) .tbs .tsum{padding:10px}body:not(.desk) .tbs .tsum h2{margin-bottom:6px;font-size:16px}body:not(.desk) .tbs .tsum h2 em{white-space:nowrap;font-size:12px}
+    body:not(.desk) .tbs .tsum dl{grid-template-columns:1fr!important;gap:5px}body:not(.desk) .tbs .tsum dl>div{display:flex!important;justify-content:space-between;align-items:center;grid-column:auto!important;padding:4px 10px!important}body:not(.desk) .tbs .tsum .rr dd{font-size:24px!important}
+    body:not(.desk) .tbs .tts{gap:4px;padding:8px}body:not(.desk) .tbs .tt{min-height:44px;padding:4px 10px 6px}}
+  body.desk .tsum{position:relative}body.desk .tsum .exn{position:absolute;right:16px;top:13px;margin:0}body.desk .tbm .mfind{margin-top:0}
+  @media (max-width:300px){.tg{padding:8px 5px}.tgs{gap:5px}.tg span{letter-spacing:-.06em}}
+  tr.grp td{background:#e6eff9;border-top:1px solid #c5d5e8}
 </style>
 </head>
 <body>
-<header>
+<aside id="rail"><div id="railW"></div><div id="railT"></div><div id="railN"></div></aside>
+<header id="hd">
   <style>
 .mL-st{transform-box:fill-box;transform-origin:50% 100%}
 .mL-sy{transform-box:fill-box}
@@ -346,6 +431,7 @@
   <button data-v="dash" class="on">세부사업별</button>
   <button data-v="item">예산과목별</button>
   <button data-v="quick">신속집행</button>
+  <span class="ng">도구</span>
   <button data-v="imp">엑셀 불러오기</button>
 </nav>
 <main id="panel"><div class="ldbox" role="status" aria-live="polite"><div class="ldsp"></div><b>예산 집행현황을 불러오는 중입니다…</b><small>잠시만 기다려 주세요 (5~10초 걸릴 수 있습니다)</small></div></main>
@@ -426,7 +512,8 @@ var MLAB_API='https://script.google.com/macros/s/AKfycbxOzeVNwWuWh_j_exL2plzFDhb
 var PIN='',INFO=null,DATA=null,VIEW='dash',YEAR='',UNIT='천원',TEAM='',ONLY_LOW=false,QUERY='',SORT={k:'',d:1},IMP=null,HIDE={};
 var MUL={'원':1,'천원':1000,'백만원':1000000};
 // 팀 색: 고정 순서(그래프·카드·표가 같은 색) — 색만으로 구분하지 않도록 이름을 늘 함께 씀
-var TEAM_COLOR={'인구정책팀':'#257de0','균형발전팀':'#f47230','투자유치팀':'#00b894','정책사업팀':'#f2a600','민군협력팀':'#ee7fac','공통(기본경비)':'#008a17','기본경비':'#8a7b6a','미분류':'#8a96a3','합계':'#1d2733'};
+var TEAM_COLOR={'인구정책팀':'#0b2e66','균형발전팀':'#123d7e','투자유치팀':'#1a55a3','정책사업팀':'#2270cc','민군협력팀':'#1f78b4','공통(기본경비)':'#5c6b7a','기본경비':'#5c6b7a','미분류':'#6d7986','합계':'#1d2733'};
+var LINE_COLOR={'인구정책팀':'#257de0','균형발전팀':'#f47230','투자유치팀':'#00b894','정책사업팀':'#f2a600','민군협력팀':'#ee7fac','공통(기본경비)':'#008a17','기본경비':'#8a7b6a','미분류':'#8a96a3','합계':'#1d2733'};
 var TEAMS=['기본경비','인구정책팀','균형발전팀','투자유치팀','정책사업팀','민군협력팀'];
 
 function $(id){return document.getElementById(id)}
@@ -437,7 +524,9 @@ function pct(s,b){return b?Math.round(s/b*1000)/10:0}
 function comma(n){return Math.round(n).toLocaleString('ko-KR')}
 function u(v){return comma(v/MUL[UNIT])}           // 선택한 단위로 바꾼 숫자
 function uu(v){return u(v)+UNIT}
-function tc(t){return TEAM_COLOR[t]||'#8a96a3'}
+function tc(t){return TEAM_COLOR[t]||'#6d7986'}
+function lc(t){return LINE_COLOR[t]||'#8a96a3'}   // 추이 그래프 선
+function pill(t){return '<span class="pl"><i style="--c:'+tc(t)+'"></i>'+esc(String(t).replace(/팀$/,''))+'</span>'}
 /* 빨간색 기준: 집행률이 기간 경과율보다 10%p 이상 낮을 때(경과율 = 기준일까지 지난 날 ÷ 그해 날 수 × 100) */
 var PACE=null,PACE_DAY='';
 function todayYmd(){return (INFO&&INFO.today)||new Date().toISOString().slice(0,10)}
@@ -464,8 +553,16 @@ if(/\.github\.io$/.test(location.hostname))showLock();else tryLogin('-',true);  
 window.addEventListener('pageshow',function(e){if(e.persisted&&INFO&&INFO.usePin)logout()});   // 뒤로 가기로 되살아난 화면도 다시 잠금
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){setView(b.dataset.v)}});
 
+/* PC는 왼쪽 메뉴(뉴스 화면과 같은 틀)에 조건·팀·탭을 모음. 잠금 화면과 휴대폰·태블릿은 원래 자리 */
+function desk(){return document.body.classList.contains('desk')}
+function place(on){
+  on=!!on&&!MOB;document.body.classList.toggle('desk',on);
+  if(on){$('railW').appendChild($('who'));$('railN').appendChild($('tabs'))}
+  else{$('railT').innerHTML='';$('hd').appendChild($('who'));$('hd').parentNode.insertBefore($('tabs'),$('hd').nextSibling)}
+}
+function railT(h){$('railT').innerHTML=h?'<div class="rbox"><h2>팀별로 보기</h2>'+h+'</div>':''}
 function showLock(msg){
-  PIN='';$('tabs').style.display='none';$('who').innerHTML='';
+  place(false);  PIN='';$('tabs').style.display='none';$('who').innerHTML='';
   $('panel').innerHTML='<section class="step lock"><h2 style="justify-content:center">🔒 담당관 PIN을 넣어 주세요</h2>'+
     '<input id="pinIn" class="pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="담당관 PIN" onkeydown="if(event.key===\'Enter\')tryLogin(this.value)">'+
     '<p class="hint">'+(msg?'<span class="warn">'+esc(msg)+'</span>':'예산 집행현황은 미래전략담당관만 볼 수 있습니다. 열 때마다 PIN을 넣어야 합니다.')+'</p>'+
@@ -492,6 +589,7 @@ function load(year){
     .catch(function(m){$('panel').innerHTML='<div class="loading warn">'+esc(m)+'</div>'});
 }
 function drawWho(){
+  place(true);
   var ys=(DATA.years||[]).slice();if(YEAR&&ys.indexOf(YEAR)<0)ys.push(YEAR);ys.sort();
   $('who').innerHTML='<select title="연도" onchange="TEAM=\'\';ITEM_TEAM=\'\';QTEAM=\'\';ITEMS=null;QUICK=null;QEDIT=false;load(this.value)">'+ys.map(function(y){return '<option'+(y===YEAR?' selected':'')+' value="'+y+'">'+y+'년</option>'}).join('')+'</select>'+
     '<select title="금액 단위" onchange="UNIT=this.value;pref(\'mlab_bud_unit\',UNIT);render()">'+['원','천원','백만원'].map(function(x){return '<option'+(x===UNIT?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+
@@ -501,7 +599,7 @@ function drawWho(){
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
     (INFO&&INFO.usePin?'<button class="mini" onclick="logout()" title="잠그기">'+(MOB?'🔒':'잠그기')+'</button>':'');
 }
-function render(){if(!PIN||!DATA)return;tabNames();setPace();({dash:renderDash,item:renderItem,quick:renderQuick,imp:renderImp})[VIEW]($('panel'))}
+function render(){if(!PIN||!DATA)return;tabNames();setPace();railT('');({dash:renderDash,item:renderItem,quick:renderQuick,imp:renderImp})[VIEW]($('panel'))}
 
 function sumBy(rows){
   var t={},T={budget:0,spent:0,n:0};
@@ -527,19 +625,9 @@ function renderDash(p){
     p.innerHTML='<section class="step"><h2><span class="num">1</span>'+esc(YEAR)+'년 예산이 아직 없습니다</h2><p>「엑셀 불러오기」에서 세출예산사업명세서 엑셀을 끌어다 놓으면 미래전략담당관 세부사업이 들어옵니다.</p>'+
       '<button class="go" onclick="setView(\'imp\')">엑셀 불러오기</button></section>';return}
   var S=sumBy(DATA.rows);
-  if(side()){p.innerHTML=staleBar(DATA.asOf,'세부사업별')+'<section class="step" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();return}
-  var h='';
-  teamList().forEach(function(t){
-    var x=S.team[t];if(!x)return;var r=pct(x.spent,x.budget);
-    h+='<div class="card team'+(TEAM===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="TEAM=(TEAM===\''+t+'\'?\'\':\''+t+'\');renderDash($(\'panel\'));if(MOB)window.scrollTo(0,0)" title="누르면 아래 표를 이 팀으로 거릅니다">'+
-      '<div class="nm"><span class="dot"></span>'+esc(t)+' <span class="f">'+x.n+'개</span></div>'+
-      (t==='기본경비'?'<div class="f">행정운영경비·반환금 등</div>':'')+
-      '<div class="rate'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'<small>%</small></div><div class="bar"><i style="width:'+Math.min(100,r)+'%"></i></div>'+
-      '<div class="kv v sm"><div><span>예산</span><b>'+u(x.budget)+'</b></div><div><span>실집행</span><b>'+u(x.spent)+'</b></div><div><span>잔액</span><b>'+u(x.budget-x.spent)+'</b></div></div>'+
-      '</div>';
-  });
-  h=staleBar(DATA.asOf,'세부사업별')+'<section class="step" id="tblS"></section><h3 class="mh">팀별 합계 <span class="f">누르면 위 목록을 그 팀만 봅니다</span></h3><div class="cards">'+h+'</div><section class="step" id="chS"></section>';
-  p.innerHTML=h;drawTable();drawChart();
+  if(side()){p.innerHTML=staleBar(DATA.asOf,'세부사업별')+'<section class="step flat" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();return}
+  // 휴대폰: 팀별 숫자는 위 팀 타일로 봄(아래에 되풀이하지 않음)
+  p.innerHTML=staleBar(DATA.asOf,'세부사업별')+'<section class="step flat" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();
 }
 
 function drawTable(bodyOnly){
@@ -629,17 +717,17 @@ function exNote(){var it=VIEW==='item',x=exclOf(it?ITEMS:DATA,it?ITEM_TEAM:TEAM)
 function mSum(name,n,b,sp){var r=pct(sp,b);
   return '<div class="msum"><div class="t"><b>'+name+' <span class="f">'+n+'</span></b><span class="r'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'%</span></div>'+
     '<div class="v"><div><span>예산현액</span><b>'+u(b)+'</b></div><div><span>실집행액</span><b>'+u(sp)+'</b></div><div><span>실집행잔액</span><b>'+u(b-sp)+'</b></div></div>'+exNote()+'</div>'}
-function mChips(cur,rows,set){return '<div class="chips"><span class="chip'+(cur?'':' on')+'" onclick="'+set('')+'">전체</span>'+
-  teamList().filter(function(t){return rows.some(function(r){return r.team===t})}).map(function(t){return '<span class="chip'+(cur===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="'+set(t)+'"><i></i>'+esc(t.replace(/팀$/,''))+'</span>'}).join('')}
+function mTiles(cur,rows,set){   // 휴대폰: 뉴스 첫 화면과 같은 팀 타일
+  var S=sumBy(rows);
+  function bt(t,l,x,c){var p=pct(x.spent,x.budget);return '<button class="tg'+(cur===t?' on':'')+'" style="--c:'+c+'" onclick="'+set(t)+'"><span>'+l+'</span><b class="'+(x.budget>0&&LOW(p)?'low':'')+'">'+p.toFixed(1)+'%</b></button>'}
+  return '<h3 class="hh">팀별로 보기 <span class="f">집행률</span></h3><div class="tgs'+(cur?' has':'')+'">'+bt('','전체',S.total,'#005DAB')+teamList().filter(function(t){return S.team[t]}).map(function(t){return bt(t,esc(t.replace(/팀$/,'')),S.team[t],tc(t))}).join('')+'</div>'}
 function mHead(s){
   var T=sumBy(DATA.rows.filter(function(r){return !TEAM||r.team===TEAM})).total,lowN=DATA.rows.filter(function(r){return (!TEAM||r.team===TEAM)&&r.budget>0&&LOW(pct(r.spent,r.budget))}).length;
   var LW='<label class="chip'+(ONLY_LOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(ONLY_LOW?'checked':'')+' onchange="ONLY_LOW=this.checked;drawTable()">늦은 사업만 ('+lowN+')</label>',T5=side();
-  return (T5?tSide(TEAM?esc(TEAM):esc(YEAR)+'년 합계',T.n+'개 사업 · '+UNIT,T.budget,T.spent,TEAM,DATA.rows,function(t){return "TEAM=\'"+t+"\';drawTable();drawChart()"})+'<div class="tbm">':mSum(TEAM?esc(TEAM):esc(YEAR)+'년 합계',T.n+'개 사업 · '+UNIT,T.budget,T.spent))+
+  return (T5?tSide(TEAM?esc(TEAM):esc(YEAR)+'년 합계',T.n+'개 사업 · '+UNIT,T.budget,T.spent,TEAM,DATA.rows,function(t){return "TEAM=\'"+t+"\';drawTable();drawChart()"})+'<div class="tbm">':mTiles(TEAM,DATA.rows,function(t){return "TEAM=\'"+t+"\';drawTable();drawChart()"})+mSum(TEAM?esc(TEAM):esc(YEAR)+'년 합계',T.n+'개 사업 · '+UNIT,T.budget,T.spent)+'<h3 class="hh">세부사업별 실집행<span class="sp"></span>'+LW+'</h3>')+
     '<div class="mfind"><input id="q" type="search" placeholder="사업명 찾기" value="'+esc(QUERY)+'" oninput="QUERY=this.value;drawTable(true)">'+
     '<select title="정렬" onchange="var v=this.value.split(\'|\');SORT={k:v[0],d:+v[1]||1};drawTable(true)">'+
-    [['','예산서 순'],['rate|1','집행률 낮은 순'],['rate|-1','집행률 높은 순'],['budget|-1','예산 큰 순'],['rest|-1','잔액 큰 순']].map(function(o){return '<option value="'+o[0]+'"'+((SORT.k+'|'+SORT.d)===o[0]||(!SORT.k&&!o[0])?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+(T5?LW:'')+'</div>'+
-    (T5?'':mChips(TEAM,DATA.rows,function(t){return "TEAM=\'"+t+"\';drawTable()"})+
-    LW+'</div>');
+    [['','예산서 순'],['rate|1','집행률 낮은 순'],['rate|-1','집행률 높은 순'],['budget|-1','예산 큰 순'],['rest|-1','잔액 큰 순']].map(function(o){return '<option value="'+o[0]+'"'+((SORT.k+'|'+SORT.d)===o[0]||(!SORT.k&&!o[0])?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+(T5?LW:'')+'</div>';
 }
 /* 목록 표: 머리줄은 한 번, 숫자는 세로로 맞춤. 접힌 화면은 이름 아래 숫자(두 줄), 펼친 화면은 한 줄 */
 var MQW=window.matchMedia?window.matchMedia('(min-width:600px)'):null;
@@ -653,9 +741,11 @@ function side(){return !MOB||tab()}   // 왼쪽 합계·팀 단추를 쓰는 화
 function tSide(name,n,b,sp,cur,rows,set,extra){
   var S=sumBy(rows),r=pct(sp,b),A=S.total;
   function bt(t,l,x,c){var p=pct(x.spent,x.budget);return '<button class="tt'+(cur===t?' on':'')+'" style="--c:'+c+'" onclick="'+set(t)+'"><span class="tn"><i></i>'+l+'</span><b class="'+(x.budget>0&&LOW(p)?'low':'')+'">'+p.toFixed(1)+'%</b><span class="bar"><i style="width:'+Math.min(100,p)+'%"></i></span></button>'}
-  return '<aside class="tbs"><div class="tsum"><div class="tr"><span>'+name+'</span><b class="'+(LOW(r)?'low':'')+'">'+r.toFixed(1)+'%</b><em>'+n+'</em></div>'+
-    '<dl><div><dt>예산현액</dt><dd>'+u(b)+'</dd></div><div><dt>실집행액</dt><dd>'+u(sp)+'</dd></div><div><dt>실집행잔액</dt><dd>'+u(b-sp)+'</dd></div></dl>'+exNote()+'</div>'+
-    '<div class="tts">'+bt('','전체',A,'#005DAB')+teamList().filter(function(t){return S.team[t]}).map(function(t){return bt(t,esc(t.replace(/팀$/,'')),S.team[t],tc(t))}).join('')+'</div>'+(extra||'')+'</aside>'}
+  var T='<div class="tts'+(cur?' has':'')+'">'+bt('','전체',A,'#005DAB')+teamList().filter(function(t){return S.team[t]}).map(function(t){return bt(t,esc(desk()?t:t.replace(/팀$/,'')),S.team[t],tc(t))}).join('')+'</div>';
+  if(desk()){railT(T);T=''}
+  return '<aside class="tbs"><div class="tsum"><h2>'+name+' <em>'+n+'</em></h2>'+
+    '<dl><div class="rr"><dt>집행률</dt><dd class="'+(LOW(r)?'low':'')+'">'+r.toFixed(1)+'%</dd></div><div><dt>예산현액</dt><dd>'+u(b)+'</dd></div><div><dt>실집행액</dt><dd>'+u(sp)+'</dd></div><div><dt>실집행잔액</dt><dd>'+u(b-sp)+'</dd></div></dl>'+exNote()+'</div>'+
+    T+(extra||'')+'</aside>'}
 function tSub(nm,b,sp){var p=pct(sp,b);return '<tr class="subr"><td>'+nm+'</td><td class="n">'+u(b)+'</td><td class="n">'+u(sp)+'</td><td class="n">'+u(b-sp)+'</td><td class="n'+(b>0&&LOW(p)?' low':'')+'">'+p.toFixed(1)+'%</td></tr>'}
 function ltHead(first){var w=wide();
   if(tab())return '<table class="lt w t5"><thead><tr><th>'+first+'</th><th>예산현액</th><th>실집행액</th><th>잔액</th><th>집행률</th></tr></thead><tbody>';
@@ -675,7 +765,7 @@ function mTable(rows){
   rows.forEach(function(r){
     var rt=pct(r.spent,r.budget),low=r.budget>0&&LOW(rt),src=[['국',r.gukbi],['균',r.gyun],['도',r.dobi],['군',r.gunbi],['기타·변경',r.budget-r.gukbi-r.gyun-r.dobi-r.gunbi]].filter(function(x){return Math.abs(x[1])>=1});
     var op=PROJ_OPEN[key(r.project)];
-    h+=mLine({low:low,op:op,c:tc(r.team),name:esc(r.project),rate:rt,sp:r.spent,b:r.budget,click:'toggleProj(\''+esc(key(r.project))+'\')'});
+    h+=mLine({low:low,op:op,c:tc(r.team),name:esc(r.project)+(TEAM?'':' '+pill(r.team)),rate:rt,sp:r.spent,b:r.budget,click:'toggleProj(\''+esc(key(r.project))+'\')'});
     if(op&&tab()){h+=ltSpan('deth','<b>'+esc(r.team)+'</b>'+(r.unit?' · '+esc(r.unit):'')+(src.length>1||(src[0]&&src[0][0]!=='군')?' · 재원 '+src.map(function(x){return x[0]+' '+u(x[1])}).join(' / '):''))+projRows(r.project);return}
     if(op)h+=ltSpan('det','<div class="mdet"><div class="f">'+esc(r.team)+(r.unit?' · '+esc(r.unit):'')+' · 예산현액 <b>'+u(r.budget)+'</b>'+(src.length>1||(src[0]&&src[0][0]!=='군')?'<br>재원 '+src.map(function(x){return x[0]+' '+u(x[1])}).join(' / '):'')+'</div>'+projDetail(r.project)+'</div>');
   });
@@ -688,7 +778,7 @@ function mTable(rows){
 function drawChart(){
   lineChart({box:$('chS'),num:3,title:'집행률 추이',sub:'날짜별, 매일 10시 이호조 기준',
     hist:(DATA.history||[]).map(function(h){return {date:h.date,name:h.team,budget:h.budget,spent:h.spent}}),
-    names:['합계'].concat(teamList()),color:tc,focus:TEAM,
+    names:['합계'].concat(teamList()),color:lc,focus:TEAM,
     empty:'아직 집행 기록이 없습니다.<br>매일 10시 이호조 조회 결과가 들어오면 여기에 그려집니다.',redraw:'drawChart()'});
 }
 function lineChart(cfg){
@@ -749,7 +839,7 @@ var _rz;window.addEventListener('resize',function(){clearTimeout(_rz);_rz=setTim
    대상 사업(대상액 비우면 예산현액)·목표(구분·목표일·목표율)를 화면에서 정하고, 실적은 매일 10시 이호조 집행액으로 자동 계산 */
 var QUICK=null,QEDIT=false,QDRAFT=null,QTEAM='',QLOW=false;
 var QCOL={'신속집행':'#1d2733','목표 진도':'#c0392b'};
-function qc(n){return QCOL[n]||tc(n)}
+function qc(n){return QCOL[n]||lc(n)}
 function qRows(){
   var cur={};DATA.rows.forEach(function(r){cur[key(r.project)]=r});
   return QUICK.items.map(function(x){var r=cur[key(x.project)]||null,b=r?r.budget:0;
@@ -771,7 +861,7 @@ function qLow(rate){var p=qPace(qDay());return p!=null&&rate<p}
 function md(ymd){return (+ymd.slice(5,7))+'. '+(+ymd.slice(8,10))+'.'}
 function dleft(ymd){var a=new Date(qDay()+'T00:00:00'),b=new Date(ymd+'T00:00:00'),n=Math.round((b-a)/864e5);return n>0?'D-'+n:n===0?'D-day':'지남'}
 
-function renderQuick(p){
+function renderQuick(p){if(desk())railT('');
   if(!QUICK||QUICK.year!==YEAR){
     p.innerHTML=ldBox('신속집행 자료를');
     run('getQuick',PIN,YEAR).then(function(d){QUICK=d;if(VIEW==='quick')renderQuick($('panel'))}).catch(function(m){p.innerHTML='<div class="loading warn">'+esc(m)+'</div>'});
@@ -826,7 +916,8 @@ function drawQuickTable(R){
   if(side()){   // PC·태블릿: 팀 단추 한 줄 + 목록
     var tm={},A={b:0,s:0};R.forEach(function(r){var x=tm[r.team]=tm[r.team]||{b:0,s:0};x.b+=r.target;x.s+=r.spent;A.b+=r.target;A.s+=r.spent});
     function bt(t,l,x,c){var p=pct(x.s,x.b);return '<button class="tt'+(QTEAM===t?' on':'')+'" style="--c:'+c+'" onclick="QTEAM=\''+t+'\';drawQuickTable()"><span class="tn"><i></i>'+l+'</span><b class="'+(x.b>0&&qLow(p)?'low':'')+'">'+p.toFixed(1)+'%</b><span class="bar"><i style="width:'+Math.min(100,p)+'%"></i></span></button>'}
-    h='<div class="tts" style="margin-top:0">'+bt('','전체',A,'#005DAB')+teamList().filter(function(t){return tm[t]}).map(function(t){return bt(t,esc(t.replace(/팀$/,'')),tm[t],tc(t))}).join('')+'</div><div class="qbar">'+
+    var QT='<div class="tts'+(QTEAM?' has':'')+'" style="margin-top:0">'+bt('','전체',A,'#005DAB')+teamList().filter(function(t){return tm[t]}).map(function(t){return bt(t,esc(desk()?t:t.replace(/팀$/,'')),tm[t],tc(t))}).join('')+'</div>';if(desk()){railT(QT);QT=''}
+    h=QT+'<div class="qbar">'+
       (pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:18px;height:18px;margin:0 6px 0 0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">대상 사업·목표 설정</button></div>'}
   if(tab()){
     h+='<table class="lt w t5"><thead><tr><th>세부사업</th><th>대상액</th><th>실집행액</th><th>'+(gl?esc(gl.name)+' 부족':'미집행액')+'</th><th>집행률</th></tr></thead><tbody>';
@@ -958,9 +1049,8 @@ function renderItem(p){
   {ITEM_LIST=list;
     var c0=h.indexOf('<div class="icards">'),c1=h.indexOf('<div class="lower">'),f1=h.indexOf('<div class="card"><div class="nm"><span class="num">3</span>');
     var T5=side(),FC='<span class="chip'+(ITEM_FOC?' on':'')+'" onclick="ITEM_FOC=!ITEM_FOC;renderItem($(\'panel\'))">★ 중점 과목만</span>',setT=function(t){return "ITEM_TEAM=\'"+t+"\';renderItem($(\'panel\'))"};
-    h=h.slice(0,c0)+'<section class="step">'+(T5?'<div class="tbw">'+tSide(ITEM_TEAM?esc(ITEM_TEAM):esc(YEAR)+'년 합계',list.length+'개 과목 · '+UNIT,T.budget,T.spent,ITEM_TEAM,ITEMS.rows,setT)+'<div class="tbm">':mSum(ITEM_TEAM?esc(ITEM_TEAM):esc(YEAR)+'년 합계',list.length+'개 과목 · '+UNIT,T.budget,T.spent))+
-      '<div class="mfind"><input id="iq" type="search" placeholder="과목·사업명 찾기" value="'+esc(ITEM_Q)+'" oninput="ITEM_Q=this.value;drawItemList()">'+(T5?FC:'')+'<button class="mini" onclick="hwpxPick(false)" title="고른 과목의 표를 한글 파일로">한글로 내려받기</button>'+(MOB?'':'<button class="mini" onclick="hwpxPick(true)" title="세목 아래 세부사업(부기)까지">세부사업까지 한글로</button><button class="mini" onclick="list_all()">모두 펼치기</button><button class="mini" onclick="ITEM_OPEN={};drawItemList()">모두 접기</button>')+'</div>'+
-      (T5?'':mChips(ITEM_TEAM,ITEMS.rows,setT)+FC+'</div>')+
+    h=h.slice(0,c0)+'<section class="step flat">'+(T5?'<div class="tbw">'+tSide(ITEM_TEAM?esc(ITEM_TEAM):esc(YEAR)+'년 합계',list.length+'개 과목 · '+UNIT,T.budget,T.spent,ITEM_TEAM,ITEMS.rows,setT)+'<div class="tbm">':mTiles(ITEM_TEAM,ITEMS.rows,setT)+mSum(ITEM_TEAM?esc(ITEM_TEAM):esc(YEAR)+'년 합계',list.length+'개 과목 · '+UNIT,T.budget,T.spent)+'<h3 class="hh">예산과목별 실집행<span class="sp"></span>'+FC+'</h3>')+
+      '<div class="mfind"><input id="iq" type="search" placeholder="과목·사업명 찾기" value="'+esc(ITEM_Q)+'" oninput="ITEM_Q=this.value;drawItemList()">'+(T5?FC:'')+'<button class="mini pri" onclick="hwpxPick(false)" title="고른 과목의 표를 한글 파일로">한글로 내려받기</button>'+(MOB?'':'<button class="mini" onclick="hwpxPick(true)" title="세목 아래 세부사업(부기)까지">세부사업까지 한글로</button><button class="mini" onclick="list_all()">모두 펼치기</button><button class="mini" onclick="ITEM_OPEN={};drawItemList()">모두 접기</button>')+'</div>'+
       '<div id="itB"></div>'+(T5?'</div></div>':'')+'</section><h3 class="mh">중점 과목 팀별 집행</h3>'+h.slice(c0,f1)+'</div><section class="step" id="ichS"></section>'+
       '<section class="step">'+h.slice(h.indexOf('<details class="xin"'),h.indexOf('</details>')+10)+'</section>'}
   p.innerHTML=h;drawItemList();drawItemChart();drawItemImport(false);
@@ -990,7 +1080,7 @@ function drawItemList(){
     h+=mLine({low:g.budget>0&&LOW(rt),op:x.op,c:icol(g.item),name:esc(g.item)+(isFocus(g.item)?' ★':'')+' <span class="f">'+nProj(g.rows)+'개 사업</span>',rate:rt,sp:g.spent,b:g.budget,click:'ITEM_OPEN[\''+esc(g.item)+'\']=!ITEM_OPEN[\''+esc(g.item)+'\'];drawItemList()'});
     if(x.op&&tab()){h+=x.rows.slice().sort(function(a,b){return teamList().indexOf(a.team)-teamList().indexOf(b.team)||b.budget-a.budget}).map(function(r){return tSub('<span class="dot" style="--c:'+tc(r.team)+'"></span>'+esc(r.project)+(r.sub?' <span class="f">'+esc(r.sub)+'</span>':'')+' <span class="f">'+esc(r.team)+'</span>',r.budget,r.spent)}).join('');return}
     if(x.op)h+=ltSpan('det','<div class="mdet"><div class="f">'+esc(fcode(g.code))+' · 예산현액 <b>'+u(g.budget)+'</b></div>'+x.rows.slice().sort(function(a,b){return teamList().indexOf(a.team)-teamList().indexOf(b.team)||b.budget-a.budget}).map(function(r){var p=pct(r.spent,r.budget),lw=r.budget>0&&LOW(p);
-      return '<div class="dl"><div class="t"><b><span class="dot" style="--c:'+tc(r.team)+'"></span>'+esc(r.project)+(r.sub?' <span class="f">'+esc(r.sub)+'</span>':'')+'</b><span class="r'+(lw?' low':'')+'">'+p.toFixed(1)+'%</span></div>'+
+      return '<div class="dl"><div class="t"><b>'+esc(r.project)+(r.sub?' <span class="f">'+esc(r.sub)+'</span>':'')+' '+pill(r.team)+'</b><span class="r'+(lw?' low':'')+'">'+p.toFixed(1)+'%</span></div>'+
         '<div class="v"><div><span>예산현액</span><b>'+u(r.budget)+'</b></div><div><span>실집행액</span><b>'+u(r.spent)+'</b></div><div><span>실집행잔액</span><b>'+u(r.budget-r.spent)+'</b></div></div></div>'}).join('')+'</div>')});
   if(!L.length)h+=ltSpan('','<div class="empty">조건에 맞는 과목이 없습니다.</div>');
   $('itB').innerHTML=h+'</tbody></table>';ltFit();
