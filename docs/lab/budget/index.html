@@ -447,6 +447,24 @@
   @media (min-width:1001px) and (max-width:1200px){body.desk .tsum dl>div{container-type:inline-size;padding:5px 10px 6px!important}body.desk .tsum dl>div:not(.rr) dd{font-size:min(19px,12cqw)!important}body.desk .tsum dl{grid-template-columns:.75fr 1fr 1fr 1fr!important}}
   .upd:empty{display:none!important}
   @media (max-width:759px){.who select{flex:1 1 0!important;padding-left:12px!important}.brand .upd{font-size:12px;padding:1px 10px}}
+  /* 휴대폰 목록: 두 줄 고정, 또렷한 숫자 */
+  @media (max-width:599px){
+    :root{--k0:#e2eefb;--k1:#e6f5e8;--k2:#fdf0d8;--k3:#efeafb}
+    .lt tr.nmr td{padding:10px 11px 2px!important}.n1{font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em;color:#5c6b7a}.n1 b{color:#101a26;font-weight:800}
+    tr.op .n1{white-space:normal}
+    .lt:not(.w) tr.nu td.n{padding:1px 11px 10px!important;border-bottom:4px solid var(--bg)!important;font-size:var(--fs);font-weight:700;color:#1d2f44;letter-spacing:-.01em}
+    .lt:not(.w) tr.nu td.n:nth-last-child(2){color:#4a5b6e;font-weight:500}
+    .lt:not(.w) tr.nu td.n:last-child{font-size:calc(var(--fs) + 1.5px);font-weight:900;color:#101a26}
+    .lt:not(.w) tr.nu td.n.low:last-child{color:#c21f1f!important}
+    .lt:not(.w) tr.det td{border-bottom:4px solid var(--bg)!important}
+    .n2{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.n2 b{flex:none;font-weight:inherit}.n2 span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500;color:#4a5b6e;letter-spacing:-.03em}
+    .n2 i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:4px}
+    .lt:not(.w){table-layout:fixed}.lt:not(.w) th{font-size:12.5px;padding:7px 11px;color:#33475f}.lt:not(.w) th:first-child{width:47%}.lt:not(.w) th:last-child{width:24.5%}
+    .lt tr.mg div{font-size:13.5px;white-space:nowrap}.lt tr.mg td{padding:6px 11px!important}
+  }
+  @media (max-width:375px){.n2{gap:3px}.n2 span{font-size:11.5px;letter-spacing:-.05em}.n2 i{width:7px;height:7px;margin-right:3px}.lt:not(.w) tr.nu td.n{padding-left:9px!important;padding-right:9px!important}}
+  .n1.wr{white-space:normal!important}
+  .n2 span.dt{font-size:0!important}
 </style>
 </head>
 <body>
@@ -833,7 +851,10 @@ function ltHead(first){var w=wide();
   if(tab())return '<table class="lt w t5"><thead><tr><th>'+first+'</th><th>예산현액</th><th>실집행액</th><th>잔액</th><th>집행률</th></tr></thead><tbody>';
   return '<table class="lt'+(w?' w':'')+'"><thead><tr>'+(w?'<th>'+first+'</th>':'')+'<th>실집행액</th><th>잔액</th><th>집행률</th></tr></thead><tbody>'}
 function ltSpan(cls,html){return '<tr class="'+cls+'"><td colspan="'+(tab()?5:wide()?4:3)+'">'+html+'</td></tr>'}
-function mLine(o){var c=' onclick="'+o.click+'"',cl=(o.low?' lowr':'')+(o.op?' op':''),nm='<span class="dot" style="--c:'+o.c+'"></span>'+(o.op?'▾ ':'▸ ')+'<b>'+o.name+'</b>',
+function two(cls,click,name,tag,cells){return '<tr class="'+cls+' nmr"'+click+'><td colspan="3"><div class="n1">'+name+'</div></td></tr><tr class="nu"'+click+'><td class="n"><div class="n2"><span>'+(tag||'')+'</span><b>'+cells[0]+'</b></div></td><td class="n">'+cells[1]+'</td>'+cells[2]+'</tr>'}
+function dotTag(t){return '<i style="--c:'+tc(t)+'"></i>'+esc(String(t).replace(/팀$/,''))}
+function mLine(o){if(!wide())return two('ml'+(o.low?' lowr':'')+(o.op?' op':''),' onclick="'+o.click+'"',(o.op?'▾ ':'▸ ')+'<b>'+(o.nm||o.name)+'</b>',o.tag,[u(o.sp),u(o.b-o.sp),'<td class="n rt'+(o.low?' low':'')+'">'+o.rate.toFixed(1)+'%</td>']);
+  var c=' onclick="'+o.click+'"',cl=(o.low?' lowr':'')+(o.op?' op':''),nm='<span class="dot" style="--c:'+o.c+'"></span>'+(o.op?'▾ ':'▸ ')+'<b>'+o.name+'</b>',
   n='<td class="n">'+u(o.sp)+'</td><td class="n">'+u(o.b-o.sp)+'</td><td class="n rt'+(o.low?' low':'')+'">'+o.rate.toFixed(1)+'%</td>';
   if(tab())return '<tr class="ml nu'+cl+'"'+c+'><td class="nmc">'+nm+'</td><td class="n bg">'+u(o.b)+'</td><td class="n">'+u(o.sp)+'</td><td class="n">'+u(o.b-o.sp)+'</td><td class="n rt'+(o.low?' low':'')+'">'+o.rate.toFixed(1)+'%<span class="bar" style="--c:'+(o.low?'var(--bad)':'var(--a)')+'"><i style="width:'+Math.min(100,o.rate)+'%"></i></span></td></tr>';
   return wide()?'<tr class="ml nu'+cl+'"'+c+'><td class="nmc">'+nm+'</td>'+n+'</tr>':'<tr class="ml nmr'+cl+'"'+c+'><td colspan="3">'+nm+'</td></tr><tr class="nu'+cl+'"'+c+'>'+n+'</tr>'}
@@ -842,16 +863,17 @@ function paint(t){if(!t)return;var k=-1,on=false;[].forEach.call(t.tBodies[0].ro
   if(c.contains('grp')||c.contains('mg')||c.contains('mg5')){on=false;return}
   if(c.contains('nmr')||c.contains('pr')||c.contains('it')||c.contains('qr')||(c.contains('nu')&&t.classList.contains('w'))){k++;on=true}
   if(on)c.add('k'+k%4)})}
-function ltFit(){var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th'),f=wide()?16:14;
+function ltFit(){var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th'),f=wide()?16:15;
   function over(){for(var i=0;i<c.length;i++)if(c[i].scrollWidth>c[i].clientWidth+1)return true;return false}
-  t.style.setProperty('--fs',f+'px');while(f>9&&over()){f-=1;t.style.setProperty('--fs',f+'px')}}
+  t.style.setProperty('--fs',f+'px');while(f>9&&over()){f-=1;t.style.setProperty('--fs',f+'px')}
+  [].forEach.call(t.querySelectorAll('.n1'),function(d){d.style.fontSize='';for(var z=15;z>12&&d.scrollWidth>d.clientWidth;){z-=.5;d.style.fontSize=z+'px'}d.classList.toggle('wr',d.scrollWidth>d.clientWidth+1)});[].forEach.call(t.querySelectorAll('.n2 span'),function(d){d.classList.remove('dt');d.classList.toggle('dt',d.scrollWidth>d.clientWidth+1)})}   // 긴 사업명은 글자를 조금 줄여 한 줄로
 if(window.addEventListener)window.addEventListener('resize',function(){clearTimeout(ltFit.t);ltFit.t=setTimeout(ltFit,120)});
 function mTable(rows){
   var h=ltHead('세부사업');
   rows.forEach(function(r){
     var rt=pct(r.spent,r.budget),low=r.budget>0&&LOW(rt),src=[['국',r.gukbi],['균',r.gyun],['도',r.dobi],['군',r.gunbi],['기타·변경',r.budget-r.gukbi-r.gyun-r.dobi-r.gunbi]].filter(function(x){return Math.abs(x[1])>=1});
     var op=PROJ_OPEN[key(r.project)];
-    h+=mLine({low:low,op:op,c:tc(r.team),name:esc(r.project)+(TEAM?'':' '+pill(r.team)),rate:rt,sp:r.spent,b:r.budget,click:'toggleProj(\''+esc(key(r.project))+'\')'});
+    h+=mLine({low:low,op:op,c:tc(r.team),name:esc(r.project)+(TEAM?'':' '+pill(r.team)),nm:esc(r.project),tag:TEAM?'':dotTag(r.team),rate:rt,sp:r.spent,b:r.budget,click:'toggleProj(\''+esc(key(r.project))+'\')'});
     if(op&&tab()){h+=ltSpan('deth','<b>'+esc(r.team)+'</b>'+(r.unit?' · '+esc(r.unit):'')+(src.length>1||(src[0]&&src[0][0]!=='군')?' · 재원 '+src.map(function(x){return x[0]+' '+u(x[1])}).join(' / '):''))+projRows(r.project);return}
     if(op)h+=ltSpan('det','<div class="mdet"><div class="f">'+esc(r.team)+(r.unit?' · '+esc(r.unit):'')+' · 예산현액 <b>'+u(r.budget)+'</b>'+(src.length>1||(src[0]&&src[0][0]!=='군')?'<br>재원 '+src.map(function(x){return x[0]+' '+u(x[1])}).join(' / '):'')+'</div>'+projDetail(r.project)+'</div>');
   });
@@ -1013,7 +1035,7 @@ function drawQuickTable(R){
     rows.forEach(function(r){var rt=pct(r.spent,r.target),lw=r.target>0&&qLow(rt),gap=gl?r.target*gl.rate/100-r.spent:r.target-r.spent,
       nm='<b>'+esc(r.project)+'</b>'+(QTEAM?'':' '+pill(r.team))+'<div class="f">대상액 '+u(r.target)+(r.own?' (직접 입력)':'')+(r.memo?' · '+esc(r.memo):'')+(r.missing?' · <span class="warn">올해 예산에 없는 사업</span>':'')+'</div>',
       n='<td class="n">'+u(r.spent)+'</td><td class="n">'+(gl&&gap<=0?'달성':u(gap))+'</td><td class="n rt'+(lw?' low':'')+'">'+rt.toFixed(1)+'%</td>';
-      h+=wide()?'<tr class="nu" style="cursor:default"><td class="nmc">'+nm+'</td>'+n+'</tr>':'<tr class="nmr"><td colspan="3">'+nm+'</td></tr><tr class="nu">'+n+'</tr>'});
+      h+=wide()?'<tr class="nu" style="cursor:default"><td class="nmc">'+nm+'</td>'+n+'</tr>':two('','','<b>'+esc(r.project)+'</b>'+(r.missing?' <span class="warn">올해 예산에 없음</span>':''),QTEAM?'':dotTag(r.team),[u(r.spent),(gl&&gap<=0?'달성':u(gap)),'<td class="n rt'+(lw?' low':'')+'">'+rt.toFixed(1)+'%</td>'])});
     if(!rows.length)h+=ltSpan('','<div class="empty">조건에 맞는 사업이 없습니다.</div>');
     $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+qHint(gl)+'</p>';ltFit();return;
   }
@@ -1160,7 +1182,7 @@ function drawItemList(){
   L.forEach(function(x){var g=x.g,mk=mokOf(g.code);
     if(mk!==lastM){lastM=mk;var S=GS[mk],sr=pct(S.spent,S.budget);h+=tab()?'<tr class="mg5"><td>'+esc(mokName(mk))+'</td><td class="n">'+u(S.budget)+'</td><td class="n">'+u(S.spent)+'</td><td class="n">'+u(S.budget-S.spent)+'</td><td class="n'+(S.budget>0&&LOW(sr)?' low':'')+'">'+sr.toFixed(1)+'%</td></tr>':ltSpan('mg','<div><b>'+esc(mokName(mk))+'</b><span class="'+(S.budget>0&&LOW(sr)?'low':'')+'">'+sr.toFixed(1)+'%</span></div>')}
     var rt=pct(g.spent,g.budget);
-    h+=mLine({low:g.budget>0&&LOW(rt),op:x.op,c:icol(g.item),name:esc(g.item)+(isFocus(g.item)?' ★':'')+' <span class="f">'+nProj(g.rows)+'개 사업</span>',rate:rt,sp:g.spent,b:g.budget,click:'ITEM_OPEN[\''+esc(g.item)+'\']=!ITEM_OPEN[\''+esc(g.item)+'\'];drawItemList()'});
+    h+=mLine({low:g.budget>0&&LOW(rt),op:x.op,c:icol(g.item),name:esc(g.item)+(isFocus(g.item)?' ★':'')+' <span class="f">'+nProj(g.rows)+'개 사업</span>',nm:esc(g.item)+(isFocus(g.item)?' ★':''),tag:nProj(g.rows)+'개 사업',rate:rt,sp:g.spent,b:g.budget,click:'ITEM_OPEN[\''+esc(g.item)+'\']=!ITEM_OPEN[\''+esc(g.item)+'\'];drawItemList()'});
     if(x.op&&tab()){h+=x.rows.slice().sort(function(a,b){return teamList().indexOf(a.team)-teamList().indexOf(b.team)||b.budget-a.budget}).map(function(r){return tSub('<span class="dot" style="--c:'+tc(r.team)+'"></span>'+esc(r.project)+(r.sub?' <span class="f">'+esc(r.sub)+'</span>':'')+' <span class="f">'+esc(r.team)+'</span>',r.budget,r.spent)}).join('');return}
     if(x.op)h+=ltSpan('det','<div class="mdet"><div class="f">'+esc(fcode(g.code))+' · 예산현액 <b>'+u(g.budget)+'</b></div>'+x.rows.slice().sort(function(a,b){return teamList().indexOf(a.team)-teamList().indexOf(b.team)||b.budget-a.budget}).map(function(r){var p=pct(r.spent,r.budget),lw=r.budget>0&&LOW(p);
       return '<div class="dl"><div class="t"><b>'+esc(r.project)+(r.sub?' <span class="f">'+esc(r.sub)+'</span>':'')+' '+pill(r.team)+'</b><span class="r'+(lw?' low':'')+'">'+p.toFixed(1)+'%</span></div>'+
