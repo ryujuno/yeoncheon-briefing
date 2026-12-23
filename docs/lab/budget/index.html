@@ -375,6 +375,48 @@
   .tt .bar i{background:var(--b)}.tt b.low+.bar i{background:var(--bad)}
   .tt .tn i{display:none}
   @media (max-width:300px){.tg:not(:first-child) b{font-size:14px;letter-spacing:-.05em}}
+  /* 목록 숫자: 칸마다 옅은 색 — 실집행액 파랑, 잔액 회색, 집행률 초록(늦으면 빨강) */
+  .lt tr.nu td.n:nth-last-child(3),.lt tr.subr td.n:nth-last-child(3){color:var(--b);font-weight:700}
+  .lt tr.nu td.n:nth-last-child(2),.lt tr.subr td.n:nth-last-child(2){color:#66758a;font-weight:500}
+  .lt tr.nu td.n:last-child,.lt tr.subr td.n:last-child{color:#0b7a3b;font-weight:800}
+  .lt th:nth-last-child(3){color:var(--b)}.lt th:nth-last-child(2){color:#5c6b7a}.lt th:last-child{color:#0b7a3b}
+  .dl .v>div:nth-child(2) b{color:var(--b)}.dl .v>div:nth-child(3) b{color:#66758a;font-weight:500}.dl .t .r{color:#0b7a3b}
+  .lt:not(.w) tr.nu td.n{padding:4px 8px;border-left:3px solid #fff;border-bottom:0;background:rgba(0,93,171,.07)}
+  .lt:not(.w) tr.nu td.n:first-child{border-left:0}
+  .lt:not(.w) tr.nu td.n:nth-child(2){background:rgba(92,107,122,.07)}
+  .lt:not(.w) tr.nu td.n:last-child{background:rgba(34,178,75,.12)}
+  .lt:not(.w) tr.nu td.n.low:last-child{background:rgba(198,40,40,.10)}
+  .lt:not(.w) tr.nmr td{padding:9px 9px 5px;font-size:14px;border-top:1px solid var(--line)}
+  .lt:not(.w) tbody tr:first-child td{border-top:0}
+  .lt:not(.w) tr.det td{border-top:0}.lt:not(.w) tr.mg td{border-top:1px solid var(--line)}
+  /* 모든 표에 같은 색 규칙(PC) */
+  tr.pr td.n:nth-last-child(3),tr.it td.n:nth-last-child(3),tr.sub td.n:nth-last-child(3),table.dt tbody td.n:nth-last-child(3){color:var(--b);font-weight:700}
+  tr.pr td.n:nth-last-child(2),tr.it td.n:nth-last-child(2),tr.sub td.n:nth-last-child(2),table.dt tbody td.n:nth-last-child(2){color:#66758a}
+  tr.pr td.n:last-child,tr.it td.n:last-child,tr.sub td.n:last-child,table.dt tbody td.n:last-child{color:#0b7a3b;font-weight:700}
+  .lt tr.mg5 td.n:nth-last-child(3){color:var(--b)}.lt tr.mg5 td.n:nth-last-child(2){color:#5c6b7a}.lt tr.mg5 td.n:last-child,.lt tr.mg span{color:#0b7a3b}
+  tr.grp td.n:nth-last-child(3){color:var(--b)}tr.grp td.n:nth-last-child(2){color:#5c6b7a}tr.grp td.n:last-child{color:#0b7a3b}
+  #chS .chips,#ichS .chips,#qchS .chips{flex-wrap:wrap;overflow:visible}#chS .chip,#ichS .chip,#qchS .chip{font-size:12.5px;padding:3px 9px}
+  /* 카드 안 숫자 칸: 하늘색 칸 */
+  .card .kv{background:none;border:0;border-radius:0;gap:6px;overflow:visible}.card .kv>div{background:#eef4fb;border-radius:10px;padding:5px 4px}.card .kv span{background:none;padding:0 6px}.card .kv b{font-size:15px;padding:0 6px}
+  .card .kv>div:nth-child(2) b{color:var(--b)}.card .kv>div:nth-child(3) b{color:#66758a}
+  .card .num{display:none}.card.focus .bar i,.card.total .bar i{background:var(--a)}.card.focus div:has(>.rate.low) .bar i,.card.total div:has(>.rate.low) .bar i{background:var(--bad)}
+  .card.total .rate:not(.low),.card.focus .rate:not(.low){color:#0b7a3b}
+  .card.qt.on{box-shadow:inset 0 0 0 1px var(--b);background:#e3eefa}
+  .mt td.n:nth-child(2){color:var(--b);font-weight:600}.mt td.n:nth-child(3){color:#0b7a3b;font-weight:700}.mt{background:#fff}.mt th:not(:first-child){text-align:right}
+  .qbar{align-items:center}.qbar h2{margin:0}
+  #qtS tbody td:nth-child(4):not(:nth-last-child(2)){color:var(--b);font-weight:700}#qtS .tbl tbody td:nth-child(5){color:#0b7a3b;font-weight:700}
+  .lt .nmr .f,.lt .nmc .f{font-size:12px;margin-top:1px}
+  .hh .mini{padding:5px 12px;font-weight:600}
+  tfoot td.n:nth-last-child(3){color:var(--b)}
+  #qtS tfoot td.n,.dt tfoot td.n{color:inherit}
+  @media (max-width:759px){
+    .cards.qcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}.qcards .card.total{grid-column:1/-1}
+    .qcards .kv b{font-size:14.5px;padding:0 2px}
+    .tbl.qed th:nth-child(2),.tbl.qed td:nth-child(2){display:none}.tbl.qed td.pj{min-width:120px;font-size:13px}.tbl.qed input[type=text],.tbl.qed td input:not([type=checkbox]){min-width:92px;font-size:14px;padding:5px 6px}
+  }
+  .tgs:has(.tg:nth-child(5):last-child) .tg:first-child{grid-column:1/-1}
+  @media (max-width:759px){.tbl.qed th:nth-child(4),.tbl.qed td:nth-child(4){display:none}.step:has(.qed) .chips{flex-wrap:wrap;overflow:visible}.step:has(.qed) .chip{font-size:12.5px;padding:4px 9px}.tbl.qed td input:not([type=checkbox]){min-width:84px}}
+  @media (max-width:300px){.hh{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -726,9 +768,9 @@ function exNote(){var it=VIEW==='item',x=exclOf(it?ITEMS:DATA,it?ITEM_TEAM:TEAM)
 function mSum(name,n,b,sp){var r=pct(sp,b);
   return '<div class="msum"><div class="t"><b>'+name+' <span class="f">'+n+'</span></b><span class="r'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'%</span></div>'+
     '<div class="v"><div><span>예산현액</span><b>'+u(b)+'</b></div><div><span>실집행액</span><b>'+u(sp)+'</b></div><div><span>실집행잔액</span><b>'+u(b-sp)+'</b></div></div>'+exNote()+'</div>'}
-function mTiles(cur,rows,set){   // 휴대폰: 뉴스 첫 화면과 같은 팀 타일
+function mTiles(cur,rows,set,lf){lf=lf||LOW;   // 휴대폰: 뉴스 첫 화면과 같은 팀 타일
   var S=sumBy(rows);
-  function bt(t,l,x,c){var p=pct(x.spent,x.budget);return '<button class="tg'+(cur===t?' on':'')+'" style="--c:'+c+'" onclick="'+set(t)+'"><span>'+l+'</span><b class="'+(x.budget>0&&LOW(p)?'low':'')+'">'+p.toFixed(1)+'%</b><em><i style="width:'+Math.min(100,p)+'%"></i></em></button>'}
+  function bt(t,l,x,c){var p=pct(x.spent,x.budget);return '<button class="tg'+(cur===t?' on':'')+'" style="--c:'+c+'" onclick="'+set(t)+'"><span>'+l+'</span><b class="'+(x.budget>0&&lf(p)?'low':'')+'">'+p.toFixed(1)+'%</b><em><i style="width:'+Math.min(100,p)+'%"></i></em></button>'}
   return '<h3 class="hh">팀별로 보기 <span class="f">집행률</span></h3><div class="tgs'+(cur?' has':'')+'">'+bt('','전체',S.total,'#005DAB')+teamList().filter(function(t){return S.team[t]}).map(function(t){return bt(t,esc(t.replace(/팀$/,'')),S.team[t],tc(t))}).join('')+'</div>'}
 function mHead(s){
   var T=sumBy(DATA.rows.filter(function(r){return !TEAM||r.team===TEAM})).total,lowN=DATA.rows.filter(function(r){return (!TEAM||r.team===TEAM)&&r.budget>0&&LOW(pct(r.spent,r.budget))}).length;
@@ -765,7 +807,7 @@ function mLine(o){var c=' onclick="'+o.click+'"',cl=(o.low?' lowr':'')+(o.op?' o
   if(tab())return '<tr class="ml nu'+cl+'"'+c+'><td class="nmc">'+nm+'</td><td class="n bg">'+u(o.b)+'</td><td class="n">'+u(o.sp)+'</td><td class="n">'+u(o.b-o.sp)+'</td><td class="n rt'+(o.low?' low':'')+'">'+o.rate.toFixed(1)+'%<span class="bar" style="--c:'+(o.low?'var(--bad)':'var(--a)')+'"><i style="width:'+Math.min(100,o.rate)+'%"></i></span></td></tr>';
   return wide()?'<tr class="ml nu'+cl+'"'+c+'><td class="nmc">'+nm+'</td>'+n+'</tr>':'<tr class="ml nmr'+cl+'"'+c+'><td colspan="3">'+nm+'</td></tr><tr class="nu'+cl+'"'+c+'>'+n+'</tr>'}
 /* 숫자가 칸보다 넓으면 표 글자를 한 단계씩 줄여 잘리지 않게(폰 글자 크기 설정까지 반영) */
-function ltFit(){var t=document.querySelector('.lt');if(!t)return;var c=t.querySelectorAll('td.n,th'),f=16;
+function ltFit(){var t=document.querySelector('.lt');if(!t)return;var c=t.querySelectorAll('td.n,th'),f=wide()?16:14;
   function over(){for(var i=0;i<c.length;i++)if(c[i].scrollWidth>c[i].clientWidth+1)return true;return false}
   t.style.setProperty('--fs',f+'px');while(f>9&&over()){f-=1;t.style.setProperty('--fs',f+'px')}}
 if(window.addEventListener)window.addEventListener('resize',function(){clearTimeout(ltFit.t);ltFit.t=setTimeout(ltFit,120)});
@@ -889,9 +931,9 @@ function renderQuick(p){if(desk())railT('');
   var rate=pct(T.spent,T.target),pace=qPace(qDay()),low=pace!=null&&rate<pace;
   var nC=Math.max(1,qTargets().length)+teamList().filter(function(t){return tm[t]}).length;
   var h=staleBar(DATA.asOf,'신속집행')+'<div class="cards qcards" ">'+
-    '<div class="card total"><div class="nm"><span class="num">1</span>'+esc(YEAR)+'년 신속집행 <span class="f">대상 '+T.n+'개</span></div>'+
+    '<div class="card total"><div class="nm"><span class="num">1</span>'+esc(YEAR)+'년 신속집행 <span class="f">대상 '+T.n+'개 · '+UNIT+'</span></div>'+
     '<div class="tot"><div><div class="rate'+(low?' low':'')+'">'+rate.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px"><i style="width:'+Math.min(100,rate)+'%"></i></div></div>'+
-    '<div class="kv"><div><span>대상액</span><b>'+uu(T.target)+'</b></div><div><span>실집행액</span><b>'+uu(T.spent)+'</b></div><div><span>미집행액</span><b>'+uu(T.target-T.spent)+'</b></div></div></div>'+
+    '<div class="kv"><div><span>대상액</span><b>'+u(T.target)+'</b></div><div><span>실집행액</span><b>'+u(T.spent)+'</b></div><div><span>미집행액</span><b>'+u(T.target-T.spent)+'</b></div></div></div>'+
     (pace!=null?'<div class="pace">오늘 목표 진도 <b>'+pace.toFixed(1)+'%</b> · '+(low?'<b class="low">'+(pace-rate).toFixed(1)+'%p 늦음</b>':'<b style="color:var(--good,#00875a)">진도 이상</b>')+'</div>':'')+'</div>';
   var TG=qTargets(),nx=qNext();
   TG.forEach(function(t){
@@ -899,15 +941,11 @@ function renderQuick(p){if(desk())railT('');
     var goal=T.target*t.rate/100,gap=goal-T.spent,past=t.date<qDay(),isN=nx&&t.date===nx.date;
     h+='<div class="card qt'+(isN?' on':'')+'"><div class="nm">'+esc(t.name)+' <span class="f">'+md(t.date)+' · '+(past?'지남':dleft(t.date))+'</span></div>'+
       '<div class="rate">'+t.rate.toFixed(1)+'<small>%</small> <span class="f" style="font-size:12px;font-weight:600">목표</span></div>'+
-      '<div class="f">목표액 = '+u(T.target)+' × '+t.rate+'%<br>= <b>'+u(goal)+'</b>'+UNIT+'</div>'+
+      '<div class="f">목표액 <span class="fx">= '+u(T.target)+' × '+t.rate+'%<br>= </span><b>'+u(goal)+'</b></div>'+
       '<div class="f eq">'+(gap>0?(past?'<b class="low">미달 '+u(gap)+'</b>':'더 집행할 금액 <b class="low">'+u(gap)+'</b>'):'<b style="color:#00875a">달성</b> (초과 '+u(-gap)+')')+'</div></div>';
   });
   if(!TG.length)h+='<div class="card"><div class="nm">목표</div><div class="f" style="margin-top:8px">목표가 없습니다.<br><a href="#" onclick="qEdit();return false">목표 넣기</a></div></div>';
-  if(!side())teamList().forEach(function(t){var x=tm[t];if(!x)return;var r=pct(x.spent,x.target),lw=pace!=null&&r<pace;
-    h+='<div class="card team'+(QTEAM===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="QTEAM=(QTEAM===\''+t+'\'?\'\':\''+t+'\');renderQuick($(\'panel\'))"><div class="nm"><span class="dot"></span>'+esc(t)+' <span class="f">'+x.n+'개</span></div>'+
-      '<div class="rate'+(lw?' low':'')+'">'+r.toFixed(1)+'<small>%</small></div><div class="bar"><i style="width:'+Math.min(100,r)+'%"></i></div>'+
-      '</div>'});
-  h+='</div><div class="lower"><section class="step" id="qtS"></section><section class="step" id="qchS"></section></div>';
+  h+='</div><div class="lower"><section class="step'+(side()?'':' flat')+'" id="qtS"></section><section class="step" id="qchS"></section></div>';
   p.innerHTML=h;drawQuickTable(R);drawQuickChart();
 }
 function drawQuickTable(R){
@@ -926,7 +964,7 @@ function drawQuickTable(R){
     var tm={},A={b:0,s:0};R.forEach(function(r){var x=tm[r.team]=tm[r.team]||{b:0,s:0};x.b+=r.target;x.s+=r.spent;A.b+=r.target;A.s+=r.spent});
     function bt(t,l,x,c){var p=pct(x.s,x.b);return '<button class="tt'+(QTEAM===t?' on':'')+'" style="--c:'+c+'" onclick="QTEAM=\''+t+'\';drawQuickTable()"><span class="tn"><i></i>'+l+'</span><b class="'+(x.b>0&&qLow(p)?'low':'')+'">'+p.toFixed(1)+'%</b><span class="bar"><i style="width:'+Math.min(100,p)+'%"></i></span></button>'}
     var QT='<div class="tts'+(QTEAM?' has':'')+'" style="margin-top:0">'+bt('','전체',A,'#005DAB')+teamList().filter(function(t){return tm[t]}).map(function(t){return bt(t,esc(desk()?t:t.replace(/팀$/,'')),tm[t],tc(t))}).join('')+'</div>';if(desk()){railT(QT);QT=''}
-    h=QT+'<div class="qbar">'+
+    h=QT+'<div class="qbar"><h2>대상 사업별 집행</h2><span class="sp"></span>'+
       (pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:18px;height:18px;margin:0 6px 0 0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">대상 사업·목표 설정</button></div>'}
   if(tab()){
     h+='<table class="lt w t5"><thead><tr><th>세부사업</th><th>대상액</th><th>실집행액</th><th>'+(gl?esc(gl.name)+' 부족':'미집행액')+'</th><th>집행률</th></tr></thead><tbody>';
@@ -935,13 +973,15 @@ function drawQuickTable(R){
     if(!rows.length)h+=ltSpan('','<div class="empty">조건에 맞는 사업이 없습니다.</div>');
     $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+qHint(gl)+'</p>';ltFit();return}
   if(MOB){
-    h+='<div class="mlist">';
-    rows.forEach(function(r){var rt=pct(r.spent,r.target),lw=r.target>0&&qLow(rt),gap=gl?r.target*gl.rate/100-r.spent:0;
-      h+='<div class="mrow'+(lw?' lowr':'')+'"><div class="t"><b><span class="dot" style="--c:'+tc(r.team)+';display:inline-block;margin-right:6px"></span>'+esc(r.project)+'</b><span class="r'+(lw?' low':'')+'">'+rt.toFixed(1)+'%</span></div>'+
-        '<div class="bar" style="--c:'+(lw?'var(--bad)':'var(--a)')+'"><i style="width:'+Math.min(100,rt)+'%"></i></div>'+
-        '<div class="v"><div><span>대상액</span><b>'+u(r.target)+'</b></div><div><span>실집행액</span><b>'+u(r.spent)+'</b></div><div><span>'+(gl?esc(gl.name)+' 부족':'미집행')+'</span><b'+(gl&&gap>0?' class="low"':'')+'>'+(gl?(gap>0?u(gap):'달성'):u(r.target-r.spent))+'</b></div></div>'+
-        '<div class="s">'+esc(r.team)+(r.own?' · 대상액 직접 입력':'')+(r.memo?' · '+esc(r.memo):'')+(r.missing?' · <span class="warn">올해 예산에 없는 사업</span>':'')+'</div></div>'});
-    $('qtS').innerHTML=h+'</div><p class="hint">'+qHint(gl)+'</p>';return;
+    h=mTiles(QTEAM,R.map(function(r){return {team:r.team,budget:r.target,spent:r.spent}}),function(t){return "QTEAM=\'"+t+"\';drawQuickTable()"},qLow)+
+      '<h3 class="hh">대상 사업별 집행<span class="sp"></span>'+(pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">설정</button></h3>'+
+      '<table class="lt'+(wide()?' w':'')+'"><thead><tr>'+(wide()?'<th>세부사업</th>':'')+'<th>실집행액</th><th>'+(gl?esc(gl.name)+' 부족':'미집행액')+'</th><th>집행률</th></tr></thead><tbody>';
+    rows.forEach(function(r){var rt=pct(r.spent,r.target),lw=r.target>0&&qLow(rt),gap=gl?r.target*gl.rate/100-r.spent:r.target-r.spent,
+      nm='<b>'+esc(r.project)+'</b>'+(QTEAM?'':' '+pill(r.team))+'<div class="f">대상액 '+u(r.target)+(r.own?' (직접 입력)':'')+(r.memo?' · '+esc(r.memo):'')+(r.missing?' · <span class="warn">올해 예산에 없는 사업</span>':'')+'</div>',
+      n='<td class="n">'+u(r.spent)+'</td><td class="n">'+(gl&&gap<=0?'달성':u(gap))+'</td><td class="n rt'+(lw?' low':'')+'">'+rt.toFixed(1)+'%</td>';
+      h+=wide()?'<tr class="nu" style="cursor:default"><td class="nmc">'+nm+'</td>'+n+'</tr>':'<tr class="nmr"><td colspan="3">'+nm+'</td></tr><tr class="nu">'+n+'</tr>'});
+    if(!rows.length)h+=ltSpan('','<div class="empty">조건에 맞는 사업이 없습니다.</div>');
+    $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+qHint(gl)+'</p>';ltFit();return;
   }
   h+='<div class="tbl"><table><thead><tr><th>팀</th><th>세부사업</th><th class="n">대상액</th><th class="n">실집행액</th><th class="n">신속집행률</th><th class="n">'+(gl?esc(gl.name)+'('+md(gl.date)+') 목표까지':'미집행액')+'</th><th>메모</th></tr></thead><tbody>';
   rows.forEach(function(r){var rt=pct(r.spent,r.target),lw=r.target>0&&qLow(rt),gap=gl?r.target*gl.rate/100-r.spent:r.target-r.spent;
@@ -989,7 +1029,7 @@ function renderQuickEdit(p){
   h+='<section class="step"><h2><span class="num">2</span>대상 사업 <span class="f">('+n+'개 골랐음 · 대상액 합 '+uu(tb)+')</span></h2>'+
     '<div class="row" style="margin-bottom:8px"><div class="chips"><span class="chip" onclick="qAll(\'all\')">모두 고르기</span><span class="chip" onclick="qAll(\'nobase\')">기본경비 빼고 모두</span><span class="chip" onclick="qAll(\'none\')">모두 빼기</span>'+
     teamList().filter(function(t){return DATA.rows.some(function(r){return r.team===t})}).map(function(t){return '<span class="chip" style="--c:'+tc(t)+'" onclick="qAll(\'team\',\''+t+'\')" title="이 팀 사업을 넣거나 뺍니다"><i></i>'+esc(t)+'</span>'}).join('')+'</div></div>'+
-    '<div class="tbl"><table><thead><tr><th style="width:44px">대상</th><th>팀</th><th>세부사업</th><th class="n">예산현액(천원)</th><th class="n">대상액(천원)</th><th>메모(제외 사유 등)</th></tr></thead><tbody>';
+    '<div class="tbl qed"><table><thead><tr><th style="width:44px">대상</th><th>팀</th><th>세부사업</th><th class="n">예산현액(천원)</th><th class="n">대상액(천원)</th><th>메모(제외 사유 등)</th></tr></thead><tbody>';
   rows.forEach(function(r){var k=key(r.project),s=D.sel[k]||{on:false,target:'',memo:''};
     h+='<tr'+(s.on?'':' style="opacity:.55"')+'><td style="text-align:center"><input type="checkbox" style="width:auto;margin:0" '+(s.on?'checked':'')+' onchange="qSel(\''+esc(k)+'\').on=this.checked;renderQuick($(\'panel\'))"></td>'+
       '<td><span class="tm"><span class="dot" style="--c:'+tc(r.team)+'"></span>'+esc(r.team)+'</span></td><td class="pj">'+esc(r.project)+'</td><td class="n">'+comma(r.budget/1000)+'</td>'+
@@ -1041,10 +1081,10 @@ function renderItem(p){
     var g={budget:0,spent:0,n:0,team:{}};
     R.forEach(function(r){if(key(r.item).indexOf(f.key)<0)return;g.budget+=r.budget;g.spent+=r.spent;g.n++;var t=g.team[r.team]=g.team[r.team]||{budget:0,spent:0};t.budget+=r.budget;t.spent+=r.spent});
     var rt=pct(g.spent,g.budget);
-    h+='<div class="card focus" style="--c:'+f.color+'"><div class="nm"><span class="num">'+(fi+1)+'</span>'+f.key+' <span class="f">세부사업 '+g.n+'개'+(ITEM_TEAM?' · '+esc(ITEM_TEAM):'')+'</span></div>';
+    h+='<div class="card focus" style="--c:'+f.color+'"><div class="nm"><span class="num">'+(fi+1)+'</span>'+f.key+' <span class="f">세부사업 '+g.n+'개 · '+UNIT+(ITEM_TEAM?' · '+esc(ITEM_TEAM):'')+'</span></div>';
     if(!g.n){h+='<div class="empty" style="padding:14px">이 과목 예산이 없습니다.</div></div>';return}
     h+='<div class="tot"><div><div class="rate'+(LOW(rt)?' low':'')+'">'+rt.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px;--c:'+f.color+'"><i style="width:'+Math.min(100,rt)+'%"></i></div></div>'+
-      '<div class="kv"><div><span>예산현액</span><b>'+uu(g.budget)+'</b></div><div><span>실집행액</span><b>'+uu(g.spent)+'</b></div><div><span>실집행잔액</span><b>'+uu(g.budget-g.spent)+'</b></div></div></div>'+
+      '<div class="kv"><div><span>예산현액</span><b>'+u(g.budget)+'</b></div><div><span>실집행액</span><b>'+u(g.spent)+'</b></div><div><span>실집행잔액</span><b>'+u(g.budget-g.spent)+'</b></div></div></div>'+
       (pace?'<div class="pace">기간 경과율 <b>'+pace.r.toFixed(1)+'%</b> · 차이 <b class="'+(rt<pace.r?'low':'')+'">'+(rt-pace.r>=0?'+':'')+(rt-pace.r).toFixed(1)+'%p</b></div>':'')+
       '<table class="mt"><tr><th style="text-align:left">팀</th><th>실집행액</th><th>집행률</th></tr>'+teamList().filter(function(t){return g.team[t]}).map(function(t){var x=g.team[t],r=pct(x.spent,x.budget);
         return '<tr><td><span class="tm"><span class="dot" style="--c:'+tc(t)+'"></span>'+esc(t)+'</span></td><td class="n">'+u(x.spent)+'</td><td class="n'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'%</td></tr>'}).join('')+'</table></div>';
