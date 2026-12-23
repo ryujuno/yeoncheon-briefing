@@ -1,5 +1,5 @@
 // 화면은 저장해 두고(오프라인 열기), 자료(news.json)는 항상 새로 받되 끊기면 저장본 사용
-const C = "newsmoeum-v84";
+const C = "newsmoeum-v85";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k))))); self.clients.claim(); });
@@ -17,4 +17,14 @@ self.addEventListener("fetch", e => {
       const h = new Headers(m.headers); h.set("x-saved", "1");   // 저장본임을 앱에 알림
       return new Response(await m.blob(), {status: 200, headers: h});
     }));
+});
+// 알림을 누르면 열려 있는 앱을 앞으로 가져오고, 없으면 새로 엶
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const go = (e.notification.data && e.notification.data.hash) || "", base = self.registration.scope;
+  e.waitUntil(self.clients.matchAll({type:"window", includeUncontrolled:true}).then(async ws => {
+    const w = ws.find(c => c.url.startsWith(base) && !c.url.startsWith(base + "lab/"));
+    if (w){ if (go) w.postMessage({go}); return w.focus(); }
+    return self.clients.openWindow(base + (go ? "#" + encodeURIComponent(go) : ""));
+  }));
 });

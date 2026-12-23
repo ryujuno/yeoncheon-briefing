@@ -1481,6 +1481,56 @@ async function readNotifyConf(){
   if (NCONF && NCONF.prefix) LS("ntfyPrefix", NCONF.prefix);
   return NCONF;
 }
+/* 브라우저 알림(엣지·크롬): 앱 창이 열려 있거나 최소화돼 있을 때 새 자료를 윈도우 알림으로 알려 줌. 설정은 이 기기에만 저장 */
+const WN_WORK = new Set(["중앙부처","경기도","연천군","국회","연구기관"]);
+const wnCan = () => typeof Notification !== "undefined" && "serviceWorker" in navigator && !inClaude() && !isMobile();
+const wnConf = () => LS("wn") || {on:false, scopes:["공모"]};
+const wnOn = () => wnCan() && wnConf().on && Notification.permission === "granted";
+const wnIn = (x, s) => s === "전체" || (s === "공모" ? !!x.gongmo : (x._teams || []).includes(s));
+async function wnShow(title, body, hash){
+  const o = {body, icon:"icon-192.png", badge:"icon-192.png", tag:"mirae-lab-news", renotify:true, data:{hash}};
+  const g = await navigator.serviceWorker.getRegistration();
+  if (g) return g.showNotification(title, o);
+  const n = new Notification(title, {body, icon:o.icon, tag:o.tag}); n.onclick = () => { focus(); location.hash = hash; };
+}
+// 마지막으로 알린 뒤 새로 들어온 자료(최근 2일치)를 고른 범위별로 세어 한 번만 알림
+async function wnNotify(){
+  if (!wnOn() || !D) return;
+  const last = LS("wnLast"); LS("wnLast", D.generated_at);
+  if (!last || last >= D.generated_at) return;
+  const d = new Date(Date.now() - 2 * 864e5 + 9 * 36e5).toISOString().slice(0,10), seen = new Set();
+  const news = D.items.filter(x => WN_WORK.has(x.cat) && (x.first_seen || "") > last && x.date.slice(0,10) >= d)
+    .sort((a,b) => b._score - a._score).filter(x => !seen.has(x.grp) && seen.add(x.grp));
+  const hit = wnConf().scopes.map(s => [s, news.filter(x => wnIn(x, s))]).filter(h => h[1].length);
+  if (!hit.length) return;
+  const L = [...new Set(hit.flatMap(h => h[1]))].sort((a,b) => b._score - a._score), s0 = hit[0][0];
+  await wnShow("새 자료 " + hit.map(([s,l]) => `${s} ${l.length}건`).join(" · "), L.slice(0,3).map(x => "· " + x.title).join("\n") + (L.length > 3 ? `\n외 ${L.length - 3}건` : ""),
+    s0 === "공모" ? "공모사업" : s0 === "전체" ? "중앙부처" : "팀:" + s0).catch(() => {});
+}
+function webNotifyBox(){
+  if (isMobile()) return `<div class="panel"><h3>알림</h3><div class="status">휴대폰 알림은 아직 쓰지 않습니다. 엣지·크롬으로 연 PC에서 설정할 수 있습니다.</div></div>`;
+  if (!wnCan()) return `<div class="panel"><h3>PC 알림</h3><div class="status">이 화면에서는 알림을 켤 수 없습니다. 엣지나 크롬에서 <a href="https://ryujuno.github.io/yeoncheon-briefing/#${encodeURIComponent("알림")}" target="_blank" rel="noopener">웹 앱</a>을 열어 설정하세요.</div></div>`;
+  const c = wnConf(), p = Notification.permission, on = wnOn();
+  const state = p === "denied" ? '<b style="color:#c2410c">차단됨</b> : 주소창 왼쪽 자물쇠(앱 창은 위쪽 ⋯ 메뉴의 사이트 정보)를 눌러 알림을 「허용」으로 바꾼 뒤 이 화면을 다시 여세요.' : on ? '<b style="color:#0f7a4a">켜짐</b> : 고른 범위에 새 자료가 들어오면 윈도우 알림이 한 번 뜹니다.' : '<b>꺼짐</b> : 받을 범위를 고르고 「알림 켜기」를 누른 뒤, 브라우저가 물으면 「허용」을 누르세요.';
+  return `<div class="panel"><h3>PC 알림 (이 컴퓨터)</h3><div class="status">${state}</div>
+    <div class="nscopes" style="margin-top:8px">${N_SCOPES.map(s => `<label class="nchip"><input type="checkbox" class="wnScope" value="${s}" ${c.scopes.includes(s) ? "checked" : ""}> ${s}</label>`).join("")}</div>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="wnSave" ${p === "denied" ? "disabled" : ""}>${on ? "범위 저장" : "알림 켜기"}</button>${on ? '<button class="btn soft" id="wnTest">시험 알림 보내기</button><button class="btn soft" id="wnOff">알림 끄기</button>' : ""}</div></div>
+    <div class="panel"><h3>알림을 놓치지 않으려면</h3><div class="status">앱 창이 열려 있어야 알림이 옵니다. 최소화해 두어도 되지만, 창을 닫으면 오지 않고 다음에 열 때 그동안 들어온 자료를 한 번에 알려 줍니다.<br>PC를 켤 때 저절로 열리게 하려면 엣지는 <b>edge://apps</b>, 크롬은 <b>chrome://apps</b>에서 이 앱의 「로그인할 때 자동 시작」을 켜세요.<br>시험 알림이 안 보이면 윈도우 설정 → 시스템 → 알림에서 엣지(크롬) 알림과 「방해 금지」를 확인하세요.</div></div>`;
+}
+function bindWebNotify(){
+  const pick = () => [...document.querySelectorAll(".wnScope:checked")].map(i => i.value);
+  const sv = $("#wnSave"), t = $("#wnTest"), of = $("#wnOff");
+  if (sv) sv.onclick = async () => {
+    const sc = pick(); if (!sc.length){ toast("알림 받을 범위를 하나 이상 고르세요"); return; }
+    const was = wnOn();
+    if (Notification.permission !== "granted" && await Notification.requestPermission() !== "granted"){ toast("브라우저에서 알림을 허용해야 받을 수 있습니다"); render(); return; }
+    LS("wn", {on:true, scopes:sc}); if (!was) LS("wnLast", D.generated_at);
+    render(); toast(was ? "알림 범위를 저장했습니다" : "알림을 켰습니다");
+    if (!was) wnShow("알림을 켰습니다", "받을 범위 : " + sc.join(", "), "알림").catch(() => {});
+  };
+  if (t) t.onclick = () => wnShow("시험 알림", "이렇게 새 자료를 알려 드립니다. 누르면 앱이 열립니다.", "중앙부처").then(() => toast("시험 알림을 보냈습니다"), e => toast("보내지 못했습니다: " + e.message));
+  if (of) of.onclick = () => { LS("wn", {on:false, scopes:pick()}); render(); toast("알림을 껐습니다"); };
+}
 function notifyView(){
   const pre = NCONF && NCONF.prefix || (LS("ntfyPrefix") || "");
   const onPC = !!(DESK && DESK.fs && localOK);
@@ -1489,7 +1539,7 @@ function notifyView(){
     <label class="nrow"><input type="checkbox" id="pcOn" ${!NCONF || NCONF.pc_on !== false ? "checked" : ""}> PC 알림 받기</label>
     <div class="nscopes">${N_SCOPES.map(s => `<label class="nchip"><input type="checkbox" class="pcScope" value="${s}" ${(NCONF && NCONF.pc || ["인구정책팀","공모"]).includes(s) ? "checked" : ""}> ${s}</label>`).join("")}</div>
     <div style="margin-top:8px"><button class="btn" id="pcSave">저장</button></div></div>`
-    : `<div class="panel"><h3>PC 알림</h3><div class="status">PC 알림 범위는 PC에서 「미래 LAB 뉴스·보도자료」 Claude 앱을 열어 이 화면에서 고릅니다. (수집하는 PC에서만 설정됩니다)</div></div>`;
+    : webNotifyBox();
   const chans = pre ? `<div class="nscopes">${N_SCOPES.map(s => { const t = pre + "-" + N_CODE[s];
       return `<div class="nch"><b>${s}</b><code>${t}</code><a class="btn soft" href="ntfy://ntfy.sh/${t}">구독</a><button class="btn soft" data-copy="${t}">복사</button></div>`; }).join("")}</div>` : "";
   const qr = onPC && pre ? `<div class="qrbox"><div id="qr"></div><div class="status">휴대폰 카메라로 찍으면 휴대폰 앱에 채널이 등록됩니다.</div></div>` : "";
@@ -1502,6 +1552,7 @@ function notifyView(){
   return `<div class="panel"><h3>새 자료 알림</h3><div class="status">수집 시간: 매일 오전 6시 50분 + 09~18시 1시간마다 + 밤 23시 · 새 자료가 있을 때만 범위별로 묶어서 한 번 PC 알림</div></div>` + pcBox;  // 휴대폰(ntfy) 알림은 일단 제외
 }
 async function bindNotify(){
+  bindWebNotify();
   if (DESK && DESK.fs && localOK && !NCONF){ await readNotifyConf(); if (tab === "알림") render(); return; }
   document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast("채널 이름을 복사했습니다"); } catch(e){ toast(b.dataset.copy); } });
   const sv = $("#pcSave");
@@ -2085,6 +2136,7 @@ async function autoRefresh(){
     D = N; applyMyKeywords();
     showUpd("");
     render(); scrollTo(0, y);
+    wnNotify();
     toast(`새 수집본 반영 (${D.generated_at.slice(11)})` + (fresh ? ` · 새 자료 ${fresh}건` : ""));
   } finally { checking = false; }
 }
@@ -2096,7 +2148,7 @@ function sameTag(a, b){
   return a === b || !!(x && y && x[1] === y[1] && Math.abs(x[0] - y[0]) <= 10);
 }
 async function watchNews(){
-  if (tagBusy || !D || document.visibilityState !== "visible" || isCopy()) return;
+  if (tagBusy || !D || (document.visibilityState !== "visible" && !wnOn()) || isCopy() || document.querySelector(".modal") || padd) return;
   if (localOK) return autoRefresh();
   tagBusy = true;
   try {
@@ -2113,12 +2165,13 @@ addEventListener("focus", autoRefresh);
 
 if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) {
   // 오래 열어 둔 앱도 새 버전을 받도록: 새 버전이 깔리면 다음에 앱을 다시 볼 때 새로 엶
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.go) location.hash = e.data.go; });      // 알림을 누르면 해당 화면으로
   let newVer = false; const had = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(g => setInterval(() => g.update().catch(()=>{}), 30 * 60 * 1000)).catch(()=>{});
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) newVer = true; });
   document.addEventListener("visibilitychange", () => { if (newVer && document.visibilityState === "visible" && !document.querySelector(".modal") && !padd) location.reload(); });
 }
-load(false).then(() => initClaudeApp()).catch(() => {}).then(() => autoRefresh());   // 연 직후 한 번 더 확인
+load(false).then(() => initClaudeApp()).catch(() => {}).then(() => { wnNotify(); return autoRefresh(); });   // 연 직후 한 번 더 확인
 </script>
 </body>
 </html>
