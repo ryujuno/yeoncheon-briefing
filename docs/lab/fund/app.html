@@ -647,25 +647,25 @@ tr.warnrow td{background:#fff7e0}
 .geof{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}#mMsg:empty{display:none}
 /* ───── 시작 화면(사업 위치 지도) ───── */
 #mapIntro{--fT:'Noto Serif KR','Nanum Myeongjo',serif;--fB:'IBM Plex Sans KR','Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;font-family:var(--fB);position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 90% at 50% 40%,#16305a 0%,#0b1a33 55%,#070f1f 100%);color:#e8eef8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 24px 46px;opacity:0;transition:opacity .45s}
-#mapIntro.on{opacity:1}#mapIntro.out{opacity:0;transform:scale(1.04);transition:opacity .6s,transform .7s;pointer-events:none}
-#mapIntro .mi-top{text-align:center;animation:miUp .8s .1s both}
+#mapIntro.on{opacity:1}#mapIntro.out{opacity:0;transform:scale(1.04);transition:opacity 1s,transform 1.1s;pointer-events:none}
+#mapIntro .mi-top{text-align:center;animation:miUp 1.2s .2s both}
 #mapIntro .mi-k{font-size:14px;letter-spacing:.18em;color:rgba(232,238,248,.6);font-weight:700}
 #mapIntro .mi-t{font-size:clamp(22px,3.2vw,34px);font-weight:800;margin-top:6px}#mapIntro .mi-t b{color:#ffd166}
 #mapIntro .mi-stage{display:flex;align-items:center;gap:clamp(16px,3vw,48px);width:min(1180px,100%);justify-content:center}
 #mapIntro svg{width:min(760px,60vw,calc((100vh - 275px) * 1.03));height:auto;overflow:visible}
-#mapIntro .mia{fill:var(--c);fill-opacity:0;stroke:rgba(255,255,255,.85);stroke-width:2;stroke-dasharray:4000;stroke-dashoffset:4000;animation:miDraw 1.3s var(--d) ease-out forwards,miFill .8s calc(var(--d) + .7s) ease-out forwards}
-#mapIntro .mil{font-size:24px;font-weight:800;fill:rgba(255,255,255,.9);text-anchor:middle;paint-order:stroke;stroke:rgba(11,26,51,.55);stroke-width:4px;opacity:0;animation:miFade .6s var(--d) ease-out forwards}
+#mapIntro .mia{fill:var(--c);fill-opacity:0;stroke:rgba(255,255,255,.85);stroke-width:2;stroke-dasharray:4000;stroke-dashoffset:4000;animation:miDraw 2.2s var(--d) ease-out forwards,miFill 1.3s calc(var(--d) + 1.2s) ease-out forwards}
+#mapIntro .mil{font-size:24px;font-weight:800;fill:rgba(255,255,255,.9);text-anchor:middle;paint-order:stroke;stroke:rgba(11,26,51,.55);stroke-width:4px;opacity:0;animation:miFade 1s var(--d) ease-out forwards}
 #mapIntro .mip{opacity:0;animation:miFade .01s var(--d) forwards}
-#mapIntro .mip-d{fill:var(--c);stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:miDrop .55s var(--d) cubic-bezier(.2,1.4,.4,1) both}
-#mapIntro .mip-g{fill:var(--c);opacity:.0;animation:miGlowA 1.4s var(--d) ease-out forwards}
-#mapIntro .mip-r{fill:none;stroke:var(--c);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0;animation:miRing 1.1s var(--d) ease-out}
-#mapIntro .mi-side{min-width:230px;animation:miUp .8s .5s both}
+#mapIntro .mip-d{fill:var(--c);stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:miDrop .8s var(--d) cubic-bezier(.2,1.4,.4,1) both}
+#mapIntro .mip-g{fill:var(--c);opacity:.0;animation:miGlowA 2s var(--d) ease-out forwards}
+#mapIntro .mip-r{fill:none;stroke:var(--c);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0;animation:miRing 1.6s var(--d) ease-out}
+#mapIntro .mi-side{min-width:230px;animation:miUp 1.2s 1s both}
 #mapIntro .mi-big{font-size:clamp(54px,7vw,88px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}#mapIntro .mi-big small{font-size:22px;font-weight:700;margin-left:6px;color:rgba(232,238,248,.75)}
 #mapIntro .mi-sub{font-size:20px;margin-top:8px;color:rgba(232,238,248,.8);font-variant-numeric:tabular-nums}#mapIntro .mi-sub b{color:#fff;font-size:26px}
 #mapIntro .mi-leg{margin-top:22px;display:flex;flex-direction:column;gap:10px}
-#mapIntro .mi-leg div{display:flex;align-items:center;gap:10px;font-size:16px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,transparent);opacity:0;transform:translateX(-10px);animation:miIn .5s var(--d) ease-out forwards}
+#mapIntro .mi-leg div{display:flex;align-items:center;gap:10px;font-size:16px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,transparent);opacity:0;transform:translateX(-10px);animation:miIn .8s var(--d) ease-out forwards}
 #mapIntro .mi-leg i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}#mapIntro .mi-leg b{margin-left:auto;font-size:18px}
-#mapIntro .mi-bot{min-height:28px;text-align:center;font-size:clamp(16px,1.8vw,21px);color:rgba(232,238,248,.85);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}#mapIntro .mi-bot.on{opacity:1;transform:none}#mapIntro .mi-bot b{color:#ffd166}
+#mapIntro .mi-bot{min-height:28px;text-align:center;font-size:clamp(16px,1.8vw,21px);color:rgba(232,238,248,.85);opacity:0;transform:translateY(8px);transition:opacity 1s,transform 1s}#mapIntro .mi-bot.on{opacity:1;transform:none}#mapIntro .mi-bot b{color:#ffd166}
 #mapIntro .mi-skip{position:absolute;right:22px;bottom:20px;font:inherit;font-size:14px;color:rgba(232,238,248,.8);background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:8px 16px;cursor:pointer}#mapIntro .mi-skip:hover{background:rgba(255,255,255,.16)}
 @media (max-width:760px){#mapIntro .mi-stage{flex-direction:column;gap:8px}#mapIntro svg{width:min(92vw,calc((100vh - 330px) * 1.03))}#mapIntro .mi-side{min-width:0;text-align:center}#mapIntro .mi-leg{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px}#mapIntro .mi-leg div{font-size:13px;padding:5px 9px}}
 @keyframes miDraw{to{stroke-dashoffset:0}}@keyframes miFill{to{fill-opacity:.8}}@keyframes miFade{to{opacity:1}}
@@ -677,6 +677,18 @@ tr.warnrow td{background:#fff7e0}
 @media (prefers-reduced-motion:reduce){#mapIntro{display:none}}
 
 #mapIntro .mi-t,#mapIntro .mi-big,#mapIntro .mi-sub b,#mapIntro .mil,#mapIntro .mi-leg b,#mapIntro .mi-t b{font-family:var(--fT);font-weight:900}
+
+/* 마지막 문구 */
+#mapIntro .mi-top,#mapIntro .mi-stage,#mapIntro .mi-bot{transition:opacity 1.2s,filter 1.2s,transform 1.2s}
+#mapIntro.fin .mi-top,#mapIntro.fin .mi-stage,#mapIntro.fin .mi-bot{opacity:.12;filter:blur(3px);transform:scale(.97)}
+#mapIntro .mi-fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;font-family:var(--fT);font-weight:900;font-size:clamp(30px,4.6vw,58px);line-height:1.25;color:#fff;text-align:center;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+#mapIntro .mi-fin span{opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s}#mapIntro .mi-fin b{color:#ffd166;font-weight:900}
+#mapIntro.fin .mi-fin span{opacity:1;transform:none}#mapIntro.fin .mi-fin span+span{transition-delay:.6s}
+
+/* 마지막 문구 색: 첫 줄 연천군 상징색(파랑·초록·노랑·빨강), 둘째 줄 노을 그라데이션 */
+#mapIntro .mi-fin span:first-child{background:linear-gradient(90deg,#4fa9ff 0%,#3ec27a 38%,#ffd23f 70%,#ff6b5a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 22px rgba(0,0,0,.35))}
+#mapIntro .mi-fin span+span{background:linear-gradient(90deg,#ffd166 0%,#ff9f6b 55%,#ff7a8a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 22px rgba(255,140,100,.3))}
+#mapIntro .mi-fin b{color:inherit}
 
 .mtable td:first-child,.mtable th:first-child{white-space:nowrap}.mtable td.fx,.mtable th:last-child{text-align:left}
 .mapsvg .emd{fill-opacity:.42;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}.mapsvg .emd:hover{fill-opacity:.6}.mapsvg .emd.on{fill-opacity:.72}.mapsvg .emd.dim{fill-opacity:.12}
@@ -2265,18 +2277,18 @@ function mapIntroStart(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   if(!document.getElementById('miFont')){const l=document.createElement('link');l.id='miFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&family=IBM+Plex+Sans+KR:wght@500;700&display=swap';document.head.appendChild(l)}
   const P=MPJ,ring=r=>'M'+r.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
-  const areas=EMD.map((e,i)=>`<path class="mia" style="--c:${EMD_COL[e.n]||'#9fb3c8'};--d:${(i*0.09).toFixed(2)}s" d="${e.r.map(ring).join('')}"/>`).join('');
-  const labels=EMD.map((e,i)=>{const [x,y]=P.f(e.c[0],e.c[1]);return `<text class="mil" style="--d:${(1.1+i*0.05).toFixed(2)}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(e.n)}</text>`}).join('');
+  const areas=EMD.map((e,i)=>`<path class="mia" style="--c:${EMD_COL[e.n]||'#9fb3c8'};--d:${(i*0.16).toFixed(2)}s" d="${e.r.map(ring).join('')}"/>`).join('');
+  const labels=EMD.map((e,i)=>{const [x,y]=P.f(e.c[0],e.c[1]);return `<text class="mil" style="--d:${(2.0+i*0.08).toFixed(2)}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(e.n)}</text>`}).join('');
   const el=document.createElement('div');el.id='mapIntro';el.setAttribute('role','dialog');el.setAttribute('aria-label','사업 위치 지도 시작 화면');
   el.innerHTML=`<div class="mi-top"><div class="mi-k">연천군 사업 위치도</div><div class="mi-t">미래전략담당관 총괄 사업 <b>추진</b> 현황</div></div>
   <div class="mi-stage"><svg viewBox="-20 -20 ${P.W+40} ${P.H+40}" aria-hidden="true"><defs><filter id="miGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g class="mi-areas">${areas}</g><g>${labels}</g><g id="miPts"></g></svg>
   <div class="mi-side"><div class="mi-big"><span id="miN">0</span><small>건</small></div><div class="mi-sub">총사업비 <b id="miC">0</b>억원</div><div id="miLeg" class="mi-leg"></div></div></div>
-  <div class="mi-bot" id="miBot"></div><button type="button" class="mi-skip" id="miSkip">건너뛰기</button>`;
+  <div class="mi-bot" id="miBot"></div><div class="mi-fin" aria-live="polite"><span>담대한 도전으로,</span> <span><b>새로운 연천</b>을.</span></div><button type="button" class="mi-skip" id="miSkip">건너뛰기</button>`;
   document.body.appendChild(el);MI.el=el;MI.t0=performance.now();
   requestAnimationFrame(()=>el.classList.add('on'));
   el.querySelector('#miSkip').onclick=()=>mapIntroEnd(true);
   document.addEventListener('keydown',mapIntroKey);
-  MI.timer=setTimeout(()=>{if(!MI.got)mapIntroEnd()},9000);
+  MI.timer=setTimeout(()=>{if(!MI.got)mapIntroEnd()},12000);
   if(S.allProjects&&S.allProjects.length)mapIntroData();
 }
 function mapIntroKey(e){if(e.key==='Escape'&&MI.el)mapIntroEnd(true)}
@@ -2285,22 +2297,23 @@ function mapIntroData(){
   const L=progList(),items=mapItems(),gi=id=>{const i=L.findIndex(x=>x.id===id);return i<0?99:i};
   const pts=items.filter(o=>o.xy&&!o.wide).sort((a,b)=>gi(a.id)-gi(b.id)||b.lat-a.lat);
   const all=items.length,cost=Math.round(items.reduce((t,o)=>t+mapCost(o.p),0)/100);
-  const wait=Math.max(0,1500-(performance.now()-MI.t0));
-  const g=MI.el.querySelector('#miPts'),step=Math.min(90,2300/Math.max(pts.length,1));
+  const wait=Math.max(0,2700-(performance.now()-MI.t0));
+  const g=MI.el.querySelector('#miPts'),step=Math.min(150,4200/Math.max(pts.length,1));
   let html='',k=0,prev=null,gap=0;
-  pts.forEach(o=>{if(prev!==null&&o.id!==prev)gap+=260;prev=o.id;const [x,y]=MPJ.f(o.lng,o.lat),d=((wait+k*step+gap)/1000).toFixed(2);k++;
+  pts.forEach(o=>{if(prev!==null&&o.id!==prev)gap+=500;prev=o.id;const [x,y]=MPJ.f(o.lng,o.lat),d=((wait+k*step+gap)/1000).toFixed(2);k++;
     html+=`<g class="mip" style="--c:${o.col};--d:${d}s"><circle class="mip-r" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16"/><circle class="mip-g" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" filter="url(#miGlow)"/><circle class="mip-d" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/></g>`});
   g.innerHTML=html;
   const groups=L.map(x=>({x,n:items.filter(o=>o.id===x.id).length})).filter(q=>q.n);
   const leg=MI.el.querySelector('#miLeg');let acc=0;
-  leg.innerHTML=groups.map(q=>{const s=pts.filter(o=>o.id===q.x.id),d=((wait+(pts.indexOf(s[0])>=0?pts.indexOf(s[0]):0)*step+acc)/1000).toFixed(2);acc+=260;return `<div style="--c:${mapColor(q.x.id)};--d:${d}s"><i></i>${esc(q.x.name)} <b>${q.n}건</b></div>`}).join('');
-  const dur=wait+k*step+gap+500;
+  leg.innerHTML=groups.map(q=>{const s=pts.filter(o=>o.id===q.x.id),d=((wait+(pts.indexOf(s[0])>=0?pts.indexOf(s[0]):0)*step+acc)/1000).toFixed(2);acc+=500;return `<div style="--c:${mapColor(q.x.id)};--d:${d}s"><i></i>${esc(q.x.name)} <b>${q.n}건</b></div>`}).join('');
+  const dur=wait+k*step+gap+800;
   const tick=(ts)=>{if(!MI.el)return;const p=Math.min(1,Math.max(0,(performance.now()-MI.t0-wait)/(dur-wait)));
     MI.el.querySelector('#miN').textContent=Math.round(all*p);MI.el.querySelector('#miC').textContent=fmt(Math.round(cost*p));if(p<1)requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
   const wide=items.filter(o=>o.wide).length,none=items.filter(o=>!o.wide&&!o.xy).length,nemd=new Set(pts.map(o=>o.emd).filter(Boolean)).size;
-  setTimeout(()=>{if(!MI.el)return;const b=MI.el.querySelector('#miBot');b.innerHTML=`<b>${nemd}개 읍·면 ${pts.length}개소 추진</b> · 군 전역 ${wide}건${none?` · 위치 미입력 ${none}건`:''} 별도`;b.classList.add('on')},dur);
-  setTimeout(()=>mapIntroEnd(),dur+1900);
+  setTimeout(()=>{if(!MI.el)return;const b=MI.el.querySelector('#miBot');b.innerHTML=`<b>${nemd}개 읍·면 ${pts.length}개소 추진</b>${wide?` · 군 전역 ${wide}건`:''}`;b.classList.add('on')},dur);
+  setTimeout(()=>{if(!MI.el)return;MI.el.classList.add('fin')},dur+2600);
+  setTimeout(()=>mapIntroEnd(),dur+2600+6200);
 }
 function mapIntroEnd(skip){
   if(!MI.el)return;const el=MI.el;MI.el=null;clearTimeout(MI.timer);document.removeEventListener('keydown',mapIntroKey);
