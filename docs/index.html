@@ -680,10 +680,12 @@ function drawAppIcon(){
   return c.toDataURL("image/png");
 }
 
+const ageMin = () => D ? (Date.now() - new Date(D.generated_at.replace(" ", "T") + ":00+09:00")) / 60000 : 1e9;   // 수집한 지 몇 분 됐는지
+function showUpd(state){ $("#upd").textContent = "수집 " + D.generated_at + (localOK ? " (이 PC)" : "") + (state ? " · " + state : ""); }
 async function load(force){
   for (const u of DATA_URLS){
     try{
-      const r = await fetch(u + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "default"});
+      const r = await fetch(u + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"});   // 열 때마다 서버에 새 자료가 있는지 확인
       if (!r.ok) continue;
       D = await r.json(); break;
     }catch(e){}
@@ -1998,27 +2000,34 @@ $("#toClaude").onclick = () => sendToClaude().catch(e => toast("실패: " + e.me
 
 /* ───────── 앱 안 자동 갱신: 열어 둔 동안 10분마다 + 다시 볼 때 새 수집본 확인 ───────── */
 let lastCheck = 0, checking = false;
+let savedOnly = false;
 async function fetchLatest(){
+  savedOnly = false;
+  const old = ageMin() > 62;                                            // 한 시간 넘은 자료면 중간 저장본을 거치지 않고 새로 받음
   if (localOK && DESK && DESK.fs){
     try { return JSON.parse(await DESK.fs.readFile(LOCAL_DIR + "/news.json", "utf8")); } catch(e){ return null; }
   }
   for (const u of DATA_URLS){
-    try { const r = await fetch(u + "?t=" + Date.now(), {cache: "no-store"}); if (r.ok) return await r.json(); } catch(e){}
+    try { const r = await fetch(u + (old ? "?t=" + Date.now() : ""), {cache: old ? "no-store" : "no-cache"});
+      if (r.ok && r.headers.get("x-saved")){ savedOnly = true; continue; }
+      if (r.ok){ savedOnly = false; return await r.json(); } } catch(e){}
   }
-  return null;
+  savedOnly = true; return null;
 }
 async function autoRefresh(){
   if (checking || !D || Date.now() - lastCheck < 60000) return;
   if (document.querySelector(".modal") || padd) return;                 // 요청문 창·인물 입력 중에는 건드리지 않음
   checking = true; lastCheck = Date.now();
   try {
+    if (ageMin() > 62) showUpd("새 자료 확인 중");
     const N = await fetchLatest();
+    showUpd(savedOnly && !localOK ? "연결이 안 돼 저장된 자료를 보는 중" : "");
     if (!N || !N.items || N.generated_at === D.generated_at) return;
     const old = new Set(D.items.map(x => x.id));
     const fresh = N.items.filter(x => !old.has(x.id)).length;
     const y = scrollY;
     D = N; applyMyKeywords();
-    $("#upd").textContent = "수집 " + D.generated_at + (localOK ? " (이 PC)" : "");
+    showUpd("");
     render(); scrollTo(0, y);
     toast(`새 수집본 반영 (${D.generated_at.slice(11)})` + (fresh ? ` · 새 자료 ${fresh}건` : ""));
   } finally { checking = false; }
@@ -2027,8 +2036,14 @@ setInterval(autoRefresh, 10 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") autoRefresh(); });
 addEventListener("focus", autoRefresh);
 
-if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) navigator.serviceWorker.register("sw.js").catch(()=>{});
-load(false).then(() => initClaudeApp()).catch(() => {});
+if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) {
+  // 오래 열어 둔 앱도 새 버전을 받도록: 새 버전이 깔리면 다음에 앱을 다시 볼 때 새로 엶
+  let newVer = false; const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(g => setInterval(() => g.update().catch(()=>{}), 30 * 60 * 1000)).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) newVer = true; });
+  document.addEventListener("visibilitychange", () => { if (newVer && document.visibilityState === "visible" && !document.querySelector(".modal") && !padd) location.reload(); });
+}
+load(false).then(() => initClaudeApp()).catch(() => {}).then(() => autoRefresh());   // 연 직후 한 번 더 확인
 </script>
 </body>
 </html>
