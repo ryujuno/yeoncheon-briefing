@@ -488,7 +488,7 @@ function setView(v){window.scrollTo(0,0);VIEW=v;document.querySelectorAll('#tabs
 /* ── 자료 ── */
 function load(year){
   if(VIEW!=='imp')$('panel').innerHTML=ldBox('예산 집행현황을');
-  return run('getBudget',PIN,year||'').then(function(d){DATA=d;YEAR=d.year;drawWho();render()})
+  return run('getBudget',PIN,year||'').then(function(d){return d.excl?d:run('getItems',PIN,d.year).then(function(it){ITEMS=dropDepositItems(it);return dropDeposit(d,it)},function(){return d})}).then(function(d){DATA=d;YEAR=d.year;drawWho();render()})
     .catch(function(m){$('panel').innerHTML='<div class="loading warn">'+esc(m)+'</div>'});
 }
 function drawWho(){
@@ -612,7 +612,18 @@ function projRows(name){   // 태블릿: 통계목을 목록과 같은 칸에 �
   if(!L.length)return ltSpan('deth','이 사업의 통계목 자료가 없습니다.');
   return L.sort(function(a,b){return String(a.code).localeCompare(String(b.code))||String(a.sub).localeCompare(String(b.sub))}).map(function(x){return tSub('<span class="f">'+esc(fcode(x.code))+'</span> '+esc(x.item)+(isFocus(x.item)?' ★':'')+(x.sub?' <span class="f">'+esc(x.sub)+'</span>':''),x.budget,x.spent)}).join('')}
 /* 휴대폰: 세부사업 카드 목록 */
-/* 합계·집행률에서 뺀 예치금(602) — 서버가 excl로 알려 줌 */
+/* 합계·집행률에서 뺀 예치금(602) — 서버가 excl로 알려 줌. 서버가 옛 버전이면(excl 없음) 화면에서 같은 방법으로 뺌 */
+function isDeposit(r){return /^602/.test(key(r.code))||/예치금$/.test(key(r.item))}
+function dropDepositItems(it){
+  if(it.excl)return it;
+  it.excl=it.rows.filter(isDeposit).map(function(r){return {team:r.team,project:r.project,budget:r.budget,spent:r.spent,n:1}});it.rows=it.rows.filter(function(r){return !isDeposit(r)});
+  var by={};(it.history||[]).forEach(function(h){if(/예치금$/.test(key(h.item))){var x=by[h.date]=by[h.date]||[0,0];x[0]+=h.budget;x[1]+=h.spent}});
+  (it.history||[]).forEach(function(h){var x=by[h.date];if(h.item==='합계'&&x){h.budget-=x[0];h.spent-=x[1]}});return it}
+function dropDeposit(d,it){   // it: dropDepositItems를 거친 과목 자료
+  var P={},T={},B=0,S=0;it.excl.forEach(function(x){var p=P[key(x.project)]=P[key(x.project)]||[0,0],t=T[x.team]=T[x.team]||[0,0];p[0]+=x.budget;p[1]+=x.spent;t[0]+=x.budget;t[1]+=x.spent;B+=x.budget;S+=x.spent});
+  d.rows=d.rows.filter(function(r){var x=P[key(r.project)];if(!x)return true;r.budget-=x[0];r.spent-=x[1];return r.budget>0||r.spent>0});
+  (d.history||[]).forEach(function(h){var x=h.team==='합계'?[B,S]:T[h.team];if(x&&h.budget>=x[0]){h.budget-=x[0];h.spent-=x[1]}});
+  d.excl=it.excl;return d}
 function exclOf(D,t){var n=0,b=0;((D&&D.excl)||[]).forEach(function(x){if(t&&x.team!==t)return;n+=x.n||1;b+=x.budget});return {n:n,b:b}}
 function exNote(){var it=VIEW==='item',x=exclOf(it?ITEMS:DATA,it?ITEM_TEAM:TEAM);return x.n?'<p class="exn">예치금 '+x.n+'건 '+u(x.b)+UNIT+' 제외</p>':''}
 function mSum(name,n,b,sp){var r=pct(sp,b);
@@ -906,7 +917,7 @@ function isFocus(n){return FOCUS.some(function(f){return key(n).indexOf(f.key)>=
 function renderItem(p){
   if(!ITEMS||ITEMS.year!==YEAR){
     p.innerHTML=ldBox('예산과목별 자료를');
-    run('getItems',PIN,YEAR).then(function(d){ITEMS=d;if(VIEW==='item')renderItem($('panel'))}).catch(function(m){p.innerHTML='<div class="loading warn">'+esc(m)+'</div>'});
+    run('getItems',PIN,YEAR).then(function(d){ITEMS=dropDepositItems(d);if(VIEW==='item')renderItem($('panel'))}).catch(function(m){p.innerHTML='<div class="loading warn">'+esc(m)+'</div>'});
     return;
   }
   var R=ITEMS.rows.filter(function(r){return !ITEM_TEAM||r.team===ITEM_TEAM});
