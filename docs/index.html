@@ -679,7 +679,7 @@ async function load(force){
   try { const r = await fetch("profiles.json" + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"}); if (r.ok) P = await r.json(); } catch(e){}
   mergeMyProfiles();
   applyMyKeywords(); bmPrune();
-  showUpd(""); $("#upd").title = "앱을 열어 두면 10분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
+  showUpd(""); $("#upd").title = "앱을 열어 두면 1분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
   render();
 }
 
@@ -1982,7 +1982,7 @@ function showPrompt(txt, copied){
 $("#toClaude").onclick = () => sendToClaude().catch(e => toast("실패: " + e.message));
 
 
-/* ───────── 앱 안 자동 갱신: 열어 둔 동안 10분마다 + 다시 볼 때 새 수집본 확인 ───────── */
+/* ───────── 앱 안 자동 갱신: 열어 둔 동안 1분마다 + 다시 볼 때 새 수집본 확인 ───────── */
 let lastCheck = 0, checking = false;
 let savedOnly = false;
 async function fetchLatest(){
@@ -1999,7 +1999,7 @@ async function fetchLatest(){
   savedOnly = true; return null;
 }
 async function autoRefresh(){
-  if (checking || !D || Date.now() - lastCheck < 60000) return;
+  if (checking || !D || Date.now() - lastCheck < 15000) return;
   if (document.querySelector(".modal") || padd) return;                 // 요청문 창·인물 입력 중에는 건드리지 않음
   checking = true; lastCheck = Date.now();
   try {
@@ -2016,7 +2016,20 @@ async function autoRefresh(){
     toast(`새 수집본 반영 (${D.generated_at.slice(11)})` + (fresh ? ` · 새 자료 ${fresh}건` : ""));
   } finally { checking = false; }
 }
-setInterval(autoRefresh, 10 * 60 * 1000);
+// 1분마다 파일이 바뀌었는지만 살짝 확인(자료는 안 받음) → 바뀌었을 때만 새 자료를 받음
+let lastTag = null, tagBusy = false;
+async function watchNews(){
+  if (tagBusy || !D || document.visibilityState !== "visible" || isCopy()) return;
+  if (localOK) return autoRefresh();
+  tagBusy = true;
+  try {
+    const r = await fetch("news.json?t=" + Date.now(), {method: "HEAD", cache: "no-store"});
+    const tag = r.ok ? (r.headers.get("etag") || r.headers.get("last-modified")) : null;
+    if (!tag){ if (Date.now() - lastCheck > 600000) await autoRefresh(); return; }
+    if (tag !== lastTag){ const first = lastTag === null; if (first && ageMin() < 20){ lastTag = tag; return; } if (!checking){ lastCheck = 0; await autoRefresh(); lastTag = tag; } }
+  } catch(e){} finally { tagBusy = false; }
+}
+setInterval(watchNews, 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") autoRefresh(); });
 addEventListener("focus", autoRefresh);
 
