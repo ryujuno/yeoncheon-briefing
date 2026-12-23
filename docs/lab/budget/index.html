@@ -227,6 +227,7 @@
   .nd{display:none}.tbl.notm .nd{display:inline-block;margin-right:5px}
   .tbl.nosrc .c-src,.tbl.nopol .c-pol,.tbl.notm .c-tm{display:none}
   .tt:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:1px}
+  .exn{margin:4px 2px 0;font-size:12.5px;color:var(--sub);text-align:right}.tsum .exn{grid-column:1/-1;margin-top:0}
   .tbw{display:grid;gap:12px}.tbm{min-width:0}
   .tsum{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center}
   .tsum .tr{display:grid;grid-template-columns:auto auto;gap:0 14px;align-items:center}.tsum .tr span{font-size:16px;font-weight:800}.tsum .tr em{font-style:normal;font-size:13px;color:var(--sub)}.tsum .tr b{grid-row:1/3;grid-column:2;font-size:34px;font-weight:900;letter-spacing:-.03em}
@@ -611,9 +612,12 @@ function projRows(name){   // 태블릿: 통계목을 목록과 같은 칸에 �
   if(!L.length)return ltSpan('deth','이 사업의 통계목 자료가 없습니다.');
   return L.sort(function(a,b){return String(a.code).localeCompare(String(b.code))||String(a.sub).localeCompare(String(b.sub))}).map(function(x){return tSub('<span class="f">'+esc(fcode(x.code))+'</span> '+esc(x.item)+(isFocus(x.item)?' ★':'')+(x.sub?' <span class="f">'+esc(x.sub)+'</span>':''),x.budget,x.spent)}).join('')}
 /* 휴대폰: 세부사업 카드 목록 */
+/* 합계·집행률에서 뺀 예치금(602) — 서버가 excl로 알려 줌 */
+function exclOf(D,t){var n=0,b=0;((D&&D.excl)||[]).forEach(function(x){if(t&&x.team!==t)return;n+=x.n||1;b+=x.budget});return {n:n,b:b}}
+function exNote(){var it=VIEW==='item',x=exclOf(it?ITEMS:DATA,it?ITEM_TEAM:TEAM);return x.n?'<p class="exn">예치금 '+x.n+'건 '+u(x.b)+UNIT+' 제외</p>':''}
 function mSum(name,n,b,sp){var r=pct(sp,b);
   return '<div class="msum"><div class="t"><b>'+name+' <span class="f">'+n+'</span></b><span class="r'+(LOW(r)?' low':'')+'">'+r.toFixed(1)+'%</span></div>'+
-    '<div class="v"><div><span>예산현액</span><b>'+u(b)+'</b></div><div><span>실집행액</span><b>'+u(sp)+'</b></div><div><span>실집행잔액</span><b>'+u(b-sp)+'</b></div></div></div>'}
+    '<div class="v"><div><span>예산현액</span><b>'+u(b)+'</b></div><div><span>실집행액</span><b>'+u(sp)+'</b></div><div><span>실집행잔액</span><b>'+u(b-sp)+'</b></div></div>'+exNote()+'</div>'}
 function mChips(cur,rows,set){return '<div class="chips"><span class="chip'+(cur?'':' on')+'" onclick="'+set('')+'">전체</span>'+
   teamList().filter(function(t){return rows.some(function(r){return r.team===t})}).map(function(t){return '<span class="chip'+(cur===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="'+set(t)+'"><i></i>'+esc(t.replace(/팀$/,''))+'</span>'}).join('')}
 function mHead(s){
@@ -639,7 +643,7 @@ function tSide(name,n,b,sp,cur,rows,set,extra){
   var S=sumBy(rows),r=pct(sp,b),A=S.total;
   function bt(t,l,x,c){var p=pct(x.spent,x.budget);return '<button class="tt'+(cur===t?' on':'')+'" style="--c:'+c+'" onclick="'+set(t)+'"><span class="tn"><i></i>'+l+'</span><b class="'+(x.budget>0&&LOW(p)?'low':'')+'">'+p.toFixed(1)+'%</b><span class="bar"><i style="width:'+Math.min(100,p)+'%"></i></span></button>'}
   return '<aside class="tbs"><div class="tsum"><div class="tr"><span>'+name+'</span><b class="'+(LOW(r)?'low':'')+'">'+r.toFixed(1)+'%</b><em>'+n+'</em></div>'+
-    '<dl><div><dt>예산현액</dt><dd>'+u(b)+'</dd></div><div><dt>실집행액</dt><dd>'+u(sp)+'</dd></div><div><dt>실집행잔액</dt><dd>'+u(b-sp)+'</dd></div></dl></div>'+
+    '<dl><div><dt>예산현액</dt><dd>'+u(b)+'</dd></div><div><dt>실집행액</dt><dd>'+u(sp)+'</dd></div><div><dt>실집행잔액</dt><dd>'+u(b-sp)+'</dd></div></dl>'+exNote()+'</div>'+
     '<div class="tts">'+bt('','전체',A,'#005DAB')+teamList().filter(function(t){return S.team[t]}).map(function(t){return bt(t,esc(t.replace(/팀$/,'')),S.team[t],tc(t))}).join('')+'</div>'+(extra||'')+'</aside>'}
 function tSub(nm,b,sp){var p=pct(sp,b);return '<tr class="subr"><td>'+nm+'</td><td class="n">'+u(b)+'</td><td class="n">'+u(sp)+'</td><td class="n">'+u(b-sp)+'</td><td class="n'+(b>0&&LOW(p)?' low':'')+'">'+p.toFixed(1)+'%</td></tr>'}
 function ltHead(first){var w=wide();
@@ -1050,7 +1054,7 @@ function hwpxItems(detail,pick){
     title:'□ '+YEAR+'년 '+who+' 예산과목별 실집행현황'+(pick?'(선택 과목)':'')+(asof?'('+kdate(asof)+' 기준)':''),
     docTitle:YEAR+'년 '+who+' 예산과목별 실집행현황',
     lines:['○ 집행률 '+pct(T.spent,T.budget).toFixed(1)+'%, 실집행잔액 '+comma(T.budget-T.spent)+'원'].concat(foc.length&&list.length>1?['○ 중점 과목 집행률 : '+foc.join(', ')]:[]),
-    notes:(pick?['※ 합계·집행률은 선택 과목 '+list.length+'개 기준']:[]).concat(['※ 출처 : 이호조 통계목별조회(실집행액표시)'+(asof?', '+kdate(asof)+' 기준':'')+(mul>1?'('+UNIT+' 미만 반올림)':'')])};
+    notes:(pick?['※ 합계·집행률은 선택 과목 '+list.length+'개 기준']:exclOf(ITEMS,ITEM_TEAM).n?['※ 예치금 '+exclOf(ITEMS,ITEM_TEAM).n+'건('+u(exclOf(ITEMS,ITEM_TEAM).b)+UNIT+')은 합계·집행률에서 제외']:[]).concat(['※ 출처 : 이호조 통계목별조회(실집행액표시)'+(asof?', '+kdate(asof)+' 기준':'')+(mul>1?'('+UNIT+' 미만 반올림)':'')])};
   var t=new Date(),yy=String(t.getFullYear()).slice(2)+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2);
   var fn=yy+'_'+who+' 예산과목별 실집행현황'+(pick?'(선택과목)':'')+(detail?'(세부사업)':'')+(asof?'('+asof.slice(2,4)+asof.slice(5,7)+asof.slice(8,10)+' 기준)':'')+'_v1.hwpx';
   mlabHwpxBudget(o).then(function(blob){return saveHwpx(blob,fn)}).then(function(m){toast(m)})
