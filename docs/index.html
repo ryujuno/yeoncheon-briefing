@@ -440,6 +440,30 @@ nav.tabs button .n{color:#8394a6}
 .src b{color:#8fbaf5}
 img.thumb{opacity:.92}
 }
+
+/* 보통 크기 PC 화면(직원 노트북·125% 배율 등): 글자·간격을 줄여 한 화면에 더 보이게 */
+@media (max-width:1750px),(max-height:900px){
+body.desk{padding-left:240px}
+body.desk .bar{width:240px}body.desk .dock{left:240px}
+body.desk .bar .wrap{padding:10px 12px 14px}
+body.desk .searchrow{gap:6px}body.desk .searchrow input{font-size:13px;padding:7px 11px;min-height:34px}
+body.desk .searchrow .btn.icon{min-height:32px;height:32px;width:32px;min-width:32px;padding:0}body.desk .searchrow .upd{font-size:11.5px}
+body.desk .teambar{gap:4px;margin:7px 0;padding:7px 8px}body.desk .teambar .tb{font-size:13.5px;padding:4px 10px;min-height:30px}
+body.desk nav.tabs{margin-top:0}body.desk nav.tabs button{min-height:27px;padding:3px 10px;font-size:13.5px}
+body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;padding:0 10px 2px 13px}
+body.desk main > .card{padding:11px 18px;margin-bottom:9px}
+body.desk .card .title,body.desk .wkrow .wkt{font-size:17px;line-height:1.45;margin:2px 0 5px}
+body.desk .card .cmeta,body.desk .wkrow .wkh{font-size:13px}
+body.desk .panel .sech h3{font-size:16px}
+body.desk .sec{font-size:14.5px;grid-template-columns:84px 1fr;gap:10px;margin:5px 0}body.desk .sec .sh{font-size:12.5px;padding:3px 0}
+body.desk .pts{font-size:14.5px}body.desk .fact{font-size:13.5px}body.desk .fact i{font-size:11.5px}
+body.desk details.more summary{font-size:13px}body.desk .sum{font-size:14px}
+body.desk .picks li{font-size:16.5px;padding:8px 0}body.desk .picks a{font-size:16.5px}body.desk .picks .pw,body.desk .picks .pw .status{font-size:13px}
+body.desk .spq p{font-size:17px}body.desk .spl{font-size:15px}
+body.desk .bgt b{font-size:16px}body.desk .bgn{font-size:14px}
+body.desk .dock .btn{min-height:36px;padding-top:6px;padding-bottom:6px;font-size:13.5px}
+}
+@media (max-height:780px){body.desk nav.tabs button{min-height:23px;padding:1px 10px;font-size:13px}body.desk .teambar .tb{min-height:26px;padding:2px 10px;font-size:13px}body.desk .teambar{gap:3px;margin:5px 0;padding:5px 8px}body.desk nav.tabs .tsep{margin:2px 0}}
 </style>
 </head>
 <body>
@@ -898,7 +922,8 @@ const bestSec = x => x.fit ? x.fit.lv : 2;
 const REF_TABS = ["군수님말씀","매일경제","매경칼럼","AI","우수사례","예산서","프로필","키워드","북마크"];
 const tabLabel = t => t;
 const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
-const teamOk = x => !fTeams.size || x.cat === "AI" || x._teams.some(t => fTeams.has(t));
+const NO_TEAM = new Set(["AI","매일경제","매경칼럼","우수사례"]);   // 참고·도구는 팀을 골라도 전부 보임(팀 관련 자료는 맨 위에 따로)
+const teamOk = x => !fTeams.size || NO_TEAM.has(x.cat) || x._teams.some(t => fTeams.has(t));
 function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
 
 function renderTabs(){
@@ -921,7 +946,7 @@ function renderFilters(){
 }
 
 function pass(x){
-  if (fTeams.size && x.cat !== "AI" && !x._teams.some(t => fTeams.has(t))) return false;
+  if (fTeams.size && !NO_TEAM.has(x.cat) && !x._teams.some(t => fTeams.has(t))) return false;
   if (fFlags.has("yc") && !x.yc) return false;
   if (fFlags.has("proj") && !(x.projects||[]).length) return false;
   if (fFlags.has("gm") && !x.gongmo) return false;
@@ -1599,6 +1624,10 @@ function render(){
     const items = D.items.filter(x => x.cat === tab).filter(pass);
     if (tab === "매경칼럼") html = '<div class="panel"><h3>매일경제 사설·칼럼</h3><div class="status">매일경제 오피니언 면(사설·매경포럼·필동정담·기명 칼럼·기고)을 모았습니다. 요약은 매일경제 「핵심요약」을 개조식으로 다듬은 것입니다.</div></div>';
     html += (tab === "AI" ? aiPanel(items) : tab === "매일경제" ? picksHTML(mkPicks(7), "꼭 볼 매일경제 기사", "최근 7일 기사 중 군 업무 관련성으로 자동 선정(증시·부동산·연예 기사 제외)") : "") + listView(items);
+  }
+  if (fTeams.size && ["매일경제","매경칼럼","우수사례"].includes(tab)){
+    const t = [...fTeams].join("·"), mine = D.items.filter(x => x.cat === tab && x._teams.some(k => fTeams.has(k)) && pass(x)).sort((a,b) => b._score - a._score);
+    html = `<div class="panel"><div class="sech"><h3>${esc(t)} 관련 <span class="status">${mine.length}건</span></h3></div>${mine.length ? mine.slice(0,10).map(miniRow).join("") : '<div class="status">지금은 없습니다. 아래에서 전체 자료를 보세요.</div>'}</div>` + html;
   }
   $("#main").innerHTML = html;
   bind(); if (tab === "프로필") bindProfiles(); if (tab === "군수님말씀") bindSpeech(); if (tab === "알림") bindNotify(); if (tab === "북마크") bindBookmark();
