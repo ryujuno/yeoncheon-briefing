@@ -441,6 +441,13 @@ nav.tabs button .n{color:#8394a6}
 img.thumb{opacity:.92}
 }
 
+.hot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px;font-size:.92em}
+.hot b{background:#c2410c;color:#fff;border-radius:6px;padding:2px 8px;font-size:.92em}
+.hot span{color:#9a3412;font-weight:600}
+.hot .hotgo{color:#9a3412;background:#fff3e8;border:1px solid #f4b98a;border-radius:8px;padding:4px 11px;font-weight:700;cursor:pointer;min-height:28px;display:inline-flex;align-items:center}
+.hot .hotgo:hover,.hot .hotgo:focus-visible{background:#ffe4cc}
+@media (prefers-color-scheme:dark){.hot span{color:#ffb482}.hot .hotgo{color:#ffc59c;background:#3a2415;border-color:#7a4a28}.hot .hotgo:hover,.hot .hotgo:focus-visible{background:#4a2e1a}}
+
 /* 보통 크기 PC 화면(직원 노트북·125% 배율 등): 글자·간격을 줄여 한 화면에 더 보이게 */
 @media (max-width:1750px),(max-height:900px){
 body.desk{padding-left:240px}
@@ -1051,6 +1058,19 @@ function outlineHTML(x){
 // 팀 이름표 공통: 가는 테두리 + 팀 색 점, 「팀」 글자 생략
 const TEAMTAG = t => `<span class="tmk" style="--tc:${TEAM_HEX[t]||"var(--b)"}" title="${esc(t)}">${esc(t.replace(/팀$/,""))}</span>`;
 // 개요·주요내용·연천군 영향력 세 칸 요약(카드·휴대폰 7일 목록·팀별 화면 공통)
+// 연천군 영향이 큰 자료 → 까닭을 돌려줌(없으면 ""). 단순 행사·기탁 소식까지 강조되지 않도록 좁게 잡음
+const HOT_NOT = /기탁|기부|후원|성금|봉사|수상|표창|시상|공모전|축제|공연|전시|행사|패트롤|소식\]|워크숍|워크샵|연수|간담회|위문|인사 ?발령|부고|발굴|개소 ?\d+주년|골프장|방문|칼럼|메시지|예방\.\.\./;
+function HOT(x){
+  if (NO_TEAM.has(x.cat) || x.open) return "";
+  if (/신청 검토/.test(x.gongmo || "")) return "공모 신청 검토";
+  if (HOT_NOT.test(x.title)) return "";
+  const pj = (x.projects || []).length;
+  if ((x.kws || []).includes("지방우대") && x._score >= 6) return "지방우대 관련";
+  if (x.cat === "연천군") return pj && x._score >= 12 ? "군 핵심사업" : "";
+  if (/연천/.test(x.title)) return "연천군 직접 관련";
+  return pj && x._score >= 6 ? "공약·주요업무 관련" : "";
+}
+const HOTBOX = x => { const h = HOT(x); return h ? `<div class="hot"><b>영향 높음</b><span>${h}</span><span class="hotgo" role="button" tabindex="0" data-hot="${x.id}">클로드에게 보내 대응방안 만들기 →</span></div>` : ""; };
 function SECS(x, noRel){
   const S = SENTS(x);
   const b = x.open ? {facts:x.facts, points:x.points, full:x.points} : BRIEF(x, S.length ? S : (x.desc ? [tidy(x.desc)] : []));
@@ -1059,7 +1079,7 @@ function SECS(x, noRel){
   const rel = noRel || x.cat === "AI" ? [] : outline(x).관련;
   const secs = (ov || facts) ? `<div class="sec"><span class="sh">개요</span><div class="sb">${ov ? `<p>${esc(ov)}</p>` : ""}${facts}</div></div>` : "";
   const secm = mains.length ? `<div class="sec"><span class="sh">주요내용</span><div class="sb"><ul class="pts">${mains.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : "";
-  const secr = x.fit && rel.length ? `<div class="sec yc"><span class="sh">연천군 적용 검토</span><div class="sb"><ul class="pts">${rel.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p></div></div>` : "";
+  const secr = x.fit && rel.length ? `<div class="sec yc"><span class="sh">연천군 적용 검토</span><div class="sb"><ul class="pts">${rel.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p>${HOTBOX(x)}</div></div>` : "";
   return {b, html: secs + secm + secr};
 }
 function card(x, others){
@@ -1976,8 +1996,8 @@ function claudePrompt(items){
   });
   return L.join("\n");
 }
-async function sendToClaude(){
-  const items = pickedItems(); if (!items) return;
+async function sendToClaude(one){
+  const items = one ? [one] : pickedItems(); if (!items) return;
   const txt = claudePrompt(items);
   let ok = false;
   try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){}
@@ -2008,6 +2028,10 @@ function showPrompt(txt, copied){
   d.querySelector("#openCl").onclick = () => openClaude(txt);
   d.querySelector(".mbox > div button:last-child").onclick = () => d.remove();
 }
+// 「영향 높음」의 보내기: 그 기사 하나만 보냄(기사 링크가 같이 열리지 않게 함)
+const hotSend = e => { const b = e.target.closest && e.target.closest("[data-hot]"); if (!b || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault(); e.stopPropagation(); const x = D.items.find(i => i.id === b.dataset.hot); if (x) sendToClaude(x).catch(err => toast("실패: " + err.message)); };
+$("#main").addEventListener("click", hotSend, true); $("#main").addEventListener("keydown", hotSend, true);
 $("#toClaude").onclick = () => sendToClaude().catch(e => toast("실패: " + e.message));
 
 
