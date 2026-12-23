@@ -484,6 +484,11 @@
   #fx .fg span{display:block;font-size:11.5px;color:#c9dcf3;white-space:nowrap;letter-spacing:-.03em}
   #fx .fg b{display:block;font-size:var(--z,15px);font-weight:800;line-height:1.25;white-space:nowrap;letter-spacing:-.03em;overflow:hidden}
   #fx .fg b.low{color:#ffd0cc!important}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .lt.t5 .nmc,.lt.t5 tr.subr td:first-child{white-space:nowrap;overflow:hidden}.lt.t5 .nmc .f{white-space:normal}.lt.t5 .nmc span.f{white-space:nowrap}.lt.t5 .wr{white-space:normal}
+  .lt.t5 th:first-child{width:39%}.lt.t5 th:last-child{width:13%}@media (min-width:760px) and (max-width:1000px){.lt.t5 th:first-child{width:46%}.lt.t5 th:last-child{width:12%}.lt.t5 td,.lt.t5 th{padding-left:7px!important;padding-right:7px!important}.lt.t5 tr.subr td:first-child{padding-left:24px!important}.lt.t5 .nmc b{letter-spacing:-.03em}}
+  .pl.dt{font-size:0;padding:0;border:0;background:none;vertical-align:middle}.pl.dt i{width:8px;height:8px}
+  .mdet .dl .t>b{white-space:nowrap;overflow:hidden;flex:1 1 auto;letter-spacing:-.03em}.mdet .dl .t>b.wr{white-space:normal}
 </style>
 </head>
 <body>
@@ -788,7 +793,7 @@ function drawTable(bodyOnly){
 function keepScroll(box,h,keep){var t=box.querySelector('.tbl'),y=t?t.scrollTop:0;box.innerHTML=h;t=box.querySelector('.tbl');paint(box.querySelector('.tbl>table'));fitCols();if(keep&&t)t.scrollTop=y}
 /* 폭이 모자라면 재원 → 정책사업 → 팀 칸 순서로 접음(사업을 누르면 재원이 나옴) */
 function fitCols(){var t=document.querySelector('.tbw .tbl');if(!t||MOB)return;t.style.maxHeight=Math.max(320,innerHeight-(t.getBoundingClientRect().top+window.scrollY)-22)+'px';t.classList.remove('nosrc','nopol','notm');
-  ['nosrc','nopol','notm'].forEach(function(c){if(t.scrollWidth>t.clientWidth+1&&t.querySelector('.c-src,.c-pol'))t.classList.add(c)})}
+  ['nosrc','nopol','notm'].forEach(function(c){if(t.scrollWidth>t.clientWidth+1&&t.querySelector('.c-src,.c-pol'))t.classList.add(c)});fitNames()}
 if(window.addEventListener)window.addEventListener('resize',function(){clearTimeout(fitCols.t);fitCols.t=setTimeout(fitCols,120)});
 
 /* 세부사업 펼침: 이 사업의 통계목 › 부기 · 재원 (예산과목별 자료에서) */
@@ -898,12 +903,22 @@ function paint(t){if(!t)return;var k=-1,on=false;[].forEach.call(t.tBodies[0].ro
   if(c.contains('grp')||c.contains('mg')||c.contains('mg5')){on=false;return}
   if(c.contains('nmr')||c.contains('pr')||c.contains('it')||c.contains('qr')||(c.contains('nu')&&t.classList.contains('w'))){k++;on=true}
   if(on)c.add('k'+k%4)})}
-function ltFit(){setTimeout(fixBar,0);var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th,.c'),f=wide()?16:15;
+function fitNames(){   // 태블릿 목록·PC 표의 사업명
+  [].forEach.call(document.querySelectorAll('.lt.t5 .nmc,.lt.t5 tr.subr td:first-child,.mdet .dl .t>b'),function(d){var z=0,g=d.querySelector('.pl');function ov(){return d.scrollWidth>d.clientWidth}
+    d.style.fontSize='';d.classList.remove('wr');if(g)g.classList.remove('dt');if(!ov())return;z=parseFloat(getComputedStyle(d).fontSize);
+    while(z>13.5&&ov()){z-=.5;d.style.fontSize=z+'px'}if(g&&ov())g.classList.add('dt');while(z>10.5&&ov()){z-=.5;d.style.fontSize=z+'px'}if(ov()){d.style.fontSize='13px';d.classList.add('wr')}});
+  if(MOB)return;
+  var g=document.createRange();[].forEach.call(document.querySelectorAll('.tbl td.pj,.tbl tr.it td:first-child,.tbl tr.sub td:first-child'),function(d){
+    d.style.fontSize='';var z=parseFloat(getComputedStyle(d).fontSize);
+    function two(){g.selectNodeContents(d);return g.getBoundingClientRect().height>z*1.95}
+    while(z>10.5&&two()){z-=.5;d.style.fontSize=z+'px'}if(two())d.style.fontSize='12.5px'})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(DATA){ltFit();fitNames()}});
+function ltFit(){setTimeout(fixBar,0);setTimeout(fitNames,0);var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th,.c'),f=wide()?16:15;
   function over(){for(var i=0,g=document.createRange();i<c.length;i++){if(c[i].className==='c'){g.selectNodeContents(c[i]);if(g.getBoundingClientRect().width>c[i].clientWidth-4)return true}else if(c[i].scrollWidth>c[i].clientWidth+1)return true}return false}
   t.style.setProperty('--fs',f+'px');while(f>9&&over()){f-=1;t.style.setProperty('--fs',f+'px')}
   [].forEach.call(t.querySelectorAll('.n0'),function(o){var d=o.firstChild,g=o.children[1],z=15;function ov(){return d.scrollWidth>d.clientWidth}
     d.style.fontSize='';d.classList.remove('wr');if(g)g.classList.remove('dt');
-    while(z>13&&ov()){z-=.5;d.style.fontSize=z+'px'}if(g&&ov())g.classList.add('dt');while(z>12&&ov()){z-=.5;d.style.fontSize=z+'px'}d.classList.toggle('wr',ov())})}   // 긴 사업명은 글자를 조금 줄여 한 줄로
+    while(z>13&&ov()){z-=.5;d.style.fontSize=z+'px'}if(g&&ov())g.classList.add('dt');while(z>10&&ov()){z-=.5;d.style.fontSize=z+'px'}d.classList.toggle('wr',ov())})}   // 긴 사업명은 글자를 조금 줄여 한 줄로
 if(window.addEventListener)window.addEventListener('resize',function(){clearTimeout(ltFit.t);ltFit.t=setTimeout(ltFit,120)});
 function mTable(rows){
   var h=ltHead('세부사업');
@@ -1086,7 +1101,7 @@ function drawQuickTable(R){
   var sr=pct(s.spent,s.target),sg=gl?s.target*gl.rate/100-s.spent:s.target-s.spent;
   h+='</tbody><tfoot><tr><td>'+(QTEAM?esc(QTEAM)+' 소계':'합계')+' ('+rows.length+'개)</td><td></td><td class="n">'+u(s.target)+'</td><td class="n">'+u(s.spent)+'</td><td class="n'+(qLow(sr)?' low':'')+'">'+sr.toFixed(1)+'%</td><td class="n">'+(gl?(sg>0?u(sg)+' 부족':'달성'):u(sg))+'</td><td></td></tr></tfoot></table></div>'+
     '<p class="hint">'+qHint(gl)+'</p>';
-  $('qtS').innerHTML=h;paint($('qtS').querySelector('.tbl>table'));
+  $('qtS').innerHTML=h;paint($('qtS').querySelector('.tbl>table'));fitNames();
 }
 function qHint(gl){var p=qPace(qDay());
   return (gl?gl.name+' 목표까지 = 대상액 × '+gl.rate+'% − 실집행액. ':'')+(p!=null?'목표 진도 = 1월 1일 0%에서 각 목표일의 목표율까지 날짜에 비례해 이은 값(오늘 '+p.toFixed(1)+'%). ':'')+
