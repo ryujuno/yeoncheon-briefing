@@ -685,10 +685,13 @@ tr.warnrow td{background:#fff7e0}
 #mapIntro .mi-fin span{opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s}#mapIntro .mi-fin b{color:#ffd166;font-weight:900}
 #mapIntro.fin .mi-fin span{opacity:1;transform:none}#mapIntro.fin .mi-fin span+span{transition-delay:.6s}
 
-/* 마지막 문구 색: 첫 줄 연천군 상징색(파랑·초록·노랑·빨강), 둘째 줄 노을 그라데이션 */
-#mapIntro .mi-fin span:first-child{background:linear-gradient(90deg,#4fa9ff 0%,#3ec27a 38%,#ffd23f 70%,#ff6b5a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 22px rgba(0,0,0,.35))}
-#mapIntro .mi-fin span+span{background:linear-gradient(90deg,#ffd166 0%,#ff9f6b 55%,#ff7a8a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 22px rgba(255,140,100,.3))}
-#mapIntro .mi-fin b{color:inherit}
+/* 마지막 문구 색: 「담대한 도전으로」 연천군 상징색(파랑·초록·노랑·빨강), 「새로운 연천을」 노을 그라데이션, 문장부호는 흰색 */
+#mapIntro .mi-fin{--finGap:30px;gap:var(--finGap);font-weight:700;letter-spacing:-.02em}
+#mapIntro .mi-fin span{color:#fff}
+#mapIntro .mi-fin i{font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .02em}
+#mapIntro .mi-fin .g1{background-image:linear-gradient(90deg,#4fa9ff 0%,#3fb7c9 50%,#3ec27a 100%)}
+#mapIntro .mi-fin .g2{background-image:linear-gradient(90deg,#ffd166 0%,#ff9f6b 55%,#ff7a8a 100%)}
+#mapIntro .mi-fin span{text-shadow:none;filter:drop-shadow(0 4px 22px rgba(0,0,0,.35))}
 
 .mtable td:first-child,.mtable th:first-child{white-space:nowrap}.mtable td.fx,.mtable th:last-child{text-align:left}
 .mapsvg .emd{fill-opacity:.42;stroke:#fff;stroke-width:2.2;stroke-linejoin:round}.mapsvg .emd:hover{fill-opacity:.6}.mapsvg .emd.on{fill-opacity:.72}.mapsvg .emd.dim{fill-opacity:.12}
@@ -2275,7 +2278,7 @@ const MI={el:null,done:false,got:false,t0:0,timer:null};
 function mapIntroStart(){
   try{if(sessionStorage.getItem('ycMapIntro')==='1')return}catch(e){}
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  if(!document.getElementById('miFont')){const l=document.createElement('link');l.id='miFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&family=IBM+Plex+Sans+KR:wght@500;700&display=swap';document.head.appendChild(l)}
+  if(!document.getElementById('miFont')){const l=document.createElement('link');l.id='miFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=IBM+Plex+Sans+KR:wght@500;700&display=swap';document.head.appendChild(l)}
   const P=MPJ,ring=r=>'M'+r.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
   const areas=EMD.map((e,i)=>`<path class="mia" style="--c:${EMD_COL[e.n]||'#9fb3c8'};--d:${(i*0.16).toFixed(2)}s" d="${e.r.map(ring).join('')}"/>`).join('');
   const labels=EMD.map((e,i)=>{const [x,y]=P.f(e.c[0],e.c[1]);return `<text class="mil" style="--d:${(2.0+i*0.08).toFixed(2)}s" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${esc(e.n)}</text>`}).join('');
@@ -2283,7 +2286,7 @@ function mapIntroStart(){
   el.innerHTML=`<div class="mi-top"><div class="mi-k">연천군 사업 위치도</div><div class="mi-t">미래전략담당관 총괄 사업 <b>추진</b> 현황</div></div>
   <div class="mi-stage"><svg viewBox="-20 -20 ${P.W+40} ${P.H+40}" aria-hidden="true"><defs><filter id="miGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g class="mi-areas">${areas}</g><g>${labels}</g><g id="miPts"></g></svg>
   <div class="mi-side"><div class="mi-big"><span id="miN">0</span><small>건</small></div><div class="mi-sub">총사업비 <b id="miC">0</b>억원</div><div id="miLeg" class="mi-leg"></div></div></div>
-  <div class="mi-bot" id="miBot"></div><div class="mi-fin" aria-live="polite"><span>담대한 도전으로,</span> <span><b>새로운 연천</b>을.</span></div><button type="button" class="mi-skip" id="miSkip">건너뛰기</button>`;
+  <div class="mi-bot" id="miBot"></div><div class="mi-fin" aria-live="polite"><span><i class="g1">담대한 도전으로,</i></span> <span><i class="g2">새로운 연천을</i>.</span></div><button type="button" class="mi-skip" id="miSkip">건너뛰기</button>`;
   document.body.appendChild(el);MI.el=el;MI.t0=performance.now();
   requestAnimationFrame(()=>el.classList.add('on'));
   el.querySelector('#miSkip').onclick=()=>mapIntroEnd(true);
