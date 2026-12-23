@@ -448,7 +448,7 @@
   .upd:empty{display:none!important}
   @media (max-width:759px){.who select{flex:1 1 0!important;padding-left:12px!important}.brand .upd{font-size:12px;padding:1px 10px}}
   /* 휴대폰 목록: 두 줄 고정, 또렷한 숫자 */
-  @media (max-width:599px){
+  @media (max-width:759px){
     :root{--k0:#e2eefb;--k1:#e6f5e8;--k2:#fdf0d8;--k3:#efeafb}
     .lt tr.nmr td{padding:10px 11px 2px!important}.n1{font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em;color:#5c6b7a}.n1 b{color:#101a26;font-weight:800}
     tr.op .n1{white-space:normal}
@@ -465,6 +465,18 @@
   @media (max-width:375px){.n2{gap:3px}.n2 span{font-size:11.5px;letter-spacing:-.05em}.n2 i{width:7px;height:7px;margin-right:3px}.lt:not(.w) tr.nu td.n{padding-left:9px!important;padding-right:9px!important}}
   .n1.wr{white-space:normal!important}
   .n2 span.dt{font-size:0!important}
+  @media (max-width:759px){
+    .n0{display:flex;align-items:center;gap:8px}.n1{flex:1 1 auto;min-width:0}
+    .tgx{flex:none;font-size:12px;font-weight:600;color:#4a5b6e;letter-spacing:-.03em;white-space:nowrap}.tgx i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:4px}.tgx.dt{font-size:0}
+    .lt:not(.w) tr.nmr td{padding:9px 10px 4px!important}
+    .lt:not(.w) tr.nu td.n{padding:0 2px 8px!important;letter-spacing:-.03em}.lt:not(.w) tr.nu td.q0{padding-left:7px!important}.lt:not(.w) tr.nu td.q3{padding-right:7px!important}
+    .c{background:rgba(255,255,255,.72);border-radius:7px;padding:5px 6px;white-space:nowrap;line-height:1.3}
+    .lt:not(.w) tr.nu td.q0{font-weight:500!important;color:#33475f!important}.lt:not(.w) tr.nu td.q1{font-weight:800!important;color:var(--b)!important}
+    .lt:not(.w) tr.nu td.n:last-child{font-size:var(--fs)}
+    .lt:not(.w) th,.lt:not(.w) th:first-child,.lt:not(.w) th:last-child{width:27%;padding:7px 8px;font-size:12px;letter-spacing:-.03em}.lt:not(.w) th:first-child{width:28%}.lt:not(.w) th:last-child{width:18.5%;padding-right:12px}
+  }
+  @media (max-width:759px){.lt:not(.w) th{width:26.5%}.lt:not(.w) th:first-child{width:27%}.lt:not(.w) th:last-child{width:20%}.q3 .c{padding-left:3px;padding-right:5px}}
+  @media (max-width:375px){.c{padding:5px 4px}.lt:not(.w) tr.nu td.n{padding-left:1.5px!important;padding-right:1.5px!important}.lt:not(.w) tr.nu td.q0{padding-left:6px!important}.lt:not(.w) tr.nu td.q3{padding-right:6px!important}.lt:not(.w) th{padding-left:4px!important;font-size:11.5px!important}}
 </style>
 </head>
 <body>
@@ -832,7 +844,7 @@ function mHead(s){
 /* 목록 표: 머리줄은 한 번, 숫자는 세로로 맞춤. 접힌 화면은 이름 아래 숫자(두 줄), 펼친 화면은 한 줄 */
 var MQW=window.matchMedia?window.matchMedia('(min-width:600px)'):null;
 if(MQW&&MQW.addEventListener)MQW.addEventListener('change',function(){if(MOB&&DATA&&(VIEW==='dash'||VIEW==='item'))render()});
-function wide(){return !!(MQW&&MQW.matches)}
+function wide(){return tab()}   // 폭 760px 아래는 모두 두 줄(이름 / 숫자 네 칸)
 /* 태블릿(폭 760px 이상, 손가락으로 쓰는 화면): 합계·팀 단추 + 다섯 칸 목록. 가로로 들면 왼쪽/오른쪽으로 나뉨(CSS) */
 var MQT=window.matchMedia?window.matchMedia('(min-width:760px)'):null;
 if(MQT&&MQT.addEventListener)MQT.addEventListener('change',function(){if(MOB&&DATA&&VIEW!=='imp'&&!QEDIT)render()});
@@ -849,11 +861,11 @@ function tSide(name,n,b,sp,cur,rows,set,extra){
 function tSub(nm,b,sp){var p=pct(sp,b);return '<tr class="subr"><td>'+nm+'</td><td class="n">'+u(b)+'</td><td class="n">'+u(sp)+'</td><td class="n">'+u(b-sp)+'</td><td class="n'+(b>0&&LOW(p)?' low':'')+'">'+p.toFixed(1)+'%</td></tr>'}
 function ltHead(first){var w=wide();
   if(tab())return '<table class="lt w t5"><thead><tr><th>'+first+'</th><th>예산현액</th><th>실집행액</th><th>잔액</th><th>집행률</th></tr></thead><tbody>';
-  return '<table class="lt'+(w?' w':'')+'"><thead><tr>'+(w?'<th>'+first+'</th>':'')+'<th>실집행액</th><th>잔액</th><th>집행률</th></tr></thead><tbody>'}
-function ltSpan(cls,html){return '<tr class="'+cls+'"><td colspan="'+(tab()?5:wide()?4:3)+'">'+html+'</td></tr>'}
-function two(cls,click,name,tag,cells){return '<tr class="'+cls+' nmr"'+click+'><td colspan="3"><div class="n1">'+name+'</div></td></tr><tr class="nu"'+click+'><td class="n"><div class="n2"><span>'+(tag||'')+'</span><b>'+cells[0]+'</b></div></td><td class="n">'+cells[1]+'</td>'+cells[2]+'</tr>'}
+  return '<table class="lt'+(w?' w':'')+'"><thead><tr>'+(w?'<th>'+first+'</th>':'<th>예산현액</th>')+'<th>실집행액</th><th>잔액</th><th>집행률</th></tr></thead><tbody>'}
+function ltSpan(cls,html){return '<tr class="'+cls+'"><td colspan="'+(tab()?5:4)+'">'+html+'</td></tr>'}
+function two(cls,click,name,tag,cells,low){return '<tr class="'+cls+' nmr"'+click+'><td colspan="4"><div class="n0"><div class="n1">'+name+'</div>'+(tag?'<span class="tgx">'+tag+'</span>':'')+'</div></td></tr><tr class="nu"'+click+'>'+cells.map(function(x,i){return '<td class="n q'+i+(i===3&&low?' low':'')+'"><div class="c">'+x+'</div></td>'}).join('')+'</tr>'}
 function dotTag(t){return '<i style="--c:'+tc(t)+'"></i>'+esc(String(t).replace(/팀$/,''))}
-function mLine(o){if(!wide())return two('ml'+(o.low?' lowr':'')+(o.op?' op':''),' onclick="'+o.click+'"',(o.op?'▾ ':'▸ ')+'<b>'+(o.nm||o.name)+'</b>',o.tag,[u(o.sp),u(o.b-o.sp),'<td class="n rt'+(o.low?' low':'')+'">'+o.rate.toFixed(1)+'%</td>']);
+function mLine(o){if(!wide())return two('ml'+(o.low?' lowr':'')+(o.op?' op':''),' onclick="'+o.click+'"',(o.op?'▾ ':'▸ ')+'<b>'+(o.nm||o.name)+'</b>',o.tag,[u(o.b),u(o.sp),u(o.b-o.sp),o.rate.toFixed(1)+'%'],o.low);
   var c=' onclick="'+o.click+'"',cl=(o.low?' lowr':'')+(o.op?' op':''),nm='<span class="dot" style="--c:'+o.c+'"></span>'+(o.op?'▾ ':'▸ ')+'<b>'+o.name+'</b>',
   n='<td class="n">'+u(o.sp)+'</td><td class="n">'+u(o.b-o.sp)+'</td><td class="n rt'+(o.low?' low':'')+'">'+o.rate.toFixed(1)+'%</td>';
   if(tab())return '<tr class="ml nu'+cl+'"'+c+'><td class="nmc">'+nm+'</td><td class="n bg">'+u(o.b)+'</td><td class="n">'+u(o.sp)+'</td><td class="n">'+u(o.b-o.sp)+'</td><td class="n rt'+(o.low?' low':'')+'">'+o.rate.toFixed(1)+'%<span class="bar" style="--c:'+(o.low?'var(--bad)':'var(--a)')+'"><i style="width:'+Math.min(100,o.rate)+'%"></i></span></td></tr>';
@@ -863,10 +875,12 @@ function paint(t){if(!t)return;var k=-1,on=false;[].forEach.call(t.tBodies[0].ro
   if(c.contains('grp')||c.contains('mg')||c.contains('mg5')){on=false;return}
   if(c.contains('nmr')||c.contains('pr')||c.contains('it')||c.contains('qr')||(c.contains('nu')&&t.classList.contains('w'))){k++;on=true}
   if(on)c.add('k'+k%4)})}
-function ltFit(){var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th'),f=wide()?16:15;
-  function over(){for(var i=0;i<c.length;i++)if(c[i].scrollWidth>c[i].clientWidth+1)return true;return false}
+function ltFit(){var t=document.querySelector('.lt');if(!t)return;paint(t);var c=t.querySelectorAll('td.n,th,.c'),f=wide()?16:15;
+  function over(){for(var i=0,g=document.createRange();i<c.length;i++){if(c[i].className==='c'){g.selectNodeContents(c[i]);if(g.getBoundingClientRect().width>c[i].clientWidth-4)return true}else if(c[i].scrollWidth>c[i].clientWidth+1)return true}return false}
   t.style.setProperty('--fs',f+'px');while(f>9&&over()){f-=1;t.style.setProperty('--fs',f+'px')}
-  [].forEach.call(t.querySelectorAll('.n1'),function(d){d.style.fontSize='';for(var z=15;z>12&&d.scrollWidth>d.clientWidth;){z-=.5;d.style.fontSize=z+'px'}d.classList.toggle('wr',d.scrollWidth>d.clientWidth+1)});[].forEach.call(t.querySelectorAll('.n2 span'),function(d){d.classList.remove('dt');d.classList.toggle('dt',d.scrollWidth>d.clientWidth+1)})}   // 긴 사업명은 글자를 조금 줄여 한 줄로
+  [].forEach.call(t.querySelectorAll('.n0'),function(o){var d=o.firstChild,g=o.children[1],z=15;function ov(){return d.scrollWidth>d.clientWidth}
+    d.style.fontSize='';d.classList.remove('wr');if(g)g.classList.remove('dt');
+    while(z>13&&ov()){z-=.5;d.style.fontSize=z+'px'}if(g&&ov())g.classList.add('dt');while(z>12&&ov()){z-=.5;d.style.fontSize=z+'px'}d.classList.toggle('wr',ov())})}   // 긴 사업명은 글자를 조금 줄여 한 줄로
 if(window.addEventListener)window.addEventListener('resize',function(){clearTimeout(ltFit.t);ltFit.t=setTimeout(ltFit,120)});
 function mTable(rows){
   var h=ltHead('세부사업');
@@ -1031,11 +1045,11 @@ function drawQuickTable(R){
     $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+qHint(gl)+'</p>';ltFit();return}
   if(MOB){
     h='<h3 class="hh">대상 사업별 집행<span class="sp"></span>'+(pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">설정</button></h3>'+mTiles(QTEAM,R.map(function(r){return {team:r.team,budget:r.target,spent:r.spent}}),function(t){return "QTEAM=\'"+t+"\';drawQuickTable()"},qLow)+
-      '<table class="lt'+(wide()?' w':'')+'"><thead><tr>'+(wide()?'<th>세부사업</th>':'')+'<th>실집행액</th><th>'+(gl?esc(gl.name)+' 부족':'미집행액')+'</th><th>집행률</th></tr></thead><tbody>';
+      '<table class="lt'+(wide()?' w':'')+'"><thead><tr>'+(wide()?'<th>세부사업</th>':'<th>대상액</th>')+'<th>실집행액</th><th>'+(gl?esc(gl.name)+' 부족':'미집행액')+'</th><th>집행률</th></tr></thead><tbody>';
     rows.forEach(function(r){var rt=pct(r.spent,r.target),lw=r.target>0&&qLow(rt),gap=gl?r.target*gl.rate/100-r.spent:r.target-r.spent,
       nm='<b>'+esc(r.project)+'</b>'+(QTEAM?'':' '+pill(r.team))+'<div class="f">대상액 '+u(r.target)+(r.own?' (직접 입력)':'')+(r.memo?' · '+esc(r.memo):'')+(r.missing?' · <span class="warn">올해 예산에 없는 사업</span>':'')+'</div>',
       n='<td class="n">'+u(r.spent)+'</td><td class="n">'+(gl&&gap<=0?'달성':u(gap))+'</td><td class="n rt'+(lw?' low':'')+'">'+rt.toFixed(1)+'%</td>';
-      h+=wide()?'<tr class="nu" style="cursor:default"><td class="nmc">'+nm+'</td>'+n+'</tr>':two('','','<b>'+esc(r.project)+'</b>'+(r.missing?' <span class="warn">올해 예산에 없음</span>':''),QTEAM?'':dotTag(r.team),[u(r.spent),(gl&&gap<=0?'달성':u(gap)),'<td class="n rt'+(lw?' low':'')+'">'+rt.toFixed(1)+'%</td>'])});
+      h+=wide()?'<tr class="nu" style="cursor:default"><td class="nmc">'+nm+'</td>'+n+'</tr>':two('','','<b>'+esc(r.project)+'</b>'+(r.missing?' <span class="warn">올해 예산에 없음</span>':''),QTEAM?'':dotTag(r.team),[u(r.target),u(r.spent),(gl&&gap<=0?'달성':u(gap)),rt.toFixed(1)+'%'],lw)});
     if(!rows.length)h+=ltSpan('','<div class="empty">조건에 맞는 사업이 없습니다.</div>');
     $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+qHint(gl)+'</p>';ltFit();return;
   }
