@@ -2018,13 +2018,19 @@ async function autoRefresh(){
 }
 // 1분마다 파일이 바뀌었는지만 살짝 확인(자료는 안 받음) → 바뀌었을 때만 새 자료를 받음
 let lastTag = null, tagBusy = false;
+// 서버가 여러 대라 같은 파일도 시각이 1~2초 다르게 나옴 → 크기가 같고 시각 차이가 10초 안이면 같은 파일로 봄
+function sameTag(a, b){
+  const p = t => { const m = /([0-9a-f]+)-([0-9a-f]+)/i.exec(t); return m ? [parseInt(m[1], 16), m[2]] : null; }, x = p(a), y = p(b);
+  return a === b || !!(x && y && x[1] === y[1] && Math.abs(x[0] - y[0]) <= 10);
+}
 async function watchNews(){
   if (tagBusy || !D || document.visibilityState !== "visible" || isCopy()) return;
   if (localOK) return autoRefresh();
   tagBusy = true;
   try {
     const r = await fetch("news.json?t=" + Date.now(), {method: "HEAD", cache: "no-store"});
-    const tag = r.ok ? (r.headers.get("etag") || r.headers.get("last-modified")) : null;
+    let tag = r.ok ? (r.headers.get("etag") || r.headers.get("last-modified")) : null;
+    if (tag && lastTag && sameTag(tag, lastTag)) tag = lastTag;
     if (!tag){ if (Date.now() - lastCheck > 600000) await autoRefresh(); return; }
     if (tag !== lastTag){ const first = lastTag === null; if (first && ageMin() < 20){ lastTag = tag; return; } if (!checking){ lastCheck = 0; await autoRefresh(); lastTag = tag; } }
   } catch(e){} finally { tagBusy = false; }
