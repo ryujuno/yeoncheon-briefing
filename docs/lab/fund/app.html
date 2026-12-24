@@ -1492,15 +1492,16 @@ header.top.hero h1 .hx::after{content:'';position:absolute;left:-10%;right:-10%;
 .ofc .odt{font-size:15px;color:#475569}.ofc .grow{flex:1}
 .ofc .obtn{background:#facc15;color:#0f2447;font-weight:800;font-size:16px;padding:11px 20px;border-radius:10px;text-decoration:none;box-shadow:0 3px 0 #ca8a04}
 .ofc h3{font-family:'GyeonggiTitleM',sans-serif;font-weight:400;font-size:20px;margin:16px 0 8px;color:#0f2447}
-.otb{width:100%;border-collapse:separate;border-spacing:0 8px}
+.otb{width:100%;border-collapse:separate;border-spacing:0 8px;table-layout:fixed}
 .otb th,.otb td{border:0!important;text-align:left!important;background:transparent!important}
-.otb thead th{font-size:14px;color:#475569;font-weight:700;text-align:left;padding:2px 16px}
+.otb thead th{font-size:14px;color:#475569;font-weight:700;text-align:left;padding:2px 20px}
+.otb tbody th,.otb tbody td{padding-left:20px!important;padding-right:20px!important}
 .otb tbody tr{cursor:pointer}.otb tbody tr>*{background:rgba(15,36,71,.045)!important}.otb tbody tr:hover>*{background:rgba(15,36,71,.09)!important}
 .otb tbody th,.otb tbody td{padding:14px 16px;vertical-align:middle}
-.otb tbody th{font-size:20px;font-weight:800;color:#0f2447;width:24%;border-radius:12px 0 0 12px;text-align:left}
+.otb tbody th{font-size:20px;font-weight:800;color:#0f2447;border-radius:12px 0 0 12px;text-align:left}
 .otb tbody th small{display:block;font-size:13px;font-weight:600;color:#64748b;margin-top:3px}
 .otb tbody td:last-child{border-radius:0 12px 12px 0}
-.otb .olamp{width:150px;white-space:nowrap}
+.otb .olamp{white-space:nowrap}
 .otb .olamp .hlamp{display:inline-flex!important;flex-direction:row!important;gap:6px!important;padding:6px 8px!important;border-radius:999px!important;background:#111827!important;vertical-align:middle;width:auto!important;height:auto!important}
 .otb .olamp .hlamp b{width:24px!important;height:24px!important;border-radius:50%!important;background:#374151!important;display:block}
 .otb .olamp .hlamp.crit .r{background:#ff3b3b!important;box-shadow:0 0 12px 3px rgba(255,59,59,.85)!important}
@@ -1511,12 +1512,12 @@ header.top.hero h1 .hx::after{content:'';position:absolute;left:-10%;right:-10%;
 .otb .orn{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.otb .orn b{font-size:34px;font-weight:800;color:#0f2447;letter-spacing:-.5px}
 .otb .crit .orn b{color:#dc2626}.otb .warn .orn b{color:#b45309}.otb .good .orn b{color:#15803d}
 .otb .orn span{font-size:14px;color:#475569;font-weight:600}
-.otb .obar{position:relative;height:10px;border-radius:99px;background:rgba(15,36,71,.12);margin:8px 0 6px;max-width:560px}
+.otb .obar{position:relative;height:10px;border-radius:99px;background:rgba(15,36,71,.12);margin:8px 0 6px}
 .otb .obar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#0f2447}.otb .crit .obar i{background:#ef4444}.otb .warn .obar i{background:#f59e0b}.otb .good .obar i{background:#22c55e}
 .otb .obar em{position:absolute;top:-5px;bottom:-5px;width:3px;background:#0f2447;border-radius:2px}
 .otb .ocalc{font-size:13px;color:#64748b}.otb .ocalc span{color:#94a3b8}
 .otb .omut{color:#94a3b8;font-size:15px}
-.otb .osig{white-space:nowrap;width:1%}.otb .osig .hs{display:inline-block;margin-right:6px;font-size:14px;padding:5px 10px;border-radius:8px;background:#fff}
+.otb .osig{white-space:nowrap}.otb .osig .hs{display:inline-block;margin:2px 4px 2px 0;font-size:14px;padding:5px 10px;border-radius:8px;background:#fff}
 .otb .osig .hs.crit b{color:#dc2626}.otb .osig .hs.warn b{color:#b45309}.otb .osig .hs.good b{color:#15803d}
 .ofc .onote{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:#475569;line-height:1.7}
 @media (max-height:820px){.ofc{padding:16px 24px 12px}.ofc .ohd h2{font-size:22px}.ofc h3{margin:8px 0 4px;font-size:17px}.otb{border-spacing:0 5px}.otb tbody th,.otb tbody td{padding:8px 14px}.otb tbody th{font-size:18px}.otb .orn b{font-size:28px}.otb .obar{margin:5px 0 3px}.ofc .onote{margin-top:4px;line-height:1.5}.ofc .obtn{padding:8px 16px}}
@@ -3234,7 +3235,7 @@ function vHome(){const PL=progList(),now=new Date(),td=`${now.getFullYear()}. ${
       <td class="osig"><span class="hs crit">경보 <b>${sig('crit')}</b></span><span class="hs warn">주의 <b>${sig('warn')}</b></span><span class="hs good">정상 <b>${sig('good')}</b></span></td></tr>`}).join('');
   return `<div class="homeb ofc"><div class="ohd"><h2>미래전략담당관 총괄 사업 집행 현황</h2><span class="odt">${td} 기준</span><span class="grow"></span><a class="obtn" href="#mine">내 사업 입력하기 →</a></div>
   <h3>□ 사업군별 집행 현황</h3>
-  <table class="otb"><thead><tr><th>사업군</th><th>집행 신호등</th><th>집행률</th><th>사업별 신호</th></tr></thead><tbody>${rows}</tbody></table>
+  <table class="otb"><colgroup><col style="width:22%"><col style="width:16%"><col style="width:40%"><col style="width:22%"></colgroup><thead><tr><th>사업군</th><th>집행 신호등</th><th>집행률</th><th>사업별 신호</th></tr></thead><tbody>${rows}</tbody></table>
   <ul class="onote"><li>○ 집행 신호등: 오늘까지 지나야 할 진도(목표 집행률을 연말까지 날짜로 나눈 값) 대비 — <b class="c-good">정상</b> 진도 이상, <b class="c-warn">주의</b> 진도의 80% 이상, <b class="c-crit">경보</b> 80% 미만</li>
   <li>○ 집행률 = 집행액 ÷ 배분액 × 100 (e호조 실집행 기준, 사업군 줄을 누르면 관리카드로 이동)</li></ul></div>`}
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
