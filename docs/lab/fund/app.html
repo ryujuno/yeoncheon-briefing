@@ -1467,9 +1467,22 @@ body.cap #homeWatch .teamh::before{content:'보고용 · ';color:#dc2626}
 
 /* ── v41 기본계획 신제품 그림 ── */
 .poster .ad-launch{position:relative;overflow:hidden}
-.poster .ad-launch .lphone{position:absolute;right:2%;top:50%;transform:translateY(-50%);height:min(92%,230px);width:auto;pointer-events:none}
+.poster .ad-launch .lphone{position:absolute;right:1%;top:4%;height:min(62%,150px);width:auto;pointer-events:none}
 .poster .ad-launch{gap:4px!important;padding-top:10px!important;padding-bottom:10px!important}.poster .ad-launch dl{line-height:1.3!important;row-gap:2px!important;margin:2px 0!important}.poster .ad-launch dl dt,.poster .ad-launch dl dd{padding-top:1px!important;padding-bottom:1px!important}.poster .ad-launch .l2{margin-bottom:2px!important}
-.poster .ad-launch>*:not(.lphone){position:relative;z-index:1;max-width:calc(100% - min(30%,150px))}
+.poster .ad-launch>*:not(.lphone){position:relative;z-index:1}.poster .ad-launch>.l0,.poster .ad-launch>.l1,.poster .ad-launch>.l2{max-width:calc(100% - min(34%,150px))}
+
+/* ── v41 집행: 빨간 펜 밑줄(100점) ── */
+header.top.hero h1 .hx{position:relative;display:inline-block}
+header.top.hero h1 .hx::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-.45em;height:.55em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20120%2024%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M3%208%20C30%204%2070%203%20117%206%27%20fill%3D%27none%27%20stroke%3D%27%23ff2d2d%27%20stroke-width%3D%275.5%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M8%2018%20C40%2013%2080%2012%20114%2015%27%20fill%3D%27none%27%20stroke%3D%27%23ff2d2d%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") no-repeat center/100% 100%;
+  clip-path:inset(0 100% 0 0);animation:hxpen .7s .5s cubic-bezier(.6,.05,.3,1) forwards;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
+#v-home .pz-hl h2 em.red{color:#ff4d4d!important;-webkit-text-fill-color:#ff4d4d}
+#v-home .pz-hl h2 em.grn{color:#3ee07f!important;-webkit-text-fill-color:#3ee07f}
+#v-home .pz-hl{display:flex!important;flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important;gap:10px!important}
+#v-home .pz-hl{margin-top:8px!important}
+#v-home .pz-hl h2{margin:0!important;white-space:nowrap;font-size:clamp(24px,2.05vw,44px)!important;line-height:1.15!important}
+#v-home .pz-sigs{margin:0!important}
+@keyframes hxpen{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){header.top.hero h1 .hx::after{animation:none;clip-path:none}}
 </style>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
@@ -2033,7 +2046,24 @@ function adPanel(nm,o){const k=adKind(nm),L=o.L[0],f=Math.max(0,Math.min(1,o.rat
 function adWanted(nm){return `<div class="ad ad-wanted"><div class="w0">급 · 구 · 急 · 求</div><b class="w1">사업 구함</b>
   <dl><dt>근무지</dt><dd>${esc(nm)}</dd><dt>현 원</dt><dd>0건 <small>(등록된 사업 없음)</small></dd><dt>지 원</dt><dd>관리카드 취합 → 사업 추가</dd></dl><div class="w2">어서 오세요, 연천입니다</div></div>`}
 function adLaunch(){if(!S.plan.length)return S.failed||S.planOk?'<div class="hemp">등록된 기본계획 사업이 없습니다.</div>':mlabLoad('자료를',true);const tot=S.plan.reduce((t,p)=>t+n(p.total),0)/100;
-  return `<div class="ad ad-launch"><svg class="lphone" viewBox="0 0 140 200" aria-hidden="true"><defs><linearGradient id="lpS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="lpB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d1d5db"/><stop offset=".5" stop-color="#f9fafb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><radialGradient id="lpG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><ellipse cx="70" cy="100" rx="70" ry="96" fill="url(#lpG)"/><ellipse cx="72" cy="190" rx="40" ry="5" fill="#000" opacity=".5"/><g transform="rotate(-12 70 100)"><rect x="34" y="14" width="74" height="160" rx="13" fill="url(#lpB)"/><rect x="38" y="18" width="66" height="152" rx="10" fill="#0b0b14"/><rect x="40" y="20" width="62" height="148" rx="9" fill="url(#lpS)"/><circle cx="71" cy="27" r="2.2" fill="#0b0b14"/><path d="M40 120 Q70 96 102 112 V168 H40Z" fill="#fff" opacity=".1"/><text x="71" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="Pretendard,sans-serif">2027</text><text x="71" y="100" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e0e7ff" font-family="Pretendard,sans-serif">시행계획</text><rect x="56" y="150" width="30" height="3" rx="1.5" fill="#fff" opacity=".7"/></g><g fill="#fff"><path d="M18 40 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" opacity=".85"/><path d="M122 58 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" opacity=".7"/></g></svg><div class="l0">연천군 신제품 발표 · 2027</div><b class="l1">시행계획, 드디어 출시.</b><div class="l2">2027년 연천군 인구감소지역 대응 시행계획</div>
+  return `<div class="ad ad-launch"><svg class="lphone" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="lpS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="lpS2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d28d9"/><stop offset=".6" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0891b2"/></linearGradient><linearGradient id="lpB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ca3af"/><stop offset=".5" stop-color="#f3f4f6"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><radialGradient id="lpG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient><linearGradient id="lpH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="100" cy="100" rx="98" ry="92" fill="url(#lpG)"/><ellipse cx="100" cy="186" rx="62" ry="6" fill="#000" opacity=".5"/>
+<g transform="rotate(-8 100 100)">
+<path d="M100 26 L34 18 Q24 17 24 28 L24 168 Q24 179 34 178 L100 172Z" fill="url(#lpB)"/>
+<path d="M100 26 L166 18 Q176 17 176 28 L176 168 Q176 179 166 178 L100 172Z" fill="url(#lpB)"/>
+<path d="M100 30 L36 23 Q29 22 29 30 L29 166 Q29 173 36 173 L100 168Z" fill="#0b0b14"/>
+<path d="M100 30 L164 23 Q171 22 171 30 L171 166 Q171 173 164 173 L100 168Z" fill="#0b0b14"/>
+<path d="M99 32 L38 26 Q32 25 32 31 L32 165 Q32 170 38 170 L99 166Z" fill="url(#lpS)"/>
+<path d="M101 32 L162 26 Q168 25 168 31 L168 165 Q168 170 162 170 L101 166Z" fill="url(#lpS2)"/>
+<rect x="92" y="28" width="16" height="142" fill="url(#lpH)"/><line x1="100" y1="28" x2="100" y2="170" stroke="#fff" stroke-opacity=".25" stroke-width=".8"/>
+<circle cx="150" cy="36" r="2.2" fill="#0b0b14"/>
+<path d="M32 128 Q66 100 99 116 V166 L38 170 Q32 170 32 165Z" fill="#fff" opacity=".08"/>
+<text x="66" y="88" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="Pretendard,sans-serif">2027</text>
+<text x="66" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#e0e7ff" font-family="Pretendard,sans-serif">시행계획</text>
+<g fill="#fff" opacity=".9"><rect x="114" y="62" width="44" height="7" rx="3.5"/><rect x="114" y="76" width="34" height="7" rx="3.5" opacity=".7"/><rect x="114" y="90" width="40" height="7" rx="3.5" opacity=".55"/><rect x="114" y="104" width="28" height="7" rx="3.5" opacity=".4"/></g>
+<g transform="translate(136,140)"><circle r="12" fill="#ffd43b"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="#1e1b4b" font-family="Pretendard,sans-serif">35</text></g>
+</g>
+<g fill="#fff"><path d="M14 40 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" opacity=".85"/><path d="M186 60 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" opacity=".7"/></g></svg><div class="l0">연천군 신제품 발표 · 2027</div><b class="l1">시행계획, 드디어 출시.</b><div class="l2">2027년 연천군 인구감소지역 대응 시행계획</div>
   <dl><dt>가 격</dt><dd><b class="num">${fmt(tot,0)}</b>억원</dd><dt>구 성</dt><dd><b class="num">${S.plan.length}</b>개 사업</dd><dt>A/S</dt><dd>확인 필요 <b>${S.plan.filter(p=>p.check).length}</b>건 · 단계 미입력 <b>${S.plan.filter(p=>!p.stage).length}</b>건</dd></dl></div>`}
 function adNews(all){const t=`전월 대비 ${sgn(all.d1)}명 · 2027년 목표 43,300명까지 ${fmt(43300-all.tot)}명 · 고령 비율 ${fmt(all.oldR,1)}% · 연천군 인구 집계`;
   return `<div class="ad ad-news"><div class="n0"><span class="nb">속보</span><span class="nt">연천군 인구 집계 · 2026. 11. 말</span><span class="nl">● LIVE</span></div>
@@ -2071,7 +2101,7 @@ function vHome(){
   const SHN=nm=>/소멸/.test(nm)?'기금':/특수상황/.test(nm)?'특수':/지역균형/.test(nm)?'균형':/국가균형/.test(nm)?'국가균형':nm;
   const sigs=PL.map(x=>{const B=impactBase(x.id),st=progSet(x.id),T=n(st.targetRate);if(!B.list.length)return '';const A=calcAll(B.list,T,st.targetDate),pace=paceOf(T,st.targetDate),k=A.rate>=pace?'good':A.rate>=pace*0.8?'warn':'crit';
     return `<span class="pzs ${k}" role="button" tabindex="0" data-pzgo="${esc(x.name)}" title="${esc(x.name)} 집행 ${k==='good'?'정상':k==='warn'?'주의':'경보'} · ${fmt(A.rate,2)}%"><i></i>${esc(SHN(x.name))}</span>`}).join('');
-  const head=crit?['집행, <em>밟으셔야</em> 합니다.','브레이크는 잠시 내려놓으셔도 됩니다.']:['집행, <em>달리는</em> 중입니다.','브레이크는 없습니다. 휴게소도 없습니다. 목표까지 직진입니다.'];
+  const head=crit?['<em class="grn">집행</em>, <em class="red">빨간불</em>이어서 <em class="grn">출발</em>을 못하고 있습니다.','연말 도착까지 남은 길이 깁니다.']:['집행, <em>달리는</em> 중입니다.','브레이크는 없습니다. 휴게소도 없습니다. 목표까지 직진입니다.'];
   return `<div class="homeb poster"><div class="pz-head"><div class="pz-t"><span class="pz-k">미래전략담당관 총괄 사업 현황 · 2026 마지막 구간</span><div class="pz-hl"><h2>${head[0]}</h2><div class="pz-sigs">${sigs}</div></div><p>${head[1]}</p></div>${homeRole()}</div>
   <div class="pz-road" aria-hidden="true"></div><div class="pz-grid">${rows}</div>
   <div class="pz-foot"><span>※ 내부 관리용 · 신호등은 목표 집행률 대비 진도로 판정(빨강 경보·노랑 주의·초록 정상)</span><span>연천군 미래전략담당관 · 인구정책팀 · 균형발전팀</span></div></div><div id="homeWatch" hidden>${watchPanel()}<p class="small muted sigleg">${esc(SIG_HOME)}</p></div>`;

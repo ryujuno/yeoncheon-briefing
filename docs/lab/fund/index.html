@@ -85,7 +85,7 @@ function ycRpc(fn,args){return fetch('https://script.google.com/macros/s/AKfycbx
   var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go'),who=document.getElementById('who');
   var ext=document.getElementById('ext');try{who.value=localStorage.getItem('ycWho')||'';ext.value=localStorage.getItem('ycExt')||''}catch(e){}
   function enter(r,editor){editor=editor+(r.ext?' (내선 '+r.ext+')':'');
-    if(!r.html){fetch('app.html?v=2612242014',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(h){r.html=h;enter2(r,editor)}).catch(function(){go.disabled=false;go.textContent='들어가기';err.textContent='현황판 화면을 불러오지 못했습니다. 새로고침하십시오.'});return}
+    if(!r.html){fetch('app.html?v=2612242031',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(h){r.html=h;enter2(r,editor)}).catch(function(){go.disabled=false;go.textContent='들어가기';err.textContent='현황판 화면을 불러오지 못했습니다. 새로고침하십시오.'});return}
     enter2(r,editor)}
   function enter2(r,editor){
     try{sessionStorage.setItem('ycTok',r.token)}catch(e){}
