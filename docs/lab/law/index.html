@@ -477,6 +477,24 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,93,171,.12
 @media (min-width:600px){.tt{grid-template-columns:repeat(6,minmax(0,1fr))!important}.tt b{font-size:17px}.hnow{padding:18px 20px}}
 @media (min-width:601px){.fmap{display:block!important}}
 @media (min-width:1000px){.bnav{left:50%;right:auto;transform:translateX(-50%);width:560px;border-radius:16px 16px 0 0;border:1px solid var(--line)}}
+
+/* 불러오는 중: 미래전략담당관 로고(예산 집행현황과 같은 움직임) */
+.mL-load .mL-st{transform-box:fill-box;transform-origin:50% 100%}.mL-load .mL-sy{transform-box:fill-box}.mL-load .mL-line{transform-box:fill-box;transform-origin:0 50%}
+.mlload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:432px;min-height:278px;margin:22px auto;padding:36px 20px 30px;background:#fff;border:1px solid #dfe5ec;border-radius:22px;text-align:center;color:#1d2733}
+.mlload b{margin-top:14px;font-size:17px;font-weight:800;line-height:1.5}.mlload small{font-size:13px;color:#5c6b7a}
+.mlload.sm{min-height:0;max-width:none;margin:8px 0;padding:20px 12px 16px;border-radius:14px;gap:4px}.mlload.sm .mL-load{width:min(220px,70%)}.mlload.sm b{margin-top:8px;font-size:15px}.hnow .mlload,.small .mlload,dialog .mlload{border:0;margin:0;padding:12px 0 6px}
+.mL-load{display:block;width:min(330px,86%);height:auto;overflow:visible}
+.mL-load .mL-wm{animation:ldPop .5s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.mL-load .mL-wm.mL-b1{--d:.05s}.mL-load .mL-wm.mL-b2{--d:.17s}.mL-load .mL-wm.mL-b3{--d:.29s}.mL-load .mL-wm.mL-b4{--d:.41s}
+.mL-load .mL-line{animation:ldLine .5s ease-out .55s both}.mL-load .mL-slg{animation:ldFade .5s ease-out .75s both}
+.mL-load .mL-st{animation:ldRise .45s cubic-bezier(.2,.9,.3,1.25) calc(.8s + var(--i)*.11s) both,ldWave 1.5s ease-in-out calc(1.9s + var(--i)*.13s) infinite}
+.mL-load .mL-st.mL-b1{--i:0}.mL-load .mL-st.mL-b2{--i:1}.mL-load .mL-st.mL-b3{--i:2}.mL-load .mL-st.mL-b4{--i:3}.mL-load .mL-st.mL-b5{--i:4}
+@keyframes ldPop{from{opacity:0;transform:translateY(22px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes ldLine{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@keyframes ldRise{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}}
 </style></head>
 <body class="is-home">
 <header>
@@ -604,6 +622,10 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,93,171,.12
 <dt>업무도구에서만 되는 것</dt><dd>연천군 대응 확인, 개정안 분석과 한글 검토보고, 소관 조례 정비, 직제·분장사무</dd></dl></section></div>
 <nav class="bnav" aria-label="화면 이동"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>처음</button><button data-nav="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>새 소식</button><button data-nav="laws"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M8 20h8M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg>법률별</button><button data-nav="flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 3 4M7 18h7a3 3 0 0 0 3-4"/></svg>흐름도</button><button data-nav="jg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 11h4"/><path d="m10 16 1.5 1.5L15 14"/></svg>전결</button></nav>
 <div id="toast" role="status" style="position:fixed;left:50%;transform:translateX(-50%);background:#1d2733;color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40"></div>
+<script>
+function mlabLogo(){const l=document.querySelector('svg.mlogo');return l?'<svg class="mL-load" viewBox="0 25 552 145" aria-hidden="true">'+l.innerHTML.replace(/mLtg/g,'mLld'+(mlabLogo.n=(mlabLogo.n||0)+1))+'</svg>':''}
+function mlabLoad(t,sm){return '<div class="mlload'+(sm?' sm':'')+'" role="status" aria-live="polite">'+mlabLogo()+'<b>'+t+' 불러오는 중입니다…</b>'+(sm?'':'<small>잠시만 기다려 주세요</small>')+'</div>'}
+</script>
 <script>/* 미래 LAB 법률안 분석 — 「팀별 국회 개정 현황」 탭
    설치한 앱: 이 컴퓨터의 law_watch.py를 실행해 열린국회정보에서 22대 개정안을 모으고(law_watch.json) 읽어서 보여 준다.
    팀·법률 목록은 아래 TEAMS가 기준(law_watch.py와 같게 유지). */
@@ -696,7 +718,7 @@ const drawBills = () => {
   const lawLink = law.endsWith('관련 법안') ? '' : '<a href="https://www.law.go.kr/법령/' + encodeURIComponent(law.replace(/·/g, 'ㆍ')) + '" rel="noopener">현행 법령 보기 ↗</a>';
   const head = q ? '<div class="lawhead"><h3>「' + esc(q) + '」 찾은 결과 ' + list.length + '건</h3></div>'
     : '<div class="lawhead"><h3>' + (law.endsWith('관련 법안') ? esc(law) : '「' + esc(law) + '」') + '</h3>' + lawLink + '<span class="hint">' + list.length + '건 · 최근 발의 순</span></div>';
-  if (!st.data) { $('bills').innerHTML = head + '<p class="wnote">국회 자료를 불러오는 중이에요.</p>'; return; }
+  if (!st.data) { $('bills').innerHTML = head + (window.MLAB_FAIL ? '<p class="wnote">국회 자료를 불러오지 못했어요.</p>' : mlabLoad('국회 자료를')); return; }
   $('bills').innerHTML = head + (q ? '' : legalBox(law)) + (list.length ? list.slice(0, 200).map((b) => {
     const link = b.link && /^https:\/\//.test(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">의안 상세 ↗</a>' : '';
     const pdf = b.pdf && /^https:\/\//.test(b.pdf) ? '<a href="' + esc(b.pdf) + '" rel="noopener">의안원문 PDF ↗</a>' : '';
@@ -761,9 +783,9 @@ const load = async () => {
   const n = $('wNote');
   try {
     const r = await fetch(SRC, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
-    st.data = await r.json(); n.hidden = true;
+    st.data = await r.json(); window.MLAB_FAIL = false; n.hidden = true;
     const m = /^\d{4}-(\d\d)-(\d\d) (.+)$/.exec(st.data.updated || ''); $('wMeta').textContent = m ? (+m[1]) + '. ' + (+m[2]) + '. ' + m[3] + ' 기준' : '';
-  } catch (e) { if (!st.data) { n.hidden = false; n.textContent = '국회 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로 고침해 주세요.'; } }
+  } catch (e) { if (!st.data) { window.MLAB_FAIL = true; n.hidden = false; n.textContent = '국회 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로 고침해 주세요.'; } }
   draw(); if (window.MLAB_SHELL) window.MLAB_SHELL.home();
 };
 load(); draw();
@@ -1096,7 +1118,7 @@ const home = () => {
   const c = W.data() ? F.counts() : {};
   $('hTeams').innerHTML = W.teams().map((t, i) => '<button data-team="' + esc(t[0]) + '" style="background:' + (t[0] === '공통' ? '#5c6b7a' : COL[i + 1]) + '"><b>' + esc(t[0].replace(/팀$/, '')) + '</b><span>' + (t[0] === '공통' ? '확인용' : W.data() ? '안 본 소식 ' + (c[t[0]] || 0) : '') + '</span></button>').join('');
   const L = W.data() ? F.now() : [], N = W.data() ? F.nums() : {};
-  $('hNow').innerHTML = '<h3>지금 챙길 것</h3>' + (!W.data() ? '<p>국회 자료를 불러오는 중이에요.</p>' : '<div class="st">' + [[L.length, '지금 챙길 것'], [c['전체'] || 0, '안 본 소식'], [N.fresh, '새 발의·심사']].map((x) => '<span><b>' + x[0] + '</b>' + x[1] + '</span>').join('') + '</div>' + (L.length ? '<ol>' + L.slice(0, 3).map((x) => '<li><button data-item="' + esc(x.key) + '"><span class="cmeta"><span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span>' + x.teams.map((t) => '<span class="tmk" style="--tc:' + (COL[W.teams().findIndex((k) => k[0] === t) + 1] || '#5c6b7a') + '">' + esc(t.replace(/팀$/, '')) + '</span>').join('') + '</span><b>' + esc(x.bill.name) + '</b>' + (x.bill.brief ? '<em>' + esc(x.bill.brief.c[0]) + '</em>' : '') + '</button></li>').join('') + '</ol><button class="all" data-nav="news">새 소식 모두 보기 →</button>' : '<p>지금 급히 챙길 법안은 없습니다.</p>'));
+  $('hNow').innerHTML = '<h3>지금 챙길 것</h3>' + (!W.data() ? (window.MLAB_FAIL ? '<p>국회 자료를 불러오지 못했어요. 인터넷 연결을 확인하고 새로 고침해 주세요.</p>' : mlabLoad('국회 자료를', true)) : '<div class="st">' + [[L.length, '지금 챙길 것'], [c['전체'] || 0, '안 본 소식'], [N.fresh, '새 발의·심사']].map((x) => '<span><b>' + x[0] + '</b>' + x[1] + '</span>').join('') + '</div>' + (L.length ? '<ol>' + L.slice(0, 3).map((x) => '<li><button data-item="' + esc(x.key) + '"><span class="cmeta"><span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span>' + x.teams.map((t) => '<span class="tmk" style="--tc:' + (COL[W.teams().findIndex((k) => k[0] === t) + 1] || '#5c6b7a') + '">' + esc(t.replace(/팀$/, '')) + '</span>').join('') + '</span><b>' + esc(x.bill.name) + '</b>' + (x.bill.brief ? '<em>' + esc(x.bill.brief.c[0]) + '</em>' : '') + '</button></li>').join('') + '</ol><button class="all" data-nav="news">새 소식 모두 보기 →</button>' : '<p>지금 급히 챙길 법안은 없습니다.</p>'));
 };
 /* 주소(#)로 화면을 바꿔 휴대폰 뒤로 가기가 그대로 되게 함 */
 const go = (h, replace) => { if (('#' + h) === location.hash) return route(); if (replace) { history.replaceState(null, '', '#' + h); route(); } else location.hash = h; };

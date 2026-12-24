@@ -185,10 +185,7 @@
   .vB th{width:58px;text-align:center;font-weight:800;padding:7px 4px;vertical-align:top;border-top:1px solid rgba(0,0,0,.08)}
   .vB td{padding:7px 10px;line-height:1.5;border-top:1px solid rgba(0,0,0,.08);border-left:1px solid rgba(0,0,0,.08)}
   .vB .tagB{display:inline-block;font-size:13px;font-weight:800;color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:1px}
-  #loading{display:none;flex-direction:column;align-items:center;gap:12px;padding:46px 16px;margin:14px 0;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;text-align:center}
-  #loading.on{display:flex}
-  #loading .sp{width:38px;height:38px;border-radius:50%;border:4px solid #d7e3f1;border-top-color:var(--b);border-right-color:#22B24B;animation:ldr .8s linear infinite}
-  #loading b{font-size:17px;color:var(--ink)}#loading small{font-size:13px;color:var(--sub)}
+  #loading{display:none}#loading.on{display:block}
   @keyframes ldr{to{transform:rotate(360deg)}}
   #upd{display:none;align-items:center;gap:6px;justify-content:center;font-size:12.5px;color:var(--b);font-weight:700;margin:-4px 0 8px}
   #upd.on{display:flex}#upd i{width:12px;height:12px;border-radius:50%;border:2px solid #cfe0f3;border-top-color:var(--b);animation:ldr .8s linear infinite}
@@ -266,6 +263,24 @@
     .month .mc .n{font-size:15px}
   }
   @media (min-width:1000px){#list.lst{max-width:980px;margin:0 auto}}
+
+/* 불러오는 중: 미래전략담당관 로고(예산 집행현황과 같은 움직임) */
+.mL-load .mL-st{transform-box:fill-box;transform-origin:50% 100%}.mL-load .mL-sy{transform-box:fill-box}.mL-load .mL-line{transform-box:fill-box;transform-origin:0 50%}
+.mlload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:432px;min-height:278px;margin:22px auto;padding:36px 20px 30px;background:#fff;border:1px solid #dfe5ec;border-radius:22px;text-align:center;color:#1d2733}
+.mlload b{margin-top:14px;font-size:17px;font-weight:800;line-height:1.5}.mlload small{font-size:13px;color:#5c6b7a}
+.mlload.sm{min-height:0;max-width:none;margin:8px 0;padding:20px 12px 16px;border-radius:14px;gap:4px}.mlload.sm .mL-load{width:min(220px,70%)}.mlload.sm b{margin-top:8px;font-size:15px}.hnow .mlload,.small .mlload,dialog .mlload{border:0;margin:0;padding:12px 0 6px}
+.mL-load{display:block;width:min(330px,86%);height:auto;overflow:visible}
+.mL-load .mL-wm{animation:ldPop .5s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.mL-load .mL-wm.mL-b1{--d:.05s}.mL-load .mL-wm.mL-b2{--d:.17s}.mL-load .mL-wm.mL-b3{--d:.29s}.mL-load .mL-wm.mL-b4{--d:.41s}
+.mL-load .mL-line{animation:ldLine .5s ease-out .55s both}.mL-load .mL-slg{animation:ldFade .5s ease-out .75s both}
+.mL-load .mL-st{animation:ldRise .45s cubic-bezier(.2,.9,.3,1.25) calc(.8s + var(--i)*.11s) both,ldWave 1.5s ease-in-out calc(1.9s + var(--i)*.13s) infinite}
+.mL-load .mL-st.mL-b1{--i:0}.mL-load .mL-st.mL-b2{--i:1}.mL-load .mL-st.mL-b3{--i:2}.mL-load .mL-st.mL-b4{--i:3}.mL-load .mL-st.mL-b5{--i:4}
+@keyframes ldPop{from{opacity:0;transform:translateY(22px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes ldLine{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@keyframes ldRise{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -323,7 +338,7 @@
   </header>
   <div class="gbar"></div>
 
-  <div id="loading" role="status" aria-live="polite"><div class="sp"></div><b>일정을 불러오는 중입니다…</b><small>잠시만 기다려 주세요 (5~10초 걸릴 수 있습니다)</small></div>
+  <div id="loading"></div>
 
   <section id="pinBox" class="pin hide">
     <div class="pcard">
@@ -404,12 +419,14 @@ const label = (s) => { const d = parse(s); return (d.getMonth()+1) + '. ' + d.ge
 function showPin(msg){ $('main').classList.add('hide'); $('pinBox').classList.remove('hide'); $('pinErr').textContent = msg || ''; $('pinIn').value = ''; setTimeout(() => $('pinIn').focus(), 50); }
 function showMain(){ $('pinBox').classList.add('hide'); $('main').classList.remove('hide'); }
 
+function mlabLogo(){const l=document.querySelector('svg.mlogo');return l?'<svg class="mL-load" viewBox="0 25 552 145" aria-hidden="true">'+l.innerHTML.replace(/mLtg/g,'mLld'+(mlabLogo.n=(mlabLogo.n||0)+1))+'</svg>':''}
+function mlabLoad(t,sm){return '<div class="mlload'+(sm?' sm':'')+'" role="status" aria-live="polite">'+mlabLogo()+'<b>'+t+' 불러오는 중입니다…</b>'+(sm?'':'<small>잠시만 기다려 주세요</small>')+'</div>'}
 async function load(pin, fromForm, quiet){
   $('foot').textContent = '불러오는 중…';
   const L = $('loading');
   if (quiet) $('upd').classList.add('on');
-  if (!quiet) { L.classList.add('on'); if (!fromForm) { $('pinBox').classList.add('hide'); if (!EVENTS.length) $('main').classList.add('hide'); } }
-  try { return await load_(pin, fromForm, quiet); } finally { L.classList.remove('on'); $('upd').classList.remove('on'); }
+  if (!quiet) { L.innerHTML = mlabLoad('일정을'); L.classList.add('on'); $('pinBox').classList.add('hide'); if (!fromForm && !EVENTS.length) $('main').classList.add('hide'); }
+  try { return await load_(pin, fromForm, quiet); } finally { L.classList.remove('on'); L.innerHTML = ''; if (fromForm && $('main').classList.contains('hide')) $('pinBox').classList.remove('hide'); $('upd').classList.remove('on'); }
 }
 async function load_(pin, fromForm, quiet){
   let res;

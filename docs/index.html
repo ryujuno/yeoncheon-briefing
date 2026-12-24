@@ -494,6 +494,24 @@ body.desk nav.tabs{margin-top:0}body.desk nav.tabs button{min-height:27px;paddin
 body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;padding:0 10px 2px 13px}
 }
 @media (max-height:780px){body.desk .bar .wrap{padding:7px 12px 6px}body.desk nav.tabs button{min-height:23px;padding:1px 10px;font-size:13px}body.desk .teambar .tb{min-height:26px;padding:2px 10px;font-size:13px}body.desk .teambar{gap:3px;margin:5px 0;padding:5px 8px}body.desk nav.tabs .tsep{margin:2px 0}}
+
+/* 불러오는 중: 미래전략담당관 로고(예산 집행현황과 같은 움직임) */
+.mL-load .mL-st{transform-box:fill-box;transform-origin:50% 100%}.mL-load .mL-sy{transform-box:fill-box}.mL-load .mL-line{transform-box:fill-box;transform-origin:0 50%}
+.mlload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:432px;min-height:278px;margin:22px auto;padding:36px 20px 30px;background:#fff;border:1px solid #dfe5ec;border-radius:22px;text-align:center;color:#1d2733}
+.mlload b{margin-top:14px;font-size:17px;font-weight:800;line-height:1.5}.mlload small{font-size:13px;color:#5c6b7a}
+.mlload.sm{min-height:0;max-width:none;margin:8px 0;padding:20px 12px 16px;border-radius:14px;gap:4px}.mlload.sm .mL-load{width:min(220px,70%)}.mlload.sm b{margin-top:8px;font-size:15px}.hnow .mlload,.small .mlload,dialog .mlload{border:0;margin:0;padding:12px 0 6px}
+.mL-load{display:block;width:min(330px,86%);height:auto;overflow:visible}
+.mL-load .mL-wm{animation:ldPop .5s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.mL-load .mL-wm.mL-b1{--d:.05s}.mL-load .mL-wm.mL-b2{--d:.17s}.mL-load .mL-wm.mL-b3{--d:.29s}.mL-load .mL-wm.mL-b4{--d:.41s}
+.mL-load .mL-line{animation:ldLine .5s ease-out .55s both}.mL-load .mL-slg{animation:ldFade .5s ease-out .75s both}
+.mL-load .mL-st{animation:ldRise .45s cubic-bezier(.2,.9,.3,1.25) calc(.8s + var(--i)*.11s) both,ldWave 1.5s ease-in-out calc(1.9s + var(--i)*.13s) infinite}
+.mL-load .mL-st.mL-b1{--i:0}.mL-load .mL-st.mL-b2{--i:1}.mL-load .mL-st.mL-b3{--i:2}.mL-load .mL-st.mL-b4{--i:3}.mL-load .mL-st.mL-b5{--i:4}
+@keyframes ldPop{from{opacity:0;transform:translateY(22px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes ldLine{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@keyframes ldRise{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -720,7 +738,10 @@ function drawAppIcon(){
 
 const ageMin = () => D ? (Date.now() - new Date(D.generated_at.replace(" ", "T") + ":00+09:00")) / 60000 : 1e9;   // 수집한 지 몇 분 됐는지
 function showUpd(state){ $("#upd").textContent = "수집 " + D.generated_at + (localOK ? " (이 PC)" : isCopy() ? " (사본)" : "") + (state && !isCopy() ? " · " + state : ""); }
+function mlabLogo(){const l=document.querySelector('svg.mlogo');return l?'<svg class="mL-load" viewBox="0 25 552 145" aria-hidden="true">'+l.innerHTML.replace(/mLtg/g,'mLld'+(mlabLogo.n=(mlabLogo.n||0)+1))+'</svg>':''}
+function mlabLoad(t,sm){return '<div class="mlload'+(sm?' sm':'')+'" role="status" aria-live="polite">'+mlabLogo()+'<b>'+t+' 불러오는 중입니다…</b>'+(sm?'':'<small>잠시만 기다려 주세요</small>')+'</div>'}
 async function load(force){
+  if (!D) $("#main").innerHTML = mlabLoad('뉴스·보도자료를');
   for (const u of DATA_URLS){
     try{
       const r = await fetch(u + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"});   // 열 때마다 서버에 새 자료가 있는지 확인
@@ -1656,7 +1677,7 @@ function spNews(){   // 최근 보도 제목에 실린 군수님 말씀(수집 �
 }
 function spIdioms(){ const o = new Map(); for (const x of SP.speeches) for (const i of x.idiom){ if (!o.has(i.k)) o.set(i.k, {...i, xs: []}); o.get(i.k).xs.push(x); } return [...o.values()]; }
 function speechView(){
-  if (!SP){ loadSpeech(); return '<div class="panel"><div class="status">불러오는 중…</div></div>'; }
+  if (!SP){ loadSpeech(); return mlabLoad('군수님 말씀을'); }
   const all = SP.speeches, qs = all.flatMap(x => x.quotes.map(q => ({x, ...q})));
   const head = `<div class="panel"><h3>군수님 말씀</h3><div class="status">신년사·군정연설·취임사·기자회견 등 공개된 말씀 ${all.length}편에서 뽑았습니다. 문장은 원문 그대로이며, 「복사」를 누르면 날짜·출처까지 함께 복사됩니다.${spMode === "캐치프레이즈" ? " 캐치프레이즈 가운데 비유는 뜻을 살려 짧게 줄인 것도 있습니다." : ""}</div>
     <div class="pgrps spm">${[["어록",qs.length],["연설문별",all.length],["사자성어",spIdioms().length],["캐치프레이즈",(SP.catch||[]).length]].map(([m,n]) => `<button class="${spMode===m?"on":""}" data-spm="${m}">${m} <small>${n}</small></button>`).join("")}</div>
