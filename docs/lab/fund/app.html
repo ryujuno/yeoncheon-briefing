@@ -1432,6 +1432,44 @@ header.top.hero h1 .hx{font-style:normal;color:#ffd43b;padding:0 1px;text-shadow
 .mced{font-size:15px;font-weight:700;padding:10px 18px;border-radius:12px;border:2px solid #0f2447;background:#fff;color:#0f2447;cursor:pointer;white-space:nowrap}
 .mced:hover{background:#0f2447;color:#ffd43b}
 @media (max-width:760px){.cpage{padding:10mm 6mm;min-height:auto}.tlrow{flex-wrap:wrap}.tlrow .tlt{flex-basis:100%}}
+
+/* ── v41 정책회의 반영 ── */
+/* ① 늘어짐: 내용은 한 덩어리로, 남는 높이는 아래로 */
+@media (min-width:1101px){
+.poster .hcard>.ad-launch,.poster .hcard>.ad-news,.poster .hcard>.ad-wanted{justify-content:safe center!important;gap:6px}
+.poster .ad-deliv .d1{justify-content:safe center!important;gap:clamp(6px,1.2vh,14px)!important}
+.poster .ad-wx,.poster .ad-run{justify-content:safe center!important;gap:clamp(6px,1.2vh,14px)!important}
+.poster .ad-wanted dl,.poster .ad-launch dl{margin:4px 0!important}
+}
+/* ② 같은 숫자 줄 */
+.poster .kline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.1}
+.poster .kline .kk{font-size:clamp(12px,1.5vh,14.5px);font-weight:800;color:#475569}
+.poster .kline>b{font-family:'Pretendard',sans-serif;font-weight:800;font-size:clamp(28px,4.6vh,46px);color:#0f2447;letter-spacing:-.5px}
+.poster .crit .kline>b{color:#dc2626}.poster .warn .kline>b{color:#b45309}.poster .good .kline>b{color:#15803d}
+.poster .kline .kt{font-size:clamp(12.5px,1.6vh,15px);color:#64748b;font-weight:700}
+.poster .kline .kr{flex-basis:100%;font-size:clamp(12.5px,1.6vh,15px);color:#334155}.poster .kline .kr b{font-size:1.12em;color:#0f2447}
+.poster .ad-wx .kline .kk,.poster .ad-wx .kline .kt,.poster .ad-wx .kline .kr{color:#0f2447}
+.poster .ad-deliv .d5{font-size:clamp(12.5px,1.6vh,15px);font-weight:800}.poster .ad-deliv .d5 small{font-weight:600;color:#64748b}
+.poster .ad-deliv .d5.crit,.poster .ad-run .r1.crit{color:#dc2626}.poster .ad-deliv .d5.warn,.poster .ad-run .r1.warn{color:#b45309}.poster .ad-deliv .d5.good,.poster .ad-run .r1.good{color:#15803d}
+.poster .wsky{display:flex;align-items:center;gap:10px}.poster .wsky .wi{font-size:clamp(24px,3.6vh,36px)!important}.poster .wsky .wt2{font-size:clamp(12.5px,1.6vh,15px);font-weight:700;color:#0f2447}
+.poster .ad-run .r0{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:clamp(13px,1.7vh,16px)}.poster .ad-run .r0 span{font-size:.85em;color:#64748b}
+.poster .ad-run .r1{font-size:clamp(12.5px,1.6vh,15px);font-weight:800}
+@media (max-height:820px){.poster .kline>b{font-size:28px!important}.poster .ad-run,.poster .ad-wx,.poster .ad-deliv .d1{gap:3px!important}.poster .ad-run .rtrack{height:12px!important}.poster .ad-run .r0{font-size:13px}.poster .kline .kr{font-size:12.5px}}
+/* ③ 겹치는 단추 줄 빼기(챙길 사업은 남김) */
+.poster .hrole .hr2 a,.poster .hrole .hr2>.rk{display:none!important}
+.poster .hrole .hr2{justify-content:flex-end;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+/* ⑤ 신호 점 이동 */
+.pzs[data-pzgo]{cursor:pointer}.pzs[data-pzgo]:hover{filter:brightness(1.15)}
+.hcard.pzflash{animation:pzf 1.4s ease}@keyframes pzf{0%,60%{box-shadow:0 0 0 5px #ffd43b,0 10px 30px rgba(0,0,0,.4)}100%{box-shadow:none}}
+/* ⑥ 캡처용 보기 = 보고용: 챙길 사업(경보 사유·조치 대상·기준일) 함께 표시 */
+body.cap #homeWatch{display:block!important}
+body.cap #homeWatch .teamh::before{content:'보고용 · ';color:#dc2626}
+
+/* ── v41 기본계획 신제품 그림 ── */
+.poster .ad-launch{position:relative;overflow:hidden}
+.poster .ad-launch .lphone{position:absolute;right:2%;top:50%;transform:translateY(-50%);height:min(92%,230px);width:auto;pointer-events:none}
+.poster .ad-launch{gap:4px!important;padding-top:10px!important;padding-bottom:10px!important}.poster .ad-launch dl{line-height:1.3!important;row-gap:2px!important;margin:2px 0!important}.poster .ad-launch dl dt,.poster .ad-launch dl dd{padding-top:1px!important;padding-bottom:1px!important}.poster .ad-launch .l2{margin-bottom:2px!important}
+.poster .ad-launch>*:not(.lphone){position:relative;z-index:1;max-width:calc(100% - min(30%,150px))}
 </style>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
@@ -1971,20 +2009,18 @@ function stSign(o){const w=Math.max(2,Math.min(100,o.pct||0)).toFixed(1);
 
 /* ───── 처음 화면 광고 컨셉(돌고래유괴단식) ───── */
 function adKind(nm){return /소멸/.test(nm)?'deliv':/특수상황/.test(nm)?'wx':/지역균형/.test(nm)?'run':'run'}
-function adPanel(nm,o){const k=adKind(nm),L=o.L[0],pc=Math.max(2,Math.min(100,o.rate/(o.T||100)*100)).toFixed(1);
+function kLine(o){return `<div class="kline"><span class="kk">집행률</span><b class="num">${fmt(o.rate,2)}%</b><span class="kt">/ 목표 ${fmt(o.T,0)}%</span><span class="kr">남은 금액 <b class="num">${fmt(o.short)}</b>백만원</span></div>`}
+function adPanel(nm,o){const k=adKind(nm),L=o.L[0],f=Math.max(0,Math.min(1,o.rate/(o.T||100))),pc=Math.max(2,f*100).toFixed(1);
   const dd=esc(ymd(o.due).replace(/^\d{4}\. /,''));
-  if(k==='deliv'){const seg=Math.round(Math.max(0,Math.min(1,o.rate/(o.T||100)))*5),msg={crit:'<strong class="dlate">기사님이 매우 늦어지고 있습니다 🙏</strong>',warn:'곧 도착합니다. 조금만 기다려 주세요',good:'문 앞입니다! 곧 띵동♪'}[L]||'';
-    return `<div class="ad ad-deliv" title="${esc(o.tip)}"><div class="d0"><span>🛵 기금 배달 중</span><span>도착 ${dd}</span></div><div class="d1"><div class="d2">주문하신 「${esc(nm)}」이 오고 있습니다</div>
-    <div class="d3"><b class="num">${fmt(o.rate,2)}%</b><span>배달 완료 <small>/ 목표 ${fmt(o.T,0)}%</small></span></div><div class="dsteps">${[1,2,3,4,5].map(i=>`<i${i<=seg?' class="on"':''}></i>`).join('')}</div>
-    <div class="d4">남은 배달 <b class="num">${fmt(o.short)}</b>백만원</div>${msg?`<div class="d5">${msg}</div>`:''}</div></div>`}
-  if(k==='wx'){const w={crit:['⛈️','소나기. 우산 챙기세요'],warn:['⛅','구름 조금'],good:['☀️','맑음']}[L]||['🌫️','안개'];
-    return `<div class="ad ad-wx ${L}" title="${esc(o.tip)}"><div class="w0x"><b>오늘의 집행 날씨 · 연천</b><span>${esc(o.asTxt)}</span></div>
-    <div class="w1x"><span class="wi">${w[0]}</span><b class="num">${fmt(o.rate,2)}<small>%</small></b><span class="wt">목표 ${fmt(o.T,0)}%<br>강수 확률 ${Math.max(0,Math.round(100-o.rate/(o.T||100)*100))}%</span></div>
-    <div class="w2x">${w[1]}. 목표까지 <b class="num">${fmt(o.short)}</b>백만원.<small>연말(${dd}) 무렵 맑음이 예상됩니다.</small></div></div>`}
-  if(k==='run'){const pc2=Math.max(2,Math.min(100,o.rate/(o.T||100)*100)).toFixed(1),msg={crit:'페이스를 올리셔야 합니다',warn:'물 마시고 가세요 💧',good:'결승선이 보입니다!'}[L]||'';
-    return `<div class="ad ad-run" title="${esc(o.tip)}"><div class="r0"><span class="bib num">No.${fmt(o.rate,2)}</span><b>${esc(nm.replace(/사업$/,''))} 선수, <span class="num">${fmt(o.rate,2)}km</span> 통과</b></div>
-    <div class="rtrack"><i style="width:${pc2}%"><span>🏃</span></i><em>🏁<small>${fmt(o.T,0)}km</small></em></div>
-    <div class="r1">결승선(목표 ${fmt(o.T,0)}%)까지 <b class="num">${fmt(o.short)}</b>백만원${msg?` · <span class="nw">${msg}</span>`:''}</div><div class="r2">골인 예정 ${dd} · ${esc(o.asTxt)}</div></div>`}
+  if(k==='deliv'){const seg=Math.round(f*5),msg={crit:'목표보다 늦어지고 있습니다',warn:'목표에 가까워지는 중입니다',good:'목표 도착이 가깝습니다'}[L]||'';
+    return `<div class="ad ad-deliv ${L}" title="${esc(o.tip)}"><div class="d0"><span>🛵 기금 배달 중</span><span>도착 ${dd}</span></div><div class="d1">${kLine(o)}
+    <div class="dsteps">${[1,2,3,4,5].map(i=>`<i${i<=seg?' class="on"':''}></i>`).join('')}</div>${msg?`<div class="d5 ${L}">${msg} <small>· ${esc(o.asTxt)}</small></div>`:''}</div></div>`}
+  if(k==='wx'){const w={crit:['⛈️','흐림 · 목표와 차이가 큽니다'],warn:['⛅','구름 조금 · 목표까지 조금 남았습니다'],good:['☀️','맑음 · 목표 수준입니다']}[L]||['🌫️','자료 없음'];
+    return `<div class="ad ad-wx ${L}" title="${esc(o.tip)}"><div class="w0x"><b>오늘의 집행 날씨 · 연천</b><span>${esc(o.asTxt)}</span></div>${kLine(o)}
+    <div class="wsky"><span class="wi">${w[0]}</span><span class="wt2">${w[1]}</span></div></div>`}
+  if(k==='run'){const msg={crit:'페이스를 올려야 합니다',warn:'결승선까지 조금 남았습니다',good:'결승선이 가깝습니다'}[L]||'';
+    return `<div class="ad ad-run ${L}" title="${esc(o.tip)}"><div class="r0"><b>🏃 ${esc(nm.replace(/사업$/,''))} 마라톤</b><span>${esc(o.asTxt)}</span></div>${kLine(o)}
+    <div class="rtrack"><i style="width:${pc}%"><span>🏃</span></i><em>🏁<small>목표</small></em></div>${msg?`<div class="r1 ${L}">${msg} · 골인 예정 ${dd}</div>`:''}</div>`}
   if(k==='game'){const st={crit:'⚠ HP 부족! 몬스터 접근 중',warn:'△ 조금만 더 사냥하세요',good:'★ 순항 중. 보스까지 직진'}[L]||'';
     return `<div class="ad ad-game" title="${esc(o.tip)}"><div class="g1"><span class="glv">LV.2026</span><b>소멸은 몬스터, 기금은 아이템.</b></div>
     <div class="g2"><span class="gk">EXP</span><span class="gbar"><i style="width:${Math.min(100,o.rate).toFixed(1)}%"></i><em style="left:${Math.min(100,o.T)}%"></em></span><b class="num">${fmt(o.rate,2)}%</b></div>
@@ -1995,13 +2031,13 @@ function adPanel(nm,o){const k=adKind(nm),L=o.L[0],pc=Math.max(2,Math.min(100,o.
     <div class="ptrack"><span class="on">접수</span><span class="ln"><i style="width:${pc}%"></i></span><span>도착 ${esc(ymd(o.due).replace(/^\d{4}\. /,''))}</span></div><span class="stamp ${L}">${sp}</span></div>`}
   return stSign({here:'집행률',big:fmt(o.rate,2),unit:'%',dest:'목표 '+fmt(o.T,0)+'%',band:`이번 역은 집행, 집행입니다 · 다음 정류장 목표 ${fmt(o.T,0)}%`,left:'◀ 출발 0%',right:o.short>0?`남은 거리 <b>${fmt(o.short)}</b>백만원 ▶`:'목표 도착 ▶',pct:o.rate/(o.T||100)*100,tip:o.tip})}
 function adWanted(nm){return `<div class="ad ad-wanted"><div class="w0">급 · 구 · 急 · 求</div><b class="w1">사업 구함</b>
-  <dl><dt>근무지</dt><dd>${esc(nm)}</dd><dt>현 원</dt><dd>0건 <small>(사람은 있는데 사업이 없음)</small></dd><dt>지 원</dt><dd>관리카드 취합 → 사업 추가</dd></dl><div class="w2">어서 오세요, 연천입니다</div></div>`}
+  <dl><dt>근무지</dt><dd>${esc(nm)}</dd><dt>현 원</dt><dd>0건 <small>(등록된 사업 없음)</small></dd><dt>지 원</dt><dd>관리카드 취합 → 사업 추가</dd></dl><div class="w2">어서 오세요, 연천입니다</div></div>`}
 function adLaunch(){if(!S.plan.length)return S.failed||S.planOk?'<div class="hemp">등록된 기본계획 사업이 없습니다.</div>':mlabLoad('자료를',true);const tot=S.plan.reduce((t,p)=>t+n(p.total),0)/100;
-  return `<div class="ad ad-launch"><div class="l0">연천군 신제품 발표 · 2027</div><b class="l1">시행계획, 드디어 출시.</b><div class="l2">울트라도 플러스도 아닙니다. 그냥 계획입니다.</div>
+  return `<div class="ad ad-launch"><svg class="lphone" viewBox="0 0 140 200" aria-hidden="true"><defs><linearGradient id="lpS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="lpB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d1d5db"/><stop offset=".5" stop-color="#f9fafb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><radialGradient id="lpG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a78bfa" stop-opacity=".55"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><ellipse cx="70" cy="100" rx="70" ry="96" fill="url(#lpG)"/><ellipse cx="72" cy="190" rx="40" ry="5" fill="#000" opacity=".5"/><g transform="rotate(-12 70 100)"><rect x="34" y="14" width="74" height="160" rx="13" fill="url(#lpB)"/><rect x="38" y="18" width="66" height="152" rx="10" fill="#0b0b14"/><rect x="40" y="20" width="62" height="148" rx="9" fill="url(#lpS)"/><circle cx="71" cy="27" r="2.2" fill="#0b0b14"/><path d="M40 120 Q70 96 102 112 V168 H40Z" fill="#fff" opacity=".1"/><text x="71" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" font-family="Pretendard,sans-serif">2027</text><text x="71" y="100" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e0e7ff" font-family="Pretendard,sans-serif">시행계획</text><rect x="56" y="150" width="30" height="3" rx="1.5" fill="#fff" opacity=".7"/></g><g fill="#fff"><path d="M18 40 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" opacity=".85"/><path d="M122 58 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" opacity=".7"/></g></svg><div class="l0">연천군 신제품 발표 · 2027</div><b class="l1">시행계획, 드디어 출시.</b><div class="l2">2027년 연천군 인구감소지역 대응 시행계획</div>
   <dl><dt>가 격</dt><dd><b class="num">${fmt(tot,0)}</b>억원</dd><dt>구 성</dt><dd><b class="num">${S.plan.length}</b>개 사업</dd><dt>A/S</dt><dd>확인 필요 <b>${S.plan.filter(p=>p.check).length}</b>건 · 단계 미입력 <b>${S.plan.filter(p=>!p.stage).length}</b>건</dd></dl></div>`}
-function adNews(all){const t=`전월 대비 ${sgn(all.d1)}명 · 2027년 목표 43,300명까지 ${fmt(43300-all.tot)}명 · 고령 비율 ${fmt(all.oldR,1)}% · 한 분 한 분, 소중합니다`;
+function adNews(all){const t=`전월 대비 ${sgn(all.d1)}명 · 2027년 목표 43,300명까지 ${fmt(43300-all.tot)}명 · 고령 비율 ${fmt(all.oldR,1)}% · 연천군 인구 집계`;
   return `<div class="ad ad-news"><div class="n0"><span class="nb">속보</span><span class="nt">연천군 인구 집계 · 2026. 11. 말</span><span class="nl">● LIVE</span></div>
-  <div class="n1">"연천군 주민등록인구 <b class="num">${fmt(all.tot)}</b>명"</div><div class="n2"><span>목표까지</span><b class="num">${fmt(43300-all.tot)}</b>명 <small>남았다고 합니다</small></div>
+  <div class="n1">"연천군 주민등록인구 <b class="num">${fmt(all.tot)}</b>명"</div><div class="n2"><span>목표까지</span><b class="num">${fmt(43300-all.tot)}</b>명 <small>(2027년 목표 43,300명)</small></div>
   <div class="n3"><span class="nk">현장</span><span class="nm"><span>${esc(t)} &nbsp;·&nbsp; ${esc(t)}</span></span></div></div>`}
 function homeLamp(k,tip){return `<span class="hlamp ${k}" title="${esc(tip||SIG_HOME)}" aria-label="집행 신호등"><b class="r"></b><b class="y"></b><b class="g"></b></span>`}
 function homeCard(x,no){const id=x.id,B=impactBase(id),st=progSet(id),T=n(st.targetRate),tm=TERM(id),cm=thisMonth();
@@ -2034,11 +2070,11 @@ function vHome(){
   const crit=PL.reduce((n2,x)=>{const B=impactBase(x.id),st=progSet(x.id),T=n(st.targetRate);if(!B.list.length)return n2;const A=calcAll(B.list,T,st.targetDate),pace=paceOf(T,st.targetDate);return n2+(A.rate<pace*0.8?1:0)},0);
   const SHN=nm=>/소멸/.test(nm)?'기금':/특수상황/.test(nm)?'특수':/지역균형/.test(nm)?'균형':/국가균형/.test(nm)?'국가균형':nm;
   const sigs=PL.map(x=>{const B=impactBase(x.id),st=progSet(x.id),T=n(st.targetRate);if(!B.list.length)return '';const A=calcAll(B.list,T,st.targetDate),pace=paceOf(T,st.targetDate),k=A.rate>=pace?'good':A.rate>=pace*0.8?'warn':'crit';
-    return `<span class="pzs ${k}" title="${esc(x.name)} 집행 ${k==='good'?'정상':k==='warn'?'주의':'경보'} · ${fmt(A.rate,2)}%"><i></i>${esc(SHN(x.name))}</span>`}).join('');
+    return `<span class="pzs ${k}" role="button" tabindex="0" data-pzgo="${esc(x.name)}" title="${esc(x.name)} 집행 ${k==='good'?'정상':k==='warn'?'주의':'경보'} · ${fmt(A.rate,2)}%"><i></i>${esc(SHN(x.name))}</span>`}).join('');
   const head=crit?['집행, <em>밟으셔야</em> 합니다.','브레이크는 잠시 내려놓으셔도 됩니다.']:['집행, <em>달리는</em> 중입니다.','브레이크는 없습니다. 휴게소도 없습니다. 목표까지 직진입니다.'];
   return `<div class="homeb poster"><div class="pz-head"><div class="pz-t"><span class="pz-k">미래전략담당관 총괄 사업 현황 · 2026 마지막 구간</span><div class="pz-hl"><h2>${head[0]}</h2><div class="pz-sigs">${sigs}</div></div><p>${head[1]}</p></div>${homeRole()}</div>
   <div class="pz-road" aria-hidden="true"></div><div class="pz-grid">${rows}</div>
-  <div class="pz-foot"><span>※ 본 현황판은 실제 집행 자료로 만들었습니다. 신호등은 진짜입니다.</span><span>연천군 미래전략담당관 · 인구정책팀 · 균형발전팀</span></div></div><div id="homeWatch" hidden>${watchPanel()}<p class="small muted sigleg">${esc(SIG_HOME)}</p></div>`;
+  <div class="pz-foot"><span>※ 내부 관리용 · 신호등은 목표 집행률 대비 진도로 판정(빨강 경보·노랑 주의·초록 정상)</span><span>연천군 미래전략담당관 · 인구정책팀 · 균형발전팀</span></div></div><div id="homeWatch" hidden>${watchPanel()}<p class="small muted sigleg">${esc(SIG_HOME)}</p></div>`;
 }
 
 /* ───── 그리기 ───── */
@@ -2986,7 +3022,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 function fitPoster(){const g=document.querySelector('#v-home:not([hidden]) .pz-grid');if(!g)return;g.style.height='';
   if(innerWidth<=1100)return;const top=g.getBoundingClientRect().top+scrollY,w=g.closest('.wrap')||document.body,pad=Math.max(0,w.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom);
-  g.style.height=Math.max(380,innerHeight-top-pad-2)+'px';const over=document.documentElement.scrollHeight-innerHeight;if(over>0)g.style.height=Math.max(380,g.offsetHeight-over)+'px'}
+  g.style.height=Math.max(380,Math.min(900,innerHeight-top-pad-2))+'px';const over=document.documentElement.scrollHeight-innerHeight;if(over>0)g.style.height=Math.max(380,g.offsetHeight-over)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(fitPoster));
 if(typeof render==='function'){const _rd=render;render=function(){const r=_rd.apply(this,arguments);requestAnimationFrame(fitPoster);return r}}
 /* ───── 관리카드 쓰기(한글처럼) + 한글(HWPX) 내려받기 ───── */
@@ -3110,6 +3146,11 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(t.dataset.hwpx){const p=findP(t.dataset.hwpx);p&&cardHwpxSave([p],false)}
   else if(t.id==='hwpxAll')cardHwpxSave(scopedCards(),true)});
 
+
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-pzgo]');if(!t)return;const nm=t.dataset.pzgo;
+  const c=[...document.querySelectorAll('#v-home .hcard')].find(h=>(h.querySelector('h3')||{}).textContent===nm);if(!c)return;
+  c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('pzflash');void c.offsetWidth;c.classList.add('pzflash')});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-pzgo]')){e.preventDefault();e.target.click()}});
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
 </script>
