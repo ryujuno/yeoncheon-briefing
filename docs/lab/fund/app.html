@@ -142,7 +142,7 @@ nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);bord
     <g class="mL-st mL-b5"><rect x="504" y="35" width="36" height="121" rx="6" fill="#2f8fe6"/><g transform="translate(0 -11.5)"><path fill="#fff" d="M528.304 69.0H525.6V79.112H528.304ZM524.016 69.16H515.536V76.936H524.016ZM518.208 74.648V71.44800000000001H521.3439999999999V74.648ZM518.832 77.88H516.0799999999999V82.664H528.496V80.232H518.832Z M525.328 95.864H528.0799999999999V91.0H515.8399999999999V93.288H525.328ZM515.088 96.424V98.728H520.64V101.288H523.376V98.728H528.9119999999999V96.424ZM518.64 99.816H515.8879999999999V104.664H528.2719999999999V102.408H518.64Z M523.92 113.8H521.024V112.76H518.2719999999999V113.8H515.04V115.752H523.92ZM525.712 113.0V114.696H524.384V116.92H525.712V117.784H524.384V120.008H525.712V120.728H528.3679999999999V113.0ZM523.728 118.52C523.728 116.92 521.856 116.088 519.648 116.088C517.4399999999999 116.088 515.568 116.92 515.568 118.52C515.568 120.12 517.4399999999999 120.952 519.648 120.952C521.856 120.952 523.728 120.12 523.728 118.52ZM518.096 118.52C518.096 118.136 518.688 117.928 519.648 117.928C520.608 117.928 521.1999999999999 118.136 521.1999999999999 118.52C521.1999999999999 118.904 520.608 119.112 519.648 119.112C518.688 119.112 518.096 118.904 518.096 118.52ZM525.744 121.976H518.768V121.208H516.144V126.664H528.3679999999999V121.208H525.744ZM518.768 124.648V123.88H525.744V124.648Z M525.712 135.0V136.2H523.9359999999999V138.456H525.712V139.336H523.9359999999999V140.824C523.216 141.0 522.192 141.096 521.136 141.096H518.144V140.136H523.184V135.16H515.4399999999999V137.24H520.528V138.184H515.472V143.176H520.992C522.2719999999999 143.176 523.584 143.016 524.288 142.776V141.592H525.712V143.512H528.3679999999999V135.0ZM516.0799999999999 146.248H525.616V148.824H528.3679999999999V143.992H516.0799999999999Z"/></g></g>
   </g>
 </svg></div>
-    <div class="htt"><div class="rhead"><span>연천군 미래전략담당관 · 총괄 사업 관리</span></div><h1>미래전략담당관 총괄 사업 현황판</h1></div>
+    <div class="htt"><div class="rhead"><span>연천군 미래전략담당관 · 총괄 사업 관리</span></div><h1>미래전략<em class="hx">집행</em>관 총괄 사업 현황판</h1></div>
     <div class="hmeta"><div class="meta">작성일 : <span id="stamp"></span><br>작성부서 : 미래전략담당관 인구정책팀·균형발전팀</div><div class="side"><span class="conn" id="conn" role="status">저장소 연결 중…</span><button type="button" id="capBtn" aria-pressed="false">캡처용 보기</button></div></div>
   </div>
   <div class="trial" id="claudeNote" hidden>이 화면은 Claude판입니다. 입력·수정은 웹 현황판에서 해 주십시오(자료가 두 곳으로 갈라지지 않도록).</div>
@@ -996,7 +996,7 @@ body.cap #capBtn{position:fixed;right:12px;bottom:12px;z-index:40;opacity:.75}
 .mL-play .mL-slg{animation:mLsl 5.0s linear 1 both}
 
 /* ── v36 머리띠·처음 화면(B안) ── */
-.wrap:has(.homeb){max-width:1440px!important;padding:14px 28px 24px!important}
+.wrap:has(#v-home:not([hidden]) .homeb){max-width:1440px!important;padding:14px 28px 24px!important}
 header.top.hero{display:block!important;background:linear-gradient(120deg,#0b2e66,#1a55a3)!important;color:#fff!important;border:0!important;border-radius:18px!important;padding:14px 22px 12px!important;margin:0 0 14px!important;box-shadow:0 6px 22px rgba(20,40,70,.18)!important}
 header.top.hero .hrow{display:flex;align-items:center;gap:18px}
 header.top.hero .hlogo2{background:#fff;border-radius:12px;padding:4px 10px;line-height:0;flex:none}
@@ -1058,14 +1058,14 @@ header.top.hero nav .ng-in em{color:#9be7b0!important}
 @media (max-width:1100px){.hgrid{grid-template-columns:1fr 1fr}.hrole{grid-template-columns:1fr}}
 @media (max-width:700px){.hgrid{grid-template-columns:1fr}.hteam{grid-template-columns:1fr}.htl{writing-mode:horizontal-tb;padding:4px 10px;justify-content:flex-start}header.top.hero .hrow{flex-wrap:wrap}header.top.hero .hmeta{text-align:left}}
 
-.wrap:has(.homeb){margin-top:10px!important;margin-bottom:10px!important}
+.wrap:has(#v-home:not([hidden]) .homeb){margin-top:10px!important;margin-bottom:10px!important}
 header.top.hero .conn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:380px!important;vertical-align:middle}
 .hrole>div{flex-wrap:nowrap!important;padding:9px 14px!important}
 .hrole .hr2 a{padding:6px 10px!important;font-size:13.5px!important;white-space:nowrap}
 .hrole .rwatch{white-space:nowrap;font-size:13px!important}
 .hrole .rsum{white-space:nowrap}
 @media (max-height:820px){
- .wrap:has(.homeb){margin-top:6px!important;padding-top:8px!important;padding-bottom:8px!important}
+ .wrap:has(#v-home:not([hidden]) .homeb){margin-top:6px!important;padding-top:8px!important;padding-bottom:8px!important}
  header.top.hero{padding:10px 18px 9px!important;margin-bottom:10px!important}
  header.top.hero .rhead{display:none}
  header.top.hero nav{margin-top:8px!important}
@@ -1076,10 +1076,10 @@ header.top.hero .conn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
  .hlamp b{width:15px;height:15px}.hlamp{padding:5px 8px}
  .hcalc{margin-top:4px}
 }
-.wrap:has(.homeb){padding-bottom:4px!important;margin-bottom:0!important}.homeb .hteam:last-child{margin-bottom:0}
-body:has(.homeb){min-height:0!important}
-header.top.hero h1::before,header.top.hero h1::after{display:none!important}.hrole .rk{white-space:nowrap}html:has(.homeb){min-height:0!important}
-.wrap:has(.homeb){min-height:0!important}
+.wrap:has(#v-home:not([hidden]) .homeb){padding-bottom:4px!important;margin-bottom:0!important}.homeb .hteam:last-child{margin-bottom:0}
+body:has(#v-home:not([hidden]) .homeb){min-height:0!important}
+header.top.hero h1::before,header.top.hero h1::after{display:none!important}.hrole .rk{white-space:nowrap}html:has(#v-home:not([hidden]) .homeb){min-height:0!important}
+.wrap:has(#v-home:not([hidden]) .homeb){min-height:0!important}
 .hcard>header{background:color-mix(in srgb,var(--c) 11%,#fff)!important;color:#14233a!important;border-top:4px solid var(--c);border-bottom:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
 .hcard>header h3{color:#14233a!important}.hcard>header .no{color:var(--c);opacity:1}
 .hlamp{background:#1f242b;box-shadow:0 2px 6px rgba(0,0,0,.25),inset 0 1px 2px rgba(0,0,0,.6)}
@@ -1203,9 +1203,9 @@ header.top.hero nav .ng-in em{color:rgba(255,255,255,.6)!important}
 @media (max-height:820px){.l2,.w0{display:none}.ad-launch{padding:7px 12px}.ad-launch dl{padding-top:3px}.n1{padding-top:3px}.ad-wanted{padding:6px 12px}.ad-wanted dl{margin-top:2px}.ad-game{padding:6px 10px;gap:3px}.ad-game .g2 b{font-size:24px}.ad-parcel .big{font-size:21px}.l1{font-size:21px}.n1 b{font-size:26px}.w1{font-size:26px}}
 
 /* ── v36f 한 장의 포스터 ── */
-.wrap:has(.poster){background:#0f2447!important;box-shadow:0 10px 40px rgba(6,14,30,.35)!important;border-radius:18px!important}
-.wrap:has(.poster) header.top.hero{background:none!important;box-shadow:none!important;border-radius:0!important;padding:4px 4px 10px!important;margin:0!important;border-bottom:1px dashed rgba(255,255,255,.18)!important}
-.wrap:has(.poster) main{background:none}
+.wrap:has(#v-home:not([hidden]) .poster){background:#0f2447!important;box-shadow:0 10px 40px rgba(6,14,30,.35)!important;border-radius:18px!important}
+.wrap:has(#v-home:not([hidden]) .poster) header.top.hero{background:none!important;box-shadow:none!important;border-radius:0!important;padding:4px 4px 10px!important;margin:0!important;border-bottom:1px dashed rgba(255,255,255,.18)!important}
+.wrap:has(#v-home:not([hidden]) .poster) main{background:none}
 .poster{position:relative;color:#f4efe3;padding:10px 4px 0}
 .pz-head{display:flex;align-items:flex-end;gap:18px;margin:2px 0 12px}
 .pz-t{flex:1;min-width:0}
@@ -1289,6 +1289,85 @@ header.top.hero .conn{white-space:normal!important;max-width:520px!important;dis
 @keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
 @media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}}
 
+
+/* ── v37 다른 화면 정리 ── */
+.wrap{max-width:1280px!important;padding-left:36px!important;padding-right:36px!important}
+header.top.hero h1{white-space:nowrap}
+header.top.hero .htt{flex:0 1 auto}
+header.top.hero .hmeta{flex:1 1 0;min-width:0}
+header.top.hero .conn{max-width:none!important;font-size:11px!important}
+@media (max-width:1100px){header.top.hero .conn{display:none!important}}
+#v-mine select{font-size:16px;padding:9px 12px;border:2px solid #0f2447;border-radius:10px;min-width:280px;font-weight:700}
+
+/* ── v37 조각 채우기·키우기 ── */
+.poster .pz-grid{grid-auto-rows:1fr}
+.poster .hcard>.hmid{flex:1 1 auto;min-height:0;display:flex}
+.poster .hcard>.hmid>.ad{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.poster .hcard>.hmid .hlamp{align-self:center}
+.poster .hmid .hlamp b{width:clamp(19px,2.6vh,28px)!important;height:clamp(19px,2.6vh,28px)!important}
+/* 배달 */
+.poster .ad-deliv .d0{font-size:clamp(13px,1.75vh,17px);padding:clamp(5px,.7vh,8px) 12px}
+.poster .ad-deliv .d1{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 12px 6px;gap:2px}
+.poster .ad-deliv .d2{font-size:clamp(11.5px,1.5vh,14.5px)}
+.poster .ad-deliv .d3 b{font-size:clamp(30px,4.8vh,48px)!important}
+.poster .ad-deliv .d3 span{font-size:clamp(13px,1.75vh,17px)}
+.poster .ad-deliv .dsteps i{height:clamp(6px,.9vh,10px)}
+.poster .ad-deliv .d4{font-size:clamp(12px,1.6vh,15.5px);white-space:normal!important;overflow:visible!important;line-height:1.35}
+/* 날씨 */
+.poster .ad-wx{justify-content:space-evenly}
+.poster .ad-wx .w0x{font-size:clamp(12px,1.6vh,15.5px)}
+.poster .ad-wx .w1x b{font-size:clamp(34px,4.8vh,48px)!important}
+.poster .ad-wx .wi{font-size:clamp(28px,4vh,40px)!important}
+.poster .ad-wx .wt{font-size:clamp(11.5px,1.5vh,14px)}
+.poster .ad-wx .w2x{font-size:clamp(12px,1.6vh,15.5px)}
+/* 마라톤 */
+.poster .ad-run{justify-content:space-evenly}
+.poster .ad-run .r0{font-size:clamp(13px,1.7vh,16.5px)}
+.poster .ad-run .r0 .bib{font-size:clamp(15px,2.2vh,22px)}
+.poster .ad-run .rtrack{height:clamp(14px,1.9vh,20px)}
+.poster .ad-run .r1{font-size:clamp(12px,1.6vh,15.5px)}
+.poster .ad-run .r2{display:block!important;font-size:clamp(11px,1.4vh,13.5px)}
+/* 아래 신호 칩 */
+.poster .hcard>.hfoot{margin-top:5px!important}
+.poster .hfoot .hs,.poster .hfoot .hin{font-size:clamp(12px,1.6vh,15px)}
+
+/* ── v37 집행 강조 제목 ── */
+header.top.hero h1 .hx{font-style:normal;color:#ffd43b;padding:0 1px;text-shadow:0 0 18px rgba(255,212,59,.35)}
+/* ── v37 내 사업 입력하기(사용자 친화형) ── */
+#v-mine .mguide h2{font-family:'GyeonggiTitleM',sans-serif;font-weight:400;font-size:26px;color:#0f2447;margin:0 0 12px}
+#v-mine .mguide h2 small{font-family:inherit;font-size:15px;color:#b45309;margin-left:8px;background:#fff4c2;padding:3px 10px;border-radius:99px}
+.msteps{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.msteps li{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#f3f6fb;border:2px solid transparent}
+.msteps i{grid-row:1/3;width:40px;height:40px;border-radius:50%;background:#cbd5e1;color:#fff;font-style:normal;font-weight:800;font-size:20px;display:grid;place-items:center}
+.msteps b{font-size:16px;color:#0f2447}.msteps small{color:#64748b;font-size:13px}
+.msteps li.now{background:#fff8db;border-color:#facc15}.msteps li.now i{background:#0f2447;color:#ffd43b}
+.msteps li.done i{background:#16a34a}.msteps li.done i::after{content:''}
+.dpick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.dchip{font-size:16px;font-weight:700;padding:11px 18px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#0f2447;cursor:pointer;min-height:48px}
+.dchip:hover{border-color:#0f2447}.dchip.on{background:#0f2447;border-color:#0f2447;color:#ffd43b}
+.mstat{font-size:17px;padding:12px 16px;border-radius:12px;background:#f3f6fb;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.mstat small{flex-basis:100%;color:#64748b;font-size:13px}
+.mneed{color:#dc2626;font-weight:800}.mdone{color:#16a34a;font-weight:800}
+#v-mine .mrow{border-left:6px solid #facc15;padding:16px 20px}
+#v-mine .mrow.mok{border-left-color:#22c55e;opacity:.85}
+#v-mine .mhead h3{font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mpill{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:#fee2e2;color:#b91c1c}.mpill.ok{background:#dcfce7;color:#15803d}
+.mgo{font-size:18px;font-weight:800;padding:14px 26px;border-radius:14px;border:0;background:#facc15;color:#0f2447;cursor:pointer;box-shadow:0 3px 0 #ca8a04;white-space:nowrap;min-height:54px}
+.mgo:hover{filter:brightness(1.05)}.mgo:active{transform:translateY(2px);box-shadow:0 1px 0 #ca8a04}
+.mgo.ok{background:#fff;border:2px solid #cbd5e1;box-shadow:none;font-size:15px;padding:10px 18px;min-height:44px}
+#v-mine .mside{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#v-mine .todo{font-size:15px;padding:10px 14px}
+.mempty{font-size:18px;padding:34px!important;text-align:center}
+/* 입력 창 크게 */
+#dlg .q1 .ql{font-size:17px}
+#dlg .qbox{padding:14px 16px}
+#dlg .qbox textarea{font-size:16px;min-height:72px}
+#dlg .qrow{font-size:15.5px;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 74px}
+#dlg #q_kn{text-align:left}#dlg #q_ku{max-width:none!important;font-size:15px;padding:10px 8px;text-align:left}
+#dlg .qrow input,#dlg .qrow select{font-size:18px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:10px}
+#dlg .qrow input:focus,#dlg .qbox textarea:focus{border-color:#0f2447;outline:3px solid #ffe58a}
+#dlg #dOk{font-size:18px;padding:12px 34px;background:#facc15;color:#0f2447;border:0;box-shadow:0 3px 0 #ca8a04;font-weight:800}
+@media (max-width:760px){.msteps{grid-template-columns:1fr}#v-mine .mhead{flex-direction:column}#v-mine .mside{align-items:stretch}.mgo{width:100%}}
 </style>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
@@ -2142,17 +2221,18 @@ function vMine(){
   const act=mine.filter(p=>!p.done),fin=mine.filter(p=>p.done);
   const need=act.filter(p=>!/모두 채워져/.test(todoLine(p,cm))).length;
   const row=p=>{const c=calcProject(p,T,S.settings.targetDate),im=impactOf(p);
-    return `<article class="panel mrow"><div class="mhead"><div><h3>${esc(p.name)}</h3><div class="small muted">${progList().length>1?`<b class="ptag">${esc(progNameOf(progOf(p)))}</b> `:''}${p.y27?'2027년 배분 · ':''}${esc(p.dept||'')} · 배분 ${fmt(c.alloc)}백만원 · 집행 ${fmt(c.spent)}백만원(${fmt(c.rate,1)}%) · 집행액 기준 ${esc(ym(p.asOf)||'미입력')}</div></div>
-      <div class="mside">${p.y27||p.done?'':stHtml(state(p,c,T))}${S.canWrite&&canEditP(p)?`<button type="button" class="primary big" data-quick="${esc(p.id)}">입력하기</button>`:`<span class="small muted">담당자${p.mgrExt?'(내선 '+esc(p.mgrExt)+')':''}만 입력</span>`}</div></div>
-      ${todoLine(p,cm)}
+    const tl=todoLine(p,cm),ok=/모두 채워져/.test(tl);
+    return `<article class="panel mrow${ok?' mok':' mtodo'}"><div class="mhead"><div><h3>${ok?'<span class="mpill ok">✓ 완료</span>':'<span class="mpill">입력 필요</span>'}${esc(p.name)}</h3><div class="small muted">${progList().length>1?`<b class="ptag">${esc(progNameOf(progOf(p)))}</b> `:''}${p.y27?'2027년 배분 · ':''}${esc(p.dept||'')} · 배분 ${fmt(c.alloc)}백만원 · 집행 ${fmt(c.spent)}백만원(${fmt(c.rate,1)}%) · 집행액 기준 ${esc(ym(p.asOf)||'미입력')}</div></div>
+      <div class="mside">${p.y27||p.done?'':stHtml(state(p,c,T))}${S.canWrite&&canEditP(p)?`<button type="button" class="mgo${ok?' ok':''}" data-quick="${esc(p.id)}">${ok?'고치기':'✏️ 입력하기'}</button>`:`<span class="small muted">담당자${p.mgrExt?'(내선 '+esc(p.mgrExt)+')':''}만 입력</span>`}</div></div>
+      ${tl}
       ${im&&im.rem>0?`<div class="impact small">남은 ${fmt(im.rem)}백만원을 모두 집행하면 ${progOf(p)==='fund'?'기초계정':progNameOf(progOf(p))} 전체 집행률이 <b>+${fmt(im.full,2)}%p</b> 오릅니다.</div>`:''}
       <div class="small muted">${p.updatedAt?`최종 저장 ${esc(ymd(String(p.updatedAt).slice(0,10)))}${p.updatedBy?' · '+esc(who(p.updatedBy)):''}`:'저장 기록 없음'} · 이전 관리카드 ${(S.hist||[]).filter(h=>h.pid===p.id).length}건 보관 · 현장 사진 ${photosOf(p.id).length}장</div></article>`};
-  return myNote+`<div class="panel mguide"><h2>사업부서 관리카드 입력</h2>
-  <ol class="steps"><li><b>부서 고르기</b> — 한 번 고르면 다음부터 자동으로 열립니다.</li><li><b>사업별 「입력하기」</b> — 노란 칸의 「이번에 입력할 것」을 채웁니다.</li><li><b>바뀐 것만 고치고 「저장」</b> — 저장하면 이전 관리카드가 날짜와 함께 보관됩니다.</li></ol>
-  <div class="bar" style="margin:6px 0 0"><label>부서 <select id="myDept"><option value="">부서를 고르십시오</option>${depts.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
-  ${d?`<span class="small">추진 중 <b>${act.length}</b>건 · 입력할 것이 남은 사업 <b>${need}</b>건 · 완료 ${fin.length}건 · 취합 기준월 ${esc(ym(cm))}</span>`:''}</div>
-  <p class="small muted" style="margin:6px 0 0">집행액은 e호조 「사업별 예산집행현황」의 누적 지출액(백만원)을 적습니다. 모르는 항목은 비워 두고 아는 것만 저장해도 됩니다.</p></div>
-  ${d?(act.map(row).join('')||'<div class="panel empty">추진 중인 사업이 없습니다.</div>')+(fin.length?`<details class="panel"><summary>완료 사업 ${fin.length}건(성과 실적만 입력)</summary>${fin.map(row).join('')}</details>`:''):'<div class="panel empty">위에서 부서를 고르면 우리 부서 사업만 나옵니다.</div>'}`;
+  return myNote+`<div class="panel mguide"><h2>내 사업 입력하기 <small>3번만 누르면 끝납니다</small></h2>
+  <ol class="msteps"><li class="${d?'done':'now'}"><i>1</i><b>우리 부서 누르기</b><small>한 번 누르면 다음부터 자동</small></li><li class="${d?'now':''}"><i>2</i><b>노란 「입력하기」 누르기</b><small>사업마다 하나씩</small></li><li><i>3</i><b>3칸 채우고 「저장」</b><small>모르는 칸은 비워 둬도 됩니다</small></li></ol>
+  <div class="dpick" role="group" aria-label="부서 고르기">${depts.map(x=>`<button type="button" class="dchip${x===d?' on':''}" data-dept="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <select id="myDept" hidden><option value="">부서</option>${depts.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('')}</select>
+  ${d?`<div class="mstat"><b>${esc(d)}</b> · 추진 중 ${act.length}건 중 ${need?`<span class="mneed">입력할 사업 ${need}건</span> 남았습니다`:'<span class="mdone">모두 입력했습니다 ✓</span>'}<small>취합 기준월 ${esc(ym(cm))} · 집행액은 총괄부서가 e호조 기준으로 넣습니다</small></div>`:''}</div>
+  ${d?(act.slice().sort((a,b)=>(/모두 채워져/.test(todoLine(a,cm)))-(/모두 채워져/.test(todoLine(b,cm)))).map(row).join('')||'<div class="panel empty">추진 중인 사업이 없습니다.</div>')+(fin.length?`<details class="panel"><summary>완료 사업 ${fin.length}건(성과 실적만 입력)</summary>${fin.map(row).join('')}</details>`:''):'<div class="panel empty mempty">☝ 위에서 <b>우리 부서</b>를 누르면 우리 부서 사업만 나옵니다.</div>'}`;
 }
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='myDept'){try{localStorage.setItem('ycDept',e.target.value)}catch(x){}render()}});
 /* ───── ① 부서별 제출 현황(총괄 담당자용) ───── */
@@ -2838,6 +2918,7 @@ async function startApp(){
   try{db.collection('hist').orderBy('at','desc').limit(300).onSnapshot(snap=>{S.hist=snap.docs.map(d=>({...d.data(),hid:d.id}));resolveNames();if(S.view==='cards')render()},()=>{})}catch(e){}
   try{db.collection('log').orderBy('at','desc').limit(40).onSnapshot(snap=>{S.log=snap.docs.map(d=>d.data());resolveNames();if(S.view==='guide')render()},()=>{})}catch(e){}
 }
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dept]');if(!b)return;try{localStorage.setItem('ycDept',b.dataset.dept)}catch(x){}render();setTimeout(()=>{const r=document.querySelector('#v-mine .mrow');if(r)r.scrollIntoView({behavior:'smooth',block:'center'})},60)});
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
 </script>
