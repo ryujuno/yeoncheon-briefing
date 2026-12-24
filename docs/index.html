@@ -1387,8 +1387,8 @@ C:\\Users\\user\\yeoncheon_data_system\\news_app\\docs\\profiles.json 의 people
 }
 
 function profileBlock(p){
-  return {t:"profile", p:{photo:photoOf(p.id), name:p.name, birth:p.birth, born:p.born, edu:eduList(p.edu), now:p.now, career:p.career,
-    bills:p.yc, labels:{name:"이    름", bills:"연천 관련"}}};
+  return {t:"profile", p:{photo:photoOf(p.id), name:p.name, birth:p.birth, born:p.area || p.born, edu:eduList(p.edu), now:p.now, career:p.career,
+    bills:p.yc, labels:Object.assign({name:"이    름", bills:"연천 관련"}, p.area ? {born:"선 거 구"} : {})}};
 }
 // 프로필은 업무보고 표지·요약 없이 한 사람당 한 쪽으로
 const PF_MAX = 26;   // 내용이 많은 인물은 마지막 참고 줄을 빼서 한 쪽에 맞춤
@@ -1840,7 +1840,7 @@ const XT = s => XE(s).replace(/\d{4}\. \d{1,2}\.(?: \d{1,2}\.)?/g, m => m.replac
 const flowTable = (s, how = "CELL") => s.replace('treatAsChar="1"', 'treatAsChar="0"').replace(/(<hp:tbl\b[^>]*?pageBreak=")[A-Z]+/, (m, a) => a + how);
 // 프로필 표 문단: 줄 간격 180%, 「- 」 문장은 둘째 줄을 「- 」 다음 글자에 맞춤(내어쓰기)
 const PF_LINE = 180, PF_HANG = 1224;
-const eduList = v => (Array.isArray(v) ? v : String(v || "").split(/,\s*/)).filter(Boolean);
+const eduList = v => (Array.isArray(v) ? v : String(v || "").split(/,\s*(?![^(]*\))/)).filter(Boolean);
 class HwpxBuilder {
   constructor(zip, S, sec){ const P = topParas(sec); this.zip = zip; this.S = S; this.head = sec.slice(0, P[0][0]); this.tail = sec.slice(P[P.length-1][1]); this.nid = 910000; this.out = []; this.photos = []; }
   static async load(){
