@@ -142,7 +142,7 @@ nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);bord
     <g class="mL-st mL-b5"><rect x="504" y="35" width="36" height="121" rx="6" fill="#2f8fe6"/><g transform="translate(0 -11.5)"><path fill="#fff" d="M528.304 69.0H525.6V79.112H528.304ZM524.016 69.16H515.536V76.936H524.016ZM518.208 74.648V71.44800000000001H521.3439999999999V74.648ZM518.832 77.88H516.0799999999999V82.664H528.496V80.232H518.832Z M525.328 95.864H528.0799999999999V91.0H515.8399999999999V93.288H525.328ZM515.088 96.424V98.728H520.64V101.288H523.376V98.728H528.9119999999999V96.424ZM518.64 99.816H515.8879999999999V104.664H528.2719999999999V102.408H518.64Z M523.92 113.8H521.024V112.76H518.2719999999999V113.8H515.04V115.752H523.92ZM525.712 113.0V114.696H524.384V116.92H525.712V117.784H524.384V120.008H525.712V120.728H528.3679999999999V113.0ZM523.728 118.52C523.728 116.92 521.856 116.088 519.648 116.088C517.4399999999999 116.088 515.568 116.92 515.568 118.52C515.568 120.12 517.4399999999999 120.952 519.648 120.952C521.856 120.952 523.728 120.12 523.728 118.52ZM518.096 118.52C518.096 118.136 518.688 117.928 519.648 117.928C520.608 117.928 521.1999999999999 118.136 521.1999999999999 118.52C521.1999999999999 118.904 520.608 119.112 519.648 119.112C518.688 119.112 518.096 118.904 518.096 118.52ZM525.744 121.976H518.768V121.208H516.144V126.664H528.3679999999999V121.208H525.744ZM518.768 124.648V123.88H525.744V124.648Z M525.712 135.0V136.2H523.9359999999999V138.456H525.712V139.336H523.9359999999999V140.824C523.216 141.0 522.192 141.096 521.136 141.096H518.144V140.136H523.184V135.16H515.4399999999999V137.24H520.528V138.184H515.472V143.176H520.992C522.2719999999999 143.176 523.584 143.016 524.288 142.776V141.592H525.712V143.512H528.3679999999999V135.0ZM516.0799999999999 146.248H525.616V148.824H528.3679999999999V143.992H516.0799999999999Z"/></g></g>
   </g>
 </svg></div>
-    <div class="htt"><div class="rhead"><span>연천군 미래전략담당관 · 총괄 사업 관리</span></div><h1>미래전략<em class="hx">집행</em>관 총괄 사업 현황판</h1></div>
+    <div class="htt"><div class="rhead"><span>연천군 미래전략담당관 · 총괄 사업 관리</span></div><h1>미래전략<span class="hx-on"><em class="hx">집행</em></span><span class="hx-off">담당</span>관 총괄 사업 현황판</h1></div>
     <div class="hmeta"><div class="meta">작성일 : <span id="stamp"></span><br>작성부서 : 미래전략담당관 인구정책팀·균형발전팀</div><div class="side"><span class="conn" id="conn" role="status">저장소 연결 중…</span><button type="button" id="capBtn" aria-pressed="false">캡처용 보기</button></div></div>
   </div>
   <div class="trial" id="claudeNote" hidden>이 화면은 Claude판입니다. 입력·수정은 웹 현황판에서 해 주십시오(자료가 두 곳으로 갈라지지 않도록).</div>
@@ -1332,6 +1332,7 @@ header.top.hero .conn{max-width:none!important;font-size:11px!important}
 .poster .hfoot .hs,.poster .hfoot .hin{font-size:clamp(12px,1.6vh,15px)}
 
 /* ── v37 집행 강조 제목 ── */
+header.top.hero h1 .hx-on{display:none}body:has(#v-home:not([hidden])) header.top.hero h1 .hx-on{display:inline}body:has(#v-home:not([hidden])) header.top.hero h1 .hx-off{display:none}
 header.top.hero h1 .hx{font-style:normal;color:#ffd43b;padding:0 1px;text-shadow:0 0 18px rgba(255,212,59,.35)}
 /* ── v37 내 사업 입력하기(사용자 친화형) ── */
 #v-mine .mguide h2{font-family:'GyeonggiTitleM',sans-serif;font-weight:400;font-size:26px;color:#0f2447;margin:0 0 12px}
