@@ -3224,7 +3224,7 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 /* ───── v44 처음 화면(공문 개조식) — 앞의 vHome을 대신함 ───── */
 function vHome(){const PL=progList(),now=new Date(),td=`${now.getFullYear()}. ${now.getMonth()+1}. ${now.getDate()}.`;
   const rows=PL.map(x=>{const id=x.id,B=impactBase(id),st=progSet(id),T=n(st.targetRate),pace=paceOf(T,st.targetDate),tm=TERM(id);
-    if(!B.list.length)return `<tr class="ofr none" data-goprog="${esc(id)}"><th scope="row">${esc(x.name)}</th><td class="olamp">${homeLamp('none')}<span class="olt">미등록</span></td><td class="orate"><span class="omut">등록된 사업 없음</span></td><td class="osig">-</td></tr>`;
+    if(!B.list.length)return '';
     const A=calcAll(B.list,T,st.targetDate),k=A.rate>=pace?'good':A.rate>=pace*0.8?'warn':'crit',lab={good:'정상',warn:'주의',crit:'경보'}[k];
     const sig=q=>A.rows.filter(({p,c})=>state(p,c,T)[0]===q).length,w=Math.max(0,Math.min(100,A.rate)).toFixed(1);
     return `<tr class="ofr ${k}" data-goprog="${esc(id)}" tabindex="0" role="button" title="${esc(x.name)} 관리카드로 이동"><th scope="row">${esc(x.name)}<small>${esc(x.owner||'')}${x.owner?' · ':''}${B.list.length}개 사업</small></th>
