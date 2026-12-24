@@ -181,6 +181,7 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 @media (max-width:640px){.ol{grid-template-columns:1fr}.ol dt{margin-top:2px}}
 .pcard{display:flex;gap:14px;border-top:1px solid var(--line);padding:20px 0}
 .pcard:first-of-type{border-top:0}
+.pfold{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.pfold h3{margin:0}
 .pdl dd .pd{position:relative;padding-left:.85em}.pdl dd .pd::before{content:"-";position:absolute;left:0}
 
 .pchk input{width:18px;height:18px;accent-color:var(--b);margin-top:4px}
@@ -232,10 +233,17 @@ body.is-home .bar,body.is-home .dock{display:none}
 .tmk{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.5;font-weight:600;color:#33475b;border:1px solid #c3cedb;border-radius:999px;padding:0 8px;white-space:nowrap}
 .picks{margin:8px 0;padding-left:22px}.picks li{padding:8px 0;border-top:1px solid var(--line);line-height:1.5}.picks li:first-child{border-top:0}.picks li::marker{font-weight:800;color:var(--b)}
 .picks a{color:inherit;font-weight:700;text-decoration:none}.pw{font-size:13px;margin-top:2px}.pk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;border:1px solid var(--b);color:var(--b);font-weight:700;font-size:12px}
-.soonp summary{cursor:pointer;font-weight:700;color:var(--b)}
-.soon{list-style:none;margin:6px 0 0;padding:0}.soon li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.soon li:first-child{border-top:0}
-.soon .when{flex:0 0 138px;color:var(--b);font-weight:700;font-size:12.5px}.soon a{color:inherit}
-@media(max-width:480px){.soon li{display:block}.soon .when{display:block}}
+.soonp summary{cursor:pointer;display:flex;align-items:center;gap:9px;list-style:none;font-weight:700;font-size:17px;color:var(--ink)}.soonp summary::-webkit-details-marker{display:none}
+.soonp summary svg{width:20px;height:20px;color:var(--b);flex:none}.soonp summary .n{background:color-mix(in srgb,var(--b) 16%,transparent);color:var(--b);border-radius:999px;padding:1px 10px;font-size:13.5px}
+.soonp summary .ar{margin-left:auto;color:var(--sub);font-size:13px;font-weight:600}.soonp summary .ar::after{content:"펼치기 ▾"}.soonp[open] summary .ar::after{content:"접기 ▴"}
+.panel .soon{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}.panel .soon li{margin:0}
+.soon a{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,var(--b) 6%,transparent);color:var(--ink);text-decoration:none;transition:background .15s}
+.soon a:hover,.soon a:focus-visible{background:color-mix(in srgb,var(--b) 14%,transparent)}
+.soon .when{flex:0 0 146px;text-align:center;border-radius:9px;padding:6px 8px;font-size:13.5px;font-weight:700;line-height:1.35;background:color-mix(in srgb,var(--b) 18%,transparent);color:var(--b)}
+.soon .when.tbd{background:color-mix(in srgb,var(--sub) 15%,transparent);color:var(--sub)}
+.soon .tx{flex:1;min-width:0;word-break:keep-all;line-height:1.45}.soon .tx b{display:block;font-size:16px;font-weight:700}.soon .tx small{display:block;font-size:13.5px;color:var(--sub);margin-top:1px}
+.soon .go{flex:none;color:var(--sub);font-size:18px;line-height:1}
+@media(max-width:560px){.soon a{flex-wrap:wrap;gap:7px 10px;padding:12px}.soon .when{flex:0 0 auto;padding:3px 10px}.soon .tx{flex:1 0 100%;order:3}.soon .go{margin-left:auto}}
 .due{background:#c2410c;color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:12px}
 .tmk::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tc)}
 body.desk .tmk{font-size:13px}
@@ -769,15 +777,15 @@ const OPEN_CALLS = [
 ];
 // 아직 접수가 시작되지 않은 공모(until 지나면 숨김)
 const SOON_CALLS = [
-  {until:"2027-01-31", when:"12월 중 공고 예정", t:"사회연대경제 혁신모델 발굴 및 확산(행정안전부)", link:"https://www.kyeonggi.com/article/20261217580090"},
-  {until:"2027-01-31", when:"2027. 1월 공모 시작", t:"청년마을 만들기 신규 10곳(행정안전부) - 청년단체 신청", link:"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794205"},
-  {until:"2027-01-31", when:"신청 기한 확인 필요", t:"장애인 평생학습도시 운영(교육부 국립특수교육원) - 기초지자체 대상", link:"https://www.gukjenews.com/news/articleView.html?idxno=3786170"},
-  {until:"2027-03-31", when:"공모 계획 미발표", t:"국민생활편의 복합센터(행정안전부)", link:"https://ggnews.co.kr/135919"},
-  {until:"2027-05-31", when:"2027. 5월 접수", t:"도시재생혁신지구 국가시범지구 3곳(국토교통부)", link:"https://newsseoul.co.kr/news/view/1065600043455101"}
+  {until:"2027-01-31", when:"12월 중 공고 예정", t:"사회연대경제 혁신모델 발굴 및 확산", by:"행정안전부", link:"https://www.kyeonggi.com/article/20261217580090"},
+  {until:"2027-01-31", when:"2027. 1월 공모 시작", t:"청년마을 만들기 신규 10곳", by:"행정안전부", who:"청년단체 신청", link:"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794205"},
+  {until:"2027-01-31", when:"신청 기한 확인 필요", t:"장애인 평생학습도시 운영", by:"교육부 국립특수교육원", who:"기초지자체 대상", link:"https://www.gukjenews.com/news/articleView.html?idxno=3786170"},
+  {until:"2027-03-31", when:"공모 계획 미발표", t:"국민생활편의 복합센터", by:"행정안전부", link:"https://ggnews.co.kr/135919"},
+  {until:"2027-05-31", when:"2027. 5월 접수", t:"도시재생혁신지구 국가시범지구 3곳", by:"국토교통부", link:"https://newsseoul.co.kr/news/view/1065600043455101"}
 ];
 function soonPanel(){
   const L = SOON_CALLS.filter(c => dday(c.until) >= 0);
-  return L.length ? `<details class="panel soonp"><summary>곧 나올 지자체 공모 ${L.length}건</summary><ul class="soon">${L.map(c => `<li><span class="when">${esc(c.when)}</span><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.t)}</a></li>`).join("")}</ul></details>` : "";
+  return L.length ? `<details class="panel soonp"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13.5v3l2 1"/></svg>곧 나올 지자체 공모<span class="n">${L.length}건</span><span class="ar"></span></summary><ul class="soon">${L.map(c => `<li><a href="${esc(c.link)}" target="_blank" rel="noopener"><span class="when${/확인 필요|미발표/.test(c.when) ? " tbd" : ""}">${esc(c.when)}</span><span class="tx"><b>${esc(c.t)}</b><small>${esc([c.by, c.who].filter(Boolean).join(" · "))}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join("")}</ul></details>` : "";
 }
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const dday = due => Math.round((new Date(due + "T00:00:00") - new Date(ymd(new Date()) + "T00:00:00")) / 864e5);
@@ -1229,6 +1237,17 @@ function loadShared(){
   })();
   return sPhotoReady;
 }
+// 경기도의회·서울시의회 의원 사진(photos_c.json)은 양이 많아 그 의원들을 볼 때만 받음
+let cPhotoReady = null;
+const isC = p => String(p.id).startsWith("c-");
+function loadCouncil(){
+  if (!cPhotoReady) cPhotoReady = (async () => {
+    try { const j = await (await fetch("photos_c.json", {cache:"no-cache"})).json();
+      for (const [k, v] of Object.entries(j)) if (!sPhotos[k] && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)) sPhotos[k] = v;
+      if (tab === "프로필" && !home && !teamBoard && !padd){ const y = scrollY; render(); scrollTo(0, y); } } catch(e){ cPhotoReady = null; }
+  })();
+  return cPhotoReady;
+}
 const photoOf = id => pPhotos[id] || sPhotos[id];
 async function sharePhotos(){
   const n = Object.keys(pPhotos).length; if (!n) return toast("먼저 「사진 넣기」로 사진을 넣어 주세요");
@@ -1258,30 +1277,33 @@ const pIn = (p, k) => !k || [p.group + "|" + (p.sub || "기타"), ...(p.also || 
 const pGroups = () => [...P.groups, ...[...new Set(P.people.map(p => p.group))].filter(g => !P.groups.includes(g))];
 // 담당 팀이 비어 있으면 모든 팀 공통 인사(군수·군의회·지역구 의원 등)
 const pTeams = p => Array.isArray(p.teams) ? p.teams.filter(t => TEAMS5.includes(t)) : [];
-const pHas = (p, t) => !t || !pTeams(p).length || pTeams(p).includes(t);
+const pHas = (p, t) => !t || (!pTeams(p).length && !p.noteam) || pTeams(p).includes(t);
 const pPool = () => P.people.filter(p => pHas(p, curTeam()));
-const pShown = () => pPool().filter(p => pIn(p, pgrp));
+const pFind = p => { const t = q.trim(); return !t || t.split(/\s+/).every(w => [p.name, p.title, p.party, p.group, p.sub, ...[].concat(p.now || [])].join(" ").includes(w)); };
+const pShown = () => pPool().filter(p => pIn(p, pgrp) && pFind(p));
+const PFOLD = ["경기도의회", "서울시의회"];      // 인원이 많아 전체 화면에서는 접어 두는 구분
 function profileView(){
   if (!P) return '<div class="empty">프로필 자료를 불러오지 못했습니다.</div>';
   const no = v => !v || v === "-" || v === "확인 필요";
   const row = (k, v, dash) => { const l = (Array.isArray(v) ? v : [v]).filter(t => !no(t) && !/^세부 경력 확인 필요/.test(t)); return l.length ? `<dt>${k}</dt><dd>${l.map(t => `<div${dash ? ' class="pd"' : ""}>${esc(t).replace(/\d{4}\. \d{1,2}\.(?: \d{1,2}\.)?/g, m => m.replace(/ /g, "\u00a0"))}</div>`).join("")}</dd>` : ""; };
   const card = p => { const ph = photoOf(p.id), mine = !!pPhotos[p.id];
     return `<div class="pcard"><label class="pchk"><input type="checkbox" class="psel" data-id="${esc(p.id)}" ${psel.has(p.id)?"checked":""} aria-label="${esc(p.name)} 선택"></label>
-    <div class="pbody"><div class="ptop"><div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진">` : "<span>사진<br>넣기</span>"}</button>${mine ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div><div class="pinfo"><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
-    <div class="pteams">${pTeams(p).length ? pTeams(p).map(t => `<span class="tag team ${t}">${t}</span>`).join("") : '<span class="tag pcom">모든 팀 공통</span>'}</div>
+    <div class="pbody"><div class="ptop"><div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진" loading="lazy" decoding="async">` : "<span>사진<br>넣기</span>"}</button>${mine ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div><div class="pinfo"><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
+    <div class="pteams">${pTeams(p).length ? pTeams(p).map(t => `<span class="tag team ${t}">${t}</span>`).join("") : p.noteam ? "" : '<span class="tag pcom">모든 팀 공통</span>'}</div>
     <div class="psince">${esc(p.since)}${no(p.party) ? "" : `<span class="pparty">${esc(p.party)}</span>`}</div>
     <dl class="pdl">${row("생년월일", p.birth)}${row("출생", p.born)}${row("학력", no(p.edu) ? "" : eduList(p.edu), 1)}${row("현직", p.now, 1)}${row("주요경력", p.career, 1)}${row("연천 관련", p.yc, 1)}</dl></div></div>
     <div class="pcols"><section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
     ${(p.links||[]).length ? `<div class="plinks"><span>바로 가기</span>${p.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
     <details class="psrc"><summary>출처 ${p.sources.length}건</summary>${p.sources.map(s => `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} ${esc(s.date)}</div>`).join("")}</details>
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
+  const foldBox = (g, ok) => { const n = pPool().filter(p => p.group === g && ok(p)).length; return n ? `<div class="panel pfold"><h3>${esc(g)}<span class="status">${n}명</span></h3><button class="btn soft" data-pgrp="${esc(g)}">의원 ${n}명 보기</button><span class="status">위 분류에서 위원회를 누르거나, 검색 칸에 의원 이름을 넣어도 됩니다.</span></div>` : ""; };
   return `<div class="panel"><h3>${curTeam() ? esc(curTeam()) + " 관련 주요 인사" : "미래전략담당관 업무 관련 주요 인사"}</h3>
     <div class="status">${curTeam() ? `담당 인사 ${pPool().filter(p=>pTeams(p).length).length}명을 먼저, 모든 팀 공통 인사 ${pPool().filter(p=>!pTeams(p).length).length}명을 뒤에 보여 줍니다.` : "「팀별로 보기」에서 팀을 누르면 그 팀 관련 인사만 볼 수 있습니다."}</div>
     <details class="pguide"><summary>이용 안내 · 정리 ${esc(P.updated)}</summary><div class="status">${esc(P.note)}<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div></details>
-    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${pgrp ? "이 분류" : curTeam() ? "이 팀" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${q ? "검색한" : pgrp ? "이 분류" : curTeam() ? "이 팀" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
     <div class="pgt">${(() => { const n = k => pPool().filter(p => pIn(p, k)).length, B = (k, t, c) => `<button class="${c} ${pgrp===k?"on":""}" data-pgrp="${esc(k)}">${esc(t)} <small>${n(k)}</small></button>`;
       return `<div class="pgr ${pgrp?"":"cur"}">${B("", "전체", "pgm")}</div>` + pGroups().filter(n).map(g => { const S = pSubs(g).filter(s => n(g+"|"+s)); return `<div class="pgr ${pgrp.split("|")[0]===g?"cur":""}">${B(g, g, "pgm")}<div class="pgs">${S.map(s => B(g+"|"+s, s, "")).join("")}</div></div>`; }).join(""); })()}</div></div>` + (padd ? profileForm() : "")
-    + (curTeam() ? [p => pTeams(p).length, p => !pTeams(p).length] : [() => true]).map((ok, i) => pGroups().filter(g => pgrp ? pgrp.split("|")[0] === g : !pCross(g)).map(g => pSubs(g).filter(s => !pgrp.includes("|") || pgrp === g+"|"+s).map(s => { const l = pShown().filter(p => pIn(p, g+"|"+s) && ok(p));
+    + (curTeam() ? [p => pTeams(p).length, p => !pTeams(p).length] : [() => true]).map((ok, i) => pGroups().filter(g => pgrp ? pgrp.split("|")[0] === g : !pCross(g)).map(g => !pgrp && !q && PFOLD.includes(g) ? foldBox(g, ok) : pSubs(g).filter(s => !pgrp.includes("|") || pgrp === g+"|"+s).map(s => { const l = pShown().filter(p => (pgrp ? pIn(p, g+"|"+s) : p.group === g && (p.sub || "기타") === s) && ok(p));
         return l.length ? `<div class="panel"><h3>${esc(g)}<span class="phs">${esc(s)}</span><span class="status">${l.length}명${i ? " · 모든 팀 공통" : ""}</span></h3>${l.map(card).join("")}</div>` : ""; }).join("")).join("")).join("");
 }
 
@@ -1379,13 +1401,13 @@ function profileSpec(list){
 }
 async function downloadProfiles(list){
   if (!list.length) return toast("받을 인사를 선택하세요");
-  toast("한글 파일 만드는 중…"); await loadShared();
+  toast("한글 파일 만드는 중…"); await loadShared(); if (list.some(isC)) await loadCouncil();
   const b = await HwpxBuilder.load();
   const nm = list.length === 1 ? list[0].name.replace(/\(.*\)/,"") + " 프로필" : `주요 인사 프로필 ${list.length}명`;
   await b.build(profileSpec(list), `${yymmdd()}_${nm}_v1.hwpx`);
 }
 function bindProfiles(){
-  loadShared(); $("#pShare").onclick = () => sharePhotos().catch(e => toast("실패: " + e.message));
+  loadShared().then(() => { if ($("#main").querySelector('.psel[data-id^="c-"]')) loadCouncil(); }); $("#pShare").onclick = () => sharePhotos().catch(e => toast("실패: " + e.message));
   $("#main").querySelectorAll("[data-pph]").forEach(b => b.onclick = () => pickPhoto(b.dataset.pph));
   $("#main").querySelectorAll("[data-pphx]").forEach(b => b.onclick = () => setPhoto(b.dataset.pphx, null));
   $("#main").querySelectorAll("[data-pgrp]").forEach(b => b.onclick = () => { pgrp = b.dataset.pgrp; render(); });
