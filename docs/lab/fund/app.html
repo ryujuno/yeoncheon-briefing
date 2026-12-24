@@ -1484,6 +1484,43 @@ header.top.hero h1 .hx::after{content:'';position:absolute;left:-10%;right:-10%;
 @media (max-width:1400px){.poster .hcard>.hfoot{flex-wrap:nowrap!important;gap:4px!important}.poster .hfoot .hs,.poster .hfoot .hin{font-size:12px!important;padding:3px 6px!important;white-space:nowrap}.poster .ad-run .r0,.poster .ad-launch .l2,.poster .ad-deliv .d5 small{display:none!important}.poster .ad-run .rtrack{flex:0 0 14px!important;min-height:14px!important}}
 @keyframes hxpen{to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){header.top.hero h1 .hx::after{animation:none;clip-path:none}}
+
+/* ── v44 처음 화면 공문 개조식 ── */
+.ofc{background:#fff;border-radius:14px;padding:26px 30px 22px;color:#111;font-family:'Pretendard',sans-serif}
+.ofc .ohd{display:flex;align-items:center;gap:14px;border-bottom:2px solid #0f2447;padding-bottom:10px;margin-bottom:6px}
+.ofc .ohd h2{margin:0;font-family:'GyeonggiTitleM',sans-serif;font-weight:400;font-size:26px;color:#0f2447}
+.ofc .odt{font-size:15px;color:#475569}.ofc .grow{flex:1}
+.ofc .obtn{background:#facc15;color:#0f2447;font-weight:800;font-size:16px;padding:11px 20px;border-radius:10px;text-decoration:none;box-shadow:0 3px 0 #ca8a04}
+.ofc h3{font-family:'GyeonggiTitleM',sans-serif;font-weight:400;font-size:20px;margin:16px 0 8px;color:#0f2447}
+.otb{width:100%;border-collapse:separate;border-spacing:0 8px}
+.otb th,.otb td{border:0!important;text-align:left!important;background:transparent!important}
+.otb thead th{font-size:14px;color:#475569;font-weight:700;text-align:left;padding:2px 16px}
+.otb tbody tr{cursor:pointer}.otb tbody tr>*{background:rgba(15,36,71,.045)!important}.otb tbody tr:hover>*{background:rgba(15,36,71,.09)!important}
+.otb tbody th,.otb tbody td{padding:14px 16px;vertical-align:middle}
+.otb tbody th{font-size:20px;font-weight:800;color:#0f2447;width:24%;border-radius:12px 0 0 12px;text-align:left}
+.otb tbody th small{display:block;font-size:13px;font-weight:600;color:#64748b;margin-top:3px}
+.otb tbody td:last-child{border-radius:0 12px 12px 0}
+.otb .olamp{width:150px;white-space:nowrap}
+.otb .olamp .hlamp{display:inline-flex!important;flex-direction:row!important;gap:6px!important;padding:6px 8px!important;border-radius:999px!important;background:#111827!important;vertical-align:middle;width:auto!important;height:auto!important}
+.otb .olamp .hlamp b{width:24px!important;height:24px!important;border-radius:50%!important;background:#374151!important;display:block}
+.otb .olamp .hlamp.crit .r{background:#ff3b3b!important;box-shadow:0 0 12px 3px rgba(255,59,59,.85)!important}
+.otb .olamp .hlamp.warn .y{background:#ffd000!important;box-shadow:0 0 12px 3px rgba(255,208,0,.85)!important}
+.otb .olamp .hlamp.good .g{background:#22e07a!important;box-shadow:0 0 12px 3px rgba(34,224,122,.85)!important}
+.otb .olt{display:inline-block;margin-left:10px;font-weight:800;font-size:17px;vertical-align:middle}
+.otb .crit .olt,.c-crit{color:#dc2626}.otb .warn .olt,.c-warn{color:#b45309}.otb .good .olt,.c-good{color:#15803d}.otb .none .olt{color:#94a3b8}
+.otb .orn{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.otb .orn b{font-size:34px;font-weight:800;color:#0f2447;letter-spacing:-.5px}
+.otb .crit .orn b{color:#dc2626}.otb .warn .orn b{color:#b45309}.otb .good .orn b{color:#15803d}
+.otb .orn span{font-size:14px;color:#475569;font-weight:600}
+.otb .obar{position:relative;height:10px;border-radius:99px;background:rgba(15,36,71,.12);margin:8px 0 6px;max-width:560px}
+.otb .obar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#0f2447}.otb .crit .obar i{background:#ef4444}.otb .warn .obar i{background:#f59e0b}.otb .good .obar i{background:#22c55e}
+.otb .obar em{position:absolute;top:-5px;bottom:-5px;width:3px;background:#0f2447;border-radius:2px}
+.otb .ocalc{font-size:13px;color:#64748b}.otb .ocalc span{color:#94a3b8}
+.otb .omut{color:#94a3b8;font-size:15px}
+.otb .osig{white-space:nowrap;width:1%}.otb .osig .hs{display:inline-block;margin-right:6px;font-size:14px;padding:5px 10px;border-radius:8px;background:#fff}
+.otb .osig .hs.crit b{color:#dc2626}.otb .osig .hs.warn b{color:#b45309}.otb .osig .hs.good b{color:#15803d}
+.ofc .onote{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;color:#475569;line-height:1.7}
+@media (max-height:820px){.ofc{padding:16px 24px 12px}.ofc .ohd h2{font-size:22px}.ofc h3{margin:8px 0 4px;font-size:17px}.otb{border-spacing:0 5px}.otb tbody th,.otb tbody td{padding:8px 14px}.otb tbody th{font-size:18px}.otb .orn b{font-size:28px}.otb .obar{margin:5px 0 3px}.ofc .onote{margin-top:4px;line-height:1.5}.ofc .obtn{padding:8px 16px}}
+@media (max-width:900px){.otb thead{display:none}.otb tbody tr{display:grid;grid-template-columns:1fr auto}.otb tbody th{grid-column:1/-1;width:auto}.otb .orate{grid-column:1/-1}.ofc .ohd{flex-wrap:wrap}}
 </style>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
@@ -3182,6 +3219,24 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   const c=[...document.querySelectorAll('#v-home .hcard')].find(h=>(h.querySelector('h3')||{}).textContent===nm);if(!c)return;
   c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('pzflash');void c.offsetWidth;c.classList.add('pzflash')});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-pzgo]')){e.preventDefault();e.target.click()}});
+
+/* ───── v44 처음 화면(공문 개조식) — 앞의 vHome을 대신함 ───── */
+function vHome(){const PL=progList(),now=new Date(),td=`${now.getFullYear()}. ${now.getMonth()+1}. ${now.getDate()}.`;
+  const rows=PL.map(x=>{const id=x.id,B=impactBase(id),st=progSet(id),T=n(st.targetRate),pace=paceOf(T,st.targetDate),tm=TERM(id);
+    if(!B.list.length)return `<tr class="ofr none" data-goprog="${esc(id)}"><th scope="row">${esc(x.name)}</th><td class="olamp">${homeLamp('none')}<span class="olt">미등록</span></td><td class="orate"><span class="omut">등록된 사업 없음</span></td><td class="osig">-</td></tr>`;
+    const A=calcAll(B.list,T,st.targetDate),k=A.rate>=pace?'good':A.rate>=pace*0.8?'warn':'crit',lab={good:'정상',warn:'주의',crit:'경보'}[k];
+    const sig=q=>A.rows.filter(({p,c})=>state(p,c,T)[0]===q).length,w=Math.max(0,Math.min(100,A.rate)).toFixed(1);
+    return `<tr class="ofr ${k}" data-goprog="${esc(id)}" tabindex="0" role="button" title="${esc(x.name)} 관리카드로 이동"><th scope="row">${esc(x.name)}<small>${esc(x.owner||'')}${x.owner?' · ':''}${B.list.length}개 사업</small></th>
+      <td class="olamp">${homeLamp(k)}<span class="olt">${lab}</span></td>
+      <td class="orate"><div class="orn"><b class="num">${fmt(A.rate,2)}%</b><span>목표 ${fmt(T,0)}% · 오늘 진도 ${fmt(pace,1)}%</span></div>
+        <div class="obar"><i style="width:${w}%"></i><em style="left:${Math.min(100,T)}%"></em></div>
+        <div class="ocalc">= 집행액 ${fmt(A.spent)} ÷ ${esc(tm.basis||'배분액')} ${fmt(A.alloc)} × 100 <span>(단위: 백만원)</span></div></td>
+      <td class="osig"><span class="hs crit">경보 <b>${sig('crit')}</b></span><span class="hs warn">주의 <b>${sig('warn')}</b></span><span class="hs good">정상 <b>${sig('good')}</b></span></td></tr>`}).join('');
+  return `<div class="homeb ofc"><div class="ohd"><h2>미래전략담당관 총괄 사업 집행 현황</h2><span class="odt">${td} 기준</span><span class="grow"></span><a class="obtn" href="#mine">내 사업 입력하기 →</a></div>
+  <h3>□ 사업군별 집행 현황</h3>
+  <table class="otb"><thead><tr><th>사업군</th><th>집행 신호등</th><th>집행률</th><th>사업별 신호</th></tr></thead><tbody>${rows}</tbody></table>
+  <ul class="onote"><li>○ 집행 신호등: 오늘까지 지나야 할 진도(목표 집행률을 연말까지 날짜로 나눈 값) 대비 — <b class="c-good">정상</b> 진도 이상, <b class="c-warn">주의</b> 진도의 80% 이상, <b class="c-crit">경보</b> 80% 미만</li>
+  <li>○ 집행률 = 집행액 ÷ 배분액 × 100 (e호조 실집행 기준, 사업군 줄을 누르면 관리카드로 이동)</li></ul></div>`}
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
 </script>
