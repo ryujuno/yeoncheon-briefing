@@ -1481,6 +1481,7 @@ header.top.hero h1 .hx::after{content:'';position:absolute;left:-10%;right:-10%;
 #v-home .pz-hl{margin-top:8px!important}
 #v-home .pz-hl h2{margin:0!important;white-space:nowrap;font-size:clamp(24px,2.05vw,44px)!important;line-height:1.15!important}
 #v-home .pz-sigs{margin:0!important}
+@media (max-width:1400px){.poster .hcard>.hfoot{flex-wrap:nowrap!important;gap:4px!important}.poster .hfoot .hs,.poster .hfoot .hin{font-size:12px!important;padding:3px 6px!important;white-space:nowrap}.poster .ad-run .r0,.poster .ad-launch .l2,.poster .ad-deliv .d5 small{display:none!important}.poster .ad-run .rtrack{flex:0 0 14px!important;min-height:14px!important}}
 @keyframes hxpen{to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){header.top.hero h1 .hx::after{animation:none;clip-path:none}}
 </style>
@@ -2033,7 +2034,7 @@ function adPanel(nm,o){const k=adKind(nm),L=o.L[0],f=Math.max(0,Math.min(1,o.rat
     <div class="wsky"><span class="wi">${w[0]}</span><span class="wt2">${w[1]}</span></div></div>`}
   if(k==='run'){const msg={crit:'페이스를 올려야 합니다',warn:'결승선까지 조금 남았습니다',good:'결승선이 가깝습니다'}[L]||'';
     return `<div class="ad ad-run ${L}" title="${esc(o.tip)}"><div class="r0"><b>🏃 ${esc(nm.replace(/사업$/,''))} 마라톤</b><span>${esc(o.asTxt)}</span></div>${kLine(o)}
-    <div class="rtrack"><i style="width:${pc}%"><span>🏃</span></i><em>🏁<small>목표</small></em></div>${msg?`<div class="r1 ${L}">${msg} · 골인 예정 ${dd}</div>`:''}</div>`}
+    <div class="rtrack"><i style="width:${pc}%"><span>🏃</span></i><em>🏁<small>목표</small></em></div>${msg?`<div class="r1 ${L}">${msg} · <span class="nw">골인 예정 ${dd}</span></div>`:''}</div>`}
   if(k==='game'){const st={crit:'⚠ HP 부족! 몬스터 접근 중',warn:'△ 조금만 더 사냥하세요',good:'★ 순항 중. 보스까지 직진'}[L]||'';
     return `<div class="ad ad-game" title="${esc(o.tip)}"><div class="g1"><span class="glv">LV.2026</span><b>소멸은 몬스터, 기금은 아이템.</b></div>
     <div class="g2"><span class="gk">EXP</span><span class="gbar"><i style="width:${Math.min(100,o.rate).toFixed(1)}%"></i><em style="left:${Math.min(100,o.T)}%"></em></span><b class="num">${fmt(o.rate,2)}%</b></div>
@@ -3052,7 +3053,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 function fitPoster(){const g=document.querySelector('#v-home:not([hidden]) .pz-grid');if(!g)return;g.style.height='';
   if(innerWidth<=1100)return;const top=g.getBoundingClientRect().top+scrollY,w=g.closest('.wrap')||document.body,pad=Math.max(0,w.getBoundingClientRect().bottom-g.getBoundingClientRect().bottom);
-  g.style.height=Math.max(380,Math.min(900,innerHeight-top-pad-2))+'px';const over=document.documentElement.scrollHeight-innerHeight;if(over>0)g.style.height=Math.max(380,g.offsetHeight-over)+'px'}
+  g.style.height=Math.max(380,Math.min(900,Math.max(g.clientWidth*0.5,640),innerHeight-top-pad-2))+'px';const over=document.documentElement.scrollHeight-innerHeight;if(over>0)g.style.height=Math.max(380,g.offsetHeight-over)+'px'}
 addEventListener('resize',()=>requestAnimationFrame(fitPoster));
 if(typeof render==='function'){const _rd=render;render=function(){const r=_rd.apply(this,arguments);requestAnimationFrame(fitPoster);return r}}
 /* ───── 관리카드 쓰기(한글처럼) + 한글(HWPX) 내려받기 ───── */
