@@ -1210,6 +1210,12 @@ header.top.hero nav .ng-in em{color:rgba(255,255,255,.6)!important}
 .pz-t{flex:1;min-width:0}
 .pz-k{display:inline-block;font-size:12px;letter-spacing:.12em;color:#0f2447;background:#ffd43b;padding:3px 8px;font-weight:800;transform:rotate(-1.5deg)}
 .pz-t h2{margin:6px 0 0;font-family:'GyeonggiTitleM','Malgun Gothic',sans-serif;font-weight:400;font-size:52px;line-height:1.02;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.pz-hl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pz-sigs{display:flex;gap:8px;margin-top:6px}
+.pzs{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:99px;background:#070f1f;border:1px solid rgba(255,255,255,.15);font-family:'GyeonggiTitleM','Malgun Gothic',sans-serif;font-size:17px;color:#fff;white-space:nowrap}
+.pzs i{width:18px;height:18px;border-radius:50%}
+.pzs.crit i{background:#ff4d4d;box-shadow:0 0 12px 3px rgba(255,77,77,.8)}.pzs.warn i{background:#ffd43b;box-shadow:0 0 12px 3px rgba(255,212,59,.8)}.pzs.good i{background:#3ddc84;box-shadow:0 0 12px 3px rgba(61,220,132,.8)}
+.pzs.crit{color:#ffb3b3}.pzs.warn{color:#ffe58a}.pzs.good{color:#b7f5cf}
 .pz-t h2 em{font-style:normal;color:#ffd43b;position:relative}
 .pz-t p{margin:6px 0 0;font-size:14.5px;color:rgba(244,239,227,.8)}
 .poster .hrole{display:flex!important;flex-direction:column;gap:8px;margin:0;width:min(560px,46%)}
@@ -1859,8 +1865,11 @@ function vHome(){
     return cards.map(c=>c.replace('<header><span class="no">',`<header><span class="tm">${esc(t)}</span><span class="no">`)).join('')}).join('');
   setTimeout(()=>{const b=document.getElementById('homeWatchBtn'),w=document.getElementById('homeWatch');if(b&&w)b.onclick=()=>{const o=w.hidden;w.hidden=!o;b.setAttribute('aria-expanded',o);if(o)w.scrollIntoView({behavior:'smooth',block:'start'})}},0);
   const crit=PL.reduce((n2,x)=>{const B=impactBase(x.id),st=progSet(x.id),T=n(st.targetRate);if(!B.list.length)return n2;const A=calcAll(B.list,T,st.targetDate),pace=paceOf(T,st.targetDate);return n2+(A.rate<pace*0.8?1:0)},0);
+  const SHN=nm=>/소멸/.test(nm)?'기금':/특수상황/.test(nm)?'특수':/지역균형/.test(nm)?'균형':/국가균형/.test(nm)?'국가균형':nm;
+  const sigs=PL.map(x=>{const B=impactBase(x.id),st=progSet(x.id),T=n(st.targetRate);if(!B.list.length)return '';const A=calcAll(B.list,T,st.targetDate),pace=paceOf(T,st.targetDate),k=A.rate>=pace?'good':A.rate>=pace*0.8?'warn':'crit';
+    return `<span class="pzs ${k}" title="${esc(x.name)} 집행 ${k==='good'?'정상':k==='warn'?'주의':'경보'} · ${fmt(A.rate,2)}%"><i></i>${esc(SHN(x.name))}</span>`}).join('');
   const head=crit?['집행, <em>밟으셔야</em> 합니다.','브레이크는 잠시 내려놓으셔도 됩니다.']:['집행, <em>달리는</em> 중입니다.','브레이크는 없습니다. 휴게소도 없습니다. 목표까지 직진입니다.'];
-  return `<div class="homeb poster"><div class="pz-head"><div class="pz-t"><span class="pz-k">미래전략담당관 총괄 사업 현황 · 2026 마지막 구간</span><h2>${head[0]}</h2><p>${head[1]}</p></div>${homeRole()}</div>
+  return `<div class="homeb poster"><div class="pz-head"><div class="pz-t"><span class="pz-k">미래전략담당관 총괄 사업 현황 · 2026 마지막 구간</span><div class="pz-hl"><h2>${head[0]}</h2><div class="pz-sigs">${sigs}</div></div><p>${head[1]}</p></div>${homeRole()}</div>
   <div class="pz-road" aria-hidden="true"></div><div class="pz-grid">${rows}</div>
   <div class="pz-foot"><span>※ 본 현황판은 실제 집행 자료로 만들었습니다. 신호등은 진짜입니다.</span><span>연천군 미래전략담당관 · 인구정책팀 · 균형발전팀</span></div></div><div id="homeWatch" hidden>${watchPanel()}<p class="small muted sigleg">${esc(SIG_HOME)}</p></div>`;
 }
