@@ -462,6 +462,11 @@ body.desk .bar .teambar .tb[data-tm=""]{padding-left:31px}
 body.desk .bar .teambar .tb span,body.desk .bar nav.tabs button .n{font-size:12px;font-weight:600}
 body.desk .bar nav.tabs button{padding-right:21px}
 
+.kwnew{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.kwnew select,.kwnew input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1.5px solid var(--b);border-radius:10px;background:var(--card,#fff);color:var(--ink)}
+.kwnew input{flex:1 1 220px;min-width:0}.kwnew .btn{min-height:44px;padding:8px 20px;font-size:15px}
+@media (max-width:640px){.kwnew select,.kwnew .btn{flex:1 1 100%}}
+
 .hot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px;font-size:.92em}
 .hot b{background:#c2410c;color:#fff;border-radius:6px;padding:2px 8px;font-size:.92em}
 .hot span{color:#9a3412;font-weight:600}
@@ -494,24 +499,6 @@ body.desk nav.tabs{margin-top:0}body.desk nav.tabs button{min-height:27px;paddin
 body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;padding:0 10px 2px 13px}
 }
 @media (max-height:780px){body.desk .bar .wrap{padding:7px 12px 6px}body.desk nav.tabs button{min-height:23px;padding:1px 10px;font-size:13px}body.desk .teambar .tb{min-height:26px;padding:2px 10px;font-size:13px}body.desk .teambar{gap:3px;margin:5px 0;padding:5px 8px}body.desk nav.tabs .tsep{margin:2px 0}}
-
-/* 불러오는 중: 미래전략담당관 로고(예산 집행현황과 같은 움직임) */
-.mL-load .mL-st{transform-box:fill-box;transform-origin:50% 100%}.mL-load .mL-sy{transform-box:fill-box}.mL-load .mL-line{transform-box:fill-box;transform-origin:0 50%}
-.mlload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:432px;min-height:278px;margin:22px auto;padding:36px 20px 30px;background:#fff;border:1px solid #dfe5ec;border-radius:22px;text-align:center;color:#1d2733}
-.mlload b{margin-top:14px;font-size:17px;font-weight:800;line-height:1.5}.mlload small{font-size:13px;color:#5c6b7a}
-.mlload.sm{min-height:0;max-width:none;margin:8px 0;padding:20px 12px 16px;border-radius:14px;gap:4px}.mlload.sm .mL-load{width:min(220px,70%)}.mlload.sm b{margin-top:8px;font-size:15px}.hnow .mlload,.small .mlload,dialog .mlload{border:0;margin:0;padding:12px 0 6px}
-.mL-load{display:block;width:min(330px,86%);height:auto;overflow:visible}
-.mL-load .mL-wm{animation:ldPop .5s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
-.mL-load .mL-wm.mL-b1{--d:.05s}.mL-load .mL-wm.mL-b2{--d:.17s}.mL-load .mL-wm.mL-b3{--d:.29s}.mL-load .mL-wm.mL-b4{--d:.41s}
-.mL-load .mL-line{animation:ldLine .5s ease-out .55s both}.mL-load .mL-slg{animation:ldFade .5s ease-out .75s both}
-.mL-load .mL-st{animation:ldRise .45s cubic-bezier(.2,.9,.3,1.25) calc(.8s + var(--i)*.11s) both,ldWave 1.5s ease-in-out calc(1.9s + var(--i)*.13s) infinite}
-.mL-load .mL-st.mL-b1{--i:0}.mL-load .mL-st.mL-b2{--i:1}.mL-load .mL-st.mL-b3{--i:2}.mL-load .mL-st.mL-b4{--i:3}.mL-load .mL-st.mL-b5{--i:4}
-@keyframes ldPop{from{opacity:0;transform:translateY(22px) scale(.8)}to{opacity:1;transform:none}}
-@keyframes ldLine{from{transform:scaleX(0)}to{transform:none}}
-@keyframes ldFade{from{opacity:0}to{opacity:1}}
-@keyframes ldRise{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
-@keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
-@media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -738,10 +725,7 @@ function drawAppIcon(){
 
 const ageMin = () => D ? (Date.now() - new Date(D.generated_at.replace(" ", "T") + ":00+09:00")) / 60000 : 1e9;   // 수집한 지 몇 분 됐는지
 function showUpd(state){ $("#upd").textContent = "수집 " + D.generated_at + (localOK ? " (이 PC)" : isCopy() ? " (사본)" : "") + (state && !isCopy() ? " · " + state : ""); }
-function mlabLogo(){const l=document.querySelector('svg.mlogo');return l?'<svg class="mL-load" viewBox="0 25 552 145" aria-hidden="true">'+l.innerHTML.replace(/mLtg/g,'mLld'+(mlabLogo.n=(mlabLogo.n||0)+1))+'</svg>':''}
-function mlabLoad(t,sm){return '<div class="mlload'+(sm?' sm':'')+'" role="status" aria-live="polite">'+mlabLogo()+'<b>'+t+' 불러오는 중입니다…</b>'+(sm?'':'<small>잠시만 기다려 주세요</small>')+'</div>'}
 async function load(force){
-  if (!D) $("#main").innerHTML = mlabLoad('뉴스·보도자료를');
   for (const u of DATA_URLS){
     try{
       const r = await fetch(u + (force ? "?t=" + Date.now() : ""), {cache: force ? "no-store" : "no-cache"});   // 열 때마다 서버에 새 자료가 있는지 확인
@@ -1224,13 +1208,16 @@ function keywordView(){
     const base = new Set(D.teams[t] || []);
     return `<div class="panel"><h3><span class="tag team ${t}">${t}</span></h3>
       <div class="kwrow">${ws.map(w => `<span class="kw ${base.has(w)?"":"mine"}"${!base.has(w) && WIDE.test(w) ? ' style="opacity:.5;text-decoration:line-through" title="너무 넓은 말이라 분류에 쓰지 않음"' : ""}>${esc(w)}${base.has(w)?"":`<span class="x" data-t="${t}" data-w="${esc(w)}">✕</span>`}</span>`).join("")}</div>
-      <div class="addkw"><input placeholder="${t} 키워드 추가 (쉼표로 여러 개)" data-t="${t}"><button class="btn" style="background:var(--navy);color:#fff" data-add="${t}">추가</button></div></div>`;
+      <div class="addkw"><input placeholder="${t} 키워드 추가 (쉼표로 여러 개)" data-t="${t}"><button class="btn" data-add="${t}">추가</button></div></div>`;
   }).join("");
   const mine = Object.entries(myKw).filter(([,w])=>w.length);
-  return `<div class="panel"><h3>팀 키워드 추가</h3>
+  const pre = LS("kwTeam") || [...fTeams][0] || "인구정책팀";
+  return `<div class="panel"><h3>키워드 입력</h3>
+    <form class="kwnew" id="kwNew"><select id="kwTeam" aria-label="팀 고르기">${Object.keys(teams).map(t => `<option ${t === pre ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <input id="kwText" placeholder="키워드를 넣으세요 (쉼표로 여러 개)" autocomplete="off" aria-label="키워드"><button class="btn" type="submit">키워드 추가</button></form>
     <div class="status">초록색이 이 기기에서 추가한 키워드입니다. 추가하면 바로 다시 분류됩니다. AI·디지털·정책처럼 어느 분야에나 붙는 말은 추가해도 팀을 정하는 데 쓰지 않습니다.
     모든 팀·기기에 같이 쓰려면 「담당자에게 보내기」를 눌러 복사한 내용을 인구정책팀 류준호 주무관에게 보내 주세요(다음 수집부터 전체 반영).</div>
-    <div style="margin-top:8px;display:flex;gap:6px"><button class="btn" style="background:var(--navy);color:#fff" id="kwExport" ${mine.length?"":"disabled"}>담당자에게 보내기(복사)</button></div></div>` + blocks;
+    <div style="margin-top:8px;display:flex;gap:6px"><button class="btn" id="kwExport" ${mine.length?"":"disabled"}>담당자에게 보내기(복사)</button></div></div>` + blocks;
 }
 
 
@@ -1383,19 +1370,14 @@ function profileBlock(p){
   return {t:"profile", p:{photo:photoOf(p.id), name:p.name, birth:p.birth, born:p.born, edu:eduList(p.edu), now:p.now, career:p.career,
     bills:p.yc, labels:{name:"이    름", bills:"연천 관련"}}};
 }
+// 프로필은 업무보고 표지·요약 없이 한 사람당 한 쪽으로
+const PF_MAX = 26;   // 내용이 많은 인물은 마지막 참고 줄을 빼서 한 쪽에 맞춤
+const pfLines = p => { const w = x => [...String(x || "")].reduce((n, c) => n + (c > "\u2000" ? 1 : .5), 0), L = (v, k) => (Array.isArray(v) ? v : [v]).reduce((n, x) => n + Math.max(1, Math.ceil(w(x) / k)), 0);
+  return 3 + L(eduList(p.edu), 25) + L(p.now, 25) + L(p.career, 25) + L(p.yc, 25) + L(p.points, 40); };
 function profileSpec(list){
-  if (list.length === 1){
-    const p = list[0];
-    return {title:`주요 인사 프로필(${p.title})`, yoji:[`${p.title} ${p.name.replace(/\(.*\)/,"")} : ${p.since}`, ...p.points.slice(0,1)],
-      body:[{t:"sq", text:"인물 프로필"}, profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...p.points.map(t=>({t:"o", text:t})),
-        {t:"note", text:"공개 보도·기관 누리집 기준. 보고 전 직위 최신 여부 확인 필요"}], attachments:[]};
-  }
-  return {title:"미래전략담당관 업무 관련 주요 인사 프로필",
-    yoji:[`${(g => g.length > 3 ? g.length + "개 분야" : g.join(", "))([...new Set(list.map(p=>p.group))])} 주요 인사 ${list.length}명 프로필 정리`, "인구감소지역·지방재정·균형발전·접경권 사업 건의 대상별 연계 착안 포함"],
-    body:[{t:"sq", text:"주요 인사 현황"}, {t:"table", rows:[["구분","내용"], ...list.map(p => [p.group, `${p.title} ${p.name.replace(/\(.*\)/,"")}\n(${p.since})`])]},
-      {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...list.map(p => ({t:"o", label:p.name.replace(/\(.*\)/,""), text:p.points[0]})),
-      {t:"note", text:"공개 보도·기관 누리집 기준. 상세는 붙임 참조"}],
-    attachments: list.map(p => ({title:`${p.title} 프로필`, blocks:[profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...p.points.map(t=>({t:"o", text:t}))]}))};
+  return {plain:true, attachments: list.map(p => ({label:"프로필", title:`${p.title} ${p.name.replace(/\(.*\)/,"")}`,
+    blocks:[profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...p.points.map(t=>({t:"o", text:t})),
+      ...(pfLines(p) > PF_MAX ? [] : [{t:"note", text:`공개 보도·기관 누리집 기준(${P.updated} 정리)`}])]}))};
 }
 async function downloadProfiles(list){
   if (!list.length) return toast("받을 인사를 선택하세요");
@@ -1677,7 +1659,7 @@ function spNews(){   // 최근 보도 제목에 실린 군수님 말씀(수집 �
 }
 function spIdioms(){ const o = new Map(); for (const x of SP.speeches) for (const i of x.idiom){ if (!o.has(i.k)) o.set(i.k, {...i, xs: []}); o.get(i.k).xs.push(x); } return [...o.values()]; }
 function speechView(){
-  if (!SP){ loadSpeech(); return mlabLoad('군수님 말씀을'); }
+  if (!SP){ loadSpeech(); return '<div class="panel"><div class="status">불러오는 중…</div></div>'; }
   const all = SP.speeches, qs = all.flatMap(x => x.quotes.map(q => ({x, ...q})));
   const head = `<div class="panel"><h3>군수님 말씀</h3><div class="status">신년사·군정연설·취임사·기자회견 등 공개된 말씀 ${all.length}편에서 뽑았습니다. 문장은 원문 그대로이며, 「복사」를 누르면 날짜·출처까지 함께 복사됩니다.${spMode === "캐치프레이즈" ? " 캐치프레이즈 가운데 비유는 뜻을 살려 짧게 줄인 것도 있습니다." : ""}</div>
     <div class="pgrps spm">${[["어록",qs.length],["연설문별",all.length],["사자성어",spIdioms().length],["캐치프레이즈",(SP.catch||[]).length]].map(([m,n]) => `<button class="${spMode===m?"on":""}" data-spm="${m}">${m} <small>${n}</small></button>`).join("")}</div>
@@ -1768,6 +1750,14 @@ function bind(){
     if (!ws.length) return toast("두 글자 이상 입력하세요");
     myKw[t] = [...new Set((myKw[t]||[]).concat(ws))]; LS("myKw", myKw); applyMyKeywords(); render(); toast(ws.length+"개 추가 — 바로 다시 분류했습니다");
   });
+  const kf = $("#kwNew");
+  if (kf) kf.onsubmit = e => { e.preventDefault();
+    const t = $("#kwTeam").value, ws = $("#kwText").value.split(",").map(w => w.trim()).filter(Boolean);
+    if (!ws.length){ toast("키워드를 넣어 주세요"); $("#kwText").focus(); return; }
+    const have = D._teams[t] || [], add = [...new Set(ws)].filter(w => !have.includes(w)); LS("kwTeam", t);
+    if (!add.length){ toast("이미 있는 키워드입니다"); return; }
+    myKw[t] = [...new Set((myKw[t] || []).concat(add))]; LS("myKw", myKw); applyMyKeywords(); render();
+    toast(`${t}에 ${add.join(", ")} 추가 — 바로 다시 분류했습니다`); };
   $("#main").querySelectorAll(".kw .x").forEach(x => x.onclick = () => { const t=x.dataset.t; myKw[t]=(myKw[t]||[]).filter(w=>w!==x.dataset.w); LS("myKw",myKw); applyMyKeywords(); render(); });
   const ex = $("#kwExport"); if (ex) ex.onclick = async () => {
     const txt = "[뉴스모음 키워드 추가 요청]\n" + Object.entries(myKw).filter(([,w])=>w.length).map(([t,w])=>`${t}: ${w.join(", ")}`).join("\n");
@@ -1939,6 +1929,14 @@ class HwpxBuilder {
     const texts = (cover.match(/<hp:t>[^<]*<\/hp:t>/g) || []).map(x => x.slice(6, -7));
     const oldDate = texts.find(t => /^\d{4}\. \d/.test(t)), oldTitle = texts[texts.length-1];
     cover = cover.replace(`>${oldDate}<`, `>${dotDate(now)}(${WEEK[now.getDay()]})<`).replace(`>${oldTitle}<`, `>${XE(spec.title)}<`);
+    if (spec.plain){                                                   // 표지 없이 바로 본문: 쪽 설정(용지·여백·쪽 번호)만 첫 문단으로 옮김
+      const set = cover.match(/<hp:run\b[^>]*><hp:secPr[\s\S]*?<hp:newNum\b[^>]*\/><\/hp:ctrl>/)[0] + "</hp:run>";
+      (spec.attachments || []).forEach(a => { this.box(a.label, a.title); this.blank(); this.blocks(a.blocks || []); });
+      const k = set.indexOf("</hp:run>") + 9;                          // 용지 설정은 맨 앞, 쪽 번호는 상자 뒤(앞에 두면 상자가 오른쪽으로 밀림)
+      this.out[0] = this.out[0].replace(/^(<hp:p\b[^>]*>)/, (m, a) => a.replace('pageBreak="1"', 'pageBreak="0"') + set.slice(0, k));
+      const at = Math.max(this.out[0].lastIndexOf("</hp:run>") + 9, 0);
+      this.out[0] = this.out[0].slice(0, at) + set.slice(k) + this.out[0].slice(at);
+    } else {
     this.out.push(cover);
     const ps = this.S.YOJI.match(/<hp:p\b[^>]*>[\s\S]*?<\/hp:p>/g);
     const ptag = ps[1].match(/^<hp:p\b[^>]*>/)[0];
@@ -1947,6 +1945,7 @@ class HwpxBuilder {
     this.blank();
     this.blocks(spec.body || []);
     (spec.attachments || []).forEach((a, i) => { this.box(a.label || `붙임 ${i+1}`, a.title); this.blank(); this.blocks(a.blocks || []); });
+    }
     const zip = this.zip;
     zip.remove("samples.json");
     if (this.pf){
