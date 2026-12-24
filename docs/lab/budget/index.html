@@ -491,6 +491,24 @@
   .lt.t5 th:first-child{width:39%}.lt.t5 th:last-child{width:13%}@media (min-width:760px) and (max-width:1000px){.lt.t5 th:first-child{width:46%}.lt.t5 th:last-child{width:12%}.lt.t5 td,.lt.t5 th{padding-left:7px!important;padding-right:7px!important}.lt.t5 tr.subr td:first-child{padding-left:24px!important}.lt.t5 .nmc b{letter-spacing:-.03em}}
   .pl.dt{font-size:0;padding:0;border:0;background:none;vertical-align:middle}.pl.dt i{width:8px;height:8px}
   .mdet .dl .t>b{white-space:nowrap;overflow:hidden;flex:1 1 auto;letter-spacing:-.03em}.mdet .dl .t>b.wr{white-space:normal}
+  /* 불러오는 중: 로고 글자 → 줄 → 다섯 팀 기둥이 솟은 뒤 기둥이 물결침 */
+  .mL-load{display:block;width:min(330px,86%);height:auto;overflow:visible}
+  .mL-load .mL-wm{animation:ldPop .5s cubic-bezier(.2,.9,.3,1.2) calc(var(--d) + var(--o,0ms)) both}
+  .mL-load .mL-wm.mL-b1{--d:.05s}.mL-load .mL-wm.mL-b2{--d:.17s}.mL-load .mL-wm.mL-b3{--d:.29s}.mL-load .mL-wm.mL-b4{--d:.41s}
+  .mL-load .mL-line{animation:ldLine .5s ease-out calc(.55s + var(--o,0ms)) both}
+  .mL-load .mL-slg{animation:ldFade .5s ease-out calc(.75s + var(--o,0ms)) both}
+  .mL-load .mL-st{animation:ldRise .45s cubic-bezier(.2,.9,.3,1.25) calc(.8s + var(--i)*.11s + var(--o,0ms)) both,ldWave 1.5s ease-in-out calc(1.9s + var(--i)*.13s + var(--o,0ms)) infinite}
+  .mL-load .mL-st.mL-b1{--i:0}.mL-load .mL-st.mL-b2{--i:1}.mL-load .mL-st.mL-b3{--i:2}.mL-load .mL-st.mL-b4{--i:3}.mL-load .mL-st.mL-b5{--i:4}
+  @keyframes ldPop{from{opacity:0;transform:translateY(22px) scale(.8)}to{opacity:1;transform:none}}
+  @keyframes ldLine{from{transform:scaleX(0)}to{transform:none}}
+  @keyframes ldFade{from{opacity:0}to{opacity:1}}
+  @keyframes ldRise{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+  @keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
+  .ldbox{background:#fff;gap:10px;padding:40px 20px 34px}.ldbox b{margin-top:14px}
+  .ldbox.sm{padding:10px 14px}.ldbox.sm b{margin:0}.ldbox.sm .mL-load{width:110px}
+  body.lk nav{display:none!important}
+  body.lk .ldbox{min-height:278px;justify-content:center;border-radius:22px}body.lk main:has(.ldbox) .lock{display:none}
+  @media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}.mL-load{animation:ldFade 1.2s ease-in-out infinite alternate}}
 </style>
 </head>
 <body>
@@ -658,7 +676,10 @@ function setPace(){PACE_DAY=(DATA&&DATA.asOf)||todayYmd();PACE=paceOf(PACE_DAY)}
 function LOW(r){return PACE!=null&&PACE>=10&&r<PACE-10}
 function paceTxt(){if(PACE==null)return '';var d=PACE_DAY.slice(0,10),y=+YEAR,el=Math.min(Math.max(Math.round((new Date(d+'T00:00:00')-new Date(y,0,1))/864e5)+1,0),366),all=Math.round((new Date(y+1,0,1)-new Date(y,0,1))/864e5);
   return '기간 경과율 <b>'+PACE.toFixed(1)+'%</b> · 집행률 '+Math.max(0,PACE-10).toFixed(1)+'% 미만은 빨간색'+(PACE<10?'(연초 열흘째까지는 빨간색 없음)':'')}
-function ldBox(what,small){return '<div class="ldbox'+(small?' sm':'')+'" role="status" aria-live="polite"><div class="ldsp"></div><b>'+what+' 불러오는 중입니다…</b>'+(small?'':'<small>잠시만 기다려 주세요 (5~10초 걸릴 수 있습니다)</small>')+'</div>'}
+var LD0=0;   // 로고가 움직이기 시작한 때 — 화면이 바뀌어도 처음부터 다시 시작하지 않게
+function ldLogo(){var l=document.querySelector('svg.mlogo');return l?l.outerHTML.replace('mL-play mlogo','mL-load').replace(/mLtg/g,'mLld').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"'):'<div class="ldsp"></div>'}
+function ldBox(what,small){var n=Date.now();if(!LD0||n-LD0>60000)LD0=n;
+  return '<div class="ldbox'+(small?' sm':'')+'" role="status" aria-live="polite" style="--o:'+(LD0-n)+'ms">'+ldLogo()+'<b>'+what+' 불러오는 중입니다…</b>'+(small?'':'<small>잠시만 기다려 주세요</small>')+'</div>'}
 function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},3200)}
 function run(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){no(e&&e.message?e.message:String(e))})[fn].apply(null,a)})}
 var MQ=window.matchMedia?window.matchMedia('(max-width:1000px),(max-width:1400px) and (pointer:coarse)'):null,MOB=!!(MQ&&MQ.matches);
@@ -671,7 +692,7 @@ function pref(k,v){try{var s=window.localStorage;if(v===undefined)return s.getIt
 /* ── 잠금 ── */
 var LOGGING=false;
 UNIT=pref('mlab_bud_unit')||'천원';
-if(/\.github\.io$/.test(location.hostname))showLock();else tryLogin('-',true);   // 깃허브판은 늘 잠금 화면부터
+if(/\.github\.io$/.test(location.hostname))showLock();else{$('panel').innerHTML=ldBox('예산 집행현황을');tryLogin('-',true)}   // 깃허브판은 늘 잠금 화면부터
 window.addEventListener('pageshow',function(e){if(e.persisted&&INFO&&INFO.usePin)logout()});   // 뒤로 가기로 되살아난 화면도 다시 잠금
 document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){setView(b.dataset.v)}});
 
@@ -685,6 +706,7 @@ function place(on){
 }
 function railT(h){$('railT').innerHTML=h?'<div class="rbox"><h2>팀별로 보기</h2>'+h+'</div>':''}
 function showLock(msg){
+  LD0=0;
   msg=msg&&String(msg).replace(/담당관 PIN/g,'PIN').replace(/PIN이/g,'비밀번호가').replace(/PIN을/g,'비밀번호를').replace(/PIN은/g,'비밀번호는').replace(/PIN/g,'비밀번호');
   FIX=null;setTimeout(fixBar,0);
   place(false);  PIN='';$('tabs').style.display='none';$('who').innerHTML='';
@@ -725,7 +747,7 @@ function drawWho(){
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
     (INFO&&INFO.usePin?'<button class="mini" onclick="logout()" title="잠그기">'+(MOB?'🔒':'잠그기')+'</button>':'');
 }
-function render(){if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');({dash:renderDash,item:renderItem,quick:renderQuick,imp:renderImp})[VIEW]($('panel'))}
+function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');({dash:renderDash,item:renderItem,quick:renderQuick,imp:renderImp})[VIEW]($('panel'))}
 
 function sumBy(rows){
   var t={},T={budget:0,spent:0,n:0};
