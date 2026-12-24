@@ -1269,6 +1269,25 @@ header.top.hero .conn{white-space:normal!important;max-width:520px!important;dis
 .hrole .rsum{overflow:visible!important}
 .poster .hrole .hr2 .rk{display:none}.poster .hrole .hr2{gap:6px!important}.poster .hrole .hr2 a{padding:6px 9px!important;font-size:13px!important}.hrole .rwatch{overflow:visible!important}
 @media (max-height:820px){.ad-deliv .d3 b{font-size:26px}.w1x b{font-size:30px}.wi{font-size:26px}.ad-run .r2{display:none}}
+
+/* 불러오는 중: 미래전략담당관 로고(예산 집행현황과 같은 움직임) */
+.mL-load .mL-st{transform-box:fill-box;transform-origin:50% 100%}.mL-load .mL-sy{transform-box:fill-box}.mL-load .mL-line{transform-box:fill-box;transform-origin:0 50%}
+.mlload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;max-width:432px;min-height:278px;margin:22px auto;padding:36px 20px 30px;background:#fff;border:1px solid #dfe5ec;border-radius:22px;text-align:center;color:#1d2733}
+.mlload b{margin-top:14px;font-size:17px;font-weight:800;line-height:1.5}.mlload small{font-size:13px;color:#5c6b7a}
+.mlload.sm{min-height:0;max-width:none;margin:8px 0;padding:20px 12px 16px;border-radius:14px;gap:4px}.mlload.sm .mL-load{width:min(220px,70%)}.mlload.sm b{margin-top:8px;font-size:15px}.hnow .mlload,.small .mlload,dialog .mlload{border:0;margin:0;padding:12px 0 6px}
+.mL-load{display:block;width:min(330px,86%);height:auto;overflow:visible}
+.mL-load .mL-wm{animation:ldPop .5s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.mL-load .mL-wm.mL-b1{--d:.05s}.mL-load .mL-wm.mL-b2{--d:.17s}.mL-load .mL-wm.mL-b3{--d:.29s}.mL-load .mL-wm.mL-b4{--d:.41s}
+.mL-load .mL-line{animation:ldLine .5s ease-out .55s both}.mL-load .mL-slg{animation:ldFade .5s ease-out .75s both}
+.mL-load .mL-st{animation:ldRise .45s cubic-bezier(.2,.9,.3,1.25) calc(.8s + var(--i)*.11s) both,ldWave 1.5s ease-in-out calc(1.9s + var(--i)*.13s) infinite}
+.mL-load .mL-st.mL-b1{--i:0}.mL-load .mL-st.mL-b2{--i:1}.mL-load .mL-st.mL-b3{--i:2}.mL-load .mL-st.mL-b4{--i:3}.mL-load .mL-st.mL-b5{--i:4}
+@keyframes ldPop{from{opacity:0;transform:translateY(22px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes ldLine{from{transform:scaleX(0)}to{transform:none}}
+@keyframes ldFade{from{opacity:0}to{opacity:1}}
+@keyframes ldRise{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+@keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
+@media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}}
+
 </style>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
@@ -1440,7 +1459,9 @@ function lineChart(pts,o){
 const bar=(rate,target,tip)=>`<div class="track" data-tip="${esc(tip)}" tabindex="0"><div class="fill" style="width:${Math.min(100,Math.max(0,rate))}%"></div>${target!=null?`<div class="tick" style="left:calc(${Math.min(100,target)}% - 1px)"></div>`:''}</div>`;
 
 /* ───── 화면: 집행 총괄 ───── */
-function waiting(){return `<div class="panel empty">${S.db===null&&S.failed?'저장소에 연결하지 못했습니다. 인구현황 화면은 볼 수 있습니다.':S.confirmed?'등록된 사업이 없습니다. 관리카드 취합 화면에서 사업을 추가하십시오.':'자료를 불러오는 중입니다…'}</div>`}
+/* 불러오는 중: 로고(예산 집행현황과 같은 모양) */
+let mlabN=0;const mlabLoad=(t,sm)=>(mlabN++,`<div class="mlload${sm?' sm':''}" role="status" aria-live="polite"><svg class="mL-load" viewBox="0 25 552 145" aria-hidden="true"><defs><linearGradient id="mLld${mlabN}" gradientUnits="userSpaceOnUse" x1="14" y1="60" x2="296" y2="170"><stop offset="0" stop-color="#0b2e66"/><stop offset=".55" stop-color="#1f6fd1"/><stop offset="1" stop-color="#00b894"/></linearGradient></defs><path class="mL-wm mL-sy mL-b1" fill="url(#mLld${mlabN})" d="M72.524508 102.5H61.370508V158.864H72.524508ZM53.912508 103.82H20.516508V156.224H53.912508ZM31.670508 145.796V114.24799999999999H42.758508V145.796Z"/><path class="mL-wm mL-sy mL-b2" fill="url(#mLld${mlabN})" d="M133.680508 102.5V123.224H128.994508V102.764H118.698508V157.874H128.994508V133.784H133.680508V158.864H144.108508V102.5ZM99.360508 146.72V134.576H113.550508V103.82H88.998508V113.324H103.188508V125.204H88.998508V156.224H102.396508C107.082508 156.224 112.692508 155.63 116.058508 154.244V144.74C112.626508 146.06 107.346508 146.72 102.924508 146.72Z"/><path class="mL-wm mL-sy mL-b3" fill="url(#mLld${mlabN})" d="M194.110508 114.512V124.214H201.634508V144.278H212.788508V102.5H201.634508V114.512ZM178.138508 126.788 191.866508 136.622 198.136508 128.702 182.560508 117.94399999999999C183.088508 116.22800000000001 183.418508 114.446 183.550508 112.664H195.694508V103.16H159.790508V112.664H172.330508C171.340508 119.858 166.588508 126.392 158.998508 126.98599999999999V137.084C167.050508 136.886 173.782508 132.662 178.138508 126.788ZM173.716508 148.898V139.13H162.364508V158.864H213.580508V148.898Z"/><path class="mL-wm mL-sy mL-b4" fill="url(#mLld${mlabN})" d="M287.540508 117.02V107.582H280.940508V102.5H269.786508V137.612H280.940508V131.078H287.540508V121.64H280.940508V117.02ZM229.262508 115.634V136.226H253.748508C259.028508 136.226 264.242508 135.434 267.146508 134.18V125.666C264.176508 126.92 259.226508 127.646 254.144508 127.646H240.284508V123.686H262.922508V103.16H229.130508V111.74H251.900508V115.634ZM230.912508 148.898H269.588508V159.524H280.940508V139.59199999999998H230.912508Z"/><rect class="mL-line" x="16" y="82" width="276" height="5" rx="2.5" fill="url(#mLld${mlabN})"/><g class="mL-slg"><text x="18" y="70" font-size="27" font-weight="800" fill="#0053a5" font-family="Pretendard,'Malgun Gothic',sans-serif">다함께 미래로 <tspan fill="#00a73c">Yes,</tspan><tspan fill="#616060">연천!</tspan></text></g><g><g class="mL-st mL-b1"><rect x="320" y="35" width="36" height="121" rx="6" fill="#0b2e66"/><text x="338" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="338" dy="0">인</tspan><tspan x="338" dy="22">구</tspan><tspan x="338" dy="22">정</tspan><tspan x="338" dy="22">책</tspan></text></g><g class="mL-st mL-b2"><rect x="366" y="35" width="36" height="121" rx="6" fill="#123d7e"/><text x="384" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="384" dy="0">균</tspan><tspan x="384" dy="22">형</tspan><tspan x="384" dy="22">발</tspan><tspan x="384" dy="22">전</tspan></text></g><g class="mL-st mL-b3"><rect x="412" y="35" width="36" height="121" rx="6" fill="#1a55a3"/><text x="430" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="430" dy="0">투</tspan><tspan x="430" dy="22">자</tspan><tspan x="430" dy="22">유</tspan><tspan x="430" dy="22">치</tspan></text></g><g class="mL-st mL-b4"><rect x="458" y="35" width="36" height="121" rx="6" fill="#2270cc"/><text x="476" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="476" dy="0">정</tspan><tspan x="476" dy="22">책</tspan><tspan x="476" dy="22">사</tspan><tspan x="476" dy="22">업</tspan></text></g><g class="mL-st mL-b5"><rect x="504" y="35" width="36" height="121" rx="6" fill="#2f8fe6"/><text x="522" y="58" fill="#fff" font-size="15" font-weight="800" text-anchor="middle" font-family="Pretendard,'Malgun Gothic',sans-serif"><tspan x="522" dy="0">민</tspan><tspan x="522" dy="22">군</tspan><tspan x="522" dy="22">협</tspan><tspan x="522" dy="22">력</tspan></text></g></g></svg><b>${t} 불러오는 중입니다…</b>${sm?'':'<small>잠시만 기다려 주세요</small>'}</div>`);
+function waiting(){if(!S.failed&&!S.confirmed)return mlabLoad('자료를');return `<div class="panel empty">${S.db===null&&S.failed?'저장소에 연결하지 못했습니다. 인구현황 화면은 볼 수 있습니다.':S.confirmed?'등록된 사업이 없습니다. 관리카드 취합 화면에서 사업을 추가하십시오.':'자료를 불러오는 중입니다…'}</div>`}
 function vSummary(){
   const list=scoped(),T=n(S.settings.targetRate),D=S.settings.targetDate;
   if(!list.length)return waiting();
@@ -1697,6 +1718,7 @@ const STRAT={1:['기본사회','모든 세대의 삶을 포용하는 기본사�
 const STAGES=['협의·건의','계획·설계','공사·운영 중','완료','보류'];
 const planList=()=>S.plan.slice().sort((a,b)=>n(a.order)-n(b.order)).filter(p=>S.pf===''||(S.pf==='budget'?n(p.total)>0:S.pf==='none'?!(n(p.total)>0):S.pf==='check'?!!p.check:true));
 function vPlan(){
+  if(!S.plan.length&&!S.failed&&!S.planOk)return mlabLoad('자료를');
   if(!S.plan.length)return `<div class="panel empty">${S.failed?'저장소에 연결하지 못했습니다.':S.planOk?'등록된 기본계획 사업이 없습니다.':'자료를 불러오는 중입니다…'}</div>`;
   const all=S.plan,list=planList(),sum=(l,f)=>l.reduce((t,p)=>t+n(p[f]),0),pop=regStat('연천군').tot;
   const tot=sum(all,'total'),src=[['기금(기초)','fund'],['국비','nat'],['도비','prov'],['군비','local'],['기타','etc']];
@@ -1829,7 +1851,7 @@ function adPanel(nm,o){const k=adKind(nm),L=o.L[0],pc=Math.max(2,Math.min(100,o.
   return stSign({here:'집행률',big:fmt(o.rate,2),unit:'%',dest:'목표 '+fmt(o.T,0)+'%',band:`이번 역은 집행, 집행입니다 · 다음 정류장 목표 ${fmt(o.T,0)}%`,left:'◀ 출발 0%',right:o.short>0?`남은 거리 <b>${fmt(o.short)}</b>백만원 ▶`:'목표 도착 ▶',pct:o.rate/(o.T||100)*100,tip:o.tip})}
 function adWanted(nm){return `<div class="ad ad-wanted"><div class="w0">급 · 구 · 急 · 求</div><b class="w1">사업 구함</b>
   <dl><dt>근무지</dt><dd>${esc(nm)}</dd><dt>현 원</dt><dd>0건 <small>(사람은 있는데 사업이 없음)</small></dd><dt>지 원</dt><dd>관리카드 취합 → 사업 추가</dd></dl><div class="w2">어서 오세요, 연천입니다</div></div>`}
-function adLaunch(){if(!S.plan.length)return '<div class="hemp">자료를 불러오는 중입니다…</div>';const tot=S.plan.reduce((t,p)=>t+n(p.total),0)/100;
+function adLaunch(){if(!S.plan.length)return S.failed||S.planOk?'<div class="hemp">등록된 기본계획 사업이 없습니다.</div>':mlabLoad('자료를',true);const tot=S.plan.reduce((t,p)=>t+n(p.total),0)/100;
   return `<div class="ad ad-launch"><div class="l0">연천군 신제품 발표 · 2027</div><b class="l1">시행계획, 드디어 출시.</b><div class="l2">울트라도 플러스도 아닙니다. 그냥 계획입니다.</div>
   <dl><dt>가 격</dt><dd><b class="num">${fmt(tot,0)}</b>억원</dd><dt>구 성</dt><dd><b class="num">${S.plan.length}</b>개 사업</dd><dt>A/S</dt><dd>확인 필요 <b>${S.plan.filter(p=>p.check).length}</b>건 · 단계 미입력 <b>${S.plan.filter(p=>!p.stage).length}</b>건</dd></dl></div>`}
 function adNews(all){const t=`전월 대비 ${sgn(all.d1)}명 · 2027년 목표 43,300명까지 ${fmt(43300-all.tot)}명 · 고령 비율 ${fmt(all.oldR,1)}% · 한 분 한 분, 소중합니다`;
