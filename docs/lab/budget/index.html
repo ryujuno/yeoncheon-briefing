@@ -509,6 +509,33 @@
   body.lk nav{display:none!important}
   body.lk .ldbox{min-height:278px;justify-content:center;border-radius:22px}body.lk main:has(.ldbox) .lock{display:none}
   @media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}.mL-load{animation:ldFade 1.2s ease-in-out infinite alternate}}
+  /* ── 국가·도 예산 탭 ── */
+  .xs{display:flex;gap:4px;background:#e6edf5;border-radius:12px;padding:4px;margin:0 0 12px;max-width:620px}
+  .xs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font:inherit;font-size:15px;font-weight:700;color:#4a5b6e;cursor:pointer;white-space:nowrap}
+  .xs button.on{background:#fff;color:var(--b);box-shadow:0 1px 3px rgba(20,40,70,.16)}
+  .xs button:focus-visible,.xl .xh:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 45%,transparent);outline-offset:1px}
+  .xb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .xb h2{margin:0 0 10px;font-size:17px;line-height:1.4}.xb h2 em{font-style:normal;font-weight:400;font-size:13px;color:var(--sub);margin-left:6px}
+  .xk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.xk>div{background:#eef4fb;border-radius:10px;padding:8px 12px;min-width:0}
+  .xk span{display:block;font-size:13px;color:#4a5b6e;white-space:nowrap}.xk b{display:block;font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}.xk .hi b{color:var(--b)}
+  .xn{font-size:13px;color:var(--sub);line-height:1.6;margin:10px 0 0}
+  .xt{width:100%;border-collapse:collapse;font-size:14.5px}.xt th{background:#eef4fb;color:#33475f;font-size:13px;font-weight:700;padding:8px 10px;text-align:left;white-space:nowrap}.xt td{padding:10px;border-top:1px solid #e9eef4;vertical-align:top;line-height:1.5}
+  .xt .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.xt td.g{color:var(--sub)}.xt td.o{font-weight:800;color:var(--b)}.xt td.o.q{font-weight:600;color:#a15c00}.xt small{display:block;color:var(--sub);font-size:12.5px;font-weight:400}
+  .xt tfoot td{background:#f6f9fc;font-weight:800;border-top:1px solid var(--line)}
+  .xf{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.xf input,.xf select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-width:0;color:var(--ink)}.xf input{flex:1 1 200px;width:auto!important}.xf select{flex:0 1 auto;width:auto!important}
+  body.xt5 .who select[title="연도"]{display:none}body.desk.xt5 .who select{grid-column:1/-1}
+  .xw{display:inline-block;border:1px solid #cfdae6;border-radius:999px;padding:0 7px;font-size:11.5px;font-weight:600;color:#33475f;margin-left:5px;white-space:nowrap}
+  .xm{border-top:1px solid #e9eef4;padding:11px 0 10px}.xm:first-of-type{border-top:0}.xm .t{font-size:15.5px;font-weight:700;line-height:1.4}.xm .d{font-size:12.5px;color:var(--sub);margin:1px 0 6px}
+  .xm .c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.xm .c>div{background:#f2f6fb;border-radius:8px;padding:4px 7px;min-width:0}.xm .c span{display:block;font-size:11.5px;color:#4a5b6e}.xm .c b{display:block;font-size:14px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}.xm .c .hi b{color:var(--b);font-weight:900}
+  .xm .c.k2{grid-template-columns:repeat(2,minmax(0,1fr))}.xm .c.k2 b{font-size:15.5px}.xm p{margin:6px 0 0;font-size:14px;line-height:1.55;color:#33475f}
+  .xc{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}.xl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;min-width:0}
+  .xl .q{display:inline-block;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:800;background:#eef4fb;color:var(--b)}.xl .q.u{background:#fdecea;color:var(--bad)}.xl .q.w{background:#f0f2f5;color:#4a5b6e}
+  .xl h3{margin:7px 0 2px;font-size:16px;line-height:1.4}.xl .d{font-size:13px;color:var(--sub);margin-bottom:7px}.xl dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;line-height:1.5}.xl dt{color:var(--sub);white-space:nowrap}.xl dd{margin:0}
+  .xa{color:var(--b);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}.xa:hover{text-decoration:underline}
+  .xb ul{margin:0;padding-left:18px;font-size:15px;line-height:1.7}.xb li{margin:2px 0}
+  .xmore{display:block;width:100%;margin-top:10px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font:inherit;font-weight:700;color:var(--b);cursor:pointer}
+  @media (max-width:700px){.xb{padding:12px 12px}.xs button{font-size:14px;padding:9px 2px}.xk{grid-template-columns:repeat(2,minmax(0,1fr))}.xk b{font-size:18px}.xc{grid-template-columns:minmax(0,1fr)}.xf input{flex:1 1 100%}.xf select{flex:1 1 0}#tabs.n5 button{font-size:12.5px;padding-left:1px;padding-right:1px;letter-spacing:-.03em}}
+  @media (max-width:365px){#tabs.n5 button{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -568,10 +595,11 @@
   </div>
   <div class="who" id="who"></div>
 </header>
-<nav id="tabs" style="display:none">
+<nav id="tabs" class="n5" style="display:none">
   <button data-v="dash" class="on">세부사업별</button>
   <button data-v="item">예산과목별</button>
   <button data-v="quick">신속집행</button>
+  <button data-v="ext">국가·경기도 예산</button>
   <span class="ng">도구</span>
   <button data-v="imp">엑셀 불러오기</button>
 </nav>
@@ -725,8 +753,8 @@ function tryLogin(pin,silent){
     $('tabs').style.display='flex';load('');
   }).catch(function(m){LOGGING=false;showLock(silent&&pin==='-'?'':silent?'':m)});
 }
-function logout(){DATA=null;ITEMS=null;QUICK=null;showLock()}
-function tabNames(){var n=MOB?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',imp:'불러오기'}:{dash:'세부사업별',item:'예산과목별',quick:'신속집행',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
+function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;showLock()}
+function tabNames(){var n=MOB?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',ext:'국가·도예산',imp:'불러오기'}:{dash:'세부사업별',item:'예산과목별',quick:'신속집행',ext:'국가·경기도 예산',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
 function setView(v){window.scrollTo(0,0);VIEW=v;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});render()}
 
 /* ── 자료 ── */
@@ -743,11 +771,67 @@ function drawWho(){
   $('who').innerHTML='<select title="연도" onchange="TEAM=\'\';ITEM_TEAM=\'\';QTEAM=\'\';ITEMS=null;QUICK=null;QEDIT=false;load(this.value)">'+ys.map(function(y){return '<option'+(y===YEAR?' selected':'')+' value="'+y+'">'+y+'년</option>'}).join('')+'</select>'+
     '<select title="금액 단위" onchange="UNIT=this.value;pref(\'mlab_bud_unit\',UNIT);render()">'+['원','천원','백만원'].map(function(x){return '<option'+(x===UNIT?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+
     (APP.inst?'<button class="mini pc" onclick="appInstall()" title="Claude에 앱으로 설치하면 한글 파일이 내려받기 폴더에 바로 저장됩니다">'+(APP.inst==='installed'?'설치한 앱 열기':'앱으로 설치')+'</button>':'')+
-    '<button class="mini" onclick="ITEMS=null;QUICK=null;load(YEAR)" title="새로고침">'+(MOB?'↻':'새로고침')+'</button>'+
+    '<button class="mini" onclick="ITEMS=null;QUICK=null;EXT=null;load(YEAR)" title="새로고침">'+(MOB?'↻':'새로고침')+'</button>'+
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
     (INFO&&INFO.usePin?'<button class="mini" onclick="logout()" title="잠그기">'+(MOB?'🔒':'잠그기')+'</button>':'');
 }
-function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');({dash:renderDash,item:renderItem,quick:renderQuick,imp:renderImp})[VIEW]($('panel'))}
+function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');document.body.classList.toggle('xt5',VIEW==='ext');$('upd').textContent=VIEW==='ext'?'2027년 예산 자료':updTxt(DATA.asOf);$('upd').title=VIEW==='ext'?'':'이호조 집행현황을 조회한 시각';({dash:renderDash,item:renderItem,quick:renderQuick,ext:renderExt,imp:renderImp})[VIEW]($('panel'))}
+
+/* ── 국가·도 예산 탭: 2027년 국가·경기도 예산 중 연천군에 반영된 사업과 공모(자료는 웹앱에서 비밀번호로 받음) ── */
+var EXT=null,EXS='nat',EXQ='',EXF='',EXALL=false,EXMORE=false;
+var EXG={'사회복지과':'복지·보건','복지정책과':'복지·보건','보건의료원':'복지·보건','농업정책과':'농업·산림','축산과':'농업·산림','농업기술센터':'농업·산림','산림녹지과':'농업·산림','건설과':'도로·도시·안전','도시건축과':'도로·도시·안전','안전총괄과':'도로·도시·안전','경제교통과':'경제·교통','문화체육과':'문화·관광·교육','관광과':'문화·관광·교육','평생교육원':'문화·관광·교육','구석기엑스포추진단':'문화·관광·교육','기획감사담당관':'균형발전·기본소득','미래전략담당관':'균형발전·기본소득','기후에너지과':'환경·에너지','환경산업지도과':'환경·에너지'};
+function exg(d){return EXG[d]||'행정·기타'}
+function xk(v){return u(v*1000)}
+function xeok(v){return comma1(v/100000)+'억'}
+function comma1(v){return v.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function xlink(l){return /^https:\/\//.test(l||'')?' <a class="xa" href="'+esc(l)+'" target="_blank" rel="noopener">근거 ↗</a>':''}
+function renderExt(p){
+  if(!EXT){p.innerHTML=ldBox('국가·경기도 예산을');
+    run('getExt',PIN).then(function(d){EXT=d;if(VIEW==='ext')renderExt($('panel'))}).catch(function(m){if(VIEW==='ext')p.innerHTML='<div class="loading warn">'+esc(m)+'</div>'});return}
+  if(!EXT.rows){p.innerHTML='<div class="loading">아직 넣은 자료가 없습니다.</div>';return}
+  var h='<div class="xs" role="tablist">'+[['nat','국가예산'],['gg','경기도예산'],['call','공모사업'],['ana','예산 분석']].map(function(x){return '<button role="tab" aria-selected="'+(EXS===x[0])+'" class="'+(EXS===x[0]?'on':'')+'" onclick="EXS=\''+x[0]+'\';EXQ=\'\';EXF=\'\';EXMORE=false;render();window.scrollTo(0,0)">'+x[1]+'</button>'}).join('')+'</div>';
+  p.innerHTML=h+(EXS==='call'?xCalls():EXS==='ana'?xAna():xSide(EXS));
+  if(EXS==='nat'||EXS==='gg')xList();
+}
+function xkey(r){return EXS==='gg'?r[5]:r[3]+r[4]+r[7]}   // 국비 = 국고보조금+균특+지방소멸대응기금
+function xRows(){return EXT.rows.filter(function(r){return xkey(r)>0})}
+function xSide(s){
+  var g=EXT[s],R=xRows(),sum=0,nw=0,mt=0;R.forEach(function(r){sum+=xkey(r);if(!r[8])nw++;mt+=r[6]});var nm=s==='gg'?'도비':'국비';
+  var h='<section class="xb"><h2>'+esc(g.title)+'<em>'+esc(g.state)+'</em></h2><div class="xk">'+g.cards.map(function(c,i){return '<div class="'+(i===2?'hi':'')+'"><span>'+esc(c[0])+'</span><b>'+esc(c[1])+'</b></div>'}).join('')+'</div></section>';
+  h+='<section class="xb"><h2>연천군에 반영된 '+nm+' 사업<em>2027년 본예산안</em></h2><div class="xk"><div class="hi"><span>'+nm+'</span><b>'+xeok(sum)+'</b></div><div><span>사업 수</span><b>'+R.length+'개</b></div><div><span>2026년에 없던 사업</span><b>'+nw+'개</b></div><div><span>함께 드는 군비</span><b>'+xeok(mt)+'</b></div></div>'+
+    '<div class="xf" style="margin-top:12px"><input type="search" placeholder="사업명·부서 찾기" aria-label="사업명·부서 찾기" value="'+esc(EXQ)+'" oninput="EXQ=this.value;xList()"><select aria-label="분야" onchange="EXF=this.value;xList()"><option value="">모든 분야</option>'+
+    R.map(function(r){return exg(r[0])}).filter(function(x,i,a){return a.indexOf(x)===i}).sort().map(function(x){return '<option'+(EXF===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select><select aria-label="보기" onchange="EXALL=this.value;xList()"><option value="">'+nm+' 많은 순</option><option value="new"'+(EXALL==='new'?' selected':'')+'>2026년에 없던 사업만</option></select></div><div id="xl"></div>'+
+    '<p class="xn">'+(s==='nat'?'국비는 국고보조금, 지역균형발전특별회계(균특), 지방소멸대응기금을 더한 금액입니다. ':'')+esc(EXT.basis)+'</p></section>';
+  var two=s==='nat'?['정부안','확정']:['도 제출안','확정'],q=function(v){return /확인 안 됨/.test(v)?' q':''};
+  h+='<section class="xb"><h2>'+(s==='nat'?'나라 예산':'도 예산')+'에서 눈여겨볼 사업<em>전체 규모</em></h2>'+(xwide()?'<table class="xt"><thead><tr><th>사업</th><th class="n">'+two[0]+'</th><th class="n">'+two[1]+'</th><th>연천군과의 관계</th></tr></thead><tbody>'+
+    g.items.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></td><td class="n g">'+esc(x[2]||'–')+'</td><td class="n o'+q(x[3])+'">'+esc(x[3])+'</td><td>'+esc(x[4])+xlink(x[5])+'</td></tr>'}).join('')+'</tbody></table>':
+    g.items.map(function(x){return '<div class="xm"><div class="t">'+esc(x[0])+'</div><div class="d">'+esc(x[1])+'</div><div class="c k2"><div><span>'+two[0]+'</span><b>'+esc(x[2]||'–')+'</b></div><div class="hi"><span>'+two[1]+'</span><b>'+esc(x[3])+'</b></div></div><p>'+esc(x[4])+xlink(x[5])+'</p></div>'}).join(''))+'</section>';
+  if(g.outside&&g.outside.length)h+='<section class="xb"><h2>군 예산서에는 안 보이는 국비</h2><ul>'+g.outside.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="xn">국회의원실 발표 기준입니다.'+xlink(g.outsrc)+'</p></section>';
+  return h;
+}
+function xwide(){return !MOB||tab()}
+function xList(){
+  var e=$('xl');if(!e)return;var q=key(EXQ),R=xRows().filter(function(r){return (!EXF||exg(r[0])===EXF)&&(EXALL!=='new'||!r[8])&&(!q||key(r[1]+r[0]).indexOf(q)>=0)}).sort(function(a,b){return xkey(b)-xkey(a)});
+  var N=EXMORE?R.length:20,V=R.slice(0,N),gg=EXS==='gg',a=gg?'도비':'국비',b=gg?'국비':'도비',T=[0,0,0,0];
+  function c(r){var n=r[3]+r[4]+r[7];return gg?[r[2],r[5],n,r[6]]:[r[2],n,r[5],r[6]]}
+  R.forEach(function(r){c(r).forEach(function(v,i){T[i]+=v})});
+  function tg(r){return (r[8]?'':'<span class="xw">신규</span>')+(r[7]&&!gg?'<span class="xw">소멸기금</span>':'')}
+  if(!R.length){e.innerHTML='<p class="xn">조건에 맞는 사업이 없습니다.</p>';return}
+  e.innerHTML=(xwide()?'<table class="xt"><thead><tr><th>세부사업</th><th class="n">예산안</th><th class="n">'+a+'</th><th class="n">'+b+'</th><th class="n">군비</th><th class="n">2026년 예산</th></tr></thead><tbody>'+
+    V.map(function(r){var v=c(r);return '<tr><td>'+esc(r[1])+tg(r)+'<small>'+esc(r[0])+'</small></td><td class="n">'+xk(v[0])+'</td><td class="n o">'+xk(v[1])+'</td><td class="n">'+xk(v[2])+'</td><td class="n">'+xk(v[3])+'</td><td class="n g">'+(r[8]?xk(r[8]):'–')+'</td></tr>'}).join('')+
+    '</tbody><tfoot><tr><td>'+R.length+'개 사업 합계 ('+UNIT+')</td>'+T.map(function(v){return '<td class="n">'+xk(v)+'</td>'}).join('')+'<td></td></tr></tfoot></table>':
+    '<p class="xn" style="margin:0 0 4px">'+R.length+'개 사업, '+a+' '+xk(T[1])+' ('+UNIT+')</p>'+V.map(function(r){var v=c(r);return '<div class="xm"><div class="t">'+esc(r[1])+tg(r)+'</div><div class="d">'+esc(r[0])+(r[8]?' · 2026년 '+xk(r[8]):'')+'</div><div class="c">'+[['예산안',v[0]],[a,v[1]],[b,v[2]],['군비',v[3]]].map(function(x,i){return '<div class="'+(i===1?'hi':'')+'"><span>'+x[0]+'</span><b>'+xk(x[1])+'</b></div>'}).join('')+'</div></div>'}).join(''))+
+    (R.length>N?'<button class="xmore" onclick="EXMORE=true;xList()">나머지 '+(R.length-N)+'개 더 보기</button>':'');
+  [].forEach.call(e.querySelectorAll('.xm .c b'),function(d){var z=14;while(z>10&&d.scrollWidth>d.clientWidth){z-=.5;d.style.fontSize=z+'px'}});
+}
+function xmd(d){return (+d.slice(5,7))+'. '+(+d.slice(8,10))+'.'}
+function xCalls(){
+  var t=todayYmd(),dd=function(a){return Math.round((new Date(a+'T00:00:00')-new Date(t+'T00:00:00'))/864e5)};
+  var L=EXT.calls.map(function(c){var n=c.e?dd(c.e):null,k=c.e?(n<0?9e5:n):8e5,b=c.s&&dd(c.s)>0;return {c:c,k:k,q:c.e?(n<0?['마감','w']:[(b?xmd(c.s)+' 접수 시작 · ':'')+(n===0?'오늘 마감':'마감 D-'+n),n<=7?'u':'']):['예정','w']}}).sort(function(a,b){return a.k-b.k});
+  return '<section class="xb"><h2>연천군이 살펴볼 공모<em>'+L.filter(function(x){return x.k<8e5}).length+'건 접수 중·접수 예정</em></h2><p class="xn" style="margin:0">마감이 가까운 순서입니다. 일정과 자격은 신청 전에 공고문으로 확인해 주세요.</p></section><div class="xc">'+
+    L.map(function(x){var c=x.c;return '<article class="xl"><span class="q '+x.q[1]+'">'+esc(x.q[0])+'</span><h3>'+esc(c.t)+'</h3><div class="d">'+esc(c.w)+'</div><dl><dt>일정</dt><dd>'+esc(c.x||((c.s?xmd(c.s)+' ~ ':'')+(c.e.slice(0,4)!==t.slice(0,4)?c.e.slice(0,4)+'. ':'')+xmd(c.e)+(c.s?'':'까지')))+'</dd><dt>규모</dt><dd>'+esc(c.m)+'</dd><dt>연천군</dt><dd>'+esc(c.y)+xlink(c.l)+'</dd></dl></article>'}).join('')+'</div>';
+}
+function xAna(){return EXT.ana.map(function(a){return '<section class="xb"><h2>'+esc(a.h)+'</h2><ul>'+a.p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section>'}).join('')+'<p class="xn">'+esc(EXT.basis)+' 자료 정리일 '+esc(EXT.made.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1. $2. $3.'))+'</p>'}
 
 function sumBy(rows){
   var t={},T={budget:0,spent:0,n:0};
@@ -884,7 +968,7 @@ if(MQW&&MQW.addEventListener)MQW.addEventListener('change',function(){if(MOB&&DA
 var FIX=null;   // {cap, v:[예산현액, 실집행액, 잔액, 집행률], low}
 function setFix(cap,b,sp,rest,low){FIX={cap:cap,v:[u(b),u(sp),rest,pct(sp,b).toFixed(1)+'%'],low:low}}
 function fixBar(){
-  var t=MOB&&INFO&&DATA&&FIX&&VIEW!=='imp'?document.querySelector('.lt'):null,x=$('fx'),r=t&&t.getBoundingClientRect();
+  var t=MOB&&INFO&&DATA&&FIX&&VIEW!=='imp'&&VIEW!=='ext'?document.querySelector('.lt'):null,x=$('fx'),r=t&&t.getBoundingClientRect();
   if(!t||r.top>=0||r.bottom<130){if(x)x.style.display='none';return}
   if(!x){x=document.createElement('div');x.id='fx';x.setAttribute('aria-hidden','true');document.body.appendChild(x)}
   var th=t.querySelectorAll('thead th'),k=th.length-4,k2=th.length+'|'+Math.round(r.width)+'|'+FIX.cap+FIX.v.join()+(th[k+2]||{}).textContent;
