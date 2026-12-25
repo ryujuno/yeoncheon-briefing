@@ -56,9 +56,9 @@ header.lab{display:flex;align-items:center;gap:14px;padding:8px 16px;background:
 .mlogo{height:54px;width:auto;flex:none}
 .brand{display:flex;flex-direction:column;gap:1px;min-width:0}
 .brand h1{margin:0;font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;font-weight:800;flex-wrap:wrap}
-.brand h1 .badge{display:inline-flex;align-items:center;gap:.28em;padding:2px 11px 3px;border-radius:8px;background:linear-gradient(90deg,#e6eefa,#e4f6f1);border:1px solid #cddcee;font-weight:900;letter-spacing:-.01em}
-.brand h1 .mirae{background:linear-gradient(90deg,#0b2e66,#1f6fd1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand h1 .lab{background:linear-gradient(90deg,#1f6fd1,#00b894);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.03em}
+.brand h1 .badge,#gate .badge{display:inline-flex;align-items:center;gap:.28em;padding:2px 11px 3px;border-radius:8px;background:linear-gradient(90deg,#e6eefa,#e4f6f1);border:1px solid #cddcee;font-weight:900;letter-spacing:-.01em}
+.brand h1 .mirae,#gate .mirae{background:linear-gradient(90deg,#0b2e66,#1f6fd1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand h1 .lab,#gate .lab{background:linear-gradient(90deg,#1f6fd1,#00b894);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.03em}
 .brand p{margin:0;color:var(--sub);font-size:13.5px}
 .stage{position:relative;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
   background:linear-gradient(90deg,#e6eefa,#e4f6f1);
@@ -476,9 +476,9 @@ body.desk .bgt b{font-size:17.5px}body.desk .bgn{font-size:15px}body.desk .bgo,b
 header.lab,.card,.panel,.tile,.rtile,.teambar,.tb,.chip,.btn.soft,.dock,.modal .mbox,.stage .bubble,.searchrow input{background:var(--card)}
 .panel.ref{background:#141d28}
 .bar{background:rgba(15,22,32,.94)}
-.brand h1 .badge{background:linear-gradient(90deg,#1b2b42,#17332e);border-color:#2f4560}
-.brand h1 .mirae{background:linear-gradient(90deg,#8fbaf5,#5aa2f2);-webkit-background-clip:text;background-clip:text}
-.brand h1 .lab{background:linear-gradient(90deg,#5aa2f2,#3fd8b4);-webkit-background-clip:text;background-clip:text}
+.brand h1 .badge,#gate .badge{background:linear-gradient(90deg,#1b2b42,#17332e);border-color:#2f4560}
+.brand h1 .mirae,#gate .mirae{background:linear-gradient(90deg,#8fbaf5,#5aa2f2);-webkit-background-clip:text;background-clip:text}
+.brand h1 .lab,#gate .lab{background:linear-gradient(90deg,#5aa2f2,#3fd8b4);-webkit-background-clip:text;background-clip:text}
 .mlogo{background:#f3f6fa;border-radius:10px;padding:3px 6px}
 .sum,.ol,.wks{color:#cdd7e2}
 .action,.ol dd.rel,.week .wkstat span,.src,.tag.same{background:#1d2d42}
@@ -570,7 +570,7 @@ body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;p
 #gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;color:#10233f;background:radial-gradient(60% 45% at 8% 20%,rgba(31,111,209,.24),transparent 70%),radial-gradient(55% 40% at 95% 45%,rgba(34,178,75,.2),transparent 70%),linear-gradient(160deg,#eaf1fb,#eef7f1)}
 #gate[hidden]{display:none}#gate form[hidden]{visibility:hidden;display:block}
 #gate form{width:min(100%,380px);padding:28px 24px;text-align:center;background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:18px;box-shadow:0 12px 36px rgba(20,50,90,.14)}
-#gate .gb{display:inline-block;padding:2px 12px 3px;border-radius:8px;background:linear-gradient(90deg,#e6eefa,#e4f6f1);border:1px solid #cddcee;font-weight:900;font-size:19px;color:#0b2e66}
+#gate .badge{font-size:21px}
 #gate h2{margin:12px 0 16px;font-size:21px;color:inherit}#gate label{display:block;margin-bottom:8px;font-size:16px}
 #gate input{width:100%;min-height:52px;border:1px solid #b9c8dc;border-radius:12px;background:#fff;color:#10233f;text-align:center;font-size:22px}
 #gate button{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:12px;background:#005dab;color:#fff;font-weight:700;font-size:17px}#gate button:disabled{opacity:.55}
@@ -579,7 +579,7 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}
 @media(prefers-color-scheme:dark){#gate{color:#e8eef7;background:linear-gradient(160deg,#0f1a2b,#0f2320)}#gate form{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}#gate input{background:#0b1420;color:#fff;border-color:#40536d}#gate button{background:#2f7fd0}#gate p{color:#ffb0a6}}
 </style>
 <div id="gate" hidden><form hidden>
-  <span class="gb">미래 LAB</span><h2>뉴스·보도자료</h2>
+  <span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span><h2>뉴스·보도자료</h2>
   <label for="refpw">비밀번호 입력</label>
   <input id="refpw" type="password" maxlength="200" autocomplete="off" required>
   <button id="refgo">열기</button><p id="refmsg" role="alert"></p>
