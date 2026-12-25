@@ -405,6 +405,23 @@ body:not(.desk) .refs{grid-template-columns:repeat(9,minmax(0,1fr))}
 .pgt small{opacity:.7;font-weight:600}
 .pgs{display:none;flex-wrap:wrap;gap:6px}.pgr.cur .pgs{display:flex;order:9;flex-basis:100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
 @media (max-width:640px){.pgt button{padding:8px 11px}}
+/* 프로필 : 인물 / 조직도 */
+.pvw{display:flex;gap:8px;margin-bottom:12px}.pvw button,.ocs button{border:0;font:inherit;cursor:pointer;color:inherit;background:color-mix(in srgb,var(--b) 9%,transparent)}
+.pvw button{flex:0 1 190px;padding:11px 14px;border-radius:11px;font-size:16.5px;font-weight:800}.ocs{display:flex;gap:6px;margin:10px 0 0}.ocs button{padding:8px 16px;border-radius:9px;font-size:15px;font-weight:700}
+.pvw button:hover,.ocs button:hover{background:color-mix(in srgb,var(--b) 20%,transparent)}.pvw button.on,.ocs button.on{background:#1f5bb5;color:#fff}
+.otop{display:flex;justify-content:center;gap:10px;margin:2px 0 0}.otop>*{background:#1f5bb5;color:#fff;border:0;border-radius:11px;padding:10px 22px;font:inherit;font-size:17px;font-weight:800;text-align:center}
+.oline{width:2px;height:18px;margin:0 auto;background:color-mix(in srgb,var(--b) 35%,transparent)}
+.oblk{margin-bottom:14px}.oblk>h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px;margin-top:10px}
+.ou{border-radius:11px;padding:11px 12px;background:color-mix(in srgb,var(--b) 6%,transparent);min-width:0}.ou.hl{background:color-mix(in srgb,var(--a) 17%,transparent)}
+.ouh{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;font-size:16.5px;font-weight:800;word-break:keep-all}.ouh small{font-size:12.5px;font-weight:600;color:var(--sub)}.ouh .otag{font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--b) 16%,transparent)}
+.op{border:0;background:none;padding:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--b);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--b) 35%,transparent)}
+.otop .op{color:#fff;font-size:15px;margin-left:8px;text-decoration-color:rgba(255,255,255,.5)}
+.och{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.och span{font-size:14px;line-height:1.45;padding:4px 9px;border-radius:7px;background:color-mix(in srgb,var(--b) 8%,transparent);word-break:keep-all}.och .op{font-size:13px;margin-left:5px}
+.ou.hl .och span{background:color-mix(in srgb,var(--a) 15%,transparent)}
+.omemo{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--sub);word-break:keep-all}.omemo div{padding-left:11px;text-indent:-11px}
+.ou.miss,.oblk.miss{display:none}.och span.hit,.ouh b.hit{outline:2px solid #e8833a;outline-offset:1px;border-radius:6px}
+@media (max-width:640px){.pvw button{flex:1}.ocs button{flex:1;padding:10px 6px}.ogrid{grid-template-columns:minmax(0,1fr)}.op{padding:3px 0}}
 /* 예산서 */
 .bgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:6px}
 .panel.bgp{margin:0;grid-column:span var(--n)}@media (min-width:1251px){.panel.bgp:nth-child(3):last-child{grid-column:3/-1}}.bgg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
@@ -1287,7 +1304,33 @@ const pPool = () => P.people.filter(p => pHas(p, curTeam()));
 const pFind = p => { const t = q.trim(); return !t || t.split(/\s+/).every(w => [p.name, p.title, p.party, p.group, p.sub, ...[].concat(p.now || [])].join(" ").includes(w)); };
 const pShown = () => pPool().filter(p => pIn(p, pgrp) && pFind(p));
 const PFOLD = ["경기도 과장", "경기도의회", "서울시의회"];      // 인원이 많아 전체 화면에서는 접어 두는 구분
-function profileView(){
+/* 조직도: profiles.json 의 org — 중앙부처·경기도·연천군. 이름을 누르면 그 인물 프로필로 */
+let pview = "인물", ochart = "경기도";
+const pviewBar = () => P && P.org ? `<div class="pvw">${["인물","조직도"].map(v => `<button data-pview="${v}" class="${pview===v?"on":""}" aria-pressed="${pview===v}">${v}</button>`).join("")}</div>` : "";
+function orgView(){
+  const C = P.org.charts.find(c => c.id === ochart) || P.org.charts[0], by = id => P.people.find(p => p.id === id), k = q.trim(), hit = t => k && t.includes(k);
+  const nm = id => { const p = id && by(id); return p ? `<button class="op" data-ogo="${esc(id)}" title="${esc(p.title)} 프로필 보기">${esc(p.name.replace(/\(.*\)/,""))}</button>` : ""; };
+  const has = (n, id) => hit(n) || (id && by(id) && hit(by(id).name));
+  let cnt = 0;
+  const unit = (u, bh) => { const ch = u.ch || [], ok = !k || bh || has(u.n, u.p) || hit(u.memo || "") || ch.some(c => has(c[0], c[1])); if (!ok) return ""; cnt++;
+    return `<div class="ou ${u.hl?"hl":""}"><div class="ouh"><b class="${hit(u.n)?"hit":""}">${esc(u.n)}</b>${u.tag ? `<span class="otag">${esc(u.tag)}</span>` : ""}${nm(u.p)}${u.s ? `<small>${esc(u.s)}</small>` : ""}</div>`
+      + (ch.length ? `<div class="och">${ch.map(c => `<span class="${has(c[0], c[1])?"hit":""}">${esc(c[0])}${nm(c[1])}</span>`).join("")}</div>` : "")
+      + (u.memo ? `<div class="omemo">${u.memo.split(" / ").map(t => `<div>· ${esc(t)}</div>`).join("")}</div>` : "") + `</div>`; };
+  const body = C.blocks.map(b => { const l = b.units.map(u => unit(u, hit(b.h))).join(""); return l ? `<div class="panel oblk"><h3>${esc(b.h)}${nm(b.p)}</h3><div class="ogrid">${l}</div></div>` : ""; }).join("");
+  return `<div class="panel"><h3>조직도</h3><div class="ocs">${P.org.charts.map(c => `<button data-ochart="${esc(c.id)}" class="${C.id===c.id?"on":""}">${esc(c.id)}</button>`).join("")}</div>
+    <div class="status" style="margin-top:10px">${esc(C.note)}<br>파란 이름을 누르면 그 인물 프로필로 이동합니다. 위 검색 칸에 부서나 이름을 넣으면 해당 칸만 보입니다.</div>
+    <details class="psrc"><summary>출처 ${C.src.length}건 · 정리 ${esc(P.org.updated)}</summary>${C.src.map(x => `<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> ${esc(x.date)}</div>`).join("")}</details></div>`
+    + (k ? "" : `<div class="otop">${C.top.map(t => `<div>${esc(t[0])}${nm(t[1])}</div>`).join("")}</div><div class="oline"></div>`)
+    + (body || `<div class="empty">「${esc(k)}」에 맞는 부서가 ${esc(C.id)} 조직도에 없습니다.</div>`);
+}
+function bindOrg(){
+  $("#main").querySelectorAll("[data-pview]").forEach(b => b.onclick = () => { pview = b.dataset.pview; render(); scrollTo(0,0); });
+  $("#main").querySelectorAll("[data-ochart]").forEach(b => b.onclick = () => { ochart = b.dataset.ochart; render(); });
+  $("#main").querySelectorAll("[data-ogo]").forEach(b => b.onclick = () => { const p = P.people.find(x => x.id === b.dataset.ogo); if (!p) return; pview = "인물"; fTeams = new Set(); pgrp = p.group + "|" + (p.sub || "기타"); q = ""; const i = $("#q"); if (i) i.value = ""; render();
+    setTimeout(() => { const c = document.querySelector(`.psel[data-id="${p.id}"]`), e = c && c.closest(".pcard"); if (e) scrollTo(0, e.getBoundingClientRect().top + scrollY - (document.querySelector(".bar")?.offsetHeight || 0) - 14); }, 60); });
+}
+function profileView(){ return pviewBar() + (pview === "조직도" && P && P.org ? orgView() : peopleView()); }
+function peopleView(){
   if (!P) return '<div class="empty">프로필 자료를 불러오지 못했습니다.</div>';
   const no = v => !v || v === "-" || v === "확인 필요";
   const row = (k, v, dash) => { const l = (Array.isArray(v) ? v : [v]).filter(t => !no(t) && !/^세부 경력 확인 필요/.test(t)); return l.length ? `<dt>${k}</dt><dd>${l.map(t => `<div${dash ? ' class="pd"' : ""}>${esc(t).replace(/\d{4}\. \d{1,2}\.(?: \d{1,2}\.)?/g, m => m.replace(/ /g, "\u00a0"))}</div>`).join("")}</dd>` : ""; };
@@ -1412,6 +1455,7 @@ async function downloadProfiles(list){
   await b.build(profileSpec(list), `${yymmdd()}_${nm}_v1.hwpx`);
 }
 function bindProfiles(){
+  bindOrg(); if (pview === "조직도") return;
   loadShared().then(() => { if ($("#main").querySelector('.psel[data-id^="c-"]')) loadCouncil(); }); $("#pShare").onclick = () => sharePhotos().catch(e => toast("실패: " + e.message));
   $("#main").querySelectorAll("[data-pph]").forEach(b => b.onclick = () => pickPhoto(b.dataset.pph));
   $("#main").querySelectorAll("[data-pphx]").forEach(b => b.onclick = () => setPhoto(b.dataset.pphx, null));
@@ -1626,7 +1670,7 @@ function renderTeamBar(){
   $("#teambar").querySelectorAll("[data-tm]").forEach(b => b.onclick = () => pickTeam(b.dataset.tm));
 }
 function pickTeam(t){
-  if (tab === "프로필" && !teamBoard && !home){ fTeams = new Set(t ? [t] : []); pgrp = ""; window.scrollTo(0,0); return render(); }
+  if (tab === "프로필" && !teamBoard && !home){ fTeams = new Set(t ? [t] : []); pgrp = ""; pview = "인물"; window.scrollTo(0,0); return render(); }
   fTeams = new Set(t ? [t] : []);
   teamBoard = !!t; home = false;
   try { history.replaceState(null, "", t ? "#팀:" + encodeURIComponent(t) : "#" + encodeURIComponent(tab)); } catch(e){}
