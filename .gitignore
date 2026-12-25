@@ -19,3 +19,8 @@
 
 # 뉴스·보도자료 모음 앱(공개 자료만): 화면 파일과 수집 결과
 !docs/
+# 뉴스 앱 참고자료 원본은 올리지 않음(암호화한 .enc 만 올림)
+docs/profiles.json
+docs/photos.json
+docs/photos_c.json
+docs/speeches.json
