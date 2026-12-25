@@ -98,3 +98,24 @@
   #mapIntro .mi-bot{font-size:12px;min-height:0}
   #mapIntro .mi-stage{gap:4vw}
 }
+
+/* 가로 태블릿: 위 제목이 화면 밖으로 밀리지 않게 지도 높이를 줄임 */
+@media (orientation:landscape) and (min-width:700px) and (min-height:481px){
+  #mapIntro svg{width:min(46vw,calc((100vh - 290px) * 1.03))}
+}
+/* 휴대폰 가로(폭 700 미만 포함): 지도는 왼쪽, 숫자·사업군은 오른쪽 */
+@media (orientation:landscape) and (max-height:480px){
+  #mapIntro{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  #mapIntro .mi-stage{flex-direction:row;gap:4vw}
+  #mapIntro svg{width:min(36vw,calc((100vh - 136px) * 1.03))}
+  #mapIntro .mi-side{min-width:30vw}
+  #mapIntro .mi-t{font-size:clamp(14px,4.6vh,18px)}
+  #mapIntro .mi-big{font-size:clamp(28px,10vh,40px)}
+  #mapIntro .mi-big small{font-size:clamp(13px,4.4vh,18px)}
+  #mapIntro .mi-sub{font-size:clamp(12px,3.9vh,16px)}
+  #mapIntro .mi-sub b{font-size:clamp(14px,4.8vh,21px)}
+  #mapIntro .mi-leg{flex-direction:column;align-items:center;margin-top:1.6vh;gap:.8vh}
+  #mapIntro .mi-leg div{font-size:clamp(10.5px,3.3vh,13px);padding:.3em .7em}
+  #mapIntro .mi-bot{font-size:clamp(10.5px,3.4vh,14px);min-height:0}
+  #mapIntro .mi-skip{right:10px;bottom:max(8px,env(safe-area-inset-bottom));font-size:11.5px;padding:5px 11px}
+}

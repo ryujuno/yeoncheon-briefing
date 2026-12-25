@@ -114,6 +114,32 @@ header{align-items:center}
   .tool .ic svg{width:28px;height:28px}
   .tool b{font-size:20px}
   .tool span.d{font-size:13px}
+  /* 화면이 낮을 때: 단추가 꼬리말과 겹치지 않게 함(내용이 길면 세로로 넘겨 봄) */
+  main{flex:1 0 auto}
+  @media (orientation:portrait) and (max-height:600px){
+    header{padding:10px 18px 8px;gap:3px}
+    header .mlogo{max-width:250px}
+    .brand h1{font-size:20px}
+    .ribbon{margin-top:5px}
+    main{gap:8px;padding:12px 14px 8px}
+    .tool{height:66px}
+    .tool .ic{width:44px;height:44px}
+    footer{padding:4px 18px 10px}
+  }
+  /* 휴대폰 가로: 단추를 두 줄 두 칸으로 */
+  @media (orientation:landscape) and (max-height:480px){
+    header{padding:8px 18px 6px;gap:2px}
+    header .mlogo{max-width:200px}
+    .brand h1{font-size:18px}
+    .brand p{display:none}
+    .ribbon{margin-top:4px}
+    main{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:8px 10px;padding:10px 16px 6px;max-width:820px}
+    .tool{height:60px}
+    .tool .ic{width:42px;height:42px}
+    .tool b{font-size:18px}
+    footer{padding:2px 18px 8px}
+    footer .ver{display:inline;margin-left:6px}
+  }
 </style>
 <link rel="stylesheet" href="intro/intro.css">
 <link rel="stylesheet" href="intro/intro-m.css">
