@@ -199,7 +199,11 @@ tr.yc td{background:rgba(34,178,75,.14)}
 .seg{display:flex;background:rgba(0,93,171,.09);border-radius:11px;padding:3px}
 .seg button{border:0;background:none;min-height:38px;border-radius:9px;padding:0 13px;font-weight:700;color:var(--sub)}
 .seg button[aria-pressed=true]{background:#fff;color:#004b8b;box-shadow:0 1px 4px rgba(20,50,90,.16)}
-#map{display:block;width:100%;height:auto;max-height:max(420px,calc(100dvh - 330px));touch-action:manipulation}
+#map{display:block;width:100%;aspect-ratio:784/1016;height:auto;max-height:max(420px,calc(100dvh - 330px));touch-action:pan-y;border-radius:12px;user-select:none;-webkit-user-select:none}#map.zin{cursor:grab}#map.drag,#map.drag .u{cursor:grabbing}
+.mwrap{position:relative}.zb{position:absolute;right:4px;bottom:4px;display:flex;gap:6px}.zb button{width:48px;height:46px;border:1px solid rgba(0,93,171,.25);border-radius:12px;background:rgba(255,255,255,.9);font-size:25px;font-weight:700;line-height:1;color:var(--ink);padding:0}.zb #zall{font-size:15px}.zb button:disabled{opacity:.4}
+#mtip{position:absolute;transform:translateX(-50%);pointer-events:none;background:rgba(255,255,255,.95);border:1px solid rgba(0,93,171,.3);border-radius:9px;padding:4px 10px;font-size:15px;white-space:nowrap}
+.mfr{margin-bottom:6px}#mfind{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.85);padding:0 12px;font-size:16px}#mfno button{border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:10px;min-height:40px;padding:0 11px;margin:6px 6px 0 0;font-size:15px}
+#mpk{display:none}@media(max-width:860px){#mpk{display:flex;align-items:center;gap:8px;padding:8px 2px 2px;font-size:17px}#mpk i{width:16px;height:16px;border-radius:5px;flex:none}#mpk .btn{margin-left:auto;min-height:44px}#mpk span{color:var(--sub);font-size:15px}}
 #map .u{stroke:#fff;stroke-width:.75;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
 #map .u:hover{filter:brightness(.92)}#map .u.dim{opacity:.18}
 #map .sd{fill:none;stroke:#22384f;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.8}#map .cs{fill:none;stroke:#3f5a72;stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.75}#map .sea{fill:none;stroke:rgba(70,140,200,.13);stroke-width:9;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}#map .wt{fill:#cfe4f3;stroke:#8fb3cd;stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}#map .ul rect{fill:rgba(255,255,255,.35);stroke:rgba(34,56,79,.35);stroke-width:1;vector-effect:non-scaling-stroke}#map .ul{pointer-events:none}#map .ul circle{fill:#d14b40;fill-opacity:.84}
@@ -233,7 +237,9 @@ tr.yc td{background:rgba(34,178,75,.14)}
   <div class="mapw">
     <div class="mapbox glass">
       <div class="mbar"><div class="seg" role="group" aria-label="지도 색"><button data-mode="sig">인구 신호등</button><button data-mode="rep">대표 인구정책</button><button data-mode="kind">시책별</button><button data-mode="stat">통계 지표</button></div><select id="mpick" aria-label="지도에 표시할 항목" hidden></select><select id="msido" aria-label="지도에서 볼 시도"></select></div>
-      <svg id="map" role="group" aria-label="전국 인구정책 지도"></svg>
+      <div class="mfr"><input type="search" id="mfind" list="mlist" placeholder="지역 이름으로 찾기" aria-label="지역 이름으로 찾기" autocomplete="off" enterkeyhint="search"><datalist id="mlist"></datalist><div id="mfno" class="quiet" aria-live="polite"></div></div>
+      <div class="mwrap"><svg id="map" role="group" aria-label="전국 인구정책 지도"></svg><div class="zb" role="group" aria-label="지도 확대·축소"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zall">전국</button></div><div id="mtip" hidden></div></div>
+      <div id="mpk"></div>
       <div class="key" id="mkey"></div>
     </div>
     <div class="who glass" id="who" aria-live="polite"></div>
@@ -277,6 +283,11 @@ nav .s{display:none}
 .cp th:last-child,.cp td:last-child{width:auto}.baseL{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:var(--sub);font-size:14.5px}.baseL select{min-height:42px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.85);padding:0 9px;font-weight:700;color:var(--ink);font-size:16px}
 @media(max-width:860px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.cbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.cp{min-width:0!important}.cp th:first-child,.cp td:first-child{width:27%!important;position:static!important;background:none!important}.ans{flex-direction:column;align-items:stretch;padding:13px 14px;font-size:16px}.ans b{font-size:17px}.qs button{min-height:52px;font-size:15px;padding:7px 10px}.ph{display:none}.cbar{display:none}}
+.fqs{grid-template-columns:repeat(4,minmax(0,1fr))!important}.fo h3 button{border:0;background:none;padding:0;font-weight:800;font-size:18px;color:#0b2e66;text-decoration:underline;text-decoration-color:rgba(0,93,171,.3);text-underline-offset:3px}.fo>small{color:var(--sub);font-size:13.5px}.fo p{margin:5px 0;font-size:15px}.fo h4{margin:10px 0 0;font-size:14px;color:var(--sub)}.fo li p{margin:1px 0 0;font-size:14px}
+.fb2{display:flex;align-items:center;gap:7px;font-size:14.5px;margin:2px 0}.fb2 span{width:5.4em;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fb2 i{height:13px;border-radius:4px;background:rgba(0,93,171,.6);min-width:2px}.fb2.av i{background:rgba(70,90,110,.3)}.fb2 b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fy{display:flex;gap:10px;align-items:flex-end;margin-top:8px}.fy div{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;max-width:74px}.fy i{width:70%;border-radius:4px 4px 0 0;background:rgba(0,115,60,.45)}.fy b{font-size:13.5px;font-variant-numeric:tabular-nums}.fy span{font-size:13px;color:var(--sub)}
+.fr{grid-template-columns:12em minmax(0,1fr) 9.5em}.fr.me{background:rgba(0,115,60,.13)}.fr small{font-weight:400;color:var(--sub)}.old{margin-top:14px}.old>summary{min-height:44px;font-weight:700;display:flex;align-items:center;color:#004b8b;cursor:pointer}.fa td:first-child small{display:inline;margin-left:5px}.fa th:first-child,.fa td:first-child{width:22%}
+@media(max-width:640px){.fqs{grid-template-columns:repeat(2,minmax(0,1fr))!important}.fr{grid-template-columns:minmax(0,1fr) 9em}.fa{min-width:0!important}.fa th:first-child,.fa td:first-child{width:27%!important}#fyt .tg{display:none}#fyt table{min-width:0!important;table-layout:fixed}#fyt th:first-child,#fyt td:first-child{width:46%!important}}
 .vd{float:right;margin-left:8px;padding:2px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 20%,#fff);font-weight:700;font-size:14px}.bm p{margin:3px 0;font-size:15px}.bm summary{min-height:40px;display:flex;align-items:center;font-weight:700;color:#004b8b;cursor:pointer}.bm{display:flex;flex-direction:column}.bm h3{font-size:17.5px!important}.bm .send,.bm>.btn{margin-top:auto;align-self:flex-start}.bm .vd{align-self:flex-start;float:none;margin:0 0 4px}
 .vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px}.vis .glass{padding:13px 17px}.vis small{color:var(--sub);font-size:14px}.vis b{display:block;font-size:18px;line-height:1.4;word-break:keep-all}.vis p{margin:3px 0 0;font-size:14.5px;color:var(--sub)}
 .bsec{display:grid;grid-template-columns:6fr 1.25fr 8fr;gap:10px 12px;margin-bottom:12px}.bg h3{margin:0 0 5px;font-size:14.5px;color:var(--sub)}.bg>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}.bg button{border:1px solid rgba(0,93,171,.16);background:rgba(255,255,255,.6);border-radius:12px;min-height:60px;padding:6px 9px;text-align:left;width:100%}.bg button[aria-pressed=true]{background:rgba(0,93,171,.2);border-color:#005dab;box-shadow:inset 0 0 0 1px #005dab}.bg button b{display:block;font-size:15.5px;line-height:1.25;white-space:nowrap}.bg button span{font-size:12.5px;color:var(--sub);line-height:1.25;display:block}.bg:nth-child(4){grid-column:1/-1}
@@ -427,7 +438,7 @@ const where = r => r.sgg === "본청" ? r.sido : r.sgg;
 const nf = n => n.toLocaleString("ko-KR");
 const PAGE = 50;
 let D = {items:[], scope:"sample"}, Y = null, shown = PAGE, view = [];
-let st = {cq:"a", cp:"", bk:"돌봄", pk:[], mk:"출산지원금", mx:"birth", cb:"경기도 연천군", cs:[], ck:"출산지원금", kg:"군", cg:"군", sx:"age", sy:"birth", gy:"youth", tab:"map", mode:"sig", ms:"", mu:"경기도 연천군", mf:"", g:"인구·정착", f:"결혼·출산", q:"", sido:"", team:"", gun:false, ls:"경기도", lg:"연천군", sel:[]};
+let st = {fo:true, fp:true, fq:"a", fu:"경기도 연천군", fk:"0", ft:"군", cq:"a", cp:"", bk:"돌봄", pk:[], mk:"출산지원금", mx:"birth", cb:"경기도 연천군", cs:[], ck:"출산지원금", kg:"군", cg:"군", sx:"age", sy:"birth", gy:"youth", tab:"map", mode:"sig", ms:"", mu:"경기도 연천군", mf:"", g:"인구·정착", f:"결혼·출산", q:"", sido:"", team:"", gun:false, ls:"경기도", lg:"연천군", sel:[]};
 
 const toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, 2600); };
 const copy = async (t, ok) => {
@@ -512,24 +523,102 @@ const sig = u => u.vs || "n";
 const uname = u => u.g === "본청" ? u.s : u.g, ukey = u => u.s + " " + u.g;
 const pct = c => (c > 0 ? "+" : c < 0 ? "−" : "") + Math.abs(c).toFixed(2) + "%";
 const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + nf(Math.abs(n));
-const ulBox = px => { const [x, y] = MP.ul; return `<g class="ul"><rect x="${x - 34}" y="${y - 27}" width="88" height="54" rx="7"/><circle cx="${x + 34}" cy="${y + 2}" r="1.9"/><circle cx="${x + 39}" cy="${y}" r="1.6"/></g>`; }, ulTxt = px => `<text x="${MP.ul[0] + 10}" y="${MP.ul[1] + 27 + 13 * px}" font-size="${11 * px}">울릉·독도</text>`;
+const ulBox = () => { const [x, y] = MP.ul; return `<g class="ul"><rect x="${x - 34}" y="${y - 27}" width="88" height="54" rx="7"/><circle cx="${x + 34}" cy="${y + 2}" r="1.9"/><circle cx="${x + 39}" cy="${y}" r="1.6"/></g>`; };
+/* 지도 확대·이동. 보기 = 가운데(x, y)와 배율(k, 1이면 전국) */
+let VW = null, VS = null, VF = 0;
+const ZMAX = 16;
+const zbox = () => { const s = $("map"), W = s.clientWidth || 600, H = s.clientHeight || 700; return [W, H, Math.min(W / (MP.w + 16), H / (MP.h + 16))]; };
+const zfit = (b, m = .06) => { const [W, H, s0] = zbox(), w = b[2] - b[0], h = b[3] - b[1], p = Math.max(w, h) * m; return {x:(b[0] + b[2]) / 2, y:(b[1] + b[3]) / 2, k:Math.max(1, Math.min(ZMAX, Math.min(W / (w + 2 * p), H / (h + 2 * p)) / s0))}; };
+const uel = k => [...document.querySelectorAll("#map .u")].find(p => p.dataset.u === k);
+const ubb = u => { if (!u.bb) { const e = uel(ukey(u)); if (!e) return null; const b = e.getBBox(); u.bb = [b.x, b.y, b.x + b.width, b.y + b.height]; } return u.bb; };
+function zclamp(v){
+  const [W, H, s0] = zbox(), s = s0 * v.k, w = W / s, h = H / s, c = (q, n, t) => n >= t ? t / 2 : Math.max(n / 2 - 8, Math.min(t + 8 - n / 2, q));
+  return {k:v.k, x:c(v.x, w, MP.w), y:c(v.y, h, MP.h)};
+}
+function zshow(){
+  const [W, H, s0] = zbox(), s = s0 * VW.k, svg = $("map"); svg.setAttribute("viewBox", [VW.x - W / s / 2, VW.y - H / s / 2, W / s, H / s].join(" "));
+  svg.style.touchAction = VW.k > 1.01 ? "none" : "pan-y"; svg.classList.toggle("zin", VW.k > 1.01);
+  $("zout").disabled = VW.k <= 1.01; $("zin").disabled = VW.k >= ZMAX * .99; $("zall").disabled = VW.k <= 1.01 && !st.ms; zlabel();
+}
+function zlabel(){
+  const [W, H, s0] = zbox(), s = s0 * VW.k, px = 1 / s, cur = uOf(st.mu) || MP.units[0], out = [], put = [], big = VW.k >= 1.8 || st.ms;
+  const add = (x, y, t, f, c, force) => {
+    const X = (x - VW.x) * s + W / 2, Y = (y - VW.y) * s + H / 2, w = t.length * f * .95 / 2 + 2, h = f * .62; if (X < -20 || Y < -10 || X > W + 20 || Y > H + 10) return;
+    if (!force && put.some(q => Math.abs(q[0] - X) < q[2] + w && Math.abs(q[1] - Y) < q[3] + h)) return; put.push([X, Y, w, h]);
+    out.push(`<text x="${x}" y="${y + f * .35 * px}" font-size="${f * px}"${c ? ` fill="${c}"` : ""}>${esc(t)}</text>`); };
+  add(cur.x, big ? cur.y : cur.y - 9 * px, uname(cur), big ? 15 : 13, "#0b2e66", true);
+  if (big) MP.units.filter(u => u !== cur && (!st.ms || u.s === st.ms)).map(u => { const b = ubb(u); return [u, b ? Math.min((b[2] - b[0]) * s, (b[3] - b[1]) * s * 1.6) : 0]; }).filter(a => a[1] > 26).sort((a, b) => b[1] - a[1]).forEach(([u]) => add(u.x, u.y, uname(u), 13));
+  else { MP.sido.forEach(q => { const c = [(q.b[0] + q.b[2]) / 2, (q.b[1] + q.b[3]) / 2], m = SPOT[q.s] || c; add(m[0], m[1], SHORT[q.s], 12, "", true); }); add(MP.ul[0] + 10, MP.ul[1] + 34, "울릉·독도", 11, "", true); }
+  $("mlab").setAttribute("stroke-width", 3 * px); $("mlab").innerHTML = out.join("");
+}
+const zdraw = () => { if (!VF) VF = requestAnimationFrame(() => { VF = 0; zshow(); }); };
+function zgo(v, slow = true){   // 부드럽게 이동
+  v = zclamp(v); const a = VW, t0 = performance.now(); clearTimeout(zgo.t); cancelAnimationFrame(zgo.f);
+  if (!a || !slow || matchMedia("(prefers-reduced-motion:reduce)").matches) { VW = v; zshow(); return; }
+  const go = t => { const p = Math.min(1, (t - t0) / 260), e = 1 - (1 - p) ** 3, k = a.k * (v.k / a.k) ** e, q = Math.abs(v.k - a.k) < .01 ? e : (1 / a.k - 1 / k) / (1 / a.k - 1 / v.k); VW = {x:a.x + (v.x - a.x) * q, y:a.y + (v.y - a.y) * q, k}; if (p < 1) zgo.f = requestAnimationFrame(go); else VW = v; zshow(); };
+  zgo.f = requestAnimationFrame(go);
+}
+const zat = (X, Y) => { const [W, H, s0] = zbox(), s = s0 * VW.k; return [VW.x + (X - W / 2) / s, VW.y + (Y - H / 2) / s]; };
+function zby(f, X, Y, slow){   // 누른 자리를 붙잡고 확대·축소
+  const [W, H, s0] = zbox(); if (X === undefined) [X, Y] = [W / 2, H / 2]; const [x, y] = zat(X, Y), k = Math.max(1, Math.min(ZMAX, VW.k * f)), s = s0 * k; zgo({k, x:x - (X - W / 2) / s, y:y - (Y - H / 2) / s}, slow);
+}
+const zall = () => { st.ms = ""; $("msido").value = ""; zgo({x:MP.w / 2, y:MP.h / 2, k:1}); };
+function zview(){   // drawMap이 다시 그린 뒤 호출
+  if (!VW || VS !== st.ms) { const q = MP.sido.find(x => x.s === st.ms), f = VS === null; VS = st.ms; const C = MP.units.filter(u => u.s === st.ms), X = C.map(u => u.x), Y = C.map(u => u.y); zgo(q ? C.length > 4 ? zfit([Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)], .2) : zfit(q.b) : f || !VW ? {x:MP.w / 2, y:MP.h / 2, k:1} : VW, !f); } else { VW = zclamp(VW); zshow(); }
+}
+/* 고른 곳이 작으면 옆 지역과 구분될 만큼 확대 */
+function zpick(u, always){
+  st.mu = ukey(u); if (st.ms && u.s !== st.ms) { st.ms = ""; $("msido").value = ""; VS = ""; } if (!L_ok(u)) st.mf = "";
+  draw(); const [, , s0] = zbox(), z = q => { const b = ubb(q); return b ? Math.max(Math.sqrt((b[2] - b[0]) * (b[3] - b[1])), 1) * s0 : 1e3; }, m = z(u);
+  const nb = Math.min(m, ...MP.units.filter(q => q !== u).sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y)).slice(0, 4).map(z)), sz = m * VW.k;   // 옆 네 곳 가운데 가장 작은 곳까지 누를 수 있게
+  if (sz < 34 || (sz < 90 && nb * VW.k < 26) || always) zgo({x:u.x, y:u.y, k:Math.min(ZMAX, Math.max(VW.k, 1, Math.min(Math.max(72 / m, 48 / nb), 190 / m)))});
+}
+const L_ok = u => !st.mf || st.mode === "kind" || st.mode === "stat" || sig(u) === st.mf;
+function znear(cx, cy, r){   // 누른 자리, 없으면 가까운 곳
+  for (const d of [0, r / 3, r * .66, r]) for (let a = 0; a < (d ? 8 : 1); a++) { const e = document.elementFromPoint(cx + d * Math.cos(a * Math.PI / 4), cy + d * Math.sin(a * Math.PI / 4)); if (e?.classList.contains("u") && !e.classList.contains("dim")) return uOf(e.dataset.u); }
+  const e = document.elementFromPoint(cx, cy); return e?.classList.contains("u") ? uOf(e.dataset.u) : null;
+}
+function zfind(){
+  const q = $("mfind").value.replace(/\s/g, ""); if (!q) return; const n = u => (SHORT[u.s] + uname(u)).replace(/\s/g, ""), U = MP.units;
+  const c = U.filter(u => n(u) === q || (u.s + uname(u)).replace(/\s/g, "") === q), e = c.length ? c : U.filter(u => uname(u) === q || uname(u).replace(/[시군구]$/, "") === q), l = e.length ? e : U.filter(u => n(u).includes(q));
+  $("mfno").textContent = l.length ? l.length > 1 ? `${l.length}곳이 있습니다. ` : "" : "그런 이름의 지역이 없습니다.";
+  if (l.length > 1) $("mfno").innerHTML += l.slice(0, 8).map(u => `<button data-zu="${esc(ukey(u))}">${esc(SHORT[u.s] + " " + uname(u))}</button>`).join(""); else if (l.length) { zpick(l[0], true); $("mfind").blur(); }
+}
+function zinit(){
+  const svg = $("map"), P = new Map(); let mv = 0, d0 = null, tip = $("mtip");
+  const loc = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  $("mlist").innerHTML = MP.units.map(u => `<option value="${esc(uname(u) === u.s ? u.s : SHORT[u.s] + " " + uname(u))}">`).join("");
+  $("zin").onclick = () => zby(1.8); $("zout").onclick = () => zby(1 / 1.8); $("zall").onclick = () => { zall(); draw(); };
+  $("mfind").oninput = () => { $("mfno").textContent = ""; const v = $("mfind").value; if ([...$("mlist").options].some(o => o.value === v)) zfind(); }; $("mfind").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); zfind(); } };
+  $("mfno").onclick = e => { const k = e.target.dataset?.zu; if (k) { $("mfno").textContent = ""; zpick(uOf(k), true); } };
+  svg.addEventListener("wheel", e => { if (e.deltaY > 0 && VW.k <= 1.01) return; e.preventDefault(); zby(Math.exp(-Math.max(-90, Math.min(90, e.deltaMode ? e.deltaY * 30 : e.deltaY)) * .0032), ...loc(e), false); }, {passive:false});
+  svg.addEventListener("pointerdown", e => { if (e.button) return; cancelAnimationFrame(zgo.f); P.set(e.pointerId, loc(e)); if (P.size === 1) mv = 0; d0 = null; tip.hidden = true; });
+  svg.addEventListener("pointermove", e => {
+    const q = P.get(e.pointerId), n = loc(e);
+    if (!q) { if (e.pointerType !== "mouse") return; const u = e.target.classList?.contains("u") ? uOf(e.target.dataset.u) : null; tip.hidden = !u; if (u) { tip.innerHTML = `<b>${esc(uname(u))}</b> ${u.g === "본청" ? "" : esc(SHORT[u.s])}`; const W = svg.clientWidth; tip.style.left = Math.min(Math.max(n[0], 70), W - 70) + "px"; tip.style.top = Math.max(n[1] - 40, 0) + "px"; } return; }
+    const s = zbox()[2] * VW.k; mv += Math.hypot(n[0] - q[0], n[1] - q[1]);
+    if (P.size === 1) { if (VW.k > 1.01 && mv > 5) { if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId); svg.classList.add("drag"); VW = zclamp({k:VW.k, x:VW.x - (n[0] - q[0]) / s, y:VW.y - (n[1] - q[1]) / s}); zdraw(); } P.set(e.pointerId, n); return; }
+    P.set(e.pointerId, n); const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; mv = 99;
+    if (d0) { const [x, y] = zat(...d0.m), [W, H, s0] = zbox(), k = Math.max(1, Math.min(ZMAX, VW.k * d / d0.d)); VW = zclamp({k, x:x - (m[0] - W / 2) / s0 / k, y:y - (m[1] - H / 2) / s0 / k}); zdraw(); } d0 = {d, m};
+  });
+  const up = e => { if (!P.delete(e.pointerId)) return; d0 = null; svg.classList.remove("drag"); if (e.type !== "pointerup" || P.size || mv > (e.pointerType === "mouse" ? 5 : 12)) return; const u = znear(e.clientX, e.clientY, e.pointerType === "mouse" ? 8 : 18); if (u) zpick(u); };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up); svg.addEventListener("pointerleave", () => tip.hidden = true);
+  svg.addEventListener("touchmove", e => { if (e.touches.length > 1 || VW.k > 1.01) e.preventDefault(); }, {passive:false});
+}
 function drawMap(){
   if (!MP) { $("who").textContent = "지도를 불러오는 중입니다"; return; }
   const U = MP.units, inS = U.filter(u => !st.ms || u.s === st.ms);
   const L = layer(inS, U.find(u => ukey(u) === st.mu) || U[0]); pick();
   $("sig3").innerHTML = L ? L.cards : ["r", "y", "g"].map(k => `<button data-mf="${k}" style="--c:${SG[k][0]}" aria-pressed="${st.mf === k}"><i></i><div><b>${inS.filter(u => sig(u) === k).length}곳</b><span>${SG[k][1]}</span></div></button>`).join("");
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
-  const cur = U.find(u => ukey(u) === st.mu) || U[0], sd = MP.sido.find(x => x.s === st.ms);
-  let vb = [-8, -8, MP.w + 16, MP.h + 16];
-  if (sd){ const [a, b, c, d] = sd.b, p = Math.max(c - a, d - b) * .05; vb = [a - p, b - p, c - a + 2 * p, d - b + 2 * p]; }
+  const cur = U.find(u => ukey(u) === st.mu) || U[0];
   const fill = u => L ? L.fill(u) : st.mode === "sig" ? SG[sig(u)][0] : u.rep[0] ? COLOR[u.rep[0].f] : "#b9c3cc";
   const hide = u => (st.ms && u.s !== st.ms) || (!L && st.mf && sig(u) !== st.mf);
-  const svg = $("map"); svg.setAttribute("viewBox", vb.join(" "));
-  const W = svg.clientWidth || 600, H = Math.min(W * vb[3] / vb[2], parseFloat(getComputedStyle(svg).maxHeight) || 1e4), px = Math.max(vb[2] / W, vb[3] / H), f = (sd ? 13 : 12) * px;
-  const lab = sd ? inS : [];
-  svg.innerHTML = `<path class="sea" d="${MP.coast}"/>${ulBox(px)}<g fill-opacity=".84" fill-rule="evenodd">${U.map(u => `<path class="u${hide(u) ? " dim" : ""}" d="${u.d}" fill="${fill(u)}" data-u="${esc(ukey(u))}"><title>${esc(uname(u))} ${L ? esc(L.tip(u)) : `${SG[sig(u)][1]}${u.rep[0] ? " · " + esc(u.rep[0].n) : ""}`}</title></path>`).join("")}</g>`
+  const svg = $("map");
+  svg.innerHTML = `<path class="sea" d="${MP.coast}"/>${ulBox()}<g fill-opacity=".84" fill-rule="evenodd">${U.map(u => `<path class="u${hide(u) ? " dim" : ""}" d="${u.d}" fill="${fill(u)}" data-u="${esc(ukey(u))}" data-t="${esc(uname(u))} ${L ? esc(L.tip(u)) : `${SG[sig(u)][1]}${u.rep[0] ? " · " + esc(u.rep[0].n) : ""}`}"></path>`).join("")}</g>`
     + `<path class="wt" d="${MP.water}"/><path class="sd" d="${MP.inner}"/><path class="cs" d="${MP.coast}"/>` + `<path class="on0" d="${cur.d}"/><path class="on" d="${cur.d}"/>`
-    + `<g font-size="${f}" stroke-width="${3 * px}">${sd ? lab.map(u => `<text x="${u.x}" y="${u.y}">${esc(uname(u))}</text>`).join("") : MP.sido.map(s => { const c = [(s.b[0] + s.b[2]) / 2, (s.b[1] + s.b[3]) / 2], m = SPOT[s.s] || c; return `<text x="${m[0]}" y="${m[1]}">${SHORT[s.s]}</text>`; }).join("") + `<text x="${cur.x}" y="${cur.y - 8 * px}" fill="#0b2e66">${st.ms ? "" : esc(uname(cur))}</text>`}${sd ? "" : ulTxt(px)}</g>`;
+    + `<g id="mlab"></g>`; zview();
+  $("mpk").innerHTML = `<i style="background:${fill(cur)}"></i><b>${esc(uname(cur))}</b> <span>${cur.g === "본청" ? "" : esc(SHORT[cur.s])}</span><button class="btn" id="mgo">자세히</button>`; $("mgo").onclick = () => $("who").scrollIntoView({behavior:"smooth", block:"start"});
   $("mkey").innerHTML = L ? L.key : st.mode === "sig" ? ["r", "y", "g"].map(k => `<span><i style="background:${SG[k][0]}"></i>${SG[k][1]}</span>`).join("")
     : [...new Set(U.filter(u => u.rep[0]).map(u => u.rep[0].f))].map(x => `<span><i style="background:${COLOR[x]}"></i>${x}</span>`).join("");
   const s = sig(cur), c = rate(cur), five = cur.p20 ? (cur.pop / cur.p20 - 1) * 100 : null;
@@ -776,6 +865,7 @@ function promptOf(key){
   if (a === "k"){ const h = has(y, v); t = `${v} 정책`; b = `[다른 지방정부 사례]\n${kindRows(v, 6).map(pline).join("\n")}\n\n[연천군 상황]\n- ${h ? "시행 중: " + h.slice(0, 3).map(r => `「${r.name}」 ${short(r.ct || r.sum, 90)}`).join(" / ") : PLAN[v] ? PLAN[v] : "정부24 미등록"}`; }
   else if (a === "m"){ const m = BM.items.find(x => x.n === v); t = `${v} 지원`; b = `[다른 지방정부 사례]\n${m.l.slice(0, 7).map(x => `- ${plc(x[0], x[1])} 「${x[2]}」: ${short(x[3], 100)}`).join("\n")}\n\n[정책판 1차 의견]\n- ${m.v}: ${m.r}`; }
   else if (a === "s"){ const s = secRows(v); t = `기본사회 ${secN(v)} 부문`; b = `[연천군 과제(2027년 기본사회 추진계획)]\n${KB.yc.filter(x => x.k === v).map(x => `- ${x.no}. ${x.n}(${x.d})`).join("\n")}\n\n[정부 과제]\n${KB.gov.filter(x => x[0] === v).slice(0, 8).map(x => `- ${x[1]}(${x[2]})`).join("\n")}\n\n[다른 지방정부 새 정책·우수사례]\n${[...s.best.slice(0, 4).map(x => `- ${plc(x.s, x.g)} 「${x.n}」: ${x.c}`), ...s.nw.slice(0, 6).map(x => `- ${plc(x[1], x[2])} 「${x[3]}」(${x[0].slice(0, 7)} 신설 협의완료)`)].join("\n")}`; }
+  else if (a === "f"){ const u = fOf(v); t = `${v} 예산 중점 분석`; b = `[${v} 중점 시책(2026년 ${FBN()} ${nf(u.t)}억원 기준)]\n${u.p.map(x => `- ${FO.key[x[0]][1]}: ${x[1]}%, 같은 유형(${u.y}) 평균 ${x[2]}%, 평균보다 ${nf(x[3])}억원 더 씀\n  큰 사업: ${x[4].slice(0, 3).map(e => `${e[0]} ${nf(e[1])}억원${e[2].length ? `(부기: ${e[2].slice(0, 2).map(q => `${q[0]} ${m1(q[1])}`).join(", ")})` : ""}`).join(" / ")}${u.yr ? `\n  연도별 ${FBC()}: ${Object.keys(u.yr).sort().map(y => `${y}년 ${nf(Math.round(u.yr[y][x[0]] || 0))}억원`).join(", ")}` : ""}`).join("\n")}`; }
   else if (a === "p"){ t = "골라 담은 정책 " + st.pk.length + "건"; b = `[검토할 정책]\n${st.pk.map(p => { const x = p.split("|"); return `- ${plc(x[1], x[2])} 「${x[3]}」: ${short(x[4], 130)}${x[5] ? ` (${x[5]})` : ""}`; }).join("\n")}`; }
   else if (a === "a"){ const {base, L} = partners(), W = [base, ...L]; t = `${uname(base)}과 ${L.map(uname).join("·")} 정책 비교`; b = `[정책 비교]\n${Object.keys(KIND).filter(k => W.some(u => has(u, k))).map(k => `- ${k}: ${W.map(u => { const h = has(u, k); return `${uname(u)} ${h ? "「" + h[0].name + "」" + (k === "출산지원금" && amt(u) ? " " + won(amt(u)) : k.includes("기본소득") ? " " + h[0].ct.replace(/\(.*/, "") : "") : isY(u) && PLAN[k] || "미등록"}`; }).join(" / ")}`).join("\n")}\n\n[지표 비교]\n${["pop", "c1", "age", "birth", "fin"].map(id => `- ${STAT[id][0]}: ${W.map(u => uname(u) + " " + sf(id, sv(id, u))).join(" / ")}`).join("\n")}`; }
   else { const K = Object.keys(KIND).filter(k => !/기본소득/.test(k) && !has(y, k)); t = "연천군에 없는 정책"; b = `[연천군이 정부24에 등록하지 않은 정책 유형]\n${K.map(k => `- ${k}${PLAN[k] ? `(연천군 ${PLAN[k]})` : ""}: ${uniq(kindRows(k, 3), 3).map(r => plc(r.sido, r.sgg) + " 「" + r.name + "」").join(", ")}`).join("\n")}\n\n[새 정책에서 찾은 후보]\n${(BM?.items || []).filter(m => m.v === "바로 검토").map(m => `- ${m.n}: ${m.l.slice(0, 3).map(x => plc(x[0], x[1])).join(", ")}`).join("\n")}`; }
@@ -835,7 +925,6 @@ document.addEventListener("click", e => {
   else if (d.one) one(d.one);
   else if (d.same){ $("dlg").close(); Object.assign(st, {tab:"field", g:bigOf(d.same), f:d.same, q:"", sido:"", team:"", gun:false}); shown = PAGE; sync(); draw(); scrollTo(0, 0); }
 });
-$("map").addEventListener("click", e => { const u = e.target.dataset?.u; if (!u) return; st.mu = u; draw(); if (innerWidth <= 860) $("who").scrollIntoView({behavior:"smooth", block:"start"}); });
 $("msido").onchange = e => { st.ms = e.target.value; if (st.ms) { const l = MP.units.filter(u => u.s === st.ms); if (!l.some(u => ukey(u) === st.mu)) st.mu = ukey(l[0]); } draw(); };
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => st.tab === "map" ? draw() : st.tab === "cmp" && draw(), 200); });
 $("mpick").onchange = e => { st[st.mode === "kind" ? "mk" : "mx"] = e.target.value; draw(); };
@@ -872,7 +961,7 @@ $("copyT").onclick = () => {
 };
 
 async function draw0(){
-  try { const q = await fetch("map.json", {cache:"no-cache"}); if (!q.ok) throw 0; MP = await q.json(); } catch { $("who").textContent = "지도를 불러오지 못했습니다. 화면을 새로 고쳐 주세요."; return; }
+  try { const q = await fetch("map.json", {cache:"no-cache"}); if (!q.ok) throw 0; MP = await q.json(); zinit(); } catch { $("who").textContent = "지도를 불러오지 못했습니다. 화면을 새로 고쳐 주세요."; return; }
   for (const s of MP.sido) SPOT[s.s] = s.c;
   for (const [k, x, y] of [["경기도", 0, 10], ["서울특별시", 0, 0], ["인천광역시", -20, 0]]) SPOT[k] = [SPOT[k][0] + x, SPOT[k][1] + y];
   $("msido").innerHTML = `<option value="">전국</option>` + MP.sido.map(s => `<option${s.s === st.ms ? " selected" : ""}>${esc(s.s)}</option>`).join("");
