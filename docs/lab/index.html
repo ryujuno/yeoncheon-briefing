@@ -85,16 +85,6 @@ header{align-items:center}
   .tool .ic svg{width:25px;height:25px}
   .tool b{flex:none;white-space:nowrap;font-size:18px;letter-spacing:-.03em;line-height:1.2}
   .tool span.d{flex:1;min-width:0;font-size:12px;line-height:1.35;color:var(--sub);padding-left:10px;border-left:1px solid rgba(29,39,51,.15)}
-  /* 이름이 긴 단추(지방정부 정책 현황): 좁은 화면에서는 이름 아래에 설명을 둠 — 단추 크기는 그대로 */
-  @media (max-width:560px){
-    .tool[href="./policy/"]{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;row-gap:1px;align-content:center;align-items:center}
-    .tool[href="./policy/"] .ic{grid-row:1 / span 2}
-    .tool[href="./policy/"] b{grid-column:2;align-self:center;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .tool[href="./policy/"] span.d{grid-column:2;align-self:center;padding-left:0;border-left:0;margin-top:1px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .tool[href="./policy/"] .go{grid-column:3;grid-row:1 / span 2}
-  }
-  /* 단추가 화면보다 많으면 꼬리말을 밀어내고 스크롤(작은 휴대폰에서 꼬리말과 겹치지 않게) */
-  main{flex:1 0 auto}
   .tool.soon{cursor:default;background:rgba(255,255,255,.18);border-style:dashed;border-color:rgba(255,255,255,.9)}
   .tool.soon::before{opacity:.35}
   .tool.soon:hover{transform:none;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.9)}
@@ -171,8 +161,6 @@ const TOOLS = [
    i:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="3"/><rect x="8" y="10" width="7" height="6" fill="currentColor" stroke="none" rx="1"/><path d="M18 11h6M18 15h6M8 20h16"/></svg>'},
   {k:'law', url:'./law/', t:'법제', d:'국회 개정안·입법 흐름도', c:'#8a5a00',
    i:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5v22M9 27h14"/><path d="M6 9h20"/><path d="M9 9l-4 9a4 3 0 0 0 8 0zM23 9l-4 9a4 3 0 0 0 8 0z"/></svg>'},
-  {k:'policy', url:'./policy/', t:'지방정부 정책 현황', d:'전국 지방정부 인구정책 지도와 지역·정책 비교', c:'#4338ca',
-   i:'<img src="./policy/icon-192.png" alt="" style="width:100%;height:100%;border-radius:inherit;display:block">'},
 ];
 document.getElementById('list').innerHTML = TOOLS.map(x => x.soon
   ? `<div class="tool soon" style="--c:${x.c}" title="프로그램을 만드는 중입니다">
