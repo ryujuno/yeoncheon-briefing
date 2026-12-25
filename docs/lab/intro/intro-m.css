@@ -36,3 +36,65 @@
 }
 @media (orientation:portrait) and (min-width:700px){#mapIntro .mn-col li{font-size:min(15px,1.3vh)}}
 @media (orientation:landscape) and (max-height:480px){#mapIntro .mi-k{display:none}#mapIntro .mi-t{margin-top:0}#mapIntro svg{width:min(38vw,calc((100vh - 80px) * 1.03))}}
+/* 휴대폰 세로(폭 700 미만): 화면 높이에 비례해 지도·글자·간격을 정함 → 작은 폰(320×568)부터 큰 폰(430×932)·폴드 덮개까지 한 화면에 맞음 */
+@media (orientation:portrait) and (max-width:699px){
+  #mapIntro{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  #mapIntro .mi-k{font-size:clamp(10px,1.5vh,13px)}
+  #mapIntro .mi-t{font-size:clamp(16px,min(5.6vw,2.8vh),24px);margin-top:.6vh}
+  #mapIntro .mi-stage{gap:1vh}
+  #mapIntro svg{width:min(90vw,calc(50vh * 1.03))}
+  #mapIntro .mi-big{font-size:clamp(34px,6.6vh,58px)}
+  #mapIntro .mi-big small{font-size:clamp(14px,2.3vh,20px)}
+  #mapIntro .mi-sub{font-size:clamp(13px,2vh,17px);margin-top:.6vh}
+  #mapIntro .mi-sub b{font-size:clamp(16px,2.6vh,22px)}
+  #mapIntro .mi-leg{margin-top:1.2vh;gap:.6vh 6px}
+  #mapIntro .mi-leg div{font-size:clamp(10.5px,min(3.1vw,1.55vh),13.5px);padding:.35em .7em}
+  #mapIntro .mi-bot{font-size:clamp(11.5px,min(3.6vw,1.8vh),15px);min-height:0}
+  #mapIntro .mi-skip{right:12px;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;padding:6px 12px}
+  #mapIntro .mi-names{gap:1vh;padding:1.6vh 10px max(46px,6vh)}
+  #mapIntro .mn-h{font-size:clamp(17px,2.7vh,23px)}
+  #mapIntro .mn-cols{gap:.7vh}
+  #mapIntro .mn-col{padding:.8vh 9px;border-radius:10px}
+  #mapIntro .mn-g{font-size:clamp(11.5px,1.65vh,14px);margin-bottom:.3vh}
+  #mapIntro .mn-col li{font-size:clamp(8.5px,calc((100vh - 215px) / 62),12.5px);line-height:1.36}
+}
+/* 낮은 휴대폰(높이 800 미만): 사업명을 두 줄 묶음(2단)으로 놓아 글자를 키움, 읍·면 꼬리표는 생략 */
+@media (orientation:portrait) and (max-width:699px) and (max-height:799px){
+  #mapIntro .mn-col ol{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+  #mapIntro .mn-col li{font-size:clamp(9px,calc((100vh - 200px) / 34),11.5px);text-align:left}
+  #mapIntro .mn-col li small{display:none}
+}
+/* 아주 낮은 휴대폰(높이 620 미만): 지도를 조금 줄여 사업군·아래 문구가 「건너뛰기」와 겹치지 않게 */
+@media (orientation:portrait) and (max-width:699px) and (max-height:619px){
+  #mapIntro svg{width:min(86vw,calc(42vh * 1.03))}
+  #mapIntro .mi-big{font-size:5.6vh}
+  #mapIntro .mi-leg{margin-top:.8vh}
+  #mapIntro .mi-bot{padding-right:0}
+  #mapIntro .mi-skip{font-size:11px;padding:5px 10px;bottom:6px;right:8px;opacity:.85}
+}
+/* 사업명 모아보기는 휴대폰·태블릿판에서 쓰지 않음 */
+#mapIntro .mi-names{display:none}
+/* 휴대폰 세로: 아래쪽에 「건너뛰기」 자리를 비워 두고(문구와 겹치지 않게), 좌우는 5vw 여백 */
+@media (orientation:portrait) and (max-width:699px){
+  #mapIntro{padding:max(14px,env(safe-area-inset-top)) 5vw calc(46px + env(safe-area-inset-bottom));box-sizing:border-box}
+  #mapIntro svg{width:min(86vw,calc(47vh * 1.03))}
+  #mapIntro .mi-leg{max-width:90vw}
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:619px){
+  #mapIntro{padding-bottom:36px}
+  #mapIntro svg{width:min(84vw,calc(41vh * 1.03))}
+}
+/* 태블릿: 가장자리 여백 */
+@media (min-width:700px){#mapIntro{padding:max(3vh,env(safe-area-inset-top)) 4vw max(3vh,env(safe-area-inset-bottom));box-sizing:border-box}}
+@media (min-width:700px){#mapIntro{padding-bottom:max(56px,env(safe-area-inset-bottom))}}
+/* 휴대폰 가로(낮은 화면): 위아래가 잘리지 않게 지도·글자를 높이에 맞춤 */
+@media (orientation:landscape) and (max-height:480px){
+  #mapIntro{padding:max(8px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-left)) 10px max(4vw,env(safe-area-inset-right))}
+  #mapIntro .mi-t{font-size:clamp(14px,4.6vh,18px)}
+  #mapIntro svg{width:min(38vw,calc((100vh - 118px) * 1.03))}
+  #mapIntro .mi-big{font-size:clamp(30px,11vh,44px)}
+  #mapIntro .mi-sub{font-size:13px;margin-top:2px}#mapIntro .mi-sub b{font-size:16px}
+  #mapIntro .mi-leg{margin-top:6px;gap:4px}#mapIntro .mi-leg div{font-size:11px;padding:3px 8px}
+  #mapIntro .mi-bot{font-size:12px;min-height:0}
+  #mapIntro .mi-stage{gap:4vw}
+}
