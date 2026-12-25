@@ -136,7 +136,7 @@ main{max-width:none;margin:0 auto;padding:12px clamp(14px,2vw,32px) 120px}
 .spi{border-top:1px solid var(--line);padding:12px 0}.spi:first-child{border-top:0}.spi b{font-size:18px}.spi .hj{margin-left:8px;color:var(--b);font-size:17px}.spi p{margin:4px 0 2px;line-height:1.6}
 .splk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--b) 7%,transparent);font-size:14px;line-height:1.5}.splk .lb{color:var(--sub);font-weight:700;font-size:13px;margin-right:2px}.splk button{border:0;border-radius:999px;padding:4px 11px;font:inherit;font-weight:700;color:var(--b);background:color-mix(in srgb,var(--b) 15%,transparent);cursor:pointer}.splk button:hover{background:color-mix(in srgb,var(--b) 26%,transparent)}.splk .wy{color:var(--sub);font-size:13px}.splk .nw{flex:1 0 100%;display:flex;gap:9px;word-break:keep-all}.splk .nw b{flex:none;color:var(--b)}.splk small{color:var(--sub);margin-left:4px}.splk.none{display:block;background:none;padding:0;color:var(--sub);font-size:13px}.spb{display:flex;gap:6px;flex:none}
 .pog{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:9px;margin-top:8px}.pog button{text-align:left;border:0;border-radius:12px;padding:13px 15px;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--b) 7%,transparent);cursor:pointer;display:flex;flex-direction:column;gap:4px;word-break:keep-all}.pog button:hover{background:color-mix(in srgb,var(--b) 15%,transparent)}.pog b{font-size:16px;color:var(--b)}.pog span{line-height:1.5;font-size:14.5px}.pog small{color:var(--sub);margin-top:auto}
-.spo .spt{font-size:21px;margin:4px 0 2px}.spo .gl{margin:0 0 12px;color:var(--sub);font-size:15.5px;word-break:keep-all}.spo h4{margin:20px 0 2px;font-size:16px}.tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tl li{display:flex;gap:14px;padding:9px 13px;border-radius:10px;background:color-mix(in srgb,var(--b) 5%,transparent);line-height:1.55;word-break:keep-all}.tl li b{flex:0 0 96px;color:var(--sub);font-size:14px}.tl li span{flex:1;min-width:0}.tl li.on{background:color-mix(in srgb,var(--b) 16%,transparent);font-weight:700}.tl li.on b{color:var(--b)}.tl li small{color:var(--sub);font-weight:400;margin-left:7px;font-size:12.5px}.tl li.nx{background:none;border:1px dashed color-mix(in srgb,var(--b) 45%,transparent)}.pn{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}.pn a{color:var(--ink);word-break:keep-all}.pn small{color:var(--sub);margin-left:8px}
+.pgrps .lb{align-self:center;color:var(--sub);font-size:13px;font-weight:700;margin-right:2px}.spo .spt{font-size:21px;margin:4px 0 2px}.spo .gl{margin:0 0 12px;color:var(--sub);font-size:15.5px;word-break:keep-all}.spo h4{margin:20px 0 2px;font-size:16px}.tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tl li{display:flex;gap:14px;padding:9px 13px;border-radius:10px;background:color-mix(in srgb,var(--b) 5%,transparent);line-height:1.55;word-break:keep-all}.tl li b{flex:0 0 96px;color:var(--sub);font-size:14px}.tl li span{flex:1;min-width:0}.tl li.on{background:color-mix(in srgb,var(--b) 16%,transparent);font-weight:700}.tl li.on b{color:var(--b)}.tl li small{color:var(--sub);font-weight:400;margin-left:7px;font-size:12.5px}.tl li.nx{background:none;border:1px dashed color-mix(in srgb,var(--b) 45%,transparent)}.pn{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}.pn a{color:var(--ink);word-break:keep-all}.pn small{color:var(--sub);margin-left:8px}
 .spo details{margin-top:12px}.spo summary{cursor:pointer;color:var(--b);font-weight:700}
 @media(max-width:560px){.tl li{flex-direction:column;gap:2px}.tl li b{flex:none}.spf{flex-wrap:wrap}}
 .spd .spt{font-size:19px;margin:4px 0 6px}.spx{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--b);font-weight:600}.spl{margin:8px 0;padding-left:0;list-style:none;line-height:1.7}.spl li{position:relative;padding-left:.9em;word-break:keep-all}.spl li::before{content:"-";position:absolute;left:0}
@@ -1663,7 +1663,7 @@ function bindTeamBoard(){
 }
 
 /* 군수님 말씀: speeches.json — 신년사·군정연설·취임사 등 공개된 말씀과 연결된 정책(pol) */
-let SP = null, spMode = "주요 말씀", spTheme = "", spPol = "", spQ = "", spOpen = new Set();
+let SP = null, spMode = "주요 말씀", spTheme = "", spPol = "", spKind = "", spQ = "", spOpen = new Set();
 async function loadSpeech(){
   if (SP) return;
   try { const r = await fetch("speeches.json", {cache:"no-cache"}); if (r.ok){ SP = await r.json(); if (!home && D){ renderTabs(); if (tab === "군수님말씀" && !teamBoard) render(); } } } catch(e){}
@@ -1707,11 +1707,13 @@ function spNews(){   // 최근 보도 제목에 실린 군수님 말씀(수집 �
 function spIdioms(){ const o = new Map(); for (const x of SP.speeches) for (const i of x.idiom){ if (!o.has(i.k)) o.set(i.k, {...i, xs: []}); o.get(i.k).xs.push(x); } return [...o.values()]; }
 function speechView(){
   if (!SP){ loadSpeech(); return '<div class="panel"><div class="status">불러오는 중…</div></div>'; }
-  const all = SP.speeches, qs = all.flatMap(x => x.quotes.map(q => ({x, ...q})));
-  const head = `<div class="panel"><h3>군수님 말씀</h3><div class="status">신년사·군정연설·취임사·기자회견 등 공개된 말씀 ${all.length}편에서 뽑아, 말씀이 어떤 정책으로 이어졌는지 함께 정리했습니다. 말씀은 원문 그대로이고, 정책을 누르면 추진 경과를 볼 수 있습니다.${spMode === "캐치프레이즈" ? " 캐치프레이즈 가운데 비유는 뜻을 살려 짧게 줄인 것도 있습니다." : ""}</div>
-    <div class="pgrps spm">${[["주요 말씀",qs.length],["정책별",SP.pol.length],["연설문별",all.length],["사자성어",spIdioms().length],["캐치프레이즈",(SP.catch||[]).length]].map(([m,n]) => `<button class="${spMode===m?"on":""}" data-spm="${m}">${m} <small>${n}</small></button>`).join("")}</div>
+  const KN = ["신년사","송년사","군정연설","취임사"], kin = x => !spKind || (spKind === "그 밖" ? !KN.includes(x.kind) : x.kind === spKind), useKind = ["주요 말씀","연설문별"].includes(spMode);
+  const kindRow = useKind ? `<div class="pgrps spk"><span class="lb">구분</span>${["", ...KN, "그 밖"].map(k => { const n = SP.speeches.filter(x => !k || (k === "그 밖" ? !KN.includes(x.kind) : x.kind === k)).length; return `<button class="${spKind===k?"on":""}" data-spk="${k}">${k||"전체"} <small>${n}편</small></button>`; }).join("")}</div>` : "";
+  const all = useKind ? SP.speeches.filter(kin) : SP.speeches, qs = all.flatMap(x => x.quotes.map(q => ({x, ...q})));
+  const head = `<div class="panel"><h3>군수님 말씀</h3><div class="status">신년사·군정연설·취임사·기자회견 등 공개된 말씀 ${SP.speeches.length}편에서 뽑아, 말씀이 어떤 정책으로 이어졌는지 함께 정리했습니다. 말씀은 원문 그대로이고, 정책을 누르면 추진 경과를 볼 수 있습니다.${spMode === "캐치프레이즈" ? " 캐치프레이즈 가운데 비유는 뜻을 살려 짧게 줄인 것도 있습니다." : ""}</div>
+    <div class="pgrps spm">${[["주요 말씀",SP.speeches.reduce((n, x) => n + x.quotes.length, 0)],["정책별",SP.pol.length],["연설문별",SP.speeches.length],["사자성어",spIdioms().length],["캐치프레이즈",(SP.catch||[]).length]].map(([m,n]) => `<button class="${spMode===m?"on":""}" data-spm="${m}">${m} <small>${n}</small></button>`).join("")}</div>
     <input class="spin" id="spQ" type="search" value="${esc(spQ)}" placeholder="말씀 안에서 찾기 (예: 고속도로, 기본소득)">
-    ${spMode === "정책별" ? `<div class="pgrps"><button class="${spPol===""?"on":""}" data-spo="">전체 <small>${SP.pol.length}</small></button>${SP.pol.map(p => `<button class="${spPol===p.id?"on":""}" data-spo="${p.id}">${esc(p.k)}</button>`).join("")}</div>` : ""}${spMode === "주요 말씀" ? `<div class="pgrps">${["", ...SP.themes].map(g => `<button class="${spTheme===g?"on":""}" data-spt="${esc(g)}">${esc(g||"전체")} <small>${g ? qs.filter(q=>q.g===g).length : qs.length}</small></button>`).join("")}</div>` : ""}</div>`;
+    ${spMode === "정책별" ? `<div class="pgrps"><button class="${spPol===""?"on":""}" data-spo="">전체 <small>${SP.pol.length}</small></button>${SP.pol.map(p => `<button class="${spPol===p.id?"on":""}" data-spo="${p.id}">${esc(p.k)}</button>`).join("")}</div>` : ""}${kindRow}${spMode === "주요 말씀" ? `<div class="pgrps"><span class="lb">분야</span>${["", ...SP.themes].map(g => `<button class="${spTheme===g?"on":""}" data-spt="${esc(g)}">${esc(g||"전체")} <small>${g ? qs.filter(q=>q.g===g).length : qs.length}</small></button>`).join("")}</div>` : ""}</div>`;
   let body = "";
   if (spMode === "정책별"){
     const l = SP.pol.filter(p => (!spPol || p.id === spPol) && spHit([p.k, p.g, p.goal, p.next, ...p.st.map(e => e.t), ...all.flatMap(x => x.quotes.filter(q => q.p.includes(p.id)).map(q => q.t))].join(" ")));
@@ -1720,7 +1722,7 @@ function speechView(){
     body = SP.themes.filter(g => !spTheme || g === spTheme).map(g => { const l = qs.filter(q => q.g === g && spHit(q.t)); return l.length ? `<div class="panel"><h3>${esc(g)} <span class="status">${l.length}</span></h3>${l.map(q => spQuote(q.x, q.t, q.p, q.w)).join("")}</div>` : ""; }).join("");
     if (spQ){ const l = all.flatMap(x => (x.full||"").split("\n").filter(p => p.length > 12 && spHit(p) && !x.quotes.some(q => q.t === p)).map(p => [x,p])).slice(0,40);
       if (l.length) body += `<div class="panel"><h3>연설문 본문에서 찾은 문장 <span class="status">${l.length}</span></h3>${l.map(([x,p]) => spQuote(x,p)).join("")}</div>`; }
-    const nw = spTheme ? [] : spNews();
+    const nw = spTheme || spKind ? [] : spNews();
     if (nw.length) body += `<div class="panel"><h3>최근 보도 속 말씀 <span class="status">기사 제목 기준 · 자동 수집</span></h3>${nw.map(([x,t]) => `<div class="spq"><p>${spMark(t)}</p><div class="spf"><span>${spDate(x.date.slice(0,10))} ${esc(x.source||x.dept||"")}</span><a class="btn soft" href="${esc(x.link)}" target="_blank" rel="noopener">기사 보기</a></div></div>`).join("")}</div>`;
   } else if (spMode === "캐치프레이즈"){
     const by = Object.fromEntries(all.map(x => [x.id, x])), cs = (SP.catch||[]).filter(c => spHit(c.k + c.m + c.g));
@@ -1744,6 +1746,7 @@ function bindSpeech(){
   const m = $("#main");
   m.querySelectorAll("[data-spm]").forEach(b => b.onclick = () => { spMode = b.dataset.spm; spPol = ""; render(); });
   m.querySelectorAll("[data-spt]").forEach(b => b.onclick = () => { spTheme = b.dataset.spt; render(); });
+  m.querySelectorAll("[data-spk]").forEach(b => b.onclick = () => { spKind = b.dataset.spk; render(); });
   m.querySelectorAll("[data-spo]").forEach(b => b.onclick = () => { spPol = b.dataset.spo; render(); });
   m.querySelectorAll("[data-spp]").forEach(b => b.onclick = () => { spMode = "정책별"; spPol = b.dataset.spp; spQ = ""; render(); const e = $("#po-" + spPol); if (e){ e.scrollIntoView({block:"start"}); scrollBy(0, innerWidth < 900 ? -190 : -70); } });
   m.querySelectorAll("[data-spc]").forEach(b => b.onclick = () => spCopy(b.dataset.spc));
