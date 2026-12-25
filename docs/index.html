@@ -1286,7 +1286,7 @@ const pHas = (p, t) => !t || (!pTeams(p).length && !p.noteam) || pTeams(p).inclu
 const pPool = () => P.people.filter(p => pHas(p, curTeam()));
 const pFind = p => { const t = q.trim(); return !t || t.split(/\s+/).every(w => [p.name, p.title, p.party, p.group, p.sub, ...[].concat(p.now || [])].join(" ").includes(w)); };
 const pShown = () => pPool().filter(p => pIn(p, pgrp) && pFind(p));
-const PFOLD = ["경기도의회", "서울시의회"];      // 인원이 많아 전체 화면에서는 접어 두는 구분
+const PFOLD = ["경기도 과장", "경기도의회", "서울시의회"];      // 인원이 많아 전체 화면에서는 접어 두는 구분
 function profileView(){
   if (!P) return '<div class="empty">프로필 자료를 불러오지 못했습니다.</div>';
   const no = v => !v || v === "-" || v === "확인 필요";
@@ -1301,7 +1301,7 @@ function profileView(){
     ${(p.links||[]).length ? `<div class="plinks"><span>바로 가기</span>${p.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
     <details class="psrc"><summary>출처 ${p.sources.length}건</summary>${p.sources.map(s => `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} ${esc(s.date)}</div>`).join("")}</details>
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
-  const foldBox = (g, ok) => { const n = pPool().filter(p => p.group === g && ok(p)).length; return n ? `<div class="panel pfold"><h3>${esc(g)}<span class="status">${n}명</span></h3><button class="btn soft" data-pgrp="${esc(g)}">의원 ${n}명 보기</button><span class="status">위 분류에서 위원회를 누르거나, 검색 칸에 의원 이름을 넣어도 됩니다.</span></div>` : ""; };
+  const foldBox = (g, ok) => { const n = pPool().filter(p => p.group === g && ok(p)).length; return n ? `<div class="panel pfold"><h3>${esc(g)}<span class="status">${n}명</span></h3><button class="btn soft" data-pgrp="${esc(g)}">${/의회$/.test(g) ? "의원" : "과장"} ${n}명 보기</button><span class="status">위 분류에서 ${/의회$/.test(g) ? "위원회" : "분야"}를 누르거나, 검색 칸에 이름을 넣어도 됩니다.</span></div>` : ""; };
   return `<div class="panel"><h3>${curTeam() ? esc(curTeam()) + " 관련 주요 인사" : "미래전략담당관 업무 관련 주요 인사"}</h3>
     <div class="status">${curTeam() ? `담당 인사 ${pPool().filter(p=>pTeams(p).length).length}명을 먼저, 모든 팀 공통 인사 ${pPool().filter(p=>!pTeams(p).length).length}명을 뒤에 보여 줍니다.` : "「팀별로 보기」에서 팀을 누르면 그 팀 관련 인사만 볼 수 있습니다."}</div>
     <details class="pguide"><summary>이용 안내 · 정리 ${esc(P.updated)}</summary><div class="status">${esc(P.note)}<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div></details>
