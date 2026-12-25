@@ -435,7 +435,7 @@ body:not(.desk) .refs{grid-template-columns:repeat(9,minmax(0,1fr))}
 .och{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-top:11px}.och span{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:17px;font-weight:600;padding:7px 12px;border-radius:9px;background:color-mix(in srgb,var(--b) 12%,transparent)}.och .op{font-size:17px;margin-left:0}.ou.hl .och span{background:color-mix(in srgb,var(--a) 18%,transparent)}
 .omemo{font-size:15.5px;line-height:1.6;color:var(--ink);opacity:.82}
 .owg .ogrid{display:block;columns:440px;column-gap:14px}.owg .ou{break-inside:avoid;margin-bottom:14px}.owrow{gap:8px;margin-top:12px}.owrow>div{padding:11px 14px;border-radius:10px;background:color-mix(in srgb,var(--b) 11%,transparent)}.owrow>div.gg{background:color-mix(in srgb,#1b7f3c 17%,transparent)}
-.oorg{font-size:15px;line-height:1.45;opacity:.86;word-break:keep-all}.oorg b{margin-right:7px}.oorg span{margin-left:7px}
+.oorg{font-size:15px;line-height:1.45;opacity:.86;word-break:keep-all}.oorg b{margin-right:7px}.oorg span{margin-left:7px}.oorg .op{font-size:15px}
 .oman{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:2px;word-break:keep-all}.odp{font-size:19px;font-weight:800}.ow1{font-size:17.5px}.ow1 b{font-weight:800}.ow0{font-size:15px;opacity:.7}.otel{font-size:16px;color:inherit;text-decoration:none;white-space:nowrap}.oat{font-size:13.5px;color:inherit;opacity:.68;white-space:nowrap}a.oat{text-decoration:underline;text-underline-offset:3px}
 .owrow .d{font-size:16px;line-height:1.55;margin-top:4px;opacity:.92}
 .ocs button{font-size:17px;padding:10px 20px}.omode button{font-size:16px;padding:8px 16px}.otop>*{font-size:19px}.otop .op{font-size:18px}
@@ -1322,7 +1322,7 @@ const pHas = (p, t) => !t || (!pTeams(p).length && !p.noteam) || pTeams(p).inclu
 const pPool = () => P.people.filter(p => pHas(p, curTeam()));
 const pFind = p => { const t = q.trim(); return !t || t.split(/\s+/).every(w => [p.name, p.title, p.party, p.group, p.sub, ...[].concat(p.now || [])].join(" ").includes(w)); };
 const pShown = () => pPool().filter(p => pIn(p, pgrp) && pFind(p));
-const PFOLD = ["경기도 과장", "경기도의회", "서울시의회"];      // 인원이 많아 전체 화면에서는 접어 두는 구분
+const PFOLD = ["중앙부처 실·과장", "경기도 과장", "경기도의회", "서울시의회"];      // 인원이 많아 전체 화면에서는 접어 두는 구분
 /* 조직도: profiles.json 의 org — 중앙부처·경기도·연천군. 이름을 누르면 그 인물 프로필로 */
 let pview = "인물", ochart = "미래전략담당관", omode = "업무별";
 const pviewBar = () => P && P.org ? `<div class="pvw">${["인물","조직도"].map(v => `<button data-pview="${v}" class="${pview===v?"on":""}" aria-pressed="${pview===v}">${v}</button>`).join("")}</div>` : "";
@@ -1334,12 +1334,12 @@ function orgView(){
     <div class="status" style="margin-top:10px">${esc(C.note)}<br>파란 이름을 누르면 그 인물 프로필로 이동합니다. 위 검색 칸에 부서나 이름을 넣으면 해당 칸만 보입니다.</div>
     <details class="psrc"><summary>출처 ${C.src.length}건 · 정리 ${esc(P.org.updated)}</summary>${C.src.map(x => `<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> ${esc(x.date)}</div>`).join("")}</details></div>`;
   if (C.kind === "work"){      // 미래전략담당관 업무별 상위부서 : 업무별 / 부처별 두 가지로 보기. 행 = [기관, 실·국, 과, 사무, 과장(또는 인물 id), 전화, 기준, 출처, 실·국장]
-    const ct = curTeam(), all = []; for (const t of C.teams) if (!ct || t.t === ct) for (const u of t.units) for (const r of u.rows) all.push({t:t.t, w:u.n, memo:u.memo, m:r[0], b:r[1], d:r[2], j:r[3], h:r[4] || "", tel:r[5] || "", at:r[6] || "", u:r[7] || "", bh:r[8] || ""});
-    const ok = all.filter(x => !k || [x.t, x.w, x.m, x.b, x.d, x.j, x.bh, x.h, (by(x.h) || {}).name || "", (by(C.min[x.m]) || {}).name || ""].join(" ").includes(k));
+    const ct = curTeam(), all = []; for (const t of C.teams) if (!ct || t.t === ct) for (const u of t.units) for (const r of u.rows) all.push({t:t.t, w:u.n, memo:u.memo, m:r[0], b:r[1], d:r[2], j:r[3], h:r[4] || "", tel:r[5] || "", at:r[6] || "", u:r[7] || "", bh:r[8] || "", bid:r[9] || "", po:r[10] || ""});
+    const ok = all.filter(x => !k || [x.t, x.w, x.m, x.b, x.d, x.j, x.bh, (by(x.bid) || {}).name || "", x.h, (by(x.h) || {}).name || "", (by(C.min[x.m]) || {}).name || ""].join(" ").includes(k));
     const post = d => /과$/.test(d) ? "과장" : /팀$/.test(d) ? "팀장" : /단$/.test(d) ? "단장" : "";
-    const who = x => (by(x.h) ? `<span class="ow1">${post(x.d)} ${nm(x.h)}</span>` : x.h ? `<span class="ow1">${post(x.d)} <b>${esc(x.h)}</b></span>` : `<span class="ow0">${post(x.d)} ${/비공개/.test(x.at) ? "이름 비공개" : "확인 필요"}</span>`)
+    const who = x => (by(x.h) ? `<span class="ow1">${(x.po || post(x.d))} ${nm(x.h)}</span>` : x.h ? `<span class="ow1">${(x.po || post(x.d))} <b>${esc(x.h)}</b></span>` : `<span class="ow0">${(x.po || post(x.d))} ${/비공개/.test(x.at) ? "이름 비공개" : "확인 필요"}</span>`)
       + (x.tel ? `<a class="otel" href="tel:${esc(x.tel)}">${esc(x.tel)}</a>` : "") + (x.h && x.at ? (x.u ? `<a class="oat" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.at)}</a>` : `<span class="oat">${esc(x.at)}</span>`) : "");
-    const row = (x, org, d) => `<div class="${x.m === "경기도" ? "gg" : ""}"><div class="oorg">${org ? `<b>${esc(x.m)}</b>` : ""}${esc(x.b)}${x.bh ? `<span>${esc(x.bh)}</span>` : ""}</div><div class="oman"><b class="odp">${esc(x.d)}</b>${who(x)}</div><div class="d">${d}</div></div>`;
+    const row = (x, org, d) => `<div class="${x.m === "경기도" ? "gg" : ""}"><div class="oorg">${org ? `<b>${esc(x.m)}</b>` : ""}${esc(x.b)}${x.bh || x.bid ? `<span>${esc(x.bh)}${x.bid ? " " + nm(x.bid) : ""}</span>` : ""}</div><div class="oman"><b class="odp">${esc(x.d)}</b>${who(x)}</div><div class="d">${d}</div></div>`;
     const uniq = a => [...new Set(a)];
     const g = omode === "업무별"
       ? uniq(ok.map(x => x.t)).map(t => `<div class="panel oblk owg"><h3>${esc(t)}<span class="status">업무 ${uniq(ok.filter(x => x.t === t).map(x => x.w)).length}개</span></h3><div class="ogrid">${uniq(ok.filter(x => x.t === t).map(x => x.w)).map(w => { const l = ok.filter(x => x.t === t && x.w === w);
@@ -1380,7 +1380,7 @@ function peopleView(){
     ${(p.links||[]).length ? `<div class="plinks"><span>바로 가기</span>${p.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
     <details class="psrc"><summary>출처 ${p.sources.length}건</summary>${p.sources.map(s => `<div>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} ${esc(s.date)}</div>`).join("")}</details>
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
-  const foldBox = (g, ok) => { const n = pPool().filter(p => p.group === g && ok(p)).length; return n ? `<div class="panel pfold"><h3>${esc(g)}<span class="status">${n}명</span></h3><button class="btn soft" data-pgrp="${esc(g)}">${/의회$/.test(g) ? "의원" : "과장"} ${n}명 보기</button><span class="status">위 분류에서 ${/의회$/.test(g) ? "위원회" : "분야"}를 누르거나, 검색 칸에 이름을 넣어도 됩니다.</span></div>` : ""; };
+  const foldBox = (g, ok) => { const n = pPool().filter(p => p.group === g && ok(p)).length; return n ? `<div class="panel pfold"><h3>${esc(g)}<span class="status">${n}명</span></h3><button class="btn soft" data-pgrp="${esc(g)}">${/의회$/.test(g) ? "의원" : /^중앙/.test(g) ? "실·과장" : "과장"} ${n}명 보기</button><span class="status">위 분류에서 ${/의회$/.test(g) ? "위원회" : "분야"}를 누르거나, 검색 칸에 이름을 넣어도 됩니다.</span></div>` : ""; };
   return `<div class="panel"><h3>${curTeam() ? esc(curTeam()) + " 관련 주요 인사" : "미래전략담당관 업무 관련 주요 인사"}</h3>
     <div class="status">${curTeam() ? `담당 인사 ${pPool().filter(p=>pTeams(p).length).length}명을 먼저, 모든 팀 공통 인사 ${pPool().filter(p=>!pTeams(p).length).length}명을 뒤에 보여 줍니다.` : "「팀별로 보기」에서 팀을 누르면 그 팀 관련 인사만 볼 수 있습니다."}</div>
     <details class="pguide"><summary>이용 안내 · 정리 ${esc(P.updated)}</summary><div class="status">${esc(P.note)}<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div></details>
