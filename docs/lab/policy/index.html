@@ -200,10 +200,11 @@ tr.yc td{background:rgba(34,178,75,.14)}
 .seg button{border:0;background:none;min-height:38px;border-radius:9px;padding:0 13px;font-weight:700;color:var(--sub)}
 .seg button[aria-pressed=true]{background:#fff;color:#004b8b;box-shadow:0 1px 4px rgba(20,50,90,.16)}
 #map{display:block;width:100%;height:auto;max-height:max(420px,calc(100dvh - 330px));touch-action:manipulation}
-#map .u{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+#map .u{stroke:#fff;stroke-width:.75;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
 #map .u:hover{filter:brightness(.92)}#map .u.dim{opacity:.18}
-#map .sd{fill:none;stroke:#26384a;stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
-#map .on{fill:none;stroke:#0b1f3f;stroke-width:3.4;vector-effect:non-scaling-stroke;pointer-events:none}
+#map .sd{fill:none;stroke:#22384f;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.8}#map .cs{fill:none;stroke:#3f5a72;stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.75}#map .sea{fill:none;stroke:rgba(70,140,200,.13);stroke-width:9;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}#map .wt{fill:#cfe4f3;stroke:#8fb3cd;stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}#map .ul rect{fill:rgba(255,255,255,.35);stroke:rgba(34,56,79,.35);stroke-width:1;vector-effect:non-scaling-stroke}#map .ul{pointer-events:none}#map .ul circle{fill:#d14b40;fill-opacity:.84}
+#map .on{fill:none;stroke:#0b1f3f;stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+#map .on0{fill:none;stroke:rgba(255,255,255,.9);stroke-width:5.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 #map text{font-weight:800;fill:#101c28;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-linejoin:round;text-anchor:middle;pointer-events:none}
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--sub);margin:4px 2px 8px}.key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 .sig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
@@ -511,6 +512,7 @@ const sig = u => u.vs || "n";
 const uname = u => u.g === "본청" ? u.s : u.g, ukey = u => u.s + " " + u.g;
 const pct = c => (c > 0 ? "+" : c < 0 ? "−" : "") + Math.abs(c).toFixed(2) + "%";
 const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + nf(Math.abs(n));
+const ulBox = px => { const [x, y] = MP.ul; return `<g class="ul"><rect x="${x - 34}" y="${y - 27}" width="88" height="54" rx="7"/><circle cx="${x + 34}" cy="${y + 2}" r="1.9"/><circle cx="${x + 39}" cy="${y}" r="1.6"/></g>`; }, ulTxt = px => `<text x="${MP.ul[0] + 10}" y="${MP.ul[1] + 27 + 13 * px}" font-size="${11 * px}">울릉·독도</text>`;
 function drawMap(){
   if (!MP) { $("who").textContent = "지도를 불러오는 중입니다"; return; }
   const U = MP.units, inS = U.filter(u => !st.ms || u.s === st.ms);
@@ -518,16 +520,16 @@ function drawMap(){
   $("sig3").innerHTML = L ? L.cards : ["r", "y", "g"].map(k => `<button data-mf="${k}" style="--c:${SG[k][0]}" aria-pressed="${st.mf === k}"><i></i><div><b>${inS.filter(u => sig(u) === k).length}곳</b><span>${SG[k][1]}</span></div></button>`).join("");
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
   const cur = U.find(u => ukey(u) === st.mu) || U[0], sd = MP.sido.find(x => x.s === st.ms);
-  let vb = [0, 0, MP.w, MP.h];
+  let vb = [-8, -8, MP.w + 16, MP.h + 16];
   if (sd){ const [a, b, c, d] = sd.b, p = Math.max(c - a, d - b) * .05; vb = [a - p, b - p, c - a + 2 * p, d - b + 2 * p]; }
   const fill = u => L ? L.fill(u) : st.mode === "sig" ? SG[sig(u)][0] : u.rep[0] ? COLOR[u.rep[0].f] : "#b9c3cc";
   const hide = u => (st.ms && u.s !== st.ms) || (!L && st.mf && sig(u) !== st.mf);
   const svg = $("map"); svg.setAttribute("viewBox", vb.join(" "));
   const W = svg.clientWidth || 600, H = Math.min(W * vb[3] / vb[2], parseFloat(getComputedStyle(svg).maxHeight) || 1e4), px = Math.max(vb[2] / W, vb[3] / H), f = (sd ? 13 : 12) * px;
   const lab = sd ? inS : [];
-  svg.innerHTML = `<g fill-opacity=".82">${U.map(u => `<path class="u${hide(u) ? " dim" : ""}" d="${u.d}" fill="${fill(u)}" data-u="${esc(ukey(u))}"><title>${esc(uname(u))} ${L ? esc(L.tip(u)) : `${SG[sig(u)][1]}${u.rep[0] ? " · " + esc(u.rep[0].n) : ""}`}</title></path>`).join("")}</g>`
-    + MP.sido.map(s => `<path class="sd" d="${s.d}"/>`).join("") + `<path class="on" d="${cur.d}"/>`
-    + `<g font-size="${f}" stroke-width="${3 * px}">${sd ? lab.map(u => `<text x="${u.x}" y="${u.y}">${esc(uname(u))}</text>`).join("") : MP.sido.map(s => { const c = [(s.b[0] + s.b[2]) / 2, (s.b[1] + s.b[3]) / 2], m = SPOT[s.s] || c; return `<text x="${m[0]}" y="${m[1]}">${SHORT[s.s]}</text>`; }).join("") + `<text x="${cur.x}" y="${cur.y - 8 * px}" fill="#0b2e66">${st.ms ? "" : esc(uname(cur))}</text>`}</g>`;
+  svg.innerHTML = `<path class="sea" d="${MP.coast}"/>${ulBox(px)}<g fill-opacity=".84" fill-rule="evenodd">${U.map(u => `<path class="u${hide(u) ? " dim" : ""}" d="${u.d}" fill="${fill(u)}" data-u="${esc(ukey(u))}"><title>${esc(uname(u))} ${L ? esc(L.tip(u)) : `${SG[sig(u)][1]}${u.rep[0] ? " · " + esc(u.rep[0].n) : ""}`}</title></path>`).join("")}</g>`
+    + `<path class="wt" d="${MP.water}"/><path class="sd" d="${MP.inner}"/><path class="cs" d="${MP.coast}"/>` + `<path class="on0" d="${cur.d}"/><path class="on" d="${cur.d}"/>`
+    + `<g font-size="${f}" stroke-width="${3 * px}">${sd ? lab.map(u => `<text x="${u.x}" y="${u.y}">${esc(uname(u))}</text>`).join("") : MP.sido.map(s => { const c = [(s.b[0] + s.b[2]) / 2, (s.b[1] + s.b[3]) / 2], m = SPOT[s.s] || c; return `<text x="${m[0]}" y="${m[1]}">${SHORT[s.s]}</text>`; }).join("") + `<text x="${cur.x}" y="${cur.y - 8 * px}" fill="#0b2e66">${st.ms ? "" : esc(uname(cur))}</text>`}${sd ? "" : ulTxt(px)}</g>`;
   $("mkey").innerHTML = L ? L.key : st.mode === "sig" ? ["r", "y", "g"].map(k => `<span><i style="background:${SG[k][0]}"></i>${SG[k][1]}</span>`).join("")
     : [...new Set(U.filter(u => u.rep[0]).map(u => u.rep[0].f))].map(x => `<span><i style="background:${COLOR[x]}"></i>${x}</span>`).join("");
   const s = sig(cur), c = rate(cur), five = cur.p20 ? (cur.pop / cur.p20 - 1) * 100 : null;
@@ -871,8 +873,8 @@ $("copyT").onclick = () => {
 
 async function draw0(){
   try { const q = await fetch("map.json", {cache:"no-cache"}); if (!q.ok) throw 0; MP = await q.json(); } catch { $("who").textContent = "지도를 불러오지 못했습니다. 화면을 새로 고쳐 주세요."; return; }
-  for (const s of MP.sido){ const l = MP.units.filter(u => u.s === s.s && !/^(울릉군|옹진군|신안군)$/.test(u.g)); SPOT[s.s] = [l.reduce((a, u) => a + u.x, 0) / l.length, l.reduce((a, u) => a + u.y, 0) / l.length]; }
-  for (const [k, x, y] of [["경기도", 34, 42], ["인천광역시", -34, 4], ["서울특별시", 0, -4], ["세종특별자치시", -4, -6], ["대구광역시", 0, 6]]) if (SPOT[k]) SPOT[k] = [SPOT[k][0] + x, SPOT[k][1] + y];
+  for (const s of MP.sido) SPOT[s.s] = s.c;
+  for (const [k, x, y] of [["경기도", 0, 10], ["서울특별시", 0, 0], ["인천광역시", -20, 0]]) SPOT[k] = [SPOT[k][0] + x, SPOT[k][1] + y];
   $("msido").innerHTML = `<option value="">전국</option>` + MP.sido.map(s => `<option${s.s === st.ms ? " selected" : ""}>${esc(s.s)}</option>`).join("");
   $("mapnote").textContent = "신호등은 행정안전부 재지정 결과(2026년 10월)입니다. 인구감소지역 92곳은 빨강, 인구감소관심지역 18곳은 노랑이며 모두 110곳입니다. 인구활력+지역 12곳은 원래 구분에 넣고 이름표로 표시했습니다. 대표 인구정책은 정부24에서 자체 인구정책을 자동으로 고른 것이라 실제 대표 시책과 다를 수 있습니다. 자료: 행정안전부, 국가데이터처 KOSIS, 정부24. 경계: vuski/admdongkor(CC BY 4.0), 울릉군은 위치를 옮겨 표시.";
   const gj = async n => { try { const b = await fetch(n, {cache:"no-cache"}); return b.ok ? await b.json() : null; } catch { return null; } };
