@@ -565,6 +565,26 @@ body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;p
 </style>
 </head>
 <body>
+<!-- 사이트 전체 비밀번호: 맞아야 뉴스와 참고자료가 열림. 비밀번호·열쇠는 이 파일에 없음(열쇠 서버가 확인) -->
+<style>
+#gate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;color:#10233f;background:radial-gradient(60% 45% at 8% 20%,rgba(31,111,209,.24),transparent 70%),radial-gradient(55% 40% at 95% 45%,rgba(34,178,75,.2),transparent 70%),linear-gradient(160deg,#eaf1fb,#eef7f1)}
+#gate[hidden]{display:none}#gate form[hidden]{visibility:hidden;display:block}
+#gate form{width:min(100%,380px);padding:28px 24px;text-align:center;background:rgba(255,255,255,.8);border:1px solid #fff;border-radius:18px;box-shadow:0 12px 36px rgba(20,50,90,.14)}
+#gate .gb{display:inline-block;padding:2px 12px 3px;border-radius:8px;background:linear-gradient(90deg,#e6eefa,#e4f6f1);border:1px solid #cddcee;font-weight:900;font-size:19px;color:#0b2e66}
+#gate h2{margin:12px 0 16px;font-size:21px;color:inherit}#gate label{display:block;margin-bottom:8px;font-size:16px}
+#gate input{width:100%;min-height:52px;border:1px solid #b9c8dc;border-radius:12px;background:#fff;color:#10233f;text-align:center;font-size:22px}
+#gate button{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:12px;background:#005dab;color:#fff;font-weight:700;font-size:17px}#gate button:disabled{opacity:.55}
+#gate p{margin:12px 0 0;min-height:48px;color:#a32a20;font-size:15px;word-break:keep-all}
+body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}
+@media(prefers-color-scheme:dark){#gate{color:#e8eef7;background:linear-gradient(160deg,#0f1a2b,#0f2320)}#gate form{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}#gate input{background:#0b1420;color:#fff;border-color:#40536d}#gate button{background:#2f7fd0}#gate p{color:#ffb0a6}}
+</style>
+<div id="gate" hidden><form hidden>
+  <span class="gb">미래 LAB</span><h2>뉴스·보도자료</h2>
+  <label for="refpw">비밀번호 입력</label>
+  <input id="refpw" type="password" maxlength="200" autocomplete="off" required>
+  <button id="refgo">열기</button><p id="refmsg" role="alert"></p>
+</form></div>
+<script>if (location.hostname.endsWith("github.io")){ document.getElementById("gate").hidden = false; document.body.classList.add("locked"); }</script>
 <div class="wrap">
 <header class="lab">
   <svg class="mL-play mlogo" aria-hidden="false" viewBox="0 25 552 145" role="img" aria-label="미래전략 — 인구정책, 균형발전, 투자유치, 정책사업, 민군협력. 다함께 미래로 Yes, 연천!">
@@ -1323,8 +1343,22 @@ async function refSubmit(pw){
   if (r && r.ok) try { await refOpen(r.key); try { sessionStorage.setItem(REF_KEY, r.key); } catch(e){} }
     catch(e){ refMsg = e.name === "OperationError" ? "열쇠가 자료와 맞지 않습니다. 미래전략담당관 인구정책팀에 알려 주세요." : "자료를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요."; }
   refBusy = false;
-  if (refKey) return render();
+  if (refKey) return gateDone ? gateDone() : render();
   refPaint(); const i = $("#refpw"); if (i){ i.value = ""; i.focus(); }
+}
+/* 사이트를 열 때: 같은 창에서 이미 열었으면 그대로, 아니면 비밀번호를 받음.
+   비밀번호를 아직 정하지 않았으면(열쇠 서버 준비 전) 뉴스만 열고 참고자료 두 탭은 잠가 둠 */
+let gateDone = null;
+async function siteStart(){
+  const g = $("#gate"); if (!REF_SITE || !g) return;
+  const open = () => { g.remove(); document.body.classList.remove("locked"); };
+  await refRestore(); if (refKey) return open();
+  const f = g.querySelector("form"), wait = new Promise(r => gateDone = r);
+  const show = () => { f.hidden = false; $("#refpw").focus(); };
+  f.onsubmit = e => { e.preventDefault(); refSubmit($("#refpw").value); };
+  const t = setTimeout(show, 2500);
+  fetch(REF_API, {credentials:"omit"}).then(r => r.json()).then(j => { if (j.ok && j.ready && j.ready.news === false) gateDone(); }).catch(() => {}).finally(() => { clearTimeout(t); if (g.isConnected) show(); });
+  await wait; gateDone = null; open();
 }
 function refPaint(){ const b = $("#refgo"), m = $("#refmsg"); if (b){ b.disabled = refBusy; b.textContent = refBusy ? "확인 중" : "열기"; } if (m) m.textContent = refMsg; }
 const refView = t => `<form class="panel reflock" id="refform"><h3>${t}</h3><label for="refpw">비밀번호를 입력하면 볼 수 있습니다</label><input id="refpw" type="password" maxlength="200" autocomplete="off" required><button class="btn" id="refgo">열기</button><p id="refmsg" role="alert">${esc(refMsg)}</p></form>`;
@@ -2404,7 +2438,7 @@ if ("serviceWorker" in navigator && location.hostname.endsWith("github.io")) {
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) newVer = true; });
   document.addEventListener("visibilitychange", () => { if (newVer && document.visibilityState === "visible" && !document.querySelector(".modal") && !padd) location.reload(); });
 }
-load(false).then(() => initClaudeApp()).catch(() => {}).then(() => { wnNotify(); return autoRefresh(); });   // 연 직후 한 번 더 확인
+siteStart().then(() => load(false)).then(() => initClaudeApp()).catch(() => {}).then(() => { wnNotify(); return autoRefresh(); });   // 연 직후 한 번 더 확인
 </script>
 </body>
 </html>
