@@ -1,0 +1,38 @@
+/* 휴대폰·태블릿판: 화면 크기와 방향에 따라 시작 화면 배치·글자 크기를 바꿈 (업무도구 PC판은 이 파일을 쓰지 않음) */
+#mapIntro .mi-k{font-size:clamp(12px,1.7vmin,18px)}
+#mapIntro .mi-t{font-size:clamp(21px,3.4vmin,40px)}
+#mapIntro .mi-big{font-size:clamp(50px,8vmin,96px)}
+#mapIntro .mi-big small{font-size:clamp(18px,2.6vmin,32px)}
+#mapIntro .mi-sub{font-size:clamp(16px,2.2vmin,26px)}
+#mapIntro .mi-sub b{font-size:clamp(21px,3vmin,36px)}
+#mapIntro .mi-leg div{font-size:clamp(12.5px,1.7vmin,19px);padding:.4em .75em}
+#mapIntro .mi-leg b{font-size:1.08em}
+#mapIntro .mi-bot{font-size:clamp(14px,2vmin,23px)}
+#mapIntro .mn-h{font-size:clamp(20px,3.2vmin,38px)}
+#mapIntro .mn-g{font-size:clamp(13px,1.9vmin,21px)}
+#mapIntro .mn-col li{font-size:clamp(10px,1.25vh,15px)}
+#mapIntro .mi-skip{font-size:clamp(13px,1.7vmin,18px)}
+/* 세로로 긴 태블릿: 목록 폭을 제한하고 글자를 키움 */
+@media (orientation:portrait) and (min-width:700px){
+  #mapIntro .mn-cols{max-width:760px}
+  #mapIntro .mn-col{padding:10px 16px}
+}
+/* 가로 화면(태블릿 가로·접는 폰 펼침): 지도는 왼쪽, 건수·사업비·사업군은 오른쪽 / 사업명은 사업군별로 옆으로 나란히 */
+@media (orientation:landscape) and (min-width:700px){
+  #mapIntro .mi-stage{flex-direction:row;gap:5vw}
+  #mapIntro svg{width:min(48vw,calc((100vh - 230px) * 1.03))}
+  #mapIntro .mi-side{min-width:26vw}
+  #mapIntro .mi-leg{flex-direction:column;align-items:center;margin-top:2.4vh;gap:.9vh}
+  #mapIntro .mi-names{padding:3vh 3vw 8vh}
+  #mapIntro .mn-cols{flex-direction:row;align-items:stretch;gap:1.2vw;max-width:1500px}
+  #mapIntro .mn-col{flex:1 1 0;min-width:0;padding:1.4vh 1vw}
+  #mapIntro .mn-col li{font-size:clamp(11px,1.9vh,17px);line-height:1.55;white-space:normal}
+}
+/* 낮은 가로 화면(휴대폰 가로) */
+@media (orientation:landscape) and (max-height:480px){
+  #mapIntro svg{width:min(40vw,calc((100vh - 110px) * 1.03))}
+  #mapIntro .mi-t{font-size:18px}#mapIntro .mi-big{font-size:40px}
+  #mapIntro .mn-col li{font-size:9.5px;line-height:1.25;white-space:nowrap}
+}
+@media (orientation:portrait) and (min-width:700px){#mapIntro .mn-col li{font-size:min(15px,1.3vh)}}
+@media (orientation:landscape) and (max-height:480px){#mapIntro .mi-k{display:none}#mapIntro .mi-t{margin-top:0}#mapIntro svg{width:min(38vw,calc((100vh - 80px) * 1.03))}}

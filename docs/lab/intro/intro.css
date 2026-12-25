@@ -1,0 +1,64 @@
+/* 업무도구 시작 화면 — 인구균형 상황판 시작 애니메이션과 같은 모양(남색 바탕·경기천년제목체) */
+@font-face{font-family:'GyeonggiTitleM';src:url(gt.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+#mapIntro{--fT:'GyeonggiTitleM','Malgun Gothic',sans-serif;--fB:'GyeonggiTitleM','Malgun Gothic',sans-serif;font-family:var(--fB);position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 90% at 50% 40%,#16305a 0%,#0b1a33 55%,#070f1f 100%);color:#e8eef8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 16px 46px;opacity:0;transition:opacity .45s;overflow:hidden}
+#mapIntro.on{opacity:1}#mapIntro.out{opacity:0;transform:scale(1.04);transition:opacity .9s,transform 1s;pointer-events:none}
+#mapIntro .mi-top{text-align:center;animation:miUp 1.2s .2s both}
+#mapIntro .mi-k{font-size:13px;letter-spacing:.18em;color:rgba(232,238,248,.6);font-weight:700}
+#mapIntro .mi-t{font-size:23px;font-weight:900;margin-top:6px;font-family:var(--fT)}#mapIntro .mi-t b{color:#ffd166}
+#mapIntro .mi-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%}
+#mapIntro svg{width:min(92vw,calc((100vh - 470px) * 1.03));height:auto;overflow:visible}
+#mapIntro .mia{fill:var(--c);fill-opacity:0;stroke:rgba(255,255,255,.85);stroke-width:2;stroke-dasharray:4000;stroke-dashoffset:4000;animation:miDraw 2.2s var(--d) ease-out forwards,miFill 1.3s calc(var(--d) + 1.2s) ease-out forwards}
+#mapIntro .mil{font-family:var(--fT);font-size:30px;font-weight:900;fill:rgba(255,255,255,.92);text-anchor:middle;paint-order:stroke;stroke:rgba(11,26,51,.55);stroke-width:4px;opacity:0;animation:miFade 1s var(--d) ease-out forwards}
+#mapIntro .mi-skip{position:absolute;right:16px;bottom:16px;font:inherit;font-size:13px;color:rgba(232,238,248,.8);background:rgba(255,255,255,.08);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}#mapIntro .mi-skip:hover{background:rgba(255,255,255,.16)}
+@keyframes miDraw{to{stroke-dashoffset:0}}@keyframes miFill{to{fill-opacity:.8}}@keyframes miFade{to{opacity:1}}
+@keyframes miUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 마지막 문구 */
+#mapIntro .mi-top,#mapIntro .mi-stage,#mapIntro .mi-bot{transition:opacity 1.2s,filter 1.2s,transform 1.2s}
+#mapIntro.fin .mi-stage,#mapIntro.fin .mi-bot{opacity:.12;filter:blur(3px);transform:scale(.97)}
+#mapIntro.fin .mi-top{animation:none!important;opacity:0;transition:opacity 1s}
+#mapIntro .mi-fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;pointer-events:none;font-family:var(--fT);font-weight:700;font-size:clamp(34px,11vw,58px);line-height:1.25;letter-spacing:-.01em;color:#fff;text-align:center}
+#mapIntro .mi-fin span{opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s;color:#fff;filter:drop-shadow(0 4px 22px rgba(0,0,0,.35))}
+#mapIntro.fin .mi-fin span{opacity:1;transform:none;transition-delay:.2s}#mapIntro.fin .mi-fin span+span{transition-delay:.7s}
+#mapIntro .mi-fin i{font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .02em}
+#mapIntro .mi-fin .g1{background-image:linear-gradient(90deg,#4fa9ff 0%,#3fb7c9 50%,#3ec27a 100%)}
+#mapIntro .mi-fin .g2{background-image:linear-gradient(90deg,#ffd166 0%,#ff9f6b 55%,#ff7a8a 100%)}
+#mapIntro .mi-burst{position:absolute;left:50%;top:50%;width:76vmin;height:76vmin;margin:-38vmin 0 0 -38vmin;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,209,102,.38) 0%,rgba(79,169,255,.18) 42%,transparent 70%)}
+#mapIntro.fin .mi-burst{animation:miBurst 2.8s .2s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes miBurst{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:.55;transform:scale(1.35)}}
+#mapIntro .mi-line{display:block;height:2px;width:0;margin:20px 0 22px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),#ffd166,rgba(255,255,255,.45),transparent);box-shadow:0 0 14px rgba(255,209,102,.55)}
+#mapIntro.fin .mi-line{animation:miLine 1.1s .55s cubic-bezier(.16,1,.3,1) forwards}
+#mapIntro.quick.fin .mi-line{animation-delay:.3s}
+@keyframes miLine{to{width:min(520px,66vw)}}
+/* 짧은 판: 문구만 */
+#mapIntro.quick .mi-top,#mapIntro.quick .mi-stage,#mapIntro.quick .mi-bot,#mapIntro.quick .mi-names{display:none}
+#mapIntro.quick.fin .mi-fin span{transition-delay:.1s}#mapIntro.quick.fin .mi-fin span+span{transition-delay:.5s}
+/* 사업 위치 점·건수·사업군 */
+#mapIntro .mip{opacity:0;animation:miFade .01s var(--d) forwards}
+#mapIntro .mip-d{fill:var(--c);stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:miDrop .8s var(--d) cubic-bezier(.2,1.4,.4,1) both}
+#mapIntro .mip-g{fill:var(--c);opacity:0;animation:miGlowA 2s var(--d) ease-out forwards}
+#mapIntro .mip-r{fill:none;stroke:var(--c);stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0;animation:miRing 1.6s var(--d) ease-out}
+@keyframes miDrop{0%{transform:translateY(-40px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+@keyframes miGlowA{0%{opacity:0}30%{opacity:.9}100%{opacity:.45}}
+@keyframes miRing{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+@keyframes miIn{to{opacity:1;transform:none}}
+#mapIntro .mi-side{text-align:center;animation:miUp 1.2s 1s both}
+#mapIntro .mi-big{font-family:var(--fT);font-size:56px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}#mapIntro .mi-big small{font-size:20px;font-weight:700;margin-left:6px;color:rgba(232,238,248,.75)}
+#mapIntro .mi-sub{font-size:17px;margin-top:6px;color:rgba(232,238,248,.8);font-variant-numeric:tabular-nums}#mapIntro .mi-sub b{color:#fff;font-size:22px}
+#mapIntro .mi-leg{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#mapIntro .mi-leg div{display:flex;align-items:center;gap:7px;font-size:13px;padding:5px 9px;border-radius:10px;background:color-mix(in srgb,var(--c) 22%,transparent);opacity:0;transform:translateX(-10px);animation:miIn .8s var(--d) ease-out forwards}
+#mapIntro .mi-leg i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}#mapIntro .mi-leg b{margin-left:4px;font-size:14px}
+#mapIntro .mi-bot{min-height:24px;text-align:center;font-size:15px;color:rgba(232,238,248,.85);opacity:0;transform:translateY(8px)}#mapIntro .mi-bot.on{opacity:1;transform:none}#mapIntro .mi-bot b{color:#ffd166}
+/* 사업명 모아보기 */
+#mapIntro.names .mi-top,#mapIntro.names .mi-stage,#mapIntro.names .mi-bot{opacity:.05;filter:blur(6px);transform:scale(.97)}
+#mapIntro .mi-names{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 14px 50px;opacity:0;pointer-events:none;transition:opacity .9s;background:rgba(6,13,27,.55)}
+#mapIntro.names .mi-names{opacity:1}
+#mapIntro .mn-h{font-family:var(--fT);font-weight:900;font-size:22px}#mapIntro .mn-h b{color:#ffd166}
+#mapIntro .mn-cols{display:flex;flex-direction:column;gap:6px;width:100%}
+#mapIntro .mn-col{background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:12px;padding:7px 11px}
+#mapIntro .mn-g{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:3px}#mapIntro .mn-g i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}#mapIntro .mn-g b{margin-left:4px;color:var(--c);filter:brightness(1.5)}
+#mapIntro .mn-col ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+#mapIntro .mn-col li{font-size:min(11.5px,1.22vh);line-height:1.36;color:rgba(240,244,252,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;opacity:0;transform:translateY(6px)}
+#mapIntro .mn-col li small{color:rgba(232,238,248,.5);font-size:.85em;margin-left:4px}
+#mapIntro.names .mn-col li{animation:miIn .5s var(--d) ease-out forwards}
+#mapIntro.fin .mi-names{opacity:0;transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){#mapIntro{display:none}}
