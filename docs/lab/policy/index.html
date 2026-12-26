@@ -206,7 +206,7 @@ tr.yc td{background:rgba(34,178,75,.14)}
 #mpk{display:none}@media(max-width:860px){#mpk{display:flex;align-items:center;gap:8px;padding:8px 2px 2px;font-size:17px}#mpk i{width:16px;height:16px;border-radius:5px;flex:none}#mpk .btn{margin-left:auto;min-height:44px}#mpk span{color:var(--sub);font-size:15px}}
 #map .u{stroke:#fff;stroke-width:.75;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
 #map .u:hover{filter:brightness(.92)}#map .u.dim{opacity:.18}
-#map .sd{fill:none;stroke:#22384f;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.8}#map .cs{fill:none;stroke:#3f5a72;stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.75}#map .sea{fill:none;stroke:rgba(70,140,200,.13);stroke-width:9;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}#map .wt{fill:#cfe4f3;stroke:#8fb3cd;stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}#map .ul rect{fill:rgba(255,255,255,.35);stroke:rgba(34,56,79,.35);stroke-width:1;vector-effect:non-scaling-stroke}#map .ul{pointer-events:none}#map .ul circle{fill:#d14b40;fill-opacity:.84}
+#map .on.isl{stroke-width:1.1}#map .sd{fill:none;stroke:#22384f;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.8}#map .cs{fill:none;stroke:#3f5a72;stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.75}#map .sea{fill:none;stroke:rgba(70,140,200,.13);stroke-width:9;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}#map .wt{fill:#cfe4f3;stroke:#8fb3cd;stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}#map .ul rect{fill:rgba(255,255,255,.35);stroke:rgba(34,56,79,.35);stroke-width:1;vector-effect:non-scaling-stroke}#map .ul{pointer-events:none}#map .ul circle{fill:#d14b40;fill-opacity:.84}
 #map .on{fill:none;stroke:#0b1f3f;stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 #map .on0{fill:none;stroke:rgba(255,255,255,.9);stroke-width:5.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 #map text{font-weight:800;fill:#101c28;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-linejoin:round;text-anchor:middle;pointer-events:none}
@@ -526,7 +526,7 @@ const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + nf(Math.abs(n));
 const ulBox = () => { const [x, y] = MP.ul; return `<g class="ul"><rect x="${x - 34}" y="${y - 27}" width="88" height="54" rx="7"/><circle cx="${x + 34}" cy="${y + 2}" r="1.9"/><circle cx="${x + 39}" cy="${y}" r="1.6"/></g>`; };
 /* 지도 확대·이동. 보기 = 가운데(x, y)와 배율(k, 1이면 전국) */
 let VW = null, VS = null, VF = 0;
-const ZMAX = 16;
+const ZMAX = 16, ISL = [["백령도", 18, 104], ["대청도·소청도", 38, 146], ["연평도", 154, 164], ["장봉도·신도", 246, 188], ["덕적도", 212, 238], ["자월도", 244, 238], ["영흥도", 274, 238]];
 const zbox = () => { const s = $("map"), W = s.clientWidth || 600, H = s.clientHeight || 700; return [W, H, Math.min(W / (MP.w + 16), H / (MP.h + 16))]; };
 const zfit = (b, m = .06) => { const [W, H, s0] = zbox(), w = b[2] - b[0], h = b[3] - b[1], p = Math.max(w, h) * m; return {x:(b[0] + b[2]) / 2, y:(b[1] + b[3]) / 2, k:Math.max(1, Math.min(ZMAX, Math.min(W / (w + 2 * p), H / (h + 2 * p)) / s0))}; };
 const uel = k => [...document.querySelectorAll("#map .u")].find(p => p.dataset.u === k);
@@ -546,7 +546,9 @@ function zlabel(){
     const X = (x - VW.x) * s + W / 2, Y = (y - VW.y) * s + H / 2, w = t.length * f * .95 / 2 + 2, h = f * .62; if (X < -20 || Y < -10 || X > W + 20 || Y > H + 10) return;
     if (!force && put.some(q => Math.abs(q[0] - X) < q[2] + w && Math.abs(q[1] - Y) < q[3] + h)) return; put.push([X, Y, w, h]);
     out.push(`<text x="${x}" y="${y + f * .35 * px}" font-size="${f * px}"${c ? ` fill="${c}"` : ""}>${esc(t)}</text>`); };
-  add(cur.x, big ? cur.y : cur.y - 9 * px, uname(cur), big ? 15 : 13, "#0b2e66", true);
+  const OJ = cur.g === "옹진군";   // 섬이 흩어져 있어 섬 이름을 함께 적음
+  if (OJ) { add(150, 222, "옹진군", 16, "#0b2e66", true); if (s > 1) ISL.forEach(([n, x, y]) => add(x, y, n, 12.5)); }
+  else { add(cur.x, big ? cur.y : cur.y - 9 * px, uname(cur), big ? 15 : 13, "#0b2e66", true); if (!big) add(172, 236, "옹진", 11); }
   if (big) MP.units.filter(u => u !== cur && (!st.ms || u.s === st.ms)).map(u => { const b = ubb(u); return [u, b ? Math.min((b[2] - b[0]) * s, (b[3] - b[1]) * s * 1.6) : 0]; }).filter(a => a[1] > 26).sort((a, b) => b[1] - a[1]).forEach(([u]) => add(u.x, u.y, uname(u), 13));
   else { MP.sido.forEach(q => { const c = [(q.b[0] + q.b[2]) / 2, (q.b[1] + q.b[3]) / 2], m = SPOT[q.s] || c; add(m[0], m[1], SHORT[q.s], 12, "", true); }); add(MP.ul[0] + 10, MP.ul[1] + 34, "울릉·독도", 11, "", true); }
   $("mlab").setAttribute("stroke-width", 3 * px); $("mlab").innerHTML = out.join("");
@@ -571,6 +573,7 @@ function zpick(u, always){
   st.mu = ukey(u); if (st.ms && u.s !== st.ms) { st.ms = ""; $("msido").value = ""; VS = ""; } if (!L_ok(u)) st.mf = "";
   draw(); const [, , s0] = zbox(), z = q => { const b = ubb(q); return b ? Math.max(Math.sqrt((b[2] - b[0]) * (b[3] - b[1])), 1) * s0 : 1e3; }, m = z(u);
   const nb = Math.min(m, ...MP.units.filter(q => q !== u).sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y)).slice(0, 4).map(z)), sz = m * VW.k;   // 옆 네 곳 가운데 가장 작은 곳까지 누를 수 있게
+  if (u.g === "옹진군") return zgo(zfit([0, 96, 292, 292], .02));
   if (sz < 34 || (sz < 90 && nb * VW.k < 26) || always) zgo({x:u.x, y:u.y, k:Math.min(ZMAX, Math.max(VW.k, 1, Math.min(Math.max(72 / m, 48 / nb), 190 / m)))});
 }
 const L_ok = u => !st.mf || st.mode === "kind" || st.mode === "stat" || sig(u) === st.mf;
@@ -585,6 +588,7 @@ function zfind(){
   if (l.length > 1) $("mfno").innerHTML += l.slice(0, 8).map(u => `<button data-zu="${esc(ukey(u))}">${esc(SHORT[u.s] + " " + uname(u))}</button>`).join(""); else if (l.length) { zpick(l[0], true); $("mfind").blur(); }
 }
 function zinit(){
+  const oj = MP.units.find(u => u.g === "옹진군"); if (oj) { oj.x = 214; oj.y = 251; }
   const svg = $("map"), P = new Map(); let mv = 0, d0 = null, tip = $("mtip");
   const loc = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   $("mlist").innerHTML = MP.units.map(u => `<option value="${esc(uname(u) === u.s ? u.s : SHORT[u.s] + " " + uname(u))}">`).join("");
@@ -616,7 +620,7 @@ function drawMap(){
   const hide = u => (st.ms && u.s !== st.ms) || (!L && st.mf && sig(u) !== st.mf);
   const svg = $("map");
   svg.innerHTML = `<path class="sea" d="${MP.coast}"/>${ulBox()}<g fill-opacity=".84" fill-rule="evenodd">${U.map(u => `<path class="u${hide(u) ? " dim" : ""}" d="${u.d}" fill="${fill(u)}" data-u="${esc(ukey(u))}" data-t="${esc(uname(u))} ${L ? esc(L.tip(u)) : `${SG[sig(u)][1]}${u.rep[0] ? " · " + esc(u.rep[0].n) : ""}`}"></path>`).join("")}</g>`
-    + `<path class="wt" d="${MP.water}"/><path class="sd" d="${MP.inner}"/><path class="cs" d="${MP.coast}"/>` + `<path class="on0" d="${cur.d}"/><path class="on" d="${cur.d}"/>`
+    + `<path class="wt" d="${MP.water}"/><path class="sd" d="${MP.inner}"/><path class="cs" d="${MP.coast}"/>` + `${cur.g === "옹진군" ? `<path class="on isl" d="${cur.d}"/>` : `<path class="on0" d="${cur.d}"/><path class="on" d="${cur.d}"/>`}`
     + `<g id="mlab"></g>`; zview();
   $("mpk").innerHTML = `<i style="background:${fill(cur)}"></i><b>${esc(uname(cur))}</b> <span>${cur.g === "본청" ? "" : esc(SHORT[cur.s])}</span><button class="btn" id="mgo">자세히</button>`; $("mgo").onclick = () => $("who").scrollIntoView({behavior:"smooth", block:"start"});
   $("mkey").innerHTML = L ? L.key : st.mode === "sig" ? ["r", "y", "g"].map(k => `<span><i style="background:${SG[k][0]}"></i>${SG[k][1]}</span>`).join("")
