@@ -606,6 +606,7 @@
   @media (max-width:700px){.xmy .xk.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.xk.k3.uk{grid-template-columns:repeat(3,minmax(0,1fr))}.uk button{padding:8px 9px}.uk button span{font-size:12px}}
   @media (max-width:700px){.c5{grid-template-columns:repeat(3,minmax(0,1fr))}.c5.w2{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .us .xr .v::after{content:none!important}.us .xr .v b::after{content:'▾';margin-left:5px;font-size:11px;color:#8494a6}.us .xr[open] .v b::after{content:'▴'}.us .xr .v b i{font-style:normal;font-size:12.5px;font-weight:600;color:#4a5b6e}.us .xr .v{white-space:normal;max-width:11em}
+  .xs{margin-bottom:8px}.xsd{margin:0 4px 12px;font-size:14.5px;line-height:1.5;color:#4a5b6e;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -846,7 +847,7 @@ function drawWho(){
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
     (INFO&&INFO.usePin?'<button class="mini" onclick="logout()" title="잠그기">'+(MOB?'🔒':'잠그기')+'</button>':'');
 }
-function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');navFit();document.body.classList.toggle('xt5',isX());$('upd').textContent=isX()?'2027년 예산 자료':updTxt(DATA.asOf);$('upd').title=isX()?'':'이호조 집행현황을 조회한 시각';({dash:renderDash,item:renderItem,quick:renderQuick,nat:renderExt,gg:renderExt,imp:renderImp})[VIEW]($('panel'))}
+function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');navFit();document.body.classList.toggle('xt5',isX());$('upd').textContent=isX()?'2027년 예산 자료':updTxt(DATA.asOf);document.querySelector('.sb').textContent=isX()?'2027년 '+(xgg()?'경기도':'국가')+'예산 중 연천군과 미래전략담당관에 관련된 사업을 봅니다. ':'미래전략담당관 세부사업 예산·실집행액을 이호조 기준으로 봅니다. ';$('upd').title=isX()?'':'이호조 집행현황을 조회한 시각';({dash:renderDash,item:renderItem,quick:renderQuick,nat:renderExt,gg:renderExt,imp:renderImp})[VIEW]($('panel'))}
 
 /* 휴대폰: 글자를 크게 쓰는 경우에도 머리말과 아래 탭이 한 줄에 들어가게 줄임 */
 function navFit(){
@@ -868,11 +869,12 @@ function renderExt(p){
     run('getExt',PIN).then(function(d){EXT=xFix(d);if(isX())renderExt($('panel'))}).catch(function(m){if(isX())p.innerHTML='<div class="loading warn">'+esc(m)+'</div>'});return}
   if(!EXT.rows){p.innerHTML='<div class="loading">아직 넣은 자료가 없습니다.</div>';return}
   if(xgg()&&(EXS==='fund'||EXS==='up'))EXS='my';if(EXV!==VIEW){EXV=VIEW;EXS='my';EXQ='';EXF='';EXALL='';EXMORE=false;XOP={};XAS=VIEW}
-  var h='<div class="xs'+(xgg()?' x4':'')+'" role="tablist">'+(xgg()?[['my','내 업무'],['all','전체 사업'],['call','공모사업'],['ana','예산 분석']]:[['my','내 업무'],['up','지방우대'],['all','전체 사업'],['fund','미래대응기금'],['call','공모사업'],['ana','예산 분석']]).map(function(x){return '<button role="tab" aria-selected="'+(EXS===x[0])+'" class="'+(EXS===x[0]?'on':'')+'" onclick="EXS=\''+x[0]+'\';EXQ=\'\';EXF=\'\';EXALL=\'\';XOP={};EXMORE=false;render();window.scrollTo(0,0)">'+x[1]+'</button>'}).join('')+'</div>';
+  var h='<div class="xs'+(xgg()?' x4':'')+'" role="tablist">'+(xgg()?[['my','내 업무'],['all','전체 사업'],['call','공모사업'],['ana','예산 분석']]:[['my','내 업무'],['up','지방우대'],['all','전체 사업'],['fund','미래대응기금'],['call','공모사업'],['ana','예산 분석']]).map(function(x){return '<button role="tab" aria-selected="'+(EXS===x[0])+'" class="'+(EXS===x[0]?'on':'')+'" onclick="EXS=\''+x[0]+'\';EXQ=\'\';EXF=\'\';EXALL=\'\';XOP={};EXMORE=false;render();window.scrollTo(0,0)">'+x[1]+'</button>'}).join('')+'</div><p class="xsd">'+xDesc()+'</p>';
   p.innerHTML=h+(EXS==='my'?xMy():EXS==='up'?xUp():EXS==='fund'?xFund():EXS==='call'?(xgg()?'':xPlan())+xCalls():EXS==='ana'?xAna():xSide(VIEW));
   if(EXS==='all')xList();if(EXS==='my')xMyList();
   xFit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(isX())xFit()});
 }
+function xDesc(){var g=xgg();return {my:'팀과 업무를 고르면 군 예산에 반영된 사업, '+(g?'도':'나라')+' 예산, 공모를 한 번에 봅니다.',up:'연천군이 지방우대를 적용받는 사업과 배제되는 사업을 나눠 봅니다.',all:'연천군 2027년 본예산안에 '+(g?'도비':'국비')+'가 들어온 모든 부서의 사업을 봅니다.',fund:'미래대응기금의 전체 규모와 연천군이 살펴볼 사업을 봅니다.',call:g?'경기도에서 나온 공모 가운데 연천군이 살펴볼 것을 봅니다.':'공모로 나올 것으로 보이는 예산과 접수 중이거나 예정된 공모를 봅니다.',ana:(g?'경기도':'국회예산정책처 등의 자료로 정리한 국가')+'예산과 연천군 예산 분석을 봅니다.'}[EXS]||''}
 function isX(){return VIEW==='nat'||VIEW==='gg'}
 function xkey(r){return xgg()?r[5]:r[3]+r[4]+r[7]}   // 국비 = 국고보조금+균특+지방소멸대응기금
 function xRows(){return EXT.rows.filter(function(r){return xkey(r)>0})}
@@ -979,16 +981,16 @@ var XNEW={nat:[   // 저장 자료에 없는 공개 금액: 사업, 부처, 정�
 var XDEV={'도로·도시·안전':1,'문화·관광·교육':1,'균형발전·기본소득':1};
 var XW=[   // 팀, 업무, 군 사업 규칙, 나라·도 예산 규칙, 공모 규칙, 안내
  {t:'인구정책팀',n:'지방소멸대응기금',f:function(r){return r[7]>0},i:/지방소멸대응기금/,c:/지방소멸/},
- {t:'인구정책팀',n:'미래형 공동체 친화공간',f:null,i:/친화공간|미래대응기금 지방계정/,c:/친화공간/},
  {t:'인구정책팀',n:'인구·출산',f:/출산|임신|임산부|산모|난임|첫만남|아이맞이|신혼|저출생|인구정책|귀농|귀촌/,i:/아이맞이/,c:/저출생|출산|귀농|귀촌|산촌/},
  {t:'인구정책팀',n:'청년',f:/청년/,i:/청년|일 드림/,c:/청년|일 드림/},
  {t:'인구정책팀',n:'기본사회·돌봄',f:/통합돌봄|통합케어|기본사회|사회연대|마을기업|사회적기업/,i:/사회연대|햇빛/,c:/사회연대|햇빛|고령친화|통합돌봄/,p:'농어촌 기본소득은 다른 과 업무라 뺐습니다. 「전체 사업」에서 볼 수 있습니다.'},
  {t:'인구정책팀',n:'평화·남북교류',f:/남북|북한이탈|통일|평화경제/,i:/남북|통일|평화경제/,c:/남북|통일|평화경제/},
  {t:'균형발전팀',n:'균형발전·특수상황지역',f:function(r){return r[4]>0&&!!XDEV[exg(r[0])]},i:/균형발전|특수상황|접경/,c:/균형발전|특수상황|접경/},
+ {t:'균형발전팀',n:'미래형 공동체 친화공간',f:null,i:/친화공간|미래대응기금 지방계정/,c:/친화공간/},
  {t:'균형발전팀',n:'도시재생·생활여건',f:/도시재생|생활여건|빈집|농촌중심지|농촌협약/,i:/도시재생|생활여건|빈집/,c:/도시재생|생활여건|빈집|농촌협약/},
  {t:'투자유치팀',n:'투자·기업',f:/투자유치|산업단지|(^|[^회을])기업/,i:/투자보조금|투자촉진/,c:/투자|산업단지|기업/},
  {t:'투자유치팀',n:'반려동물·동물보호',f:/반려|동물보호|유기동물|길고양이/,i:/반려/,c:/반려|동물/},
- {t:'정책사업팀',n:'시설·거점 조성',f:/현충원|폐철도|폐선|유원지|복합휴게/,i:/친화공간/,c:/친화공간|관광교통/},
+ {t:'정책사업팀',n:'시설·거점 조성',f:/현충원|폐철도|폐선|유원지|복합휴게/,i:null,c:/관광교통/},
  {t:'민군협력팀',n:'군부대·군소음·지뢰',f:/군부대|군소음|지뢰|민관군/,i:/군부대|민관군/,c:/군부대|민관군/},
  {t:'민군협력팀',n:'민통선·DMZ',f:/민통선|DMZ|비무장/,i:/민통선|DMZ/,c:/민통선|DMZ/}];
 var XTM='인구정책팀',XTP='',XOP={};try{XTM=localStorage.getItem('mlab_budget_team')||XTM}catch(e){}if(XTM!=='전체'&&!XW.some(function(w){return w.t===XTM}))XTM='인구정책팀';
