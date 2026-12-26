@@ -206,6 +206,9 @@ tr.yc td{background:rgba(34,178,75,.14)}
 #mpk{display:none}@media(max-width:860px){#mpk{display:flex;align-items:center;gap:8px;padding:8px 2px 2px;font-size:17px}#mpk i{width:16px;height:16px;border-radius:5px;flex:none}#mpk .btn{margin-left:auto;min-height:44px}#mpk span{color:var(--sub);font-size:15px}}
 #map .u{stroke:#fff;stroke-width:.75;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}
 #map .u:hover{filter:brightness(.92)}#map .u.dim{opacity:.18}
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px;margin:4px 0}.chip{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;border-radius:9px;padding:2px 10px;background:color-mix(in srgb,var(--c) 15%,rgba(255,255,255,.8));border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sig3.z4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:640px){.sig3.z4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.zx{flex-basis:100%;width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.zx caption{text-align:left;font-weight:700;padding:4px 0}.zx th,.zx td{padding:6px 8px;text-align:right;background:rgba(0,93,171,.05);border:0;font-variant-numeric:tabular-nums}.zx tbody th{text-align:left;font-weight:600}.zx tbody tr:nth-child(2)>*{background:rgba(0,93,171,.1)}@media(max-width:400px){.zx{font-size:14px}.zx th,.zx td{padding:6px 4px}}.key small{flex-basis:100%;font-size:14px;color:var(--sub)}
 #map .on.isl{stroke-width:1.1}#map .sd{fill:none;stroke:#22384f;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.8}#map .cs{fill:none;stroke:#3f5a72;stroke-width:.7;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.75}#map .sea{fill:none;stroke:rgba(70,140,200,.13);stroke-width:9;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}#map .wt{fill:#cfe4f3;stroke:#8fb3cd;stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}#map .ul rect{fill:rgba(255,255,255,.35);stroke:rgba(34,56,79,.35);stroke-width:1;vector-effect:non-scaling-stroke}#map .ul{pointer-events:none}#map .ul circle{fill:#d14b40;fill-opacity:.84}
 #map .on{fill:none;stroke:#0b1f3f;stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
 #map .on0{fill:none;stroke:rgba(255,255,255,.9);stroke-width:5.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -236,7 +239,7 @@ tr.yc td{background:rgba(34,178,75,.14)}
   <div class="sig3" id="sig3" role="group" aria-label="인구 신호등"></div>
   <div class="mapw">
     <div class="mapbox glass">
-      <div class="mbar"><div class="seg" role="group" aria-label="지도 색"><button data-mode="sig">인구 신호등</button><button data-mode="rep">대표 인구정책</button><button data-mode="kind">시책별</button><button data-mode="stat">통계 지표</button></div><select id="mpick" aria-label="지도에 표시할 항목" hidden></select><select id="msido" aria-label="지도에서 볼 시도"></select></div>
+      <div class="mbar"><div class="seg" role="group" aria-label="지도 색"><button data-mode="sig">인구 신호등</button><button data-mode="zone">지방우대권역</button><button data-mode="rep">대표 인구정책</button><button data-mode="kind">시책별</button><button data-mode="stat">통계 지표</button></div><select id="mpick" aria-label="지도에 표시할 항목" hidden></select><select id="msido" aria-label="지도에서 볼 시도"></select></div>
       <div class="mfr"><input type="search" id="mfind" list="mlist" placeholder="지역 이름으로 찾기" aria-label="지역 이름으로 찾기" autocomplete="off" enterkeyhint="search"><datalist id="mlist"></datalist><div id="mfno" class="quiet" aria-live="polite"></div></div>
       <div class="mwrap"><svg id="map" role="group" aria-label="전국 인구정책 지도"></svg><div class="zb" role="group" aria-label="지도 확대·축소"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zall">전국</button></div><div id="mtip" hidden></div></div>
       <div id="mpk"></div>
@@ -293,7 +296,12 @@ nav .s{display:none}
 .bsec{display:grid;grid-template-columns:6fr 1.25fr 8fr;gap:10px 12px;margin-bottom:12px}.bg h3{margin:0 0 5px;font-size:14.5px;color:var(--sub)}.bg>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}.bg button{border:1px solid rgba(0,93,171,.16);background:rgba(255,255,255,.6);border-radius:12px;min-height:60px;padding:6px 9px;text-align:left;width:100%}.bg button[aria-pressed=true]{background:rgba(0,93,171,.2);border-color:#005dab;box-shadow:inset 0 0 0 1px #005dab}.bg button b{display:block;font-size:15.5px;line-height:1.25;white-space:nowrap}.bg button span{font-size:12.5px;color:var(--sub);line-height:1.25;display:block}.bg:nth-child(4){grid-column:1/-1}
 .bg button i{font-style:normal;white-space:nowrap;display:inline-block;margin-right:4px}#bbody{align-items:start}#bbody li{display:flow-root}#bbody .pk{float:right;margin:4px 0 0;min-height:36px;border:0;background:rgba(0,93,171,.08)}#bbody .card h3 small,.h3b{color:var(--sub);font-weight:400}.h3b{font-weight:700;margin-top:12px!important}#bbody li small{display:block}#bbody .sm li{padding:5px 0}#bbody .sm small{display:inline}.il{display:inline!important}.quiet0{color:var(--sub);font-size:13.5px}
 #pkb{position:fixed;inset:auto 0 0;z-index:6;background:rgba(255,255,255,.95);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,50,90,.1)}#pkb .w{display:flex;align-items:center;gap:9px;padding-block:10px calc(10px + env(safe-area-inset-bottom))}#pkb b{margin-right:auto}
-@media(max-width:1100px){.bsec{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.vis{grid-template-columns:minmax(0,1fr)}.bg>div{grid-template-columns:repeat(3,minmax(0,1fr))}.vis b{font-size:16.5px}.bg button{padding:6px 7px}}
+/* 넓은 화면: 부문을 왼쪽 세로 탭으로 */
+.bwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.bwrap .bsec{grid-template-columns:minmax(0,1fr);margin:0;padding:10px}
+@media(min-width:761px){.bwrap{grid-template-columns:216px minmax(0,1fr);gap:14px;align-items:start}.bwrap .bsec{position:sticky;top:78px;max-height:calc(100dvh - 92px);overflow-y:auto;gap:9px;scrollbar-width:thin}
+.bwrap .bg h3{font-size:14px;margin:0 0 2px 10px}.bwrap .bg>div{grid-template-columns:minmax(0,1fr);gap:2px}.bwrap .bg button{min-height:40px;display:flex;align-items:center;gap:6px;padding:3px 10px;border-color:transparent;background:none;border-radius:10px}.bwrap .bg button:hover{background:rgba(0,93,171,.08)}
+.bwrap .bg button[aria-pressed=true]{background:rgba(0,93,171,.2);box-shadow:inset 4px 0 0 #005dab}.bwrap .bg button b{font-size:16px}.bwrap .bg button span{margin-left:auto;white-space:nowrap;font-size:13.5px}.bwrap .bg button .y0{display:none}}
+@media(max-width:640px){.vis{grid-template-columns:minmax(0,1fr)}.bg>div{grid-template-columns:repeat(3,minmax(0,1fr))}.vis b{font-size:16.5px}.bg button{padding:6px 7px}}
 </style>
 <section id="p-cmp" hidden>
   <div class="qs" role="group" aria-label="알고 싶은 것"><button data-cq="a">비슷한 곳은 무엇을 하나</button><button data-cq="b">이 정책은 어디가 잘하나</button><button data-cq="c">우리 군이 참고할 정책은</button><button data-cq="e">뽑힌 우수사례는</button><button data-cq="d">통계로 자세히 보기</button></div>
@@ -319,9 +327,9 @@ nav .s{display:none}
 
 <section id="p-basic" hidden>
   <div class="vis"><div class="glass"><small>정부 기본사회 비전(2026년 12월 18일 의결)</small><b>기본적 삶의 보장으로 모두가 행복한 사회</b><p>국민 미래비전: 건강·돌봄과 인간다운 삶, 공정한 기회와 성장, 사람이 주도하는 AI, 존중과 행복</p></div><div class="glass"><small>연천군 목표(2027년 추진계획)</small><b>기본소득을 기반으로 정주 여건을 개선하는 연천형 기본사회 실현</b><p>소득·안전망, 기본서비스, 지역순환, 추진기반 45개 과제</p></div></div>
-  <div class="bsec" id="bsec" role="group" aria-label="기본사회 부문"></div>
-  <div class="ans glass" id="bans" aria-live="polite"></div>
-  <div class="cards" id="bbody"></div>
+  <div class="bwrap"><div class="bsec glass" id="bsec" role="group" aria-label="기본사회 부문"></div>
+  <div class="bmain"><div class="ans glass" id="bans" aria-live="polite"></div>
+  <div class="cards" id="bbody"></div></div></div>
   <p class="quiet">부문은 정부 「기본사회 추진전략」의 기본서비스 14개와 추진기반 4개를 따랐습니다. 다른 지방정부 정책은 이름과 내용을 보고 자동으로 나눈 것으로, 표본 140건 확인에서 약 5%가 맞지 않았습니다. 「새 정책」은 사회보장위원회 신설 협의를 마친 정책이며 실제 시행 여부는 원문 확인이 필요합니다. 통합돌봄 사업은 전국이 한꺼번에 협의해 뺐습니다. 자료: <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794725" target="_blank" rel="noopener">기본사회 추진전략 보도자료</a>, 사회보장위원회 협의 결과(2026년 9월까지)</p>
 </section>
 <div id="pkb" hidden><div class="w"><b id="pkn"></b><button class="btn" id="pkc">비우기</button><button class="btn on" data-send="p">클로드에게 보내기</button></div></div>
@@ -332,6 +340,7 @@ nav .s{display:none}
   <div class="tools">
     <input type="search" id="q" placeholder="정책명·지방정부·내용 검색" aria-label="검색">
     <select id="sido" aria-label="시도"></select>
+    <select id="zsel" aria-label="인구감소지역·지방우대권역"><option value="">지정 구분 전체</option><option value="r">인구감소지역</option><option value="y">인구감소관심지역</option><option value="g">그 밖의 지역</option><option value="1">지방우대 1권역</option><option value="2">지방우대 2권역</option><option value="3">지방우대 3권역</option><option value="4">지방우대 4권역</option></select>
     <select id="team" aria-label="담당 팀"></select>
     <label><input type="checkbox" id="gun"> 군만 보기</label>
     <button class="btn" id="copyT">표 복사</button>
@@ -367,7 +376,7 @@ nav .s{display:none}
 <section id="p-local" hidden>
   <div class="pick" id="sidos" role="group" aria-label="시도 선택"></div>
   <div class="pick" id="sggs" role="group" aria-label="시·군·구 선택"></div>
-  <div class="head"><h2 id="lt"></h2><small id="lc"></small></div>
+  <div class="head"><h2 id="lt"></h2><small id="lc"></small></div><div id="lz"></div>
   <div class="cards" id="lcards"></div>
 </section>
 
@@ -389,7 +398,7 @@ tr.miss td{background:rgba(214,96,0,.1)}
  .ck2 td[data-l]::before,.nw td[data-l]::before{content:attr(data-l) " ";color:var(--sub)}.dc td{display:inline-block;margin-right:12px}}
 </style>
 <section id="p-yc" hidden>
-  <div class="head"><h2>연천군 지원 정책</h2><small id="yc1"></small></div>
+  <div class="head"><h2>연천군 지원 정책</h2><small id="yc1"></small></div><div id="yz"></div>
   <div class="box glass" id="yclist"></div>
   <div id="gap"></div>
   <div class="head"><h2>연천군 핵심사업 최근 보도</h2><small id="yc2"></small></div>
@@ -438,7 +447,7 @@ const where = r => r.sgg === "본청" ? r.sido : r.sgg;
 const nf = n => n.toLocaleString("ko-KR");
 const PAGE = 50;
 let D = {items:[], scope:"sample"}, Y = null, shown = PAGE, view = [];
-let st = {fo:true, fp:true, fq:"a", fu:"경기도 연천군", fk:"0", ft:"군", cq:"a", cp:"", bk:"돌봄", pk:[], mk:"출산지원금", mx:"birth", cb:"경기도 연천군", cs:[], ck:"출산지원금", kg:"군", cg:"군", sx:"age", sy:"birth", gy:"youth", tab:"map", mode:"sig", ms:"", mu:"경기도 연천군", mf:"", g:"인구·정착", f:"결혼·출산", q:"", sido:"", team:"", gun:false, ls:"경기도", lg:"연천군", sel:[]};
+let st = {zs:"", fo:true, fp:true, fq:"a", fu:"경기도 연천군", fk:"0", ft:"군", cq:"a", cp:"", bk:"돌봄", pk:[], mk:"출산지원금", mx:"birth", cb:"경기도 연천군", cs:[], ck:"출산지원금", kg:"군", cg:"군", sx:"age", sy:"birth", gy:"youth", tab:"map", mode:"sig", ms:"", mu:"경기도 연천군", mf:"", g:"인구·정착", f:"결혼·출산", q:"", sido:"", team:"", gun:false, ls:"경기도", lg:"연천군", sel:[]};
 
 const toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").hidden = true, 2600); };
 const copy = async (t, ok) => {
@@ -446,7 +455,8 @@ const copy = async (t, ok) => {
   catch { openDlg("직접 복사", `<p>자동 복사가 막혀 있습니다. 아래 글을 선택해 복사해 주세요.</p><textarea id="ct" readonly>${esc(t)}</textarea>`, false); $("ct").select(); }
 };
 
-const base = () => D.items.filter(r => (!st.sido || r.sido === st.sido) && (!st.team || r.t === st.team) && (!st.gun || r.sgg.endsWith("군")) &&
+const zhit = r => { const u = MP && uOf(r.sido + " " + r.sgg); return !!u && (sig(u) === st.zs || String(u.z) === st.zs); };
+const base = () => D.items.filter(r => (!st.sido || r.sido === st.sido) && (!st.zs || zhit(r)) && (!st.team || r.t === st.team) && (!st.gun || r.sgg.endsWith("군")) &&
   st.q.trim().split(/\s+/).every(w => !w || (r.sido + r.sgg + r.name + (r.ct || "") + (r.tg || "") + (r.sum || "")).includes(w)));
 
 const table = rows => `<table class="list"><thead><tr><th class="ck">비교</th><th class="lo">지방정부</th><th class="nm">정책</th><th>지원내용</th><th class="tg">지원대상</th></tr></thead><tbody>${rows.map(r =>
@@ -492,7 +502,7 @@ function drawLocal(){
   $("sggs").innerHTML = Object.keys(g).sort((a, b) => (b === "본청") - (a === "본청") || a.localeCompare(b, "ko")).map(s => `<button data-lg="${esc(s)}" aria-pressed="${s === st.lg}">${esc(s)}<span>${g[s]}</span></button>`).join("");
   const rows = D.items.filter(r => r.sido === st.ls && r.sgg === st.lg);
   $("lt").textContent = st.lg === "본청" ? st.ls : `${st.ls} ${st.lg || ""}`;
-  $("lc").textContent = `정책 ${nf(rows.length)}건`;
+  $("lc").textContent = `정책 ${nf(rows.length)}건`; $("lz").innerHTML = chips(uOf(st.ls + " " + st.lg));
   const bu = {s:st.ls, g:st.lg}, bl = best(bu), rp = MP?.units.find(u => u.s === st.ls && u.g === st.lg)?.rep || [];
   $("lcards").innerHTML = (rp.length ? `<div class="card glass" style="--c:#1f6fd1"><h3>대표 인구정책</h3><ul>${rp.map(x => `<li>${x.i ? `<button data-one="${esc(x.i)}">${esc(x.n)}</button>` : `<b>${esc(x.n)}</b>`}<p>${esc(x.c)}</p></li>`).join("")}</ul></div>` : "") + (bl.length ? `<div class="card glass" style="--c:#0f8a7e"><h3>우수사례로 뽑힌 사업</h3><ul class="rep">${bl.map(bestLi).join("")}</ul></div>` : "") + groups(rows);
 }
@@ -501,6 +511,7 @@ function drawYC(){
   loadY();
   const rows = D.items.filter(isYC);
   $("yc1").textContent = `${rows.length}건 · 정책명을 누르면 상세 내용과 다른 지방정부 비교`;
+  $("yz").innerHTML = MP ? chips(uOf("경기도 연천군")) : "";
   $("yclist").innerHTML = rows.length ? table(rows) : `<p class="empty">연천군 정책 자료가 없습니다.</p>`;
   if (D.scope === "all"){
     const guns = D.items.filter(r => r.sgg.endsWith("군") && !isYC(r)), n = new Set(guns.map(r => r.sido + r.sgg)).size || 1;
@@ -520,6 +531,8 @@ const SG = {r:["#d14b40","인구감소지역"], y:["#f2b632","인구감소관심
 const VT = {"감소":"인구감소지역","관심":"인구감소관심지역","활력+(감소)":"인구활력+지역","활력+(관심)":"인구활력+지역"};
 const rate = u => u.prev ? (u.pop / u.prev - 1) * 100 : null;
 const sig = u => u.vs || "n";
+const ZC = {1:"#bcd9f1", 2:"#7db0df", 3:"#3b7fc2", 4:"#0f468a"}, CATS = () => st.mode === "zone" ? ["1", "2", "3", "4"] : ["r", "y", "g"], CG = k => ZC[k] ? [ZC[k], `지방우대 ${k}권역`] : SG[k], catU = u => st.mode === "zone" ? String(u.z) : sig(u);
+const chips = u => u?.z ? `<span class="chips"><span class="chip" style="--c:${SG[sig(u)][0]}"><i></i>${SG[sig(u)][1]}</span><span class="chip" style="--c:${ZC[u.z]}"><i></i>지방우대 ${u.z}권역</span></span>` : "";
 const uname = u => u.g === "본청" ? u.s : u.g, ukey = u => u.s + " " + u.g;
 const pct = c => (c > 0 ? "+" : c < 0 ? "−" : "") + Math.abs(c).toFixed(2) + "%";
 const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + nf(Math.abs(n));
@@ -576,7 +589,7 @@ function zpick(u, always){
   if (u.g === "옹진군") return zgo(zfit([0, 96, 292, 292], .02));
   if (sz < 34 || (sz < 90 && nb * VW.k < 26) || always) zgo({x:u.x, y:u.y, k:Math.min(ZMAX, Math.max(VW.k, 1, Math.min(Math.max(72 / m, 48 / nb), 190 / m)))});
 }
-const L_ok = u => !st.mf || st.mode === "kind" || st.mode === "stat" || sig(u) === st.mf;
+const L_ok = u => !st.mf || st.mode === "kind" || st.mode === "stat" || catU(u) === st.mf;
 function znear(cx, cy, r){   // 누른 자리, 없으면 가까운 곳
   for (const d of [0, r / 3, r * .66, r]) for (let a = 0; a < (d ? 8 : 1); a++) { const e = document.elementFromPoint(cx + d * Math.cos(a * Math.PI / 4), cy + d * Math.sin(a * Math.PI / 4)); if (e?.classList.contains("u") && !e.classList.contains("dim")) return uOf(e.dataset.u); }
   const e = document.elementFromPoint(cx, cy); return e?.classList.contains("u") ? uOf(e.dataset.u) : null;
@@ -609,24 +622,25 @@ function zinit(){
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up); svg.addEventListener("pointerleave", () => tip.hidden = true);
   svg.addEventListener("touchmove", e => { if (e.touches.length > 1 || VW.k > 1.01) e.preventDefault(); }, {passive:false});
 }
+const zcross = U => `<table class="zx"><caption>인구감소지역과 권역을 겹쳐 보면(${st.ms ? esc(SHORT[st.ms]) : "전국"} ${U.length}곳)</caption><thead><tr><th></th>${[1, 2, 3, 4].map(z => `<th>${z}권역</th>`).join("")}</tr></thead><tbody>${["r", "y", "g"].map(k => `<tr><th>${SG[k][1]}</th>${[1, 2, 3, 4].map(z => `<td>${U.filter(u => sig(u) === k && u.z === z).length || "–"}</td>`).join("")}</tr>`).join("")}</tbody></table><small>1권역에서 4권역으로 갈수록 정부 지원을 더 우대합니다. 우대 수준은 부처가 사업마다 정합니다.</small>`;
 function drawMap(){
   if (!MP) { $("who").textContent = "지도를 불러오는 중입니다"; return; }
   const U = MP.units, inS = U.filter(u => !st.ms || u.s === st.ms);
   const L = layer(inS, U.find(u => ukey(u) === st.mu) || U[0]); pick();
-  $("sig3").innerHTML = L ? L.cards : ["r", "y", "g"].map(k => `<button data-mf="${k}" style="--c:${SG[k][0]}" aria-pressed="${st.mf === k}"><i></i><div><b>${inS.filter(u => sig(u) === k).length}곳</b><span>${SG[k][1]}</span></div></button>`).join("");
+  $("sig3").innerHTML = L ? L.cards : CATS().map(k => `<button data-mf="${k}" style="--c:${CG(k)[0]}" aria-pressed="${st.mf === k}"><i></i><div><b>${inS.filter(u => catU(u) === k).length}곳</b><span>${CG(k)[1]}</span></div></button>`).join(""); $("sig3").classList.toggle("z4", st.mode === "zone");
   document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
   const cur = U.find(u => ukey(u) === st.mu) || U[0];
-  const fill = u => L ? L.fill(u) : st.mode === "sig" ? SG[sig(u)][0] : u.rep[0] ? COLOR[u.rep[0].f] : "#b9c3cc";
-  const hide = u => (st.ms && u.s !== st.ms) || (!L && st.mf && sig(u) !== st.mf);
+  const fill = u => L ? L.fill(u) : st.mode === "sig" || st.mode === "zone" ? CG(catU(u))[0] : u.rep[0] ? COLOR[u.rep[0].f] : "#b9c3cc";
+  const hide = u => (st.ms && u.s !== st.ms) || (!L && st.mf && catU(u) !== st.mf);
   const svg = $("map");
-  svg.innerHTML = `<path class="sea" d="${MP.coast}"/>${ulBox()}<g fill-opacity=".84" fill-rule="evenodd">${U.map(u => `<path class="u${hide(u) ? " dim" : ""}" d="${u.d}" fill="${fill(u)}" data-u="${esc(ukey(u))}" data-t="${esc(uname(u))} ${L ? esc(L.tip(u)) : `${SG[sig(u)][1]}${u.rep[0] ? " · " + esc(u.rep[0].n) : ""}`}"></path>`).join("")}</g>`
+  svg.innerHTML = `<path class="sea" d="${MP.coast}"/>${ulBox()}<g fill-opacity=".84" fill-rule="evenodd">${U.map(u => `<path class="u${hide(u) ? " dim" : ""}" d="${u.d}" fill="${fill(u)}" data-u="${esc(ukey(u))}" data-t="${esc(uname(u))} ${L ? esc(L.tip(u)) : `${SG[sig(u)][1]} · 지방우대 ${u.z}권역${u.rep[0] ? " · " + esc(u.rep[0].n) : ""}`}"></path>`).join("")}</g>`
     + `<path class="wt" d="${MP.water}"/><path class="sd" d="${MP.inner}"/><path class="cs" d="${MP.coast}"/>` + `${cur.g === "옹진군" ? `<path class="on isl" d="${cur.d}"/>` : `<path class="on0" d="${cur.d}"/><path class="on" d="${cur.d}"/>`}`
     + `<g id="mlab"></g>`; zview();
   $("mpk").innerHTML = `<i style="background:${fill(cur)}"></i><b>${esc(uname(cur))}</b> <span>${cur.g === "본청" ? "" : esc(SHORT[cur.s])}</span><button class="btn" id="mgo">자세히</button>`; $("mgo").onclick = () => $("who").scrollIntoView({behavior:"smooth", block:"start"});
-  $("mkey").innerHTML = L ? L.key : st.mode === "sig" ? ["r", "y", "g"].map(k => `<span><i style="background:${SG[k][0]}"></i>${SG[k][1]}</span>`).join("")
+  $("mkey").innerHTML = L ? L.key : st.mode === "sig" || st.mode === "zone" ? CATS().map(k => `<span><i style="background:${CG(k)[0]}"></i>${CG(k)[1]}</span>`).join("") + (st.mode === "zone" ? zcross(inS) : "")
     : [...new Set(U.filter(u => u.rep[0]).map(u => u.rep[0].f))].map(x => `<span><i style="background:${COLOR[x]}"></i>${x}</span>`).join("");
   const s = sig(cur), c = rate(cur), five = cur.p20 ? (cur.pop / cur.p20 - 1) * 100 : null;
-  $("who").innerHTML = `<div class="whoh"><div class="lamp" aria-hidden="true"><i class="${s === "r" ? "r" : ""}"></i><i class="${s === "y" ? "y" : ""}"></i><i class="${s === "g" ? "g" : ""}"></i></div><div><p>${cur.g === "본청" ? "" : esc(cur.s)}</p><h2>${esc(uname(cur))}</h2><p>${`${{r:"빨간불",y:"노란불",g:"초록불"}[s]}, ${SG[s][1]}`}</p>${cur.vt ? `<span class="vt">${VT[cur.vt]} 지정(2026년 10월)</span>` : ""}</div></div>
+  $("who").innerHTML = `<div class="whoh"><div class="lamp" aria-hidden="true"><i class="${s === "r" ? "r" : ""}"></i><i class="${s === "y" ? "y" : ""}"></i><i class="${s === "g" ? "g" : ""}"></i></div><div><p>${cur.g === "본청" ? "" : esc(cur.s)}</p><h2>${esc(uname(cur))}</h2>${chips(cur)}${(cur.vt || "").startsWith("활력") ? `<span class="vt">${VT[cur.vt]} 지정(2026년 10월)</span>` : ""}</div></div>
   <div class="facts"><div><span>2026년 11월 인구</span><b>${nf(cur.pop)}명</b></div><div><span>1년 증감률</span><b>${c === null ? "–" : pct(c)}</b></div><div><span>2020년 말 대비</span><b>${five === null ? "–" : pct(five)}</b></div><div><span>65세 이상 비율(2025년 말)</span><b>${cur.age ? cur.age + "%" : "–"}</b></div></div>
   ${cur.ser ? spark(cur.ser, "#1f6fd1") : ""}
   ${L ? L.panel : ""}
@@ -763,6 +777,7 @@ function drawPair(){
   answer(`<b>${only.length ? `${esc(uname(base))}에 없고 ${show.length > 1 ? "비교한 곳" : esc(uname(show[0]))}에 있는 정책은 ${only.length}개입니다.` : "비교한 곳에만 있는 정책은 없습니다."}</b> ${only.length ? men(only.map(k => `${k}(${show.filter(u => has(u, k)).map(uname).join("·")})`)) + "." : ""}${mine.length ? ` 반대로 ${esc(uname(base))}에만 있는 정책은 ${men(mine)}입니다.` : ""}${A.length > 1 && A[0][0] === base ? ` 첫째아 출산지원금은 ${A.map(x => `${uname(x[0])} ${nf(x[1])}만원`).join(", ")}입니다.` : ""}`, "a");
   const me = i => i ? "" : " me", rows = K.filter(k => L.some(u => has(u, k)) || PLAN[k] && isY(base)), none = K.filter(k => !rows.includes(k) && k !== "자체 기본소득");
   $("ctable").innerHTML = `<table class="ct cp" style="--n:${L.length}"><thead><tr><th>정책</th>${L.map((u, i) => `<th class="pc${me(i)}">${esc(uname(u))}<small>${u.g === "본청" ? "" : esc(SHORT[u.s])}</small></th>`).join("")}</tr></thead><tbody>${rows.map(k => `<tr><td><button data-ck="${k}">${k}</button></td>${L.map((u, i) => { const h = has(u, k), a = k === "출산지원금" && amt(u); return `<td class="pc${me(i)}">${h ? (a ? `<b class="am">${won(a)}</b>` : k.includes("기본소득") ? `<b class="am">${esc(short(h[0].ct.replace(/\(.*/, ""), 26))}</b>` : "") + `<button data-one="${esc(h[0].id)}">${esc(short(h[0].name, 34))}</button>${h.length > 1 ? `<small>외 ${h.length - 1}건</small>` : ""}` : lack(u, k)}</td>`; }).join("")}</tr>`).join("")}
+  <tr class="sep"><td colspan="${L.length + 1}">지정 현황</td></tr><tr><td>인구감소지역 구분<small>2026년 10월 재지정</small></td>${L.map((u, i) => `<td class="pc${me(i)}">${SG[sig(u)][1]}</td>`).join("")}</tr><tr><td>지방우대권역<small>4권역이 가장 우대</small></td>${L.map((u, i) => `<td class="pc${me(i)}">${u.z}권역</td>`).join("")}</tr>
   <tr class="sep"><td colspan="${L.length + 1}">통계</td></tr>${["pop", "c1", "age", "birth", "youth", "fin"].map(id => `<tr><td>${STAT[id][0]}<small>${STAT[id][3]}</small></td>${L.map((u, i) => `<td class="pc${me(i)}">${sf(id, sv(id, u))}</td>`).join("")}</tr>`).join("")}</tbody></table>${none.length ? `<p class="quiet">비교한 곳 모두 등록이 없는 정책: ${none.join(", ")}</p>` : ""}`;
 }
 function drawGap(){
@@ -871,7 +886,7 @@ function promptOf(key){
   else if (a === "s"){ const s = secRows(v); t = `기본사회 ${secN(v)} 부문`; b = `[연천군 과제(2027년 기본사회 추진계획)]\n${KB.yc.filter(x => x.k === v).map(x => `- ${x.no}. ${x.n}(${x.d})`).join("\n")}\n\n[정부 과제]\n${KB.gov.filter(x => x[0] === v).slice(0, 8).map(x => `- ${x[1]}(${x[2]})`).join("\n")}\n\n[다른 지방정부 새 정책·우수사례]\n${[...s.best.slice(0, 4).map(x => `- ${plc(x.s, x.g)} 「${x.n}」: ${x.c}`), ...s.nw.slice(0, 6).map(x => `- ${plc(x[1], x[2])} 「${x[3]}」(${x[0].slice(0, 7)} 신설 협의완료)`)].join("\n")}`; }
   else if (a === "f"){ const u = fOf(v); t = `${v} 예산 중점 분석`; b = `[${v} 중점 시책(2026년 ${FBN()} ${nf(u.t)}억원 기준)]\n${u.p.map(x => `- ${FO.key[x[0]][1]}: ${x[1]}%, 같은 유형(${u.y}) 평균 ${x[2]}%, 평균보다 ${nf(x[3])}억원 더 씀\n  큰 사업: ${x[4].slice(0, 3).map(e => `${e[0]} ${nf(e[1])}억원${e[2].length ? `(부기: ${e[2].slice(0, 2).map(q => `${q[0]} ${m1(q[1])}`).join(", ")})` : ""}`).join(" / ")}${u.yr ? `\n  연도별 ${FBC()}: ${Object.keys(u.yr).sort().map(y => `${y}년 ${nf(Math.round(u.yr[y][x[0]] || 0))}억원`).join(", ")}` : ""}`).join("\n")}`; }
   else if (a === "p"){ t = "골라 담은 정책 " + st.pk.length + "건"; b = `[검토할 정책]\n${st.pk.map(p => { const x = p.split("|"); return `- ${plc(x[1], x[2])} 「${x[3]}」: ${short(x[4], 130)}${x[5] ? ` (${x[5]})` : ""}`; }).join("\n")}`; }
-  else if (a === "a"){ const {base, L} = partners(), W = [base, ...L]; t = `${uname(base)}과 ${L.map(uname).join("·")} 정책 비교`; b = `[정책 비교]\n${Object.keys(KIND).filter(k => W.some(u => has(u, k))).map(k => `- ${k}: ${W.map(u => { const h = has(u, k); return `${uname(u)} ${h ? "「" + h[0].name + "」" + (k === "출산지원금" && amt(u) ? " " + won(amt(u)) : k.includes("기본소득") ? " " + h[0].ct.replace(/\(.*/, "") : "") : isY(u) && PLAN[k] || "미등록"}`; }).join(" / ")}`).join("\n")}\n\n[지표 비교]\n${["pop", "c1", "age", "birth", "fin"].map(id => `- ${STAT[id][0]}: ${W.map(u => uname(u) + " " + sf(id, sv(id, u))).join(" / ")}`).join("\n")}`; }
+  else if (a === "a"){ const {base, L} = partners(), W = [base, ...L]; t = `${uname(base)}과 ${L.map(uname).join("·")} 정책 비교`; b = `[정책 비교]\n${Object.keys(KIND).filter(k => W.some(u => has(u, k))).map(k => `- ${k}: ${W.map(u => { const h = has(u, k); return `${uname(u)} ${h ? "「" + h[0].name + "」" + (k === "출산지원금" && amt(u) ? " " + won(amt(u)) : k.includes("기본소득") ? " " + h[0].ct.replace(/\(.*/, "") : "") : isY(u) && PLAN[k] || "미등록"}`; }).join(" / ")}`).join("\n")}\n\n[지정 현황]\n${W.map(u => `- ${uname(u)}: ${SG[sig(u)][1]}, 지방우대 ${u.z}권역`).join("\n")}\n\n[지표 비교]\n${["pop", "c1", "age", "birth", "fin"].map(id => `- ${STAT[id][0]}: ${W.map(u => uname(u) + " " + sf(id, sv(id, u))).join(" / ")}`).join("\n")}`; }
   else { const K = Object.keys(KIND).filter(k => !/기본소득/.test(k) && !has(y, k)); t = "연천군에 없는 정책"; b = `[연천군이 정부24에 등록하지 않은 정책 유형]\n${K.map(k => `- ${k}${PLAN[k] ? `(연천군 ${PLAN[k]})` : ""}: ${uniq(kindRows(k, 3), 3).map(r => plc(r.sido, r.sgg) + " 「" + r.name + "」").join(", ")}`).join("\n")}\n\n[새 정책에서 찾은 후보]\n${(BM?.items || []).filter(m => m.v === "바로 검토").map(m => `- ${m.n}: ${m.l.slice(0, 3).map(x => plc(x[0], x[1])).join(", ")}`).join("\n")}`; }
   return `연천군 벤치마킹 검토를 해 줘. 주제: ${t}\n\n${b}\n\n${ycText()}\n\n${RULE}`;
 }
@@ -883,7 +898,7 @@ const secRows = k => ({p:D.items.filter(r => r.k2 === k && !isYC(r)), y:D.items.
 function drawBasic(){
   if (!KB || !MP || !D.items.length) { $("bans").textContent = "자료를 불러오는 중입니다"; return; }
   const G = {"기반":"기본적 삶의 기반", "소득":"소득보장", "서비스":"기본서비스", "기반구축":"모두가 함께"}, cn = (l, f) => l.reduce((o, x) => (o[f(x)] = (o[f(x)] || 0) + 1, o), {}), cy = cn(KB.yc, x => x.k), cw = cn((NW?.items || []), x => x[4]);
-  $("bsec").innerHTML = Object.entries(G).map(([g, t]) => `<div class="bg"><h3>${t}</h3><div>${KB.sectors.filter(s => s.g === g).map(s => `<button data-bk="${s.k}" aria-pressed="${s.k === st.bk}"><b>${secN(s.k)}</b><span><i>연천 ${cy[s.k] || 0}</i>${cw[s.k] ? ` <i>새 정책 ${cw[s.k]}</i>` : ""}</span></button>`).join("")}</div></div>`).join("");
+  $("bsec").innerHTML = Object.entries(G).map(([g, t]) => `<div class="bg"><h3>${t}</h3><div>${KB.sectors.filter(s => s.g === g).map(s => `<button data-bk="${s.k}" aria-pressed="${s.k === st.bk}"><b>${secN(s.k)}</b><span><i class="y0">연천 ${cy[s.k] || 0}</i>${cw[s.k] ? ` <i>새 정책 ${cw[s.k]}</i>` : ""}</span></button>`).join("")}</div></div>`).join("");
   const s = KB.sectors.find(x => x.k === st.bk), k = s.k, R = secRows(k), my = KB.yc.filter(x => x.k === k), gv = KB.gov.filter(x => x[0] === k), ak = KB.ask.filter(x => x[0] === k), sim = near(uOf("경기도 연천군")).map(ukey);
   const gunNw = R.nw.filter(x => x[2].endsWith("군")), nw = [...gunNw, ...R.nw.filter(x => !x[2].endsWith("군"))].slice(0, UB ? 40 : 8), pol = R.p.filter(r => r.sgg.endsWith("군")).sort((a, b) => sim.includes(b.sido + " " + b.sgg) - sim.includes(a.sido + " " + a.sgg) || !!b.w - !!a.w);
   $("bans").innerHTML = `<div><b>${secN(k)}: 연천군 과제 ${my.length}개, 정부 과제 ${gv.length}개입니다.</b> ${s.d}. ${R.nw.length ? `2025년 7월 이후 새로 협의를 마친 다른 지방정부 정책이 ${R.nw.length}건 있습니다.` : ""}</div>${sendB("s:" + k, "벤치마킹 검토, 클로드에게 보내기")}`;
@@ -904,7 +919,7 @@ function draw(){
   ["map", "field", "cmp", "basic", "local", "yc"].forEach(t => $("p-" + t).hidden = t !== st.tab);
   ({map:drawMap, field:drawField, cmp:drawCmp, basic:drawBasic, local:drawLocal, yc:drawYC})[st.tab](); drawBar();
 }
-function sync(){ $("q").value = st.q; $("sido").value = st.sido; $("team").value = st.team; $("gun").checked = st.gun; }
+function sync(){ $("q").value = st.q; $("sido").value = st.sido; $("zsel").value = st.zs; $("team").value = st.team; $("gun").checked = st.gun; }
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
@@ -912,7 +927,7 @@ document.addEventListener("click", e => {
   else if (d.g !== undefined){ st.g = d.g; st.f = ""; shown = PAGE; draw(); }
   else if (d.f !== undefined){ st.f = d.f; shown = PAGE; draw(); }
   else if (d.ls){ st.ls = d.ls; st.lg = d.ls === "경기도" ? "연천군" : ""; draw(); }
-  else if (d.mode){ st.mode = d.mode; draw(); }
+  else if (d.mode){ st.mode = d.mode; st.mf = ""; draw(); }
   else if (d.mf){ st.mf = st.mf === d.mf ? "" : d.mf; draw(); }
   else if (d.golocal){ const [a, g] = d.golocal.split(" "); Object.assign(st, {tab:"local", ls:a, lg:g}); draw(); scrollTo(0, 0); }
   else if (d.lg){ st.lg = d.lg; draw(); }
@@ -951,6 +966,7 @@ document.addEventListener("change", e => {
   st.sel = e.target.checked ? [...st.sel, id] : st.sel.filter(x => x !== id); drawBar();
 });
 let qt; $("q").addEventListener("input", e => { st.q = e.target.value; shown = PAGE; clearTimeout(qt); qt = setTimeout(draw, 150); });
+$("zsel").onchange = e => { st.zs = e.target.value; shown = PAGE; draw(); };
 $("sido").onchange = e => { st.sido = e.target.value; shown = PAGE; draw(); };
 $("team").onchange = e => { st.team = e.target.value; shown = PAGE; draw(); };
 $("gun").onchange = e => { st.gun = e.target.checked; shown = PAGE; draw(); };
@@ -969,7 +985,7 @@ async function draw0(){
   for (const s of MP.sido) SPOT[s.s] = s.c;
   for (const [k, x, y] of [["경기도", 0, 10], ["서울특별시", 0, 0], ["인천광역시", -20, 0]]) SPOT[k] = [SPOT[k][0] + x, SPOT[k][1] + y];
   $("msido").innerHTML = `<option value="">전국</option>` + MP.sido.map(s => `<option${s.s === st.ms ? " selected" : ""}>${esc(s.s)}</option>`).join("");
-  $("mapnote").textContent = "신호등은 행정안전부 재지정 결과(2026년 10월)입니다. 인구감소지역 92곳은 빨강, 인구감소관심지역 18곳은 노랑이며 모두 110곳입니다. 인구활력+지역 12곳은 원래 구분에 넣고 이름표로 표시했습니다. 대표 인구정책은 정부24에서 자체 인구정책을 자동으로 고른 것이라 실제 대표 시책과 다를 수 있습니다. 자료: 행정안전부, 국가데이터처 KOSIS, 정부24. 경계: vuski/admdongkor(CC BY 4.0), 울릉군은 위치를 옮겨 표시.";
+  $("mapnote").textContent = "신호등은 행정안전부 재지정 결과(2026년 10월)입니다. 인구감소지역 92곳은 빨강, 인구감소관심지역 18곳은 노랑이며 모두 110곳입니다. 인구활력+지역 12곳은 원래 구분에 넣고 이름표로 표시했습니다. 지방우대권역은 「지방우대지수 운영 및 관리 규정」(행정안전부고시 제2026-66호, 2026년 11월 3일 시행) 별표를 따랐고, 매년 다시 계산해 바뀔 수 있습니다. 대표 인구정책은 정부24에서 자체 인구정책을 자동으로 고른 것이라 실제 대표 시책과 다를 수 있습니다. 자료: 행정안전부, 국가데이터처 KOSIS, 정부24. 경계: vuski/admdongkor(CC BY 4.0), 울릉군은 위치를 옮겨 표시.";
   const gj = async n => { try { const b = await fetch(n, {cache:"no-cache"}); return b.ok ? await b.json() : null; } catch { return null; } };
   [BS, KB, NW, BM] = await Promise.all(["best.json", "basic.json", "new.json", "bench.json"].map(gj));
   if (st.tab !== "field") draw();
