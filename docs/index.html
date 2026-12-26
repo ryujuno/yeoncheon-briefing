@@ -220,7 +220,7 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 body.is-home .bar,body.is-home .dock{display:none}
 .home{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:6px 0 14px}
 @media(max-width:340px){.home{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tile{font-size:12.5px;padding:10px 2px 8px;border-radius:12px}.tile .ic{width:38px;height:38px;border-radius:11px}.tile svg{width:21px;height:21px}}
-@media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:600px){.home{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 14px var(--ui);color:var(--ink);cursor:pointer;min-height:44px}
 .tile:active{transform:scale(.97)}
 .tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
@@ -301,7 +301,7 @@ header{padding-top:env(safe-area-inset-top)}
 .rtile .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
 .rtile{white-space:nowrap}@media(max-width:400px){.rtile{font-size:11.5px;letter-spacing:-.4px;padding-left:0;padding-right:0}}.rtile:active{transform:scale(.97)}
 @media(max-width:340px){.refs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:600px){.home{grid-template-columns:repeat(6,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(9,minmax(0,130px))}}
+@media(min-width:600px){.home{grid-template-columns:repeat(7,minmax(0,1fr))!important}.refs{grid-template-columns:repeat(9,minmax(0,130px))}}
 
 
 /* 매일경제 날짜 머리 */
@@ -515,9 +515,9 @@ body.desk nav.tabs button{flex:1 0 auto;max-height:44px}
 
 .pguide{margin-top:4px}.pguide summary{cursor:pointer;color:var(--b);font-size:13px;font-weight:600}.pguide .status{margin-top:4px}
 /* 왼쪽 팀 단추와 아래 메뉴: 글자·굵기·숫자·줄 높이·글자 시작 위치를 똑같이 */
-body.desk{--mh:clamp(23px,calc((100vh - 240px) / 21),42px);--mf:14.5px}
+body.desk{--mh:clamp(23px,calc((100vh - 240px) / 23),42px);--mf:14.5px}
 @media (max-width:1750px),(max-height:1250px){body.desk{--mf:13.5px}}
-@media (max-height:780px){body.desk{--mh:clamp(22px,calc((100vh - 197px) / 21),30px);--mf:13px}}
+@media (max-height:780px){body.desk{--mh:clamp(22px,calc((100vh - 197px) / 23),30px);--mf:13px}}
 body.desk .bar .teambar .tb,body.desk .bar nav.tabs button{font-size:var(--mf);font-weight:700;line-height:1.2;height:var(--mh);min-height:0;max-height:none;padding-top:0;padding-bottom:0;flex:none;box-sizing:border-box}
 body.desk .bar .teambar .tb{gap:11px}
 body.desk .bar .teambar .tb[data-tm=""]{padding-left:31px}
@@ -562,6 +562,19 @@ body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;p
 }
 @media (max-height:780px){body.desk .bar .wrap{padding:7px 12px 6px}body.desk nav.tabs button{min-height:23px;padding:1px 10px;font-size:13px}body.desk .teambar .tb{min-height:26px;padding:2px 10px;font-size:13px}body.desk .teambar{gap:3px;margin:5px 0;padding:5px 8px}body.desk nav.tabs .tsep{margin:2px 0}}
 .reflock{max-width:420px;margin:24px auto;text-align:center;padding:26px 22px}.reflock label{display:block;margin:6px 0 12px}.reflock input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center;font-size:20px}.reflock .btn{width:100%;min-height:50px;margin-top:10px;font-size:17px;justify-content:center}.reflock p{min-height:26px;margin:12px 0 0;color:var(--red,#a32a20)}
+.usum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.usum button{border:0;border-radius:10px;padding:10px 8px;min-height:56px;background:rgba(31,111,209,.09);color:var(--ink);font:500 15px var(--ui);cursor:pointer}.usum b{display:block;font-size:19px}.usum button:first-child{background:rgba(194,65,12,.13)}.dayhead[id]{scroll-margin-top:16px}
+/* 오늘 볼 것 */
+.today{display:grid;gap:12px}.thead h2{font-size:26px;margin:6px 2px 2px;letter-spacing:-.02em;color:var(--ink)}.thead p{margin:0 2px;color:var(--sub);font-size:16px}.thead p b{color:var(--ink)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;align-items:start}.tside{display:grid;gap:12px}.today .panel{margin:0}.today h3{margin:0 0 8px}.today h3 small{font-weight:500;color:var(--sub);font-size:13px;margin-left:4px}
+.tlist{list-style:none;margin:0;padding:0}.tlist li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 34px;gap:8px;padding:13px 0;border-top:1px solid var(--line)}.tlist li:first-child{border-top:0}
+.today .tck{padding-top:2px}.tlist .why{white-space:nowrap;background:#c2410c;color:#fff;border-radius:6px;padding:1px 8px;margin-right:7px;font-size:.92em}.tlist .wkh{font-size:14px}.tlist .tt{display:block;font-weight:700;font-size:18px;line-height:1.4;color:var(--ink);text-decoration:none;margin:4px 0 2px;word-break:keep-all}.tlist .tt:hover{text-decoration:underline}.tlist p{margin:0;font-size:15px;line-height:1.55;color:var(--sub);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tgm{list-style:none;margin:0;padding:0}.tgm li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:9px 0;align-items:start}.tgm a{font-weight:600;color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.4;word-break:keep-all}.tgm small{display:block;color:var(--sub);font-size:13.5px}.tgm .dd{background:rgba(31,111,209,.14);color:var(--b);border-radius:8px;text-align:center;font-weight:700;padding:4px 0;font-size:14px}.tgm .dd.near{background:#c2410c;color:#fff}
+.tgo{width:100%;margin-top:6px;min-height:42px;border:0;border-radius:10px;background:rgba(31,111,209,.1);color:var(--ink);font:600 14.5px var(--ui);cursor:pointer}
+.tteam button,.tsrc button{display:grid;align-items:center;gap:8px;width:100%;min-height:42px;border:0;background:none;color:var(--ink);font:500 15px var(--ui);cursor:pointer;text-align:left;border-radius:8px;padding:0 6px}.tteam button{grid-template-columns:88px minmax(0,1fr) 44px 84px}.tteam button:hover,.tsrc button:hover{background:rgba(31,111,209,.09)}.tteam i{height:8px;border-radius:4px;background:rgba(120,140,165,.18);overflow:hidden}.tteam u{display:block;height:100%;background:var(--tc);border-radius:4px}.tteam span,.tsrc span{text-align:right}.tteam em{font-style:normal;color:#c2410c;font-size:13.5px;font-weight:700;white-space:nowrap}
+.tsrc{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.tsrc button{grid-template-columns:22px minmax(0,1fr) auto}
+.morebtn{display:block;width:100%;min-height:52px;margin:14px 0;border:0;border-radius:12px;background:rgba(31,111,209,.12);color:var(--ink);font:700 16px var(--ui);cursor:pointer}.morebtn small{font-weight:500;color:var(--sub);margin-left:6px}
+@media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-color-scheme:dark){.tteam em{color:#ffb482}}
 </style>
 </head>
 <body>
@@ -633,7 +646,7 @@ const TEAM_CLS = {"인구정책팀":"t1","균형발전팀":"t2","투자유치팀
 const EXTRA_TABS = ["공모사업","예산서","키워드"];
 const DATA_URLS = ["news.json", "https://raw.githubusercontent.com/ryujuno/yeoncheon-briefing/main/docs/news.json"];
 let P = null, psel = new Set(), teamBoard = false;
-let D = null, tab = "중앙부처", fTeams = new Set(), fFlags = new Set(), q = "";
+let D = null, tab = "오늘", fTeams = new Set(), fFlags = new Set(), q = "";
 const LS = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
 let sel = new Set(LS("sel") || []);
 const LSX = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } };   // 저장 성공 여부를 돌려줌
@@ -1018,12 +1031,13 @@ function applyMyKeywords(){
     if (x.open) ;
     else if (x.cat !== "중앙부처" && x.cat !== "경기도") x.gongmo = null;          // 공모는 중앙부처·경기도 보도자료만
     else if (!x.gongmo && /모집/.test(x.title) && !GM_NOT.test(x.title)){ x.gongmo = "대상 확인 필요"; x._score += 5; }  // 모집(교육 제외)
-    if (x.cat === "AI") x._teams = [];                                   // AI는 팀 구분 없음
+    if (x.cat === "AI" || x.cat === "지방우대") x._teams = [];                                   // AI는 팀 구분 없음
     else if ((x.cat === "매일경제" || x.cat === "매경칼럼") && x._score < 6) x._teams = [];          // 매일경제는 관련도 높은 기사만 팀에
   }
 }
 
 function countFor(c){
+  if (c === "오늘") return "";
   if (c === "군수님말씀") return SP ? SP.speeches.length : "";
   if (c === "공모사업") return D.items.filter(x => x.gongmo && teamOk(x)).length;
   if (c === "예산서") return budgetItems().length;
@@ -1032,29 +1046,33 @@ function countFor(c){
   if (c === "프로필") return P ? P.people.length : "";
   return D.items.filter(x => x.cat === c && teamOk(x)).length;
 }
-const WORK_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관"];
+const WORK_TABS = ["중앙부처","지방우대","경기도","연천군","국회","공모사업","연구기관"];
 /* 우수사례: 중앙부처 보도자료의 지방정부 우수사례 → 연천군 적용 가능성을 보는 참고 자료 */
 const isBest = x => x.cat === "우수사례";
+/* 지방우대: 중앙부처 보도자료 원문에서 지방우대 권역이 적용되는 사업과, 3권역이어도 수도권이라 연천군이 빠질 수 있는 사업 */
+const isUdae = x => x.cat === "지방우대";
+const UDAE_SEC = ["연천군이 빠질 수 있는 사업 : 수도권·비수도권으로 나눈 기준","지방우대 권역이 적용되는 사업 : 3권역 우대 폭 확인","비수도권 기준이지만 인구감소지역·취약지 예외가 있는 사업"];
+const UDAE_SHORT = ["제외 우려","권역 적용","예외 확인"];
 const BEST_SEC = ["미래전략담당관 소관 : 바로 검토할 사례","다른 부서에 공유할 사례","그 밖의 사례"];
 const bestSec = x => x.fit ? x.fit.lv : 2;
 const REF_TABS = ["군수님말씀","매일경제","매경칼럼","AI","우수사례","예산서","프로필","키워드","북마크"];
-const tabLabel = t => t === "프로필" ? "프로필·조직도" : t;
+const tabLabel = t => t === "프로필" ? "프로필·조직도" : t === "오늘" ? "오늘 볼 것" : t;
 const GM_NOT = /교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 모집 중 교육·채용·홍보단은 공모에서 뺌
-const NO_TEAM = new Set(["AI","매일경제","매경칼럼","우수사례"]);   // 참고·도구는 팀을 골라도 전부 보임(팀 관련 자료는 맨 위에 따로)
+const NO_TEAM = new Set(["AI","매일경제","매경칼럼","우수사례","지방우대"]);   // 참고·도구는 팀을 골라도 전부 보임(팀 관련 자료는 맨 위에 따로)
 const teamOk = x => !fTeams.size || NO_TEAM.has(x.cat) || x._teams.some(t => fTeams.has(t));
-function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI"); }
+function budgetItems(){ return D.items.filter(x => /예산|국비|도비|기금운용|재정/.test(x.title) && x.cat !== "AI" && x.cat !== "지방우대"); }
 
 const TABIC = t => ICONS[t] ? `<i class="tic" style="background:${TILE_COLOR[t]}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t]}</svg></i>` : "";
 function renderTabs(){
   const btn = (t, cls) => `<button class="${cls} ${t===tab?"on":""}" data-t="${t}">${TABIC(t)}${tabLabel(t)}<span class="n">${countFor(t)}</span></button>`;
-  $("#tabs").innerHTML = WORK_TABS.map(t => btn(t, "")).join("") + '<span class="tsep" aria-hidden="true"></span><span class="tgl">참고·도구</span>' + REF_TABS.map(t => btn(t, "minor")).join("");
+  $("#tabs").innerHTML = btn("오늘", "") + WORK_TABS.map(t => btn(t, "")).join("") + '<span class="tsep" aria-hidden="true"></span><span class="tgl">참고·도구</span>' + REF_TABS.map(t => btn(t, "minor")).join("");
   { const n = $("#tabs"), on = n.querySelector("button.on"); if (on && n.scrollWidth > n.clientWidth) n.scrollLeft = on.offsetLeft - n.offsetLeft - 40; }   // 휴대폰: 지금 보는 메뉴가 보이게
   $("#tabs").querySelectorAll("button[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; teamBoard = false; try { history.replaceState(null, "", "#" + encodeURIComponent(tab)); } catch(e){} window.scrollTo(0,0); render(); });
 }
 function renderFilters(){
   if (tab === "군수님말씀" && !teamBoard){ $("#filters").innerHTML = ""; $("#filters").style.display = "none"; return; }
   $("#filters").style.display = "";
-  if (tab === "키워드" || tab === "예산서" || tab === "프로필" || tab === "알림" || tab === "북마크") { $("#filters").style.display = "none"; return; }
+  if (tab === "오늘" || tab === "지방우대" || tab === "키워드" || tab === "예산서" || tab === "프로필" || tab === "알림" || tab === "북마크") { $("#filters").style.display = "none"; return; }
   $("#filters").style.display = "flex";
   const teams = Object.keys(D._teams);
   const flags = [["yc","연천 직결","제목에 「연천」이 들어간 자료(연천군 탭은 전부)"],["proj","연천 공약·핵심사업","민선9기 공약·2027 주요업무와 연결되는 자료"],["gm","공모","제목에 공모·모집 등이 있는 자료"],["imp","관련도 높음","소관 키워드·공약·공모 점수 6점 이상"]];
@@ -1193,7 +1211,7 @@ function SECS(x, noRel){
   const rel = noRel || x.cat === "AI" ? [] : outline(x).관련;
   const secs = (ov || facts) ? `<div class="sec"><span class="sh">개요</span><div class="sb">${ov ? `<p>${esc(ov)}</p>` : ""}${facts}</div></div>` : "";
   const secm = mains.length ? `<div class="sec"><span class="sh">주요내용</span><div class="sb"><ul class="pts">${mains.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : "";
-  const secr = x.fit && rel.length ? `<div class="sec yc"><span class="sh">연천군 적용 검토</span><div class="sb"><ul class="pts">${rel.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p>${HOTBOX(x)}</div></div>` : "";
+  const secr = x.fit && rel.length ? `<div class="sec yc"><span class="sh">${isUdae(x) ? "연천군 적용" : "연천군 적용 검토"}</span><div class="sb"><ul class="pts">${rel.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></div>` : rel.length ? `<div class="sec yc"><span class="sh">연천군 영향력</span><div class="sb"><p>${rel.map(esc).join(" / ")}</p>${HOTBOX(x)}</div></div>` : "";
   return {b, html: secs + secm + secr};
 }
 function card(x, others){
@@ -1217,6 +1235,8 @@ function card(x, others){
     </div>${thumb}</div>`;
 }
 
+const RECENT_TABS = new Set(["중앙부처","경기도","연천군","국회","연구기관","매일경제","매경칼럼","AI"]);
+const PAGE = 100, moreN = {};
 function listView(items, intro){
   // 같은 내용 묶기: 묶음 대표(관련도 높은 것) 하나만 보이고 나머지는 펼치기
   const groups = new Map();
@@ -1231,15 +1251,25 @@ function listView(items, intro){
     const own = x => (x.gongmo || "").includes("신청 검토") ? 1 : 0;
     reps.sort((a,b) => (a[0].due || "9").localeCompare(b[0].due || "9") || own(b[0]) - own(a[0]) || b[0].date.localeCompare(a[0].date));
   }
-  const bySec = tab === "우수사례" && !teamBoard && !sortImp;      // 우수사례: 우리 과 소관 → 다른 부서 → 그 밖
+  const bySec = (tab === "우수사례" || tab === "지방우대") && !teamBoard && !sortImp;      // 우수사례: 우리 과 소관 → 다른 부서 → 그 밖
   if (bySec) reps.sort((a,b) => bestSec(a[0]) - bestSec(b[0]) || b[0].date.localeCompare(a[0].date));
   let bs = -1;
   let html = "", divided = false;
   const byDay = !sortImp && !teamBoard && (tab === "매일경제" || tab === "매경칼럼");   // 매일경제: 날짜별로, 그날 안에서는 관련도 높은 순
   if (byDay) reps.sort((a,b) => b[0].date.slice(0,10).localeCompare(a[0].date.slice(0,10)) || (b[0]._score - a[0]._score) || b[0].date.localeCompare(a[0].date));
+  // 최근 7일 자료를 먼저 보이고(10건이 안 되면 한 달), 한 번에 100건씩 더 봄. 찾기·거르기 중에는 전부에서 찾음
+  let shown = reps.slice(0, 300), left = 0, span = "", inSpan = 0, oldAt = null;
+  if (RECENT_TABS.has(tab) && !teamBoard && !q && !fFlags.size && reps.length){
+    const cut = n => { const d = new Date(); d.setDate(d.getDate() - n + 1); return ymd(d); }, since = n => reps.filter(r => r[0].date.slice(0,10) >= cut(n));
+    let now = since(7); span = "최근 7일"; if (now.length < 10){ now = since(30); span = "최근 한 달"; }
+    const set = new Set(now), old = reps.filter(r => !set.has(r)).sort((a,b) => b[0].date.localeCompare(a[0].date)), all = now.concat(old);
+    inSpan = now.length; shown = all.slice(0, Math.min(inSpan || PAGE, PAGE) + (moreN[tab] || 0)); left = all.length - shown.length;
+    if (inSpan && shown.length > inSpan && !byDay) oldAt = shown[inSpan][0];
+  }
   let day = "";
   const WK = ["일","월","화","수","목","금","토"];
-  for (const [x,o] of reps.slice(0, 300)){
+  for (const [x,o] of shown){
+    if (x === oldAt) { html += '<div class="meta dayhead"><b>지난 자료</b><span>최신순</span></div>'; divided = true; }
     if (byDay){
       const d = x.date.slice(0,10);
       if (d !== day){ day = d; const dt = new Date(d + "T00:00:00"); const n = reps.filter(r => r[0].date.slice(0,10) === d).length;
@@ -1248,13 +1278,13 @@ function listView(items, intro){
     }
     if (bySec){
       const k = bestSec(x);
-      if (k !== bs){ bs = k; html += `<div class="meta dayhead"><b>${BEST_SEC[k]}</b><span>${reps.filter(r => bestSec(r[0]) === k).length}건 · 최신순</span></div>`; }
+      if (k !== bs){ bs = k; html += `<div class="meta dayhead" id="sec${k}"><b>${(tab === "지방우대" ? UDAE_SEC : BEST_SEC)[k]}</b><span>${reps.filter(r => bestSec(r[0]) === k).length}건 · 최신순</span></div>`; }
       html += card(x,o); continue;
     }
-    if (!sortImp && !divided && !rel(x) && reps.some(r => rel(r[0]))){ html += '<div class="meta" style="margin-top:18px"><b>기타 자료</b><span>소관 키워드가 없는 자료</span></div>'; divided = true; }
+    if (!sortImp && !divided && !rel(x) && shown.some(r => rel(r[0]))){ html += '<div class="meta" style="margin-top:18px"><b>기타 자료</b><span>소관 키워드가 없는 자료</span></div>'; divided = true; }
     html += card(x,o);
   }
-  return (intro||"") + `<div class="meta"><span>${reps.length}건 (같은 내용 묶음 기준)</span><span class="status">${statusLine()}</span></div>` + (html || '<div class="empty">조건에 맞는 자료가 없습니다.</div>');
+  return (intro||"") + `<div class="meta"><span>${span ? `<b>${span} ${inSpan}건</b> · 전체 ${reps.length}건 중 ${shown.length}건 보임` : reps.length + "건"} (같은 내용 묶음 기준)</span><span class="status">${statusLine()}</span></div>` + (html || '<div class="empty">조건에 맞는 자료가 없습니다.</div>') + (left ? `<button class="morebtn" data-more="${tab}">${shown.length < inSpan ? span + " 자료" : "지난 자료"} ${Math.min(PAGE, left)}건 더 보기 <small>남은 ${left}건</small></button>` : "");
 }
 function statusLine(){
   const s = D.status || {};
@@ -1631,11 +1661,13 @@ const markMob = () => { document.body.classList.toggle("mob", isMobile()); docum
   if (!f || !m || !m.before) return;
   if (sideMenu()){ if (f.nextElementSibling !== m) m.before(f); } else { const w = document.querySelector(".bar .wrap"); if (f.parentElement !== w) w.append(f); } };
 markMob(); addEventListener("resize", () => { const was = document.body.classList.contains("mob"); markMob(); if (was !== isMobile()){ home = isMobile() && !location.hash; if (D) render(); } });
-const ALL_TABS = ["중앙부처","경기도","연천군","국회","공모사업","연구기관","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필","군수님말씀","알림","북마크"];
+const ALL_TABS = ["오늘","중앙부처","지방우대","경기도","연천군","국회","공모사업","연구기관","AI","우수사례","매일경제","매경칼럼","예산서","키워드","프로필","군수님말씀","알림","북마크"];
 let home = isMobile() && !location.hash;
 document.body.classList.toggle("is-home", home);
 const ICONS = {
+  "오늘":'<path d="M4 6h16v14H4zM4 10h16M8 3v4m8-4v4M9 15l2 2 4-4"/>',
   "중앙부처":'<path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10l10-6 10 6z"/>',
+  "지방우대":'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><path d="M9 9.8l2.1 2.1L15.200 8"/>',
   "경기도":'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14m6-12v14"/>',
   "연천군":'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/>',
   "국회":'<path d="M4 21h16M6 21v-8m4 8v-8m4 8v-8m4 8v-8M3 13h18M12 3a7 7 0 0 1 7 7H5a7 7 0 0 1 7-7z"/>',
@@ -1650,7 +1682,7 @@ const ICONS = {
   "키워드":'<path d="M3 12V4h8l9 9-8 8zM7.5 8.5h.01"/>',
   "북마크":'<path d="M6 3h12v18l-6-4-6 4z"/>',
   "프로필":'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>'};
-const TILE_COLOR = {"중앙부처":"#0b2e66","경기도":"#123d7e","연천군":"#22B24B","국회":"#1a55a3","공모사업":"#e8833a","우수사례":"#0f8a7e","연구기관":"#2270cc","AI":"#6b4fd8","매일경제":"#c0392b","매경칼럼":"#8e3b2f","예산서":"#2f8fe6","키워드":"#5c6b7a","북마크":"#c98a00","프로필":"#005DAB","군수님말씀":"#7a4b9e"};
+const TILE_COLOR = {"오늘":"#005DAB","중앙부처":"#0b2e66","지방우대":"#0e7490","경기도":"#123d7e","연천군":"#22B24B","국회":"#1a55a3","공모사업":"#e8833a","우수사례":"#0f8a7e","연구기관":"#2270cc","AI":"#6b4fd8","매일경제":"#c0392b","매경칼럼":"#8e3b2f","예산서":"#2f8fe6","키워드":"#5c6b7a","북마크":"#c98a00","프로필":"#005DAB","군수님말씀":"#7a4b9e"};
 function weekItems(){
   const now = new Date(), from = new Date(now); from.setDate(now.getDate() - 6); from.setHours(0,0,0,0);
   const inWeek = x => new Date(x.date.slice(0,10) + "T00:00:00") >= from;
@@ -1689,13 +1721,36 @@ function homeView(){
       <div class="wkstat"><span><b>${w.pr.length}</b>보도자료</span><span><b>${gm}</b>공모</span><span><b>${yc}</b>연천 직결</span></div>
       ${rows || '<div class="status">최근 7일 관련 보도자료가 없습니다.</div>'}</div>`;
 }
+/* PC 첫 화면 「오늘 볼 것」: 먼저 볼 자료 5건, 마감이 가까운 공모, 팀별·출처별 최근 7일 */
+function todayView(){
+  const back = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); }, day = x => x.date.slice(0,10);
+  const md = s => `${+s.slice(5,7)}. ${+s.slice(8,10)}.`, WK = "일월화수목금토", now = new Date();
+  const uniq = L => { const m = new Set(); return L.filter(x => !m.has(x.grp) && m.add(x.grp)); };
+  const work = uniq(D.items.filter(x => WN_WORK.has(x.cat) && !x.open && day(x) <= ymd(now)).sort((a,b) => (b.rep||0) - (a.rep||0) || b._score - a._score));
+  const wk = work.filter(x => day(x) >= back(6)), hot = wk.filter(x => HOT(x)), fresh = wk.filter(x => day(x) >= back(1));
+  const used = {}, top = [];                                // 같은 사업 소식만 몰리지 않게 사업·출처별로 두 건까지
+  for (const x of hot.slice().sort((a,b) => day(b).localeCompare(day(a)) || b._score - a._score)){
+    if (/입찰 ?동향/.test(x.title) && top.some(t => /입찰 ?동향/.test(t.title))) continue;
+    const k = (x.projects||[])[0] || x.source; if ((used[k] = (used[k]||0) + 1) > 2) continue; top.push(x); if (top.length === 8) break; }
+  const row = x => `<li><label class="tck"><input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} aria-label="${esc(x.title)} 선택"></label><div><div class="wkh"><b class="why">${esc(HOT(x))}</b>${esc(ORG(x))} · ${md(day(x))}${x._teams.map(TEAMTAG).join("")}</div><a class="tt" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><p>${esc((SECS(x).b.points[0] || "").replace(/^배포 즉시 보도 가능.{0,14}?\d{4}\.\s*/, ""))}</p></div>${STAR(x)}</li>`;
+  const gm = D.items.filter(x => x.due && dday(x.due) >= 0).sort((a,b) => a.due.localeCompare(b.due)).slice(0,4);
+  const soon = SOON_CALLS.filter(c => dday(c.until) >= 0);
+  const mx = Math.max(1, ...TEAMS5.map(t => wk.filter(x => x._teams.includes(t)).length));
+  const team = t => { const L = wk.filter(x => x._teams.includes(t)), n = L.filter(x => HOT(x)).length; return `<button data-team-go="${t}" style="--tc:${TEAM_HEX[t]}"><b>${t}</b><i><u style="width:${Math.round(L.length / mx * 100)}%"></u></i><span>${L.length}건</span><em>${n ? "영향 높음 " + n : ""}</em></button>`; };
+  const src = ["중앙부처","경기도","연천군","국회","연구기관"].map(c => `<button data-go="${c}">${TABIC(c)}<b>${c}</b><span>${wk.filter(x => x.cat === c).length}건</span></button>`).join("");
+  return `<div class="today"><div class="thead"><h2>${now.getMonth()+1}월 ${now.getDate()}일(${WK[now.getDay()]}) 오늘 볼 것</h2><p>최근 7일 업무 자료 ${wk.length}건 중 <b>영향 높음 ${hot.length}건</b>${fresh.length ? ` · 어제부터 새로 나온 자료 ${fresh.length}건` : ""}</p></div>
+  <div class="tgrid"><section class="panel tmain"><h3>먼저 볼 자료 <small>영향 높음, 최신순 ${top.length}건</small></h3>${top.length ? `<ol class="tlist">${top.map(row).join("")}</ol>` : '<div class="status">최근 7일에는 영향 높은 자료가 없습니다.</div>'}</section>
+  <div class="tside"><section class="panel"><h3>신청할 수 있는 공모</h3>${gm.length ? `<ul class="tgm">${gm.map(x => `<li><span class="dd${dday(x.due) <= 7 ? " near" : ""}">${dday(x.due) ? "D-" + dday(x.due) : "오늘"}</span><div><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(x.source)} · ${md(x.due)} 마감</small></div></li>`).join("")}</ul>` : '<div class="status">접수 중인 지자체 공모가 없습니다.</div>'}<button class="tgo" data-go="공모사업">공모사업 전체${soon.length ? ` · 곧 나올 공모 ${soon.length}건` : ""}</button></section>
+  <section class="panel"><h3>팀별 <small>최근 7일</small></h3><div class="tteam">${TEAMS5.map(team).join("")}</div></section>
+  <section class="panel"><h3>출처별 <small>최근 7일</small></h3><div class="tsrc">${src}</div></section></div></div></div>`;
+}
 function goTab(t){ tab = t; home = false; location.hash = encodeURIComponent(t); }
 addEventListener("hashchange", () => {
   const h = decodeURIComponent(location.hash.slice(1));
   home = isMobile() && !h;
   if (h.startsWith("팀:")){ fTeams = new Set([h.slice(2)]); teamBoard = true; }
   else if (h.startsWith("알림:")){ teamBoard = false; LS("ntfyPrefix", h.slice(3)); tab = "알림"; home = false; }
-  else { teamBoard = false; if (h && ALL_TABS.includes(h)) tab = h; }
+  else { teamBoard = false; if (h && ALL_TABS.includes(h)) tab = h; else if (!h) tab = "오늘"; }
   window.scrollTo(0,0); if (D) render();
 });
 { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith("팀:")){ fTeams = new Set([h.slice(2)]); teamBoard = true; } else if (h.startsWith("알림:")){ LS("ntfyPrefix", h.slice(3)); tab = "알림"; home = false; } else if (h && ALL_TABS.includes(h)) tab = h; }
@@ -1961,7 +2016,8 @@ function render(){ document.body.classList.toggle("is-org", tab === "프로필" 
     $("#main").innerHTML = teamBoardView(); bindTeamBoard(); bindSel(); updSel(); return;
   }
   let html = "";
-  if (tab === "키워드") html = keywordView();
+  if (tab === "오늘") html = q ? listView(D.items.filter(x => WN_WORK.has(x.cat)).filter(pass)) : todayView();
+  else if (tab === "키워드") html = keywordView();
   else if (tab === "군수님말씀") html = speechView();
   else if (tab === "프로필") html = profileView();
   else if (tab === "북마크") html = bookmarkView();
@@ -1969,6 +2025,11 @@ function render(){ document.body.classList.toggle("is-org", tab === "프로필" 
   else if (tab === "예산서") html = budgetView();
   else if (tab === "공모사업") html = soonPanel() + listView(D.items.filter(x => x.gongmo).filter(pass),
       '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">중앙부처·경기도 보도자료 중 공모·모집(교육 제외) 자료입니다. 지자체가 신청할 수 있는 접수 중 공모가 마감 빠른 순으로 맨 위에 나옵니다(신청 전 공고문 확인). 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
+  else if (tab === "지방우대"){
+    const all = D.items.filter(isUdae), n = k => new Set(all.filter(x => bestSec(x) === k).map(x => x.grp)).size;
+    html = listView(all.filter(pass), `<div class="panel"><h3>지방우대 적용 사업과 연천군 제외 우려 사업</h3><div class="status">최근 6개월 중앙부처 보도자료 원문을 읽어, 지방우대 권역이 적용되는 사업과 수도권·비수도권으로 나눠 3권역인 연천군이 빠질 수 있는 사업을 골랐습니다. 문구로 자동 분류한 1차 의견이니, 공고문과 소관 부처에 확인하세요.</div>
+      <div class="usum">${UDAE_SHORT.map((t,k) => `<button data-sec="${k}"><b>${n(k)}건</b>${t}</button>`).join("")}</div></div>`);
+  }
   else if (tab === "우수사례") html = listView(D.items.filter(isBest).filter(pass),
       '<div class="panel"><h3>우수사례 연천군 적용 검토</h3><div class="status">중앙부처 보도자료 중 지방정부 우수사례만 골라, 이어 볼 군 업무와 사례 지역을 붙였습니다. 「연천군 적용 검토」는 핵심어로 자동 분류한 1차 의견입니다. 사례를 체크하고 「클로드에게 보내기」를 누르면 원문을 읽고 여건·예산까지 따진 적용 검토 보고서를 만들어 줍니다.</div></div>');
   else {
@@ -1981,6 +2042,8 @@ function render(){ document.body.classList.toggle("is-org", tab === "프로필" 
     html = `<div class="panel"><div class="sech"><h3>${esc(t)} 관련 <span class="status">${mine.length}건</span></h3></div>${mine.length ? mine.slice(0,10).map(miniRow).join("") : '<div class="status">지금은 없습니다. 아래에서 전체 자료를 보세요.</div>'}</div>` + html;
   }
   $("#main").innerHTML = html;
+  if (tab === "오늘"){ $("#main").querySelectorAll("[data-go]").forEach(b => b.onclick = () => goTab(b.dataset.go)); $("#main").querySelectorAll("[data-team-go]").forEach(b => b.onclick = () => goTeam(b.dataset.teamGo)); }
+  $("#main").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { const s = $("#sec" + b.dataset.sec); if (s) s.scrollIntoView({block:"start"}); });
   bind(); bindRef(); if (tab === "프로필" && !refLocked()) bindProfiles(); if (tab === "군수님말씀" && !refLocked()) bindSpeech(); if (tab === "알림") bindNotify(); if (tab === "북마크") bindBookmark();
   updSel();
 }
@@ -1991,6 +2054,7 @@ function bindSel(){   // 같은 자료가 공모·출처 두 곳에 나오면 �
 }
 function bind(){
   bindSel();
+  $("#main").querySelectorAll("[data-more]").forEach(b => b.onclick = () => { const y = scrollY; moreN[b.dataset.more] = (moreN[b.dataset.more] || 0) + PAGE; render(); scrollTo(0, y); });
   $("#main").querySelectorAll(".tag.same").forEach(s => s.onclick = () => $("#sl-"+s.dataset.g).classList.toggle("open"));
   $("#main").querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
     const t = b.dataset.add, inp = $(`.addkw input[data-t="${t}"]`);
@@ -2266,7 +2330,7 @@ function pickedItems(){
     if (!items.length){ toast("업무보고에 넣을 자료를 선택하세요"); return null; }
     if (!confirm(`선택한 자료가 없어 「${tb || tab}」${tb ? "" : " 탭"}의 관련도 높은 ${items.length}건으로 만듭니다.`)) return null;
   }
-  const order = ["중앙부처","경기도","연천군","국회","연구기관","우수사례","매일경제","매경칼럼","AI"];
+  const order = ["중앙부처","지방우대","경기도","연천군","국회","연구기관","우수사례","매일경제","매경칼럼","AI"];
   return items.sort((a,b) => order.indexOf(a.cat) - order.indexOf(b.cat) || b._score - a._score);
 }
 
@@ -2319,6 +2383,7 @@ function claudePrompt(items){
   L.push("2. 아래 자료의 원문 링크를 열어 본문을 직접 읽고 요약해 줘. 원문 문장을 그대로 옮기지 말 것.");
   L.push("3. 구성 : 표지 → [보고 요지] 1~3줄 → □ 개요 → □ 주요내용 → □ 연천군 대응방안, 상세는 붙임 1, 2 …");
   L.push("4. 공문형 개조식(□ → ○ → - → *), 끝맺음 「~함」「~임」「~필요」, 날짜 「2026. 12. 21.」, 법령·사업명 「 」, 근거 없는 수치는 「확인 필요」, 언론 기사는 「언론 보도(공식 확인 전)」.");
+  if (items.some(isUdae)) L.push("   ※ 지방우대 자료는 원문에서 지원 기준을 확인해 작성 : □ 사업 개요(소관·지원 내용·시행 시기) → □ 지역 기준(지방우대 권역, 수도권·비수도권 구분, 인구감소지역 예외) → □ 연천군 적용 여부(3권역·수도권·인구감소지역 각각 적용했을 때) → □ 빠지는 경우 건의 내용과 소관 부처. 원문에 없는 기준은 「확인 필요」로 쓸 것.");
   if (items.some(isBest)) L.push("   ※ 우수사례 자료는 「연천군 적용 검토」로 작성 : □ 사례 개요(지역·사업비·추진 방법) → □ 성공 요인 → □ 연천군 여건 비교(인구·재정·기존 사업) → □ 적용 방안(소관 부서·재원·법적 근거·선행 절차) → □ 한계와 확인할 점. 적용이 어려운 사례는 어렵다고 쓰고 이유를 밝힐 것.");
   L.push("5. 결과는 한글(HWPX) 파일로 받게 해 줘(팀명·담당자는 ○○). 한글 파일을 만들 수 없으면 한글에 붙여 넣을 수 있게 위 구성대로 글로 정리해 줘.");
   L.push("");
