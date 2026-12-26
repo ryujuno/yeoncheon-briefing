@@ -44,13 +44,15 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden}
 </style>
 <div id="gate" hidden><form>
   <span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span><h2>지방정부 정책판</h2>
-  <label for="gpin">비밀번호 네 자리 입력</label>
-  <input id="gpin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" required>
+  <label for="gpin">비밀번호 입력</label>
+  <input id="gpin" type="password" inputmode="numeric" maxlength="100" autocomplete="off" required>
   <button>열기</button><p role="alert"></p>
 </form></div>
 <script>
 {
-  const API = "https://script.google.com/macros/s/AKfycbws1jyUGtsucRIQMsOBH66DdtyrCyaWPHLGzAK1j4lXQBXh1tPxl8Ry1zaUZS0jkNQpVA/exec", KEY = "policy-ok";
+  const API = "https://script.google.com/macros/s/AKfycbws1jyUGtsucRIQMsOBH66DdtyrCyaWPHLGzAK1j4lXQBXh1tPxl8Ry1zaUZS0jkNQpVA/exec", KEY = "policy-ok", KS = "policy-key";
+  const KAPI = "https://script.google.com/macros/s/AKfycbyI0xvrhlOqA2iBapRTN6yR4c9JxnEidE1qWZ3Co40gusp4H2QWwEgy0vRmyiwmuPj4vQ/exec";   // 열쇠 서버: 비밀번호가 맞을 때만 열쇠를 보냄. 아직 준비 전이면 예전 비밀번호로 엶
+  const post = async (u, o) => (await fetch(u, {method:"POST", credentials:"omit", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(o)})).json();
   const g = document.getElementById("gate"), f = g.querySelector("form"), i = f.querySelector("input"), b = f.querySelector("button"), m = f.querySelector("p");
   let ok = false, go = null; try { ok = sessionStorage.getItem(KEY) === "1"; } catch {}
   if (!ok){ g.hidden = false; document.body.classList.add("locked"); i.focus(); }
@@ -59,9 +61,11 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden}
     e.preventDefault(); const pin = i.value.trim(); if (!pin) return;
     b.disabled = true; b.textContent = "확인 중"; m.textContent = "";
     try {
-      const r = await (await fetch(API, {method:"POST", credentials:"omit", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"mobile", pin})})).json();
+      let r = await post(KAPI, {action:"key", set:"policy", password:pin});
+      if (r.ok) try { sessionStorage.removeItem("policy-setup"); sessionStorage.setItem(KS, r.key); } catch {}
+      else if (r.error === "SETUP"){ try { sessionStorage.setItem("policy-setup", "1"); } catch {} r = await post(API, {action:"mobile", pin}); }
       if (r.ok){ ok = true; try { sessionStorage.setItem(KEY, "1"); } catch {} g.remove(); document.body.classList.remove("locked"); go?.(); return; }
-      m.textContent = r.error === "PIN" ? "비밀번호가 맞지 않습니다." : r.error === "LOCK" ? "틀린 횟수가 많아 1시간 동안 잠겼습니다." : "확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+      m.textContent = r.error === "PASSWORD" ? `비밀번호가 맞지 않습니다. ${r.left}번 더 틀리면 1시간 동안 잠깁니다.` : r.error === "PIN" ? "비밀번호가 맞지 않습니다." : r.error === "LOCK" ? "틀린 횟수가 많아 1시간 동안 잠겼습니다." : "확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
     } catch { m.textContent = "연결하지 못했습니다. 인터넷 연결을 확인해 주세요."; }
     i.value = ""; i.focus(); b.disabled = false; b.textContent = "열기";
   };
@@ -143,7 +147,7 @@ header .w{gap:6px 14px}
     <button role="tab" data-tab="basic" aria-selected="false"><span class="l">기본사회</span><span class="s">기본사회</span></button>
     <button role="tab" data-tab="field" aria-selected="false"><span class="l">정책 찾기</span><span class="s">정책</span></button>
     <button role="tab" data-tab="local" aria-selected="false"><span class="l">지방정부별</span><span class="s">지역별</span></button>
-    <button role="tab" data-tab="yc" aria-selected="false"><span class="l">연천군</span><span class="s">연천군</span></button>
+    <button role="tab" data-tab="yc" aria-selected="false"><span class="l">지역 진단</span><span class="s">진단</span></button>
   </nav>
 </div></header>
 <div class="w"><p class="note glass" id="note" hidden></p></div>
@@ -210,7 +214,7 @@ tr.yc td{background:rgba(34,178,75,.14)}
 .sig3.z4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:640px){.sig3.z4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .zx{flex-basis:100%;width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.zx caption{text-align:left;font-weight:700;padding:4px 0}.zx th,.zx td{padding:6px 8px;text-align:right;background:rgba(0,93,171,.05);border:0;font-variant-numeric:tabular-nums}.zx tbody th{text-align:left;font-weight:600}.zx tbody tr:nth-child(2)>*{background:rgba(0,93,171,.1)}@media(max-width:400px){.zx{font-size:14px}.zx th,.zx td{padding:6px 4px}}.key small{flex-basis:100%;font-size:14px;color:var(--sub)}
 .rb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.rb select{max-width:100%}#rres{padding:16px 18px;margin:10px 0}#rres h2{margin:0 0 10px;font-size:21px}#rres h2 small{font-size:15px;font-weight:500;color:var(--sub)}.rrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rrs>div{border-radius:14px;padding:12px 14px;background:rgba(90,100,114,.07)}.rrs .hi{background:rgba(31,111,209,.11)}.rrs .lo{background:rgba(184,90,0,.1)}.rrs .yr{grid-column:1/-1}.rrs .me{grid-column:1/-1;background:rgba(19,138,94,.11)}.rrs h3{margin:0 0 6px;font-size:17px;color:#0b2e66}.rrs ul{list-style:none;margin:0;padding:0}.rrs li{padding:4px 0;font-size:16.5px;line-height:1.5}.rrs p{margin:3px 0;font-size:16.5px;line-height:1.55}.rt th{white-space:normal!important}.rrs b{display:inline!important}#rsel,#rcmp{max-width:100%;min-width:0}.rrs small{display:block;font-size:14.5px;color:var(--sub)}@media(max-width:760px){.rrs{grid-template-columns:minmax(0,1fr)}#rres{padding:12px}}
-#dgh{padding:18px 20px}#dgh h2,#p-yc h3{margin:0 0 8px}#dgh h2{font-size:22px}#dgh h2 small{font-size:15px;font-weight:500;color:var(--sub)}#dgh p{margin:4px 0;font-size:17.5px;line-height:1.55;word-break:keep-all}.dgv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.dgv>div{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--c) 11%,rgba(255,255,255,.5))}.dgv b{display:block;color:var(--c);font-size:17px}.dgv span{font-size:15.5px;word-break:keep-all}.dgb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#dgm,#lrm{font-size:15px;color:var(--sub)}#dgf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}#dgf>div{padding:11px 13px}#dgf small,#dgf span{display:block;font-size:14px;color:var(--sub);word-break:keep-all}#dgf b{font-size:18px;word-break:keep-all}.dg2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}.dg2>div{padding:14px 16px}.dg2 table{width:100%;border-collapse:collapse;table-layout:fixed}.dg2 th,.dg2 td{padding:7px 4px;text-align:left;font-size:16px;border:0;background:none;word-break:keep-all}.dg2 .num{text-align:right;width:27%}.dg2 td small{display:block;color:var(--sub);font-size:13.5px}.dbar{display:inline-block;width:calc(100% - 62px);height:11px;border-radius:6px;background:rgba(0,93,171,.1);margin-right:7px;vertical-align:middle}.dbar i{display:block;height:100%;border-radius:6px;background:#1f6fd1}#dgl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}#dgl details{padding:4px 16px;background:color-mix(in srgb,var(--c) 7%,rgba(255,255,255,.66))}#dgl summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 0;cursor:pointer;font-size:18px}#dgl summary small{margin-left:auto;font-size:15px;color:var(--sub)}.dv{font-size:14.5px;font-weight:700;color:#fff;background:var(--c);border-radius:8px;padding:2px 9px}#dgl dl{display:grid;grid-template-columns:62px minmax(0,1fr);gap:7px 8px;margin:0 0 12px}#dgl dt,#dgl dd{margin:0!important}#dgl dt{color:var(--sub);font-size:15px;padding-top:1px}#dgl dd{margin:0;font-size:16px;line-height:1.55;word-break:keep-all}#ycd>summary{cursor:pointer;font-weight:700;padding:14px 4px;font-size:17px;color:var(--b)}@media(max-width:1100px){#dgl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){#dgf{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.dgv,#dgf{grid-template-columns:repeat(2,minmax(0,1fr))}.dg2,#dgl{grid-template-columns:minmax(0,1fr)}#dgh{padding:14px}}
+#diag.lk>:not(#dgh){display:none}#dgh{padding:18px 20px}#dgh h2,#p-yc h3{margin:0 0 8px}#dgh h2{font-size:22px}#dgh h2 small{font-size:15px;font-weight:500;color:var(--sub)}#dgh p{margin:4px 0;font-size:17.5px;line-height:1.55;word-break:keep-all}.dgv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.dgv>div{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--c) 11%,rgba(255,255,255,.5))}.dgv b{display:block;color:var(--c);font-size:17px}.dgv span{font-size:15.5px;word-break:keep-all}.dgb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#dgm,#lrm{font-size:15px;color:var(--sub)}#dgf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}#dgf>div{padding:11px 13px}#dgf small,#dgf span{display:block;font-size:14px;color:var(--sub);word-break:keep-all}#dgf b{font-size:18px;word-break:keep-all}.dg2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}.dg2>div{padding:14px 16px}.dg2 table{width:100%;border-collapse:collapse;table-layout:fixed}.dg2 th,.dg2 td{padding:7px 4px;text-align:left;font-size:16px;border:0;background:none;word-break:keep-all}.dg2 .num{text-align:right;width:27%}.dg2 td small{display:block;color:var(--sub);font-size:13.5px}.dbar{display:inline-block;width:calc(100% - 62px);height:11px;border-radius:6px;background:rgba(0,93,171,.1);margin-right:7px;vertical-align:middle}.dbar i{display:block;height:100%;border-radius:6px;background:#1f6fd1}#dgl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}#dgl details{padding:4px 16px;background:color-mix(in srgb,var(--c) 7%,rgba(255,255,255,.66))}#dgl summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 0;cursor:pointer;font-size:18px}#dgl summary small{margin-left:auto;font-size:15px;color:var(--sub)}.dv{font-size:14.5px;font-weight:700;color:#fff;background:var(--c);border-radius:8px;padding:2px 9px}#dgl dl{display:grid;grid-template-columns:62px minmax(0,1fr);gap:7px 8px;margin:0 0 12px}#dgl dt,#dgl dd{margin:0!important}#dgl dt{color:var(--sub);font-size:15px;padding-top:1px}#dgl dd{margin:0;font-size:16px;line-height:1.55;word-break:keep-all}#ycd>summary{cursor:pointer;font-weight:700;padding:14px 4px;font-size:17px;color:var(--b)}@media(max-width:1100px){#dgl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){#dgf{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.dgv,#dgf{grid-template-columns:repeat(2,minmax(0,1fr))}.dg2,#dgl{grid-template-columns:minmax(0,1fr)}#dgh{padding:14px}}
 .rnav{flex-wrap:wrap;margin:8px 0}.rwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}.rwrap>div{padding:14px}
 .rad{display:block;width:100%;max-width:600px;margin:0 auto}.rad .rg{fill:rgba(0,93,171,.05);stroke:rgba(0,60,110,.22)}.rad .rl{fill:none;stroke:rgba(0,60,110,.14)}.rad .ra{fill:none;stroke:#5a6472;stroke-width:2;stroke-dasharray:6 5}.rad .rp{fill:color-mix(in srgb,var(--c) 24%,transparent);stroke:var(--c);stroke-width:3;stroke-linejoin:round}.rad .r2{fill:color-mix(in srgb,var(--c) 10%,transparent);stroke-dasharray:9 4}.rad .rd{fill:var(--c);stroke:#fff;stroke-width:2}
 .rad text{font-size:17px;fill:#13233a}.rad .rn{font-weight:800}.rad .rv{font-size:20px;font-weight:800}.rad .rq{fill:#5a6472}.rad .rk{cursor:pointer}.rad .rk .rn{text-decoration:underline;text-decoration-color:rgba(0,93,171,.4);text-underline-offset:4px}
@@ -408,12 +412,17 @@ tr.miss td{background:rgba(214,96,0,.1)}
  .ck2 td[data-l]::before,.nw td[data-l]::before{content:attr(data-l) " ";color:var(--sub)}.dc td{display:inline-block;margin-right:12px}}
 </style>
 <section id="p-yc" hidden>
+  <div id="diag"><div class="glass" id="dgh"></div><div id="dgf"></div><div class="dg2"><div class="glass" id="dga"></div><div class="glass" id="dgw"></div></div>
+  <div class="head"><h2>분야별 진단</h2><small>눌러서 펼치기</small></div><div id="dgl"></div>
+  <p class="quiet">판단은 검토할 순서를 알려주는 것이며 정책 효과를 증명하지 않습니다. 상태는 2026년 제10회 연천군 사회조사와 2025년 제65회 연천통계연보, 예산은 2026년 11월 30일 예산현액(시설 제외)입니다. 다른 군 사례는 자체재원 사업 예산입니다.</p></div>
+<!--/diag--><details id="ycd"><summary>연천군 정책 목록과 최근 보도 보기</summary>
   <div class="head"><h2>연천군 지원 정책</h2><small id="yc1"></small></div><div id="yz"></div>
   <div class="box glass" id="yclist"></div>
   <div id="gap"></div>
   <div class="head"><h2>연천군 핵심사업 최근 보도</h2><small id="yc2"></small></div>
   <div class="cards" id="projects" style="--c:#138a37"></div>
   <p class="quiet" id="noproj"></p>
+</details>
 </section>
 </main>
 
@@ -512,12 +521,13 @@ function drawLocal(){
   $("sggs").innerHTML = Object.keys(g).sort((a, b) => (b === "본청") - (a === "본청") || a.localeCompare(b, "ko")).map(s => `<button data-lg="${esc(s)}" aria-pressed="${s === st.lg}">${esc(s)}<span>${g[s]}</span></button>`).join("");
   const rows = D.items.filter(r => r.sido === st.ls && r.sgg === st.lg);
   $("lt").textContent = st.lg === "본청" ? st.ls : `${st.ls} ${st.lg || ""}`;
-  $("lc").textContent = `정책 ${nf(rows.length)}건`; $("lz").innerHTML = chips(uOf(st.ls + " " + st.lg));
+  $("lc").textContent = `정책 ${nf(rows.length)}건`; $("lz").innerHTML = chips(uOf(st.ls + " " + st.lg)) + ` <button class="btn on" data-rep="${esc(st.ls + " " + st.lg)}">한 장 보고서(한글)</button> <span id="lrm" role="status"></span>`;
   const bu = {s:st.ls, g:st.lg}, bl = best(bu), rp = MP?.units.find(u => u.s === st.ls && u.g === st.lg)?.rep || [];
   $("lcards").innerHTML = (rp.length ? `<div class="card glass" style="--c:#1f6fd1"><h3>대표 인구정책</h3><ul>${rp.map(x => `<li>${x.i ? `<button data-one="${esc(x.i)}">${esc(x.n)}</button>` : `<b>${esc(x.n)}</b>`}<p>${esc(x.c)}</p></li>`).join("")}</ul></div>` : "") + (bl.length ? `<div class="card glass" style="--c:#0f8a7e"><h3>우수사례로 뽑힌 사업</h3><ul class="rep">${bl.map(bestLi).join("")}</ul></div>` : "") + groups(rows);
 }
 
 function drawYC(){
+  drawDiag();
   loadY();
   const rows = D.items.filter(isYC);
   $("yc1").textContent = `${rows.length}건 · 정책명을 누르면 상세 내용과 다른 지방정부 비교`;
@@ -896,6 +906,7 @@ function promptOf(key){
   else if (a === "s"){ const s = secRows(v); t = `기본사회 ${secN(v)} 부문`; b = `[연천군 과제(2027년 기본사회 추진계획)]\n${KB.yc.filter(x => x.k === v).map(x => `- ${x.no}. ${x.n}(${x.d})`).join("\n")}\n\n[정부 과제]\n${KB.gov.filter(x => x[0] === v).slice(0, 8).map(x => `- ${x[1]}(${x[2]})`).join("\n")}\n\n[다른 지방정부 새 정책·우수사례]\n${[...s.best.slice(0, 4).map(x => `- ${plc(x.s, x.g)} 「${x.n}」: ${x.c}`), ...s.nw.slice(0, 6).map(x => `- ${plc(x[1], x[2])} 「${x[3]}」(${x[0].slice(0, 7)} 신설 협의완료)`)].join("\n")}`; }
   else if (a === "r"){ const u = fOf(v), c = GRP[st.rc] ? gOf(st.rc) : st.rc && st.rc !== v ? fOf(st.rc) : null, L = [u, ...(c ? [c] : [])]; t = `${v} 분야별 예산 비중 분석`; b = `[분석 결과(${v}, ${FBN()} ${nf(u.t)}억원)]\n${resText(u)}\n\n[분야별 비중과 지수(${u.y} 평균=100, 2026년 ${FBN()} ${nf(u.t)}억원 기준)]\n${rax("").map(a => `- ${a.n}: ${L.map(x => `${fnm(x)} ${a.v(x.w).toFixed(1)}%(지수 ${ridx(x, a, u.y)})`).join(" / ")}, 평균 ${a.v(FO.wa[u.y]).toFixed(1)}%\n${midsOf(a.b).map(i => `  · ${FO.fl[i]}: ${L.map(x => `${fnm(x)} ${x.w[i].toFixed(1)}%`).join(" / ")}, 평균 ${FO.wa[u.y][i].toFixed(1)}%`).join("\n")}`).join("\n")}`; }
   else if (a === "f"){ const u = fOf(v); t = `${v} 예산 중점 분석`; b = `[${v} 중점 시책(2026년 ${FBN()} ${nf(u.t)}억원 기준)]\n${u.p.map(x => `- ${FO.key[x[0]][1]}: ${x[1]}%, 같은 유형(${u.y}) 평균 ${x[2]}%, 평균보다 ${nf(x[3])}억원 더 씀\n  큰 사업: ${x[4].slice(0, 3).map(e => `${e[0]} ${nf(e[1])}억원${e[2].length ? `(부기: ${e[2].slice(0, 2).map(q => `${q[0]} ${m1(q[1])}`).join(", ")})` : ""}`).join(" / ")}${u.yr ? `\n  연도별 ${FBC()}: ${Object.keys(u.yr).sort().map(y => `${y}년 ${nf(Math.round(u.yr[y][x[0]] || 0))}억원`).join(", ")}` : ""}`).join("\n")}`; }
+  else if (a === "d") return diagText();
   else if (a === "p"){ t = "골라 담은 정책 " + st.pk.length + "건"; b = `[검토할 정책]\n${st.pk.map(p => { const x = p.split("|"); return `- ${plc(x[1], x[2])} 「${x[3]}」: ${short(x[4], 130)}${x[5] ? ` (${x[5]})` : ""}`; }).join("\n")}`; }
   else if (a === "a"){ const {base, L} = partners(), W = [base, ...L]; t = `${uname(base)}과 ${L.map(uname).join("·")} 정책 비교`; b = `[정책 비교]\n${Object.keys(KIND).filter(k => W.some(u => has(u, k))).map(k => `- ${k}: ${W.map(u => { const h = has(u, k); return `${uname(u)} ${h ? "「" + h[0].name + "」" + (k === "출산지원금" && amt(u) ? " " + won(amt(u)) : k.includes("기본소득") ? " " + h[0].ct.replace(/\(.*/, "") : "") : isY(u) && PLAN[k] || "미등록"}`; }).join(" / ")}`).join("\n")}\n\n[지정 현황]\n${W.map(u => `- ${uname(u)}: ${SG[sig(u)][1]}, 지방우대 ${u.z}권역`).join("\n")}\n\n[지표 비교]\n${["pop", "c1", "age", "birth", "fin"].map(id => `- ${STAT[id][0]}: ${W.map(u => uname(u) + " " + sf(id, sv(id, u))).join(" / ")}`).join("\n")}`; }
   else { const K = Object.keys(KIND).filter(k => !/기본소득/.test(k) && !has(y, k)); t = "연천군에 없는 정책"; b = `[연천군이 정부24에 등록하지 않은 정책 유형]\n${K.map(k => `- ${k}${PLAN[k] ? `(연천군 ${PLAN[k]})` : ""}: ${uniq(kindRows(k, 3), 3).map(r => plc(r.sido, r.sgg) + " 「" + r.name + "」").join(", ")}`).join("\n")}\n\n[새 정책에서 찾은 후보]\n${(BM?.items || []).filter(m => m.v === "바로 검토").map(m => `- ${m.n}: ${m.l.slice(0, 3).map(x => plc(x[0], x[1])).join(", ")}`).join("\n")}`; }
@@ -919,6 +930,71 @@ function drawBasic(){
     + box("#0f8a7e", "우수사례", R.best.length + "건", R.best.length ? `<ul>${li(R.best.slice(0, 8), b => `<li><b>${esc(plc(b.s, b.g))}</b> ${link(b.u) ? `<a class="il" href="${link(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}<p>${esc(b.c)}</p><small>${esc(b.a)}</small>${ckB(bid(b))}</li>`)}</ul>` : "<p>이 부문에서 뽑힌 사례를 아직 찾지 못했습니다.</p>")
     + box("#1f6fd1", "정부 과제", gv.length + "개", `<ul class="sm">${li(gv, x => `<li>${esc(x[1])} <small>${esc(x[2])}</small></li>`)}</ul>${ak.length ? `<h3 class="h3b">국민이 제안한 과제</h3><ul class="sm">${li(ak, x => `<li>${esc(x[1])}</li>`)}</ul>` : ""}${!gv.length && !ak.length ? "<p>정부 목록에 이 부문 과제가 없습니다.</p>" : ""}`)
     + (R.p.length ? box("#5a6472", "운영 중인 정책", `정부24 ${nf(R.p.length)}건`, `<p>비슷한 곳과 군 정책부터 보여 줍니다.</p><ul>${li(pol.slice(0, 10), r => `<li><b>${esc(plc(r.sido, r.sgg))}</b> <button data-one="${esc(r.id)}">${esc(r.name)}</button>${nwB(r)}</li>`)}</ul>`) : "");
+}
+/* 지역 진단: 잠근 파일(.enc)을 열쇠로 풀어 봄 */
+let FO = null; const FD = {}, IX = [];
+function rfind(u, F = FO){
+  const w = F.wa[u.y], P = Object.values(F.u).filter(x => x.y === u.y), rank = (L, i) => L.filter(x => x.w[i] > u.w[i]).length + 1, m = uOf(u.s + " " + u.g);
+  const R = F.fl.map((n, i) => ({i, n, x:Math.round(u.w[i] / w[i] * 100), v:u.w[i] * u.t / 100, a:w[i] * u.t / 100, r:rank(P, i), s:u.w[i], as:w[i]})), hi = R.filter(q => q.x >= 120 && q.s >= 1.5).sort((a, b) => (b.v - b.a) - (a.v - a.a)).slice(0, 4), lo = R.filter(q => q.x <= 80 && q.as >= .8).sort((a, b) => a.x - b.x).slice(0, 4);
+  const near1 = m && u.y === "군" && m.vs === "r" ? P.filter(x => { const q = uOf(x.s + " " + x.g); return q && q.vs === "r" && q.z === m.z; }) : null;
+  return {P, R, hi, lo, near1, m, rank};
+}
+/* 지역 진단(내부) */
+const sec = async n => { let k = null; try { k = sessionStorage.getItem("policy-key"); } catch {} if (!k) throw "LOCK"; const u = t => Uint8Array.from(atob(t), c => c.charCodeAt(0)), r = await fetch(n.replace(".json", ".enc"), {cache:"no-cache"}); if (!r.ok) throw 0; const b = new Uint8Array(await r.arrayBuffer()), z = await crypto.subtle.decrypt({name:"AES-GCM", iv:b.slice(4, 16), additionalData:new TextEncoder().encode("policy:" + n)}, await crypto.subtle.importKey("raw", u(k), "AES-GCM", false, ["decrypt"]), b.slice(16)); return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).json(); };
+let DG = null; const VC = {"확대":"#b45309","새로 검토":"#7c3aed","보완":"#1f6fd1","유지":"#138a5e"};
+const eok = v => v >= 10 ? `${nf(Math.round(v))}억원` : `${v.toFixed(1)}억원`;
+async function drawDiag(){
+  if (!DG) { try { DG = await sec("diag.json"); $("diag").classList.remove("lk"); } catch (e) { $("diag").classList.add("lk"); $("dgh").innerHTML = e === "LOCK" ? `<h2>지역 진단</h2><p>${sessionStorage.getItem("policy-setup") ? "정책판 비밀번호가 아직 정해지지 않아 잠겨 있습니다. 비밀번호를 정하면 볼 수 있습니다." : "비밀번호로 잠긴 자료입니다. 아래 단추를 누르고 비밀번호를 다시 넣어 주세요."}</p><div class="dgb"><button class="btn on" data-relock="1">비밀번호 넣기</button></div>` : "진단 자료를 불러오지 못했습니다. 새로고침해 주세요."; return; } }
+  const F = DG.f, by = v => F.filter(x => x.v === v), nm = v => by(v).map(x => x.n).join(", ");
+  $("dgh").innerHTML = `<h2>연천군 진단 <small>${DG.at.replaceAll("-", ". ")}. 기준</small></h2><p><b>주민이 사는 곳을 정할 때 가장 크게 보는 것은 주거(59.8%)와 일자리(51.6%)인데, 군이 스스로 쓰는 예산은 그 두 분야가 가장 적습니다.</b></p><p>인구감소 원인 1위인 일자리의 예산 비중은 군 82곳 중 ${F[0].own[2]}위, 주거 안정은 ${F.find(x => x.n === "주거 안정").own[2]}위입니다.</p><div class="dgv">${Object.keys(VC).map(v => `<div style="--c:${VC[v]}"><b>${v}</b><span>${nm(v)}</span></div>`).join("")}</div><div class="dgb"><button class="btn on" data-rep="yc">한 장 보고서(한글)</button><button class="btn" data-send="d">클로드에게 보내기</button><span id="dgm" role="status"></span></div>`;
+  $("dgf").innerHTML = DG.facts.map(x => `<div class="glass"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span></div>`).join("");
+  $("dga").innerHTML = `<h3>주민이 꼽은 인구감소 원인과 예산 순위</h3><table><thead><tr><th>원인</th><th>응답</th><th class="num">예산 순위</th></tr></thead><tbody>${DG.ask.map(x => `<tr><td>${x[0]}</td><td><span class="dbar"><i style="width:${x[1]}%"></i></span><b>${x[1].toFixed(1)}%</b></td><td class="num"><b>${x[3]}위</b><small>${x[2]}</small></td></tr>`).join("")}</tbody></table><p class="quiet">2026년 제10회 연천군 사회조사(여러 개 고르는 문항). 예산 순위는 자체재원(시설 제외)에서 그 분야가 차지하는 비중을 군 82곳과 비교한 것입니다.</p>`;
+  $("dgw").innerHTML = `<h3>주민이 먼저 해 달라는 사업</h3><table><tbody>${DG.want.map(x => `<tr><td>${x[0]}</td><td><span class="dbar"><i style="width:${x[1]}%"></i></span><b>${x[1]}%</b></td></tr>`).join("")}</tbody></table>`;
+  $("dgl").innerHTML = F.map(x => `<details class="glass" style="--c:${VC[x.v]}"${x.v === "확대" || x.v === "새로 검토" ? " open" : ""}><summary><span class="dv">${x.v}</span><b>${x.n}</b><small>${eok(x.own[0])}, ${x.own[2]}위</small></summary><dl><dt>상태</dt><dd>${x.s.map(esc).join("<br>")}</dd><dt>예산</dt><dd>자체재원 ${eok(x.own[0])}. 군 평균 비중이면 ${eok(x.own[1])}입니다.<br>보조·기금까지 넣으면 ${eok(x.all[0])}, ${x.all[2]}위입니다.${x.fund.length ? `<br>지방소멸대응기금(시설 포함): ${x.fund.map(f => `${esc(f[0])} ${eok(f[1])}`).join(", ")}` : ""}</dd><dt>다른 군</dt><dd>${x.c.map(esc).join("<br>")}</dd><dt>검토</dt><dd><b>${esc(x.r)}</b></dd></dl></details>`).join("");
+}
+const diagText = () => `연천군 지역 진단 자료야. 분야별로 확대·새로 검토할 사업을 구체적으로 제안해 줘. 다른 군 사례는 원문을 확인하고, 확인하지 못한 내용은 「확인 필요」로 적어 줘.\n\n${DG.facts.map(x => x.join(" ")).join("\n")}\n\n${DG.f.map(x => `■ ${x.n} [${x.v}]\n- 상태: ${x.s.join(" ")}\n- 자체재원 ${eok(x.own[0])}(군 82곳 중 ${x.own[2]}위), 보조·기금 포함 ${eok(x.all[0])}(${x.all[2]}위)${x.fund.length ? `, 기금 ${x.fund.map(f => f[0] + " " + eok(f[1])).join(", ")}` : ""}\n- 다른 군: ${x.c.join(", ")}\n- 검토: ${x.r}`).join("\n\n")}`;
+
+/* 한 장 보고서(HWPX) */
+const CRCT = Array.from({length:256}, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n >>> 0; });
+function zip(files){
+  const E = new TextEncoder(), out = [], cd = []; let off = 0;
+  for (const [name, text] of files){
+    const n = E.encode(name), d = E.encode(text); let c = ~0; for (const b of d) c = CRCT[(c ^ b) & 255] ^ c >>> 8; c = ~c >>> 0;
+    const mk = (sig, len, f) => { const v = new DataView(new ArrayBuffer(len)); v.setUint32(0, sig, true); f(v); return new Uint8Array(v.buffer); }, com = (v, o) => { v.setUint16(o, 20, true); v.setUint16(o + 2, 0x800, true); v.setUint16(o + 6, 0, true); v.setUint16(o + 8, 0x5C21, true); v.setUint32(o + 10, c, true); v.setUint32(o + 14, d.length, true); v.setUint32(o + 18, d.length, true); v.setUint16(o + 22, n.length, true); };
+    out.push(mk(0x04034B50, 30, v => com(v, 4)), n, d); cd.push(mk(0x02014B50, 46, v => { v.setUint16(4, 20, true); com(v, 6); v.setUint32(42, off, true); }), n); off += 30 + n.length + d.length;
+  }
+  const cl = cd.reduce((a, x) => a + x.length, 0), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054B50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cl, true); e.setUint32(16, off, true);
+  return new Blob([...out, ...cd, new Uint8Array(e.buffer)], {type:"application/hwp+zip"});
+}
+const xe = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"})[c]);
+function repSec(T, R){
+  let id = 1000; const run = (c, t) => `<hp:run charPrIDRef="${c}"><hp:t>${xe(t)}</hp:t></hp:run>`, p = (pp, runs) => `<hp:p id="${id++}" paraPrIDRef="${pp}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">${runs}</hp:p>`;
+  const cell = (r, c, w, h, bf, body, al = "CENTER") => `<hp:tc name="" header="${bf === 39 ? 1 : 0}" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="${bf}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="${al}" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${body}</hp:subList><hp:cellAddr colAddr="${c}" rowAddr="${r}"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="${w}" height="${h}"/><hp:cellMargin left="510" right="510" top="200" bottom="200"/></hp:tc>`;
+  const tbl = (rows, cols, rh, bf, cells, m, pb) => p(83, `<hp:run charPrIDRef="80"><hp:tbl id="${id++}" zOrder="${id}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="${pb}" repeatHeader="1" rowCnt="${rows}" colCnt="${cols.length}" cellSpacing="0" borderFillIDRef="${bf}" noAdjust="0"><hp:sz width="${cols.reduce((a, b) => a + b)}" widthRelTo="ABSOLUTE" height="${rows * rh}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="200" bottom="400"/><hp:inMargin left="${m}" right="${m}" top="${m > 600 ? 500 : 340}" bottom="${m > 600 ? 500 : 340}"/>${cells}</hp:tbl></hp:run>`);
+  const W = 48188, li = (k, t, box) => k === "o" ? p(box ? 81 : 80, run(box ? 80 : 79, "○ " + t)) : p(82, run(80, "- " + t)), h = t => p(79, run(78, "□ " + t));
+  const cols = R.cols || [9000, 14000, 10000, 15188], H = R.head, body = [`<hp:tr>${H.map((t, i) => cell(0, i, cols[i], 1500, 39, t.split("\n").map(x => p(84, run(81, x))).join(""))).join("")}</hp:tr>`, ...R.rows.map((r, j) => `<hp:tr>${r.map((t, i) => cell(j + 1, i, cols[i], 1500, 38, p(i === 1 && !R.cols || i === 3 && !R.cols ? 83 : 84, run(i ? 80 : 81, t)))).join("")}</hp:tr>`)].join("");
+  const first = p(78, `<hp:run charPrIDRef="80">${T.sec}</hp:run>` + run(83, `${R.name} 지역현황 및 진단`));
+  return T.head + first + p(86, run(82, `(${R.at} 기준)`)) + h("일반현황") + tbl(1, [W], 3000, 37, `<hp:tr>${cell(0, 0, W, 3000, 37, R.box.map(x => li(x[0], x[1], 1)).join("")).replace('left="510" right="510" top="200" bottom="200"', 'left="850" right="850" top="500" bottom="500"')}</hp:tr>`, 850, "NONE") + (R.ppl ? h("주민 인식(2026년 사회조사)") + R.ppl.map(x => li(...x)).join("") : "") + h(R.th || "분야별 진단") + tbl(R.rows.length + 1, cols, 1500, 38, body, 510, "TABLE") + h("검토 의견") + R.end.map(x => li(...x)).join("") + R.src.map(t => p(85, run(82, t))).join("") + "</hs:sec>";
+}
+/* 다른 지방정부: 지도·예산 자료로 만듦 */
+function repOf(u, F){
+  const m = uOf(u.s + " " + u.g), R = rfind(u, F), n = u.g === "본청" ? u.s : u.g, d = m ? m.pop - m.prev : 0, L = (q, k) => [q.n, `${eok(q.v)}(${q.r}위)`, eok(q.a), k], pc = v => (v > 0 ? "+" : "") + v.toFixed(2);
+  const vi = m?.vi || F.vx?.[u.s + " " + u.g], ix = F.ix || IX, wk = vi ? vi.map((x, i) => x && [ix[i][0].replace(/\(.*/, ""), x[0] + ix[i][1], x[1]]).filter(Boolean).sort((a, b) => a[2] - b[2]).slice(0, 3) : [];
+  const box = m ? [["o", `인　　구 : ${nf(m.pop)}명(2026. 11.) / 전년 동월 대비 ${nf(Math.abs(d))}명 ${d < 0 ? "감소" : "증가"}(${pc(d / m.prev * 100)}%)`], ["-", `65세 이상 비율 ${m.age}%(2025년 말)${m.p20 ? ` / 2020년 말 대비 ${pc((m.pop / m.p20 - 1) * 100)}%` : ""}`], ["o", `지정현황 : ${{r:"인구감소지역", y:"인구감소관심지역", g:"인구감소지역 아님"}[m.vs]}${m.z ? `, 지방우대 ${m.z}권역` : ""}`], ...(wk.length ? [["o", `취약지표 : ${wk.map(x => `${x[0]} ${x[1]}(${x[2]}위)`).join(", ")}`], ["-", "229곳 가운데 취약한 순위(2024년 자료 기준)"]] : []), ...(m.e?.[4] != null ? [["o", `재　　정 : 재정자립도 ${m.e[4].toFixed(1)}%(2024년 기준)`]] : []), ...m.rep.slice(0, 3).map((x, i) => i ? ["-", x.n] : ["o", `대표 인구정책 : ${x.n}`])] : [["o", `자체재원 사업 예산 : ${nf(u.t)}억원`]];
+  return {name:n, at:DATE(), box, th:"예산으로 본 특징", head:["분　야", `자체재원 예산\n(${u.y} ${R.P.length}곳 중 순위)`, `${u.y} 평균\n비중일 때`, "구　분"], cols:[13000, 14000, 11188, 10000], rows:[...R.hi.map(q => L(q, "평균 상회")), ...R.lo.map(q => L(q, "평균 하회"))], end:[["o", R.hi.length ? `${R.hi.map(q => q.n).join(", ")} 분야에 상대적으로 많은 예산을 편성` : "평균보다 뚜렷하게 많이 편성한 분야 없음"], ["o", R.lo.length ? `${R.lo.map(q => q.n).join(", ")} 분야는 평균보다 적어 정책 수요 확인 필요` : "평균보다 뚜렷하게 적게 편성한 분야 없음"]], src:["※ 출처 : 행정안전부 주민등록인구통계(2026. 11.), 지방재정365(2026. 11. 30. 예산현액)", "※ 예산은 국비·도비·지방소멸대응기금과 시설사업을 뺀 금액이며, 순위는 예산 비중 기준"]};
+}
+const DATE = () => { const d = new Date(); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`; };
+let RT = null;
+async function saveRep(k, out){
+  const say = t => { if (out) out.textContent = t; };
+  try {
+    say("보고서를 만드는 중입니다."); RT ||= await fetch("report_tpl.json").then(r => { if (!r.ok) throw 0; return r.json(); }); let R;
+    if (k === "yc") R = DG.rep; else { FD["focus_o.json"] ||= await sec("focus_o.json"); const F = FD["focus_o.json"], u = Object.values(F.u).find(x => x.s + " " + x.g === k); if (!u) { say("예산 자료가 없어 만들 수 없습니다."); return; } R = repOf(u, F); }
+    const f = Object.entries(RT.f); f.push(["Contents/section0.xml", repSec(RT, R)], ["Preview/PrvText.txt", `${R.name} 지역현황 및 진단`]); f.sort((a, b) => (b[0] === "mimetype") - (a[0] === "mimetype"));
+    const t = new Date(), y = `${String(t.getFullYear()).slice(2)}${String(t.getMonth() + 1).padStart(2, 0)}${String(t.getDate()).padStart(2, 0)}`, name = `${y}_${R.name}_지역현황 및 진단_v1.hwpx`, blob = zip(f), dl = window.claude?.use ? await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 8000))]) : null;
+    if (dl) await dl.save({filename:name, data:blob}); else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); }
+    say("한글 파일을 저장했습니다.");
+  } catch (e) { say(e === "LOCK" ? "비밀번호로 잠긴 자료입니다. 「지역 진단」 탭에서 비밀번호를 넣어 주세요." : "저장하지 못했습니다. 다시 눌러 주세요."); }
 }
 const request = l => `아래 지방정부 정책을 비교해 연천군 적용 검토보고를 작성해 줘.\n- 형식: 공문형 개조식(□ → ○ → -), 한글(HWPX) 문서\n- 구성: 정책 비교표 → 주요 차이점 → 연천군 여건과 적용 가능성 → 예상 소요예산(산출식 포함) → 검토의견\n- 원문을 다시 확인하고, 확인되지 않은 내용은 「확인 필요」로 표시\n\n` +
   l.map((r, i) => `[${i + 1}] ${where(r)} ${r.name}\n` + FIELDS.filter(([, k]) => r[k]).map(([t, k]) => `- ${t}: ${r[k].replace(/\n/g, " / ")}`).join("\n") + (r.url ? `\n- 원문: ${r.url}` : "")).join("\n\n");
@@ -949,6 +1025,8 @@ document.addEventListener("click", e => {
   else if (d.cq){ st.cq = d.cq; draw(); }
   else if (d.bk){ st.bk = d.bk; UB = 0; drawBasic(); }
   else if (d.ub){ UB = 1; drawBasic(); }
+  else if (d.rep) saveRep(d.rep, d.rep === "yc" ? $("dgm") : $("lrm"));
+  else if (d.relock) { try { sessionStorage.removeItem("policy-ok"); sessionStorage.removeItem("policy-key"); sessionStorage.removeItem("policy-setup"); } catch {} location.reload(); }
   else if (d.send) toClaude(promptOf(d.send));
   else if (d.pt){ const k = d.pt; if (mob()) { if (!st.cs.includes(k)) st.cs = [k, ...st.cs].slice(0, 3); st.cp = k; } else st.cs = st.cs.includes(k) ? (st.cs.length > 1 ? st.cs.filter(x => x !== k) : st.cs) : [...st.cs.slice(-2), k]; draw(); }
   else if (d.cg){ st.cg = d.cg; drawRel(); drawGrp(); }
@@ -1035,7 +1113,7 @@ window.gateReady(() => boot());
 }
 </script>
 <div id="nv" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0b2e66;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:16px;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px rgba(10,30,60,.35)">새 화면이 있습니다 <button style="border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#0b2e66">바꾸기</button></div>
-<script>(() => { const V = "2b8d6e148b8f", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
+<script>(() => { const V = "765065084654", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
 const look = async first => { try { const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v; if (!v || v === V) return; const k = "policy-v-" + v; if (first && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); return go(v); } B.style.display = "flex"; B.querySelector("button").onclick = () => go(v); } catch {} };
 look(true); document.addEventListener("visibilitychange", () => document.hidden || look()); setInterval(look, 6e5); })();</script>
 </body>
