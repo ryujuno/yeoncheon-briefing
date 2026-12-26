@@ -968,7 +968,8 @@ function xTags(x){return xUt(x[0])+(XR.call.test(x[0])?xT('call'):'')+(XR.yc.tes
 function xTop(a){function w(x){return (XR.call.test(x[0])?4:0)+(XR.yc.test(x[4])?2:0)+(XR.me.test(x[0])?3:0)}return a.map(function(x,i){return [w(x),i,x]}).sort(function(p,q){return q[0]-p[0]||p[1]-q[1]}).map(function(z){return z[2]})}
 function xSum(R){var t=[0,0,0,0,0];R.forEach(function(r){t[0]+=r[3]+r[4];t[1]+=r[5];t[2]+=r[6];t[3]+=r[7];t[4]+=r[2]});return t}
 /* 내 업무: 팀 → 업무로 연천군 반영 사업, 이어지는 나라·도 예산, 공모를 한 화면에서 찾음. 여기에는 낱말 규칙과 공개된 나라·도 금액만 둠 */
-var XNEW={nat:[   // 저장 자료에 없는 공개 금액: 사업, 부처, 정부안, 확정, 볼 점, 근거 주소, 근거 보고서
+var XNEW={nat:[
+  ['기본사회위원회 운영','행정안전부','37억','','2026년 45억 원에서 줄어듦','','예산정책처 행정안전위원회 분석 79쪽'],   // 저장 자료에 없는 공개 금액: 사업, 부처, 정부안, 확정, 볼 점, 근거 주소, 근거 보고서
   ['지방소멸대응기금 출연금','행정안전부','1조','','2026년과 같은 규모. 기초지원계정 7,500억, 광역지원계정 2,500억 원','','예산정책처 행정안전위원회 분석 119~120쪽'],
   ['특수상황지역개발','행정안전부','2,309억','','2026년 1,994억 원에서 15.8% 늘어남','','예산정책처 행정안전위원회 분석 18~25쪽'],
   ['접경권 발전지원','행정안전부','891억','','2026년 533억 원에서 67.3% 늘어남','','예산정책처 행정안전위원회 분석 18~25쪽'],
@@ -979,20 +980,18 @@ var XNEW={nat:[   // 저장 자료에 없는 공개 금액: 사업, 부처, 정�
   ['남북협력기금','통일부','1조 115억','','기금 총지출 규모','','예산정책처 외교통일위원회 분석 80쪽']],
  gg:[['군부대 주변지역·민관군 상생협력','균형발전','','확인 안 됨','도의회 상임위원회가 늘리기로 함. 금액은 공개되지 않음','https://www.1gan.co.kr/news/articleView.html?idxno=424859','']]};
 var XDEV={'도로·도시·안전':1,'문화·관광·교육':1,'균형발전·기본소득':1};
-var XW=[   // 팀, 업무, 군 사업 규칙, 나라·도 예산 규칙, 공모 규칙, 안내
- {t:'인구정책팀',n:'지방소멸대응기금',f:function(r){return r[7]>0},i:/지방소멸대응기금/,c:/지방소멸/},
- {t:'인구정책팀',n:'인구·출산',f:/출산|임신|임산부|산모|난임|첫만남|아이맞이|신혼|저출생|인구정책|귀농|귀촌/,i:/아이맞이/,c:/저출생|출산|귀농|귀촌|산촌/},
- {t:'인구정책팀',n:'청년',f:/청년/,i:/청년|일 드림/,c:/청년|일 드림/},
- {t:'인구정책팀',n:'기본사회·돌봄',f:/통합돌봄|통합케어|기본사회|사회연대|마을기업|사회적기업/,i:/사회연대|햇빛/,c:/사회연대|햇빛|고령친화|통합돌봄/,p:'농어촌 기본소득은 다른 과 업무라 뺐습니다. 「전체 사업」에서 볼 수 있습니다.'},
- {t:'인구정책팀',n:'평화·남북교류',f:/남북|북한이탈|통일|평화경제/,i:/남북|통일|평화경제/,c:/남북|통일|평화경제/},
- {t:'균형발전팀',n:'균형발전·특수상황지역',f:function(r){return r[4]>0&&!!XDEV[exg(r[0])]},i:/균형발전|특수상황|접경/,c:/균형발전|특수상황|접경/},
+function xown(x){return function(r){return r[0]===XME&&x.test(r[1])}}
+var XW=[   // 팀, 업무, 군 사업 규칙, 나라·도 예산 규칙, 공모 규칙, 안내. 미래전략담당관이 직접 맡거나 총괄하는 업무만 둠. 공모는 균형발전팀에서 확인용으로 모음
+ {t:'인구정책팀',n:'지방소멸대응기금',f:function(r){return r[7]>0},i:/지방소멸대응기금/,c:null,p:'기금을 총괄하는 업무라 다른 부서가 집행하는 기금사업도 함께 보여 줍니다.'},
+ {t:'인구정책팀',n:'인구정책·기본사회',f:xown(/인구|전입|정착|신혼|기본사회/),i:/기본사회/,c:null},
+ {t:'인구정책팀',n:'평화·남북교류',f:xown(/남북|북한이탈|통일|평화/),i:/남북|통일|평화경제/,c:null},
+ {t:'균형발전팀',n:'균형발전·특수상황지역',f:function(r){return r[4]>0&&!!XDEV[exg(r[0])]&&!/재해|풍수해|붕괴|안전성 확보|인프라 구축|배움터|도서관/.test(r[1])},i:/균형발전|특수상황|접경/,c:null,p:'균특 가운데 지역개발 사업만 모았습니다. 재해예방·도서관 같은 균특 사업은 「전체 사업」에 있습니다.'},
  {t:'균형발전팀',n:'미래형 공동체 친화공간',f:null,i:/친화공간|미래대응기금 지방계정/,c:/친화공간/},
- {t:'균형발전팀',n:'도시재생·생활여건',f:/도시재생|생활여건|빈집|농촌중심지|농촌협약/,i:/도시재생|생활여건|빈집/,c:/도시재생|생활여건|빈집|농촌협약/},
- {t:'투자유치팀',n:'투자·기업',f:/투자유치|산업단지|(^|[^회을])기업/,i:/투자보조금|투자촉진/,c:/투자|산업단지|기업/},
- {t:'투자유치팀',n:'반려동물·동물보호',f:/반려|동물보호|유기동물|길고양이/,i:/반려/,c:/반려|동물/},
- {t:'정책사업팀',n:'시설·거점 조성',f:/현충원|폐철도|폐선|유원지|복합휴게/,i:null,c:/관광교통/},
- {t:'민군협력팀',n:'군부대·군소음·지뢰',f:/군부대|군소음|지뢰|민관군/,i:/군부대|민관군/,c:/군부대|민관군/},
- {t:'민군협력팀',n:'민통선·DMZ',f:/민통선|DMZ|비무장/,i:/민통선|DMZ/,c:/민통선|DMZ/}];
+ {t:'균형발전팀',n:'공모사업 확인',f:null,i:/햇빛소득마을|햇빛자립마을|청년마을|일 드림|사회연대/,c:/./,p:'확인하려고 모은 목록입니다. 신청을 맡을 부서는 사업마다 다릅니다.'},
+ {t:'투자유치팀',n:'투자유치',f:xown(/투자/),i:/투자보조금|투자촉진/,c:null},
+ {t:'투자유치팀',n:'반려동물',f:xown(/반려|동물/),i:/반려/,c:null},
+ {t:'정책사업팀',n:'시설·거점 조성',f:xown(/현충원|폐철도|폐선|유원지|휴게/),i:null,c:null},
+ {t:'민군협력팀',n:'군부대·군소음·지뢰',f:xown(/군부대|군소음|지뢰|민관군|민통선|DMZ/),i:/군부대|민관군|민통선|DMZ/,c:null}];
 var XTM='인구정책팀',XTP='',XOP={};try{XTM=localStorage.getItem('mlab_budget_team')||XTM}catch(e){}if(XTM!=='전체'&&!XW.some(function(w){return w.t===XTM}))XTM='인구정책팀';
 function xgg(){return VIEW==='gg'}
 function xhit(rule,r){return !!rule&&(typeof rule==='function'?rule(r):rule.test(r[1]))}
@@ -1002,7 +1001,8 @@ function xCallL(){   // 공모: 예상 목록 + 뉴스 연계 목록. 경기도 
   var t=todayYmd(),L=[],M=xMerge();
   if(!xgg())XP.forEach(function(x){if(!x[8]||x[8]>=t)L.push({t:x[0],w:x[1],x:x[5],m:/확인|미정/.test(x[4])?'':x[4],y:x[6],l:x[7],p:1})});
   M.L.filter(function(c){return xgg()===/경기/.test(c.w)}).forEach(function(c){if(L.some(function(z){return xSame(z,c)}))return;L.push({t:c.t,w:c.w,x:c.e?(c.x&&c.ns?c.x:xmd(c.e)+'까지'):c.x,m:c.m||'',y:c.y||'',l:c.l,e:c.e})});
-  return L}
+  function k(c){if(c.e)return c.e;var x=XP.filter(function(x){return x[0]===c.t})[0];return x&&x[8]||'9999'}
+  return L.sort(function(a,b){return k(a)<k(b)?-1:k(a)>k(b)?1:0})}
 function xTeam(t){XTM=t;XTP='';XOP={};EXQ='';try{localStorage.setItem('mlab_budget_team',t)}catch(e){}render()}
 function xTopic(n){XTP=XTP===n?'':n;XOP={};EXQ='';render()}
 function xOpen(k){XOP[k]=1;xMyList()}
@@ -1032,8 +1032,10 @@ function xMyList(){
   if(q){var m=function(s){return key(s).toLowerCase().indexOf(q)>=0},o={a:xRows().filter(function(r){return m(r[1]+r[0])}).sort(function(a,b){return xAmt(b)-xAmt(a)}),b:xIt().filter(function(x){return m(x[0]+x[1])}),c:xCallL().filter(function(c){return m(c.t+c.w)})};o.n=o.a.length+o.b.length+o.c.length;
     e.innerHTML=xSec('q','「'+esc(EXQ.trim())+'」 찾은 결과','모든 부서 · '+o.n+'건',o,'',15);return}
   var L=XW.filter(function(w){return (XTM==='전체'||w.t===XTM)&&(!XTP||w.n===XTP)}).map(function(w,i){return [w,xW1(w),i]}),Z=L.filter(function(x){return !x[1].n&&!XTP});
+  if(!XTP&&!L.some(function(x){return x[1].n})){var o={a:xRows().filter(function(r){return r[0]===XME}),b:[],c:[]};o.n=o.a.length;
+    e.innerHTML='<p class="xn" style="margin:0 4px 10px">'+XTM+'이 직접 맡은 '+(xgg()?'도비':'국비')+' 사업은 없습니다. 대신 '+XME+' 사업을 보여 드립니다.</p>'+xSec('o',XME+' '+(xgg()?'도비':'국비')+' 사업','',o,'',15)+'<p class="xn">'+esc(EXT.basis)+'</p>';return}
   e.innerHTML='<div class="xcol">'+L.filter(function(x){return x[1].n||XTP}).map(function(x){return xSec('w'+x[2],x[0].n,XTM==='전체'?x[0].t:'',x[1],x[0].p,XTP?15:4)}).join('')+'</div>'+
-    (Z.length?'<p class="xn">'+(xgg()?'도비':'국비')+' 사업이 없는 업무 : '+Z.map(function(x){return x[0].n}).join(', ')+'</p>':'')+'<p class="xn">이름에 들어 있는 낱말로 묶은 목록이라 빠지거나 더 들어간 사업이 있을 수 있습니다. 줄을 누르면 자세한 금액이 나옵니다. '+esc(EXT.basis)+'</p>';
+    (Z.length?'<p class="xn">'+(xgg()?'도비':'국비')+' 사업이 없는 업무 : '+Z.map(function(x){return x[0].n}).join(', ')+'</p>':'')+'<p class="xn">'+XME+'이 직접 맡거나 총괄하는 업무만 나눴습니다. '+(XTM==='전체'||XTM==='균형발전팀'?'':'공모는 균형발전팀에서 봅니다. ')+'다른 부서 사업은 위 찾기나 「전체 사업」에서 볼 수 있습니다. 줄을 누르면 자세한 금액이 나옵니다. '+esc(EXT.basis)+'</p>';
 }
 /* 지방우대: 권역대로 적용되는지, 수도권이라 빠지거나 덜 받는지. 공개 자료만 씀 */
 var XUF='',XUD='2026. 12. 26.',XUN={ok:'지방우대 적용',no:'지방우대 배제',ck:'확인 필요'},XUR={ok:/지역사랑상품권|청년일자리도약|아이맞이지원금|아동기본수당|청년도전|^농어촌 기본소득( 시범|$)/,no:/성장엔진|RE:?CORE|리코어|온누리상품권|청년문화(예술)?패스|뉴딜 ?아카데미|고령자 (통합|계속고용)장려금|청년미래적금/,ck:/지방투자보조금|지역별 전기요금|K-디지털/},XU=[
