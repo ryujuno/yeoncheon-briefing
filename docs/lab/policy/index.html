@@ -54,7 +54,7 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden}
   const KAPI = "https://script.google.com/macros/s/AKfycbyI0xvrhlOqA2iBapRTN6yR4c9JxnEidE1qWZ3Co40gusp4H2QWwEgy0vRmyiwmuPj4vQ/exec";   // 열쇠 서버: 비밀번호가 맞을 때만 열쇠를 보냄. 아직 준비 전이면 예전 비밀번호로 엶
   const post = async (u, o) => (await fetch(u, {method:"POST", credentials:"omit", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(o)})).json();
   const g = document.getElementById("gate"), f = g.querySelector("form"), i = f.querySelector("input"), b = f.querySelector("button"), m = f.querySelector("p");
-  let ok = false, go = null; try { ok = sessionStorage.getItem(KEY) === "1"; } catch {}
+  let ok = false, go = null; try { ok = sessionStorage.getItem(KEY) === "1" && !!sessionStorage.getItem(KS); } catch {}
   if (!ok){ g.hidden = false; document.body.classList.add("locked"); i.focus(); }
   window.gateReady = fn => ok ? fn() : go = fn;
   f.onsubmit = async e => {
@@ -803,7 +803,7 @@ function drawPair(){
 function drawGap(){
   const {base, sim} = partners(), G = MP.units.filter(gun);
   const rows = Object.keys(KIND).filter(k => !["농어촌 기본소득", "자체 기본소득", "청년기본소득"].includes(k)).map(k => ({k, me:!!has(base, k), g:G.filter(u => has(u, k)).length / G.length, who:sim.filter(u => has(u, k)).map(uname)})).sort((a, b) => a.me - b.me || b.g - a.g), no = rows.filter(r => !r.me), pl = no.filter(r => isY(base) && PLAN[r.k]), re = no.filter(r => !pl.includes(r));
-  const yb = isY(base) && BM?.items; $("bmk").hidden = !yb; if (yb) drawBench();
+  const yb = isY(base) && BM?.items; $("bmk").hidden = !yb; if (yb) drawBench(); else if (isY(base)){ $("bmk").hidden = false; $("bmk").innerHTML = `<div class="card glass bm"><p>잠긴 자료를 열지 못했습니다. 비밀번호를 다시 넣어 주세요.</p><button class="btn on" data-relock="1">비밀번호 다시 넣기</button></div>`; }
   answer(`<b>${yb ? `먼저 검토할 후보는 ${BM.items.filter(m => m.v === "바로 검토").map(m => m.n).join(", ")}입니다.</b> ` : "</b>"}${js(esc(uname(base)), "이", "가")} 정부24에 등록하지 않은 정책 유형은 ${no.length}개입니다. ${pl.length ? `이 중 ${js(men(pl.map(r => r.k)), "은", "는")} 군 계획이나 협의 자료에 있습니다. ` : ""}${re.length ? `나머지는 ${men(re.map(r => r.k))}입니다.` : ""}`, "c");
   $("cgap").innerHTML = rows.map(r => `<div class="gb${r.me ? " ok" : ""}"><b>${r.k}</b><span class="tag">${r.me ? "있음" : isY(base) && PLAN[r.k] ? "계획 있음" : "미등록"}</span><span class="bar"><i style="width:${Math.max(r.g * 100, 1)}%"></i></span><span class="pv">${Math.round(r.g * 100)}%</span><small>${sim.length ? `비슷한 곳 10곳 중 ${r.who.length}곳${r.who.length ? `: ${men(r.who.map(esc))}` : ""}` : ""}</small><span class="ga"><button data-ck="${r.k}">사례 보기</button><button data-gomap="${r.k}">지도</button>${r.me ? "" : `<button data-send="k:${r.k}">클로드에게 보내기</button>`}</span></div>`).join("");
 }
@@ -1076,7 +1076,7 @@ async function draw0(){
   $("msido").innerHTML = `<option value="">전국</option>` + MP.sido.map(s => `<option${s.s === st.ms ? " selected" : ""}>${esc(s.s)}</option>`).join("");
   $("mapnote").textContent = "신호등은 행정안전부 재지정 결과(2026년 10월)입니다. 인구감소지역 92곳은 빨강, 인구감소관심지역 18곳은 노랑이며 모두 110곳입니다. 인구활력+지역 12곳은 원래 구분에 넣고 이름표로 표시했습니다. 지방우대권역은 「지방우대지수 운영 및 관리 규정」(행정안전부고시 제2026-66호, 2026년 11월 3일 시행) 별표를 따랐고, 매년 다시 계산해 바뀔 수 있습니다. 대표 인구정책은 정부24에서 자체 인구정책을 자동으로 고른 것이라 실제 대표 시책과 다를 수 있습니다. 자료: 행정안전부, 국가데이터처 KOSIS, 정부24. 경계: vuski/admdongkor(CC BY 4.0), 울릉군은 위치를 옮겨 표시.";
   const gj = async n => { try { const b = await fetch(n, {cache:"no-cache"}); return b.ok ? await b.json() : null; } catch { return null; } };
-  [BS, KB, NW, BM] = await Promise.all(["best.json", "basic.json", "new.json", "bench.json"].map(gj));
+  [BS, KB, NW, BM] = await Promise.all(["best.json", "basic.json", "new.json"].map(gj).concat(sec("bench.json").catch(() => null)));
   if (st.tab !== "field") draw();
 }
 let yOn = false;
@@ -1113,7 +1113,7 @@ window.gateReady(() => boot());
 }
 </script>
 <div id="nv" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0b2e66;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:16px;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px rgba(10,30,60,.35)">새 화면이 있습니다 <button style="border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#0b2e66">바꾸기</button></div>
-<script>(() => { const V = "aed8e5b6b638", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
+<script>(() => { const V = "df5205f002f7", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
 const look = async first => { try { const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v; if (!v || v === V) return; const k = "policy-v-" + v; if (first && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); return go(v); } B.style.display = "flex"; B.querySelector("button").onclick = () => go(v); } catch {} };
 look(true); document.addEventListener("visibilitychange", () => document.hidden || look()); setInterval(look, 6e5); })();</script>
 </body>
