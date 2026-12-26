@@ -974,7 +974,7 @@ function repSec(T, R){
   const W = 48188, li = (k, t, box) => k === "o" ? p(box ? 81 : 80, run(box ? 80 : 79, "○ " + t)) : p(82, run(80, "- " + t)), h = t => p(79, run(78, "□ " + t));
   const cols = R.cols || [9000, 14000, 10000, 15188], H = R.head, body = [`<hp:tr>${H.map((t, i) => cell(0, i, cols[i], 1500, 39, t.split("\n").map(x => p(84, run(81, x))).join(""))).join("")}</hp:tr>`, ...R.rows.map((r, j) => `<hp:tr>${r.map((t, i) => cell(j + 1, i, cols[i], 1500, 38, p(i === 1 && !R.cols || i === 3 && !R.cols ? 83 : 84, run(i ? 80 : 81, t)))).join("")}</hp:tr>`)].join("");
   const first = p(78, `<hp:run charPrIDRef="80">${T.sec}</hp:run>` + run(83, `${R.name} 지역현황 및 진단`));
-  return T.head + first + p(86, run(82, `(${R.at} 기준)`)) + h("일반현황") + tbl(1, [W], 3000, 37, `<hp:tr>${cell(0, 0, W, 3000, 37, R.box.map(x => li(x[0], x[1], 1)).join("")).replace('left="510" right="510" top="200" bottom="200"', 'left="850" right="850" top="500" bottom="500"')}</hp:tr>`, 850, "NONE") + (R.ppl ? h("주민 인식(2026년 사회조사)") + R.ppl.map(x => li(...x)).join("") : "") + h(R.th || "분야별 진단") + tbl(R.rows.length + 1, cols, 1500, 38, body, 510, "TABLE") + h("검토 의견") + R.end.map(x => li(...x)).join("") + R.src.map(t => p(85, run(82, t))).join("") + "</hs:sec>";
+  return T.head + first + p(86, run(82, `(${R.at} 기준)`)) + h("일반현황") + tbl(1, [W], 3000, 37, `<hp:tr>${cell(0, 0, W, 3000, 37, R.box.map(x => li(x[0], x[1], 1)).join("")).replace('left="510" right="510" top="200" bottom="200"', 'left="850" right="850" top="500" bottom="500"')}</hp:tr>`, 850, "NONE") + (R.ppl ? h("주민 인식(2026년 사회조사, 복수응답)") + R.ppl.map(x => li(...x)).join("") : "") + h(R.th || "분야별 진단") + tbl(R.rows.length + 1, cols, 1500, 38, body, 510, "TABLE") + h("검토 의견") + R.end.map(x => li(...x)).join("") + R.src.map(t => p(85, run(82, t))).join("") + "</hs:sec>";
 }
 /* 다른 지방정부: 지도·예산 자료로 만듦 */
 function repOf(u, F){
@@ -1113,7 +1113,7 @@ window.gateReady(() => boot());
 }
 </script>
 <div id="nv" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0b2e66;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:16px;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px rgba(10,30,60,.35)">새 화면이 있습니다 <button style="border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#0b2e66">바꾸기</button></div>
-<script>(() => { const V = "765065084654", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
+<script>(() => { const V = "aed8e5b6b638", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
 const look = async first => { try { const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v; if (!v || v === V) return; const k = "policy-v-" + v; if (first && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); return go(v); } B.style.display = "flex"; B.querySelector("button").onclick = () => go(v); } catch {} };
 look(true); document.addEventListener("visibilitychange", () => document.hidden || look()); setInterval(look, 6e5); })();</script>
 </body>
