@@ -29,7 +29,7 @@ a{color:var(--b)}
 .glass{background:var(--glass);border:1px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 4px 16px rgba(20,50,90,.07)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.wyb{display:grid;gap:10px;margin:12px 0}.wyb:empty{display:none}.wyb>.dx{margin:0;min-width:0}.wyc{margin:10px 0}.wyc summary{cursor:pointer;font-weight:700;color:#0b4a86;padding:8px 0}#bmk .wyc{grid-column:1/-1}#bmk .wyc .wy{grid-template-columns:1fr!important}#bmk .wyc .wy ul{margin:0;padding:0;list-style:none}#bmk .wyc .wy li{border:0!important;padding:2px 0 2px 14px!important;margin:0;position:relative}#bmk .wyc .wy li::before{position:absolute;left:2px}.gw{margin:8px 0 0;font-size:16px;line-height:1.55;word-break:keep-all}.gw b{color:#0b4a86;margin-right:6px}.gb .gw{grid-column:1/-1;flex-basis:100%}</style>
+.bwrap .bg button[aria-pressed=true],.bg button[aria-pressed=true],.qs button[aria-pressed=true]{background:#005dab;border-color:#005dab;box-shadow:none;color:#fff}.bg button[aria-pressed=true] *,.qs button[aria-pressed=true] *{color:#fff}.wyb{display:grid;gap:10px;margin:12px 0}.wyb:empty{display:none}.wyb>.dx{margin:0;min-width:0}.wyc{margin:10px 0}.wyc summary{cursor:pointer;font-weight:700;color:#0b4a86;padding:8px 0}#bmk .wyc{grid-column:1/-1}#bmk .wyc .wy{grid-template-columns:1fr!important}#bmk .wyc .wy ul{margin:0;padding:0;list-style:none}#bmk .wyc .wy li{border:0!important;padding:2px 0 2px 14px!important;margin:0;position:relative}#bmk .wyc .wy li::before{position:absolute;left:2px}.gw{margin:8px 0 0;font-size:16px;line-height:1.55;word-break:keep-all}.gw b{color:#0b4a86;margin-right:6px}.gb .gw{grid-column:1/-1;flex-basis:100%}</style>
 </head>
 <body>
 <style>
@@ -314,7 +314,7 @@ nav .s{display:none}.subt{display:flex;gap:22px;border-bottom:1px solid var(--li
 .bwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.bwrap .bsec{grid-template-columns:minmax(0,1fr);margin:0;padding:10px}
 @media(min-width:761px){.bwrap{grid-template-columns:216px minmax(0,1fr);gap:14px;align-items:start}.bwrap .bsec{position:sticky;top:78px;max-height:calc(100dvh - 92px);overflow-y:auto;gap:9px;scrollbar-width:thin}
 .bwrap .bg h3{font-size:14px;margin:0 0 2px 10px}.bwrap .bg>div{grid-template-columns:minmax(0,1fr);gap:2px}.bwrap .bg button{min-height:40px;display:flex;align-items:center;gap:6px;padding:3px 10px;border-color:transparent;background:none;border-radius:10px}.bwrap .bg button:hover{background:rgba(0,93,171,.08)}
-.bwrap .bg button[aria-pressed=true]{background:rgba(0,93,171,.2);box-shadow:inset 4px 0 0 #005dab}.bwrap .bg button b{font-size:16px}.bwrap .bg button span{margin-left:auto;white-space:nowrap;font-size:13.5px}.bwrap .bg button .y0{display:none}}
+.bwrap .bg button b{font-size:16px}.bwrap .bg button span{margin-left:auto;white-space:nowrap;font-size:13.5px}.bwrap .bg button .y0{display:none}}
 @media(max-width:640px){.vis{grid-template-columns:minmax(0,1fr)}.bg>div{grid-template-columns:repeat(3,minmax(0,1fr))}.vis b{font-size:16.5px}.bg button{padding:6px 7px}}
 </style>
 <section id="p-cmp" hidden>
@@ -340,7 +340,7 @@ nav .s{display:none}.subt{display:flex;gap:22px;border-bottom:1px solid var(--li
 </section>
 
 <section id="p-basic" hidden>
-  <div class="vis"><div class="glass"><small>정부 기본사회 비전(2026년 12월 18일 의결)</small><b>기본적 삶의 보장으로 모두가 행복한 사회</b><p>국민 미래비전: 건강·돌봄과 인간다운 삶, 공정한 기회와 성장, 사람이 주도하는 AI, 존중과 행복</p></div><div class="glass"><small>연천군 목표(2027년 추진계획)</small><b>기본소득을 기반으로 정주 여건을 개선하는 연천형 기본사회 실현</b><p>소득·안전망, 기본서비스, 지역순환, 추진기반 45개 과제</p></div></div>
+  <div class="vis"><div class="glass"><small>정부 기본사회 비전(2026년 12월 18일 의결)</small><b>기본적 삶의 보장으로 모두가 행복한 사회</b><p>국민 미래비전: 건강·돌봄과 인간다운 삶, 공정한 기회와 성장, 사람이 주도하는 AI, 존중과 행복</p></div><div class="glass" id="ycgoal"></div></div>
   <div class="bwrap"><div class="bsec glass" id="bsec" role="group" aria-label="기본사회 부문"></div>
   <div class="bmain"><div class="ans glass" id="bans" aria-live="polite"></div>
   <div class="cards" id="bbody"></div></div></div>
@@ -783,7 +783,7 @@ const optU = k => MP.sido.map(s => `<optgroup label="${esc(s.s)}">${MP.units.fil
 const short = (t, n) => { t = String(t || "").replace(/^[○\s·-]+/, "").replace(/\s*\n\s*/g, " "); return t.length > n ? t.slice(0, n) + "…" : t; };
 let PT = [], KN = 10;
 /* 정부24에는 없지만 군 추진계획·협의 자료에 있는 정책 */
-const PLAN = {"산후조리 지원":"추진계획 15번 과제", "청년 취업·창업":"추진계획 7번 과제", "청년 주거":"추진계획 9번 과제", "신혼부부 주거":"2026년 2월 협의완료"};
+const PLAN = {};
 const isY = u => u.s === "경기도" && u.g === "연천군", mob = () => innerWidth <= 640;
 const lack = (u, k) => isY(u) && PLAN[k] ? `<span class="pl">${PLAN[k]}</span>` : `<span class="no">${k === "농어촌 기본소득" ? "대상 아님" : k === "자체 기본소득" ? "–" : "미등록"}</span>`;
 const js = (w, a, b) => { const c = String(w).replace(/<[^>]*>/g, "").replace(/\(.*\)$/, "").slice(-1).charCodeAt(0) - 44032; return w + (c >= 0 && c % 28 ? a : b); };
@@ -1047,7 +1047,7 @@ function drawBasic(){
   const gunNw = R.nw.filter(x => x[2].endsWith("군")), nw = [...gunNw, ...R.nw.filter(x => !x[2].endsWith("군"))].slice(0, UB ? 40 : 8), pol = R.p.filter(r => r.sgg.endsWith("군")).sort((a, b) => sim.includes(b.sido + " " + b.sgg) - sim.includes(a.sido + " " + a.sgg) || !!b.w - !!a.w);
   $("bans").innerHTML = `<div><b>${secN(k)}: 연천군 과제 ${my.length}개, 정부 과제 ${gv.length}개</b> ${s.d}. ${R.nw.length ? `2025년 7월 이후 타 지방정부 신규 협의완료 ${R.nw.length}건` : ""}</div>${sendB("s:" + k, "벤치마킹 검토, 클로드에게 보내기")}`;
   const li = (a, f) => a.map(f).join(""), box = (c, t, n, h) => `<div class="card glass" style="--c:${c}"><h3>${t} <small>${n}</small></h3>${h}</div>`;
-  $("bbody").innerHTML = box("#138a37", "연천군 과제", my.length + "개", `<ul>${li(my, x => `<li><b>${x.no}. ${esc(x.n)}</b>${x.c ? `<p>${esc(x.c)}</p>` : ""}<small>${esc(x.d)}${x.b ? ` · 예산안 ${esc(x.b)}` : ""}</small></li>`)}</ul>${KB.yc[0].b !== undefined ? '<small class="quiet0">예산: 군의회 의결 전 예산안(백만원)</small>' : ""}`)
+  $("bbody").innerHTML = box("#138a37", "연천군 과제", BM ? my.length + "개" : "", (BM ? "" : `<p>잠긴 자료 열기 실패, 비밀번호 재입력 필요</p><button class="btn on" data-relock="1">비밀번호 재입력</button>`) + `<ul>${li(my, x => `<li><b>${x.no}. ${esc(x.n)}</b>${x.c ? `<p>${esc(x.c)}</p>` : ""}<small>${esc(x.d)}${x.b ? ` · 예산안 ${esc(x.b)}` : ""}</small></li>`)}</ul>${KB.yc[0]?.b !== undefined ? '<small class="quiet0">예산: 군의회 의결 전 예산안(백만원)</small>' : ""}`)
     + box("#c2410c", "신규 정책", `협의완료 ${R.nw.length}건`, nw.length ? `<ul>${li(nw, x => `<li><b>${esc(plc(x[1], x[2]))}</b> ${esc(x[3])}<small>${x[0].slice(0, 4)}년 ${+x[0].slice(5, 7)}월 요청 · 시행 준비</small>${ckB(nid(x))}</li>`)}</ul>${R.nw.length > nw.length ? '<button class="btn" data-ub="1">신규 정책 더 보기</button>' : ""}` : '<p>최근 협의완료 신규 정책 없음</p>')
     + box("#0f8a7e", "우수사례", R.best.length + "건", R.best.length ? `<ul>${li(R.best.slice(0, 8), b => `<li><b>${esc(plc(b.s, b.g))}</b> ${link(b.u) ? `<a class="il" href="${link(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}<p>${esc(b.c)}</p><small>${esc(b.a)}</small>${ckB(bid(b))}</li>`)}</ul>` : "<p>해당 부문 우수사례 확인되지 않음</p>")
     + box("#1f6fd1", "정부 과제", gv.length + "개", `<ul class="sm">${li(gv, x => `<li>${esc(x[1])} <small>${esc(x[2])}</small></li>`)}</ul>${ak.length ? `<h3 class="h3b">국민 제안 과제</h3><ul class="sm">${li(ak, x => `<li>${esc(x[1])}</li>`)}</ul>` : ""}${!gv.length && !ak.length ? "<p>정부 목록에 해당 부문 과제 없음</p>" : ""}`)
@@ -1248,6 +1248,7 @@ async function draw0(){
   $("mapnote").textContent = "신호등: 행정안전부 재지정 결과(2026년 10월) 기준, 인구감소지역 92개 지역(빨강) + 인구감소관심지역 18개 지역(노랑) = 110개 지역, 인구활력+지역 12개 지역은 기존 구분에 포함하고 별도 표시. 지방우대권역: 「지방우대지수 운영 및 관리 규정」(행정안전부고시 제2026-66호, 2026년 11월 3일 시행) 별표 기준, 매년 산정에 따라 변경 가능. 대표 인구정책은 정부24에서 자체 인구정책을 자동 선정한 것으로 실제 대표 시책과 다를 수 있음. 자료: 행정안전부, 국가데이터처 KOSIS, 정부24. 경계: vuski/admdongkor(CC BY 4.0), 옹진군·울릉군은 위치와 크기 조정 표시, 작은 부속섬은 생략.";
   const gj = async n => { try { const b = await fetch(n, {cache:"no-cache"}); return b.ok ? await b.json() : null; } catch { return null; } };
   [BS, KB, NW, BM] = await Promise.all(["best.json", "basic.json", "new.json"].map(gj).concat(sec("bench.json").catch(() => null)));
+  if (KB) KB.yc = BM?.yc || []; Object.assign(PLAN, BM?.plan); $("ycgoal").innerHTML = BM?.goal || `<p>잠긴 자료 열기 실패, 비밀번호 재입력 필요</p><button class="btn on" data-relock="1">비밀번호 재입력</button>`;
   BM?.items.forEach(m => m.l.forEach(x => { if (!/협의완료/.test(x[3])) x[3] = BR.body("", gw(x[3])); }));
   if (st.tab !== "field") draw();
 }
@@ -1285,7 +1286,7 @@ window.gateReady(() => boot());
 }
 </script>
 <div id="nv" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0b2e66;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:16px;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px rgba(10,30,60,.35)">새 화면 있음 <button style="border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#0b2e66">새로고침</button></div>
-<script>(() => { const V = "0545f7a19147", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
+<script>(() => { const V = "3d95e1fd8385", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
 const look = async first => { try { const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v; if (!v || v === V) return; const k = "policy-v-" + v; if (first && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); return go(v); } B.style.display = "flex"; B.querySelector("button").onclick = () => go(v); } catch {} };
 look(true); document.addEventListener("visibilitychange", () => document.hidden || look()); setInterval(look, 6e5); })();</script>
 </body>
