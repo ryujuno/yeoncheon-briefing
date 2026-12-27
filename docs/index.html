@@ -1125,8 +1125,10 @@ function udDiff(x){
 function udCompare(A){
   if (!SH || !shL("지방우대").length) return "";
   const n = t => String(t||"").replace(/\s/g,""), L = A.map(x => [x.사업명, udDiff(x)]).filter(x => x[1]), only = shL("지방우대").filter(y => !A.some(x => n(x.사업명) === n(y.사업명)));
-  if (!L.length && !only.length) return `<p class="uh usame">예산 화면과 대조 : ${A.length}개 사업의 구분과 금액이 모두 같음 (예산 ${esc(SH.기준일 || "")} 자료)</p>`;
-  return `<section class="panel ual"><h3>예산과 다름 <i>${L.length + only.length}</i></h3><p class="uh">어느 쪽이 맞는지 확인이 필요합니다. 자동으로 바꾸지 않습니다.</p>${L.map(([t,o]) => `<p><b>${esc(t)}</b> ${o.map(esc).join(" · ")}</p>`).join("")}${only.map(y => `<p><b>${esc(y.사업명)}</b> 뉴스에는 없고 예산에는 「${esc(y.구분)}」으로 있음</p>`).join("")}</section>`;
+  const ai = t => n(t).replace(/인공지능/g,"AI").replace(/\(.*?\)/g,""), all = udAll();      // AI 사업 중 수도권이 빠진 것도 뉴스에 있는지 봄
+  for (const y of shL("AI_수도권제외")) if (!all.some(x => { const a = ai(x.사업명), b = ai(y.사업명); return a.includes(b) || b.includes(a); })) only.push({...y, 구분:"수도권 제외"});
+  if (!L.length && !only.length) return `<p class="uh usame">예산 화면과 대조 : ${A.length}개 사업의 구분과 금액이 모두 같고, 수도권이 빠진 AI 사업도 모두 있음 (예산 ${esc(SH.기준일 || "")} 자료)</p>`;
+  return `<section class="panel ual"><h3>예산과 다름 <i>${L.length + only.length}</i></h3><p class="uh">어느 쪽이 맞는지 확인이 필요합니다. 자동으로 바꾸지 않습니다.</p>${L.map(([t,o]) => `<p><b>${esc(t)}</b> ${o.map(esc).join(" · ")}</p>`).join("")}${only.map(y => `<p><b>${esc(y.사업명)}</b> 뉴스에는 없고 예산에는 있음(${esc(y.구분)})</p>`).join("")}</section>`;
 }
 
 function countFor(c){
