@@ -621,6 +621,14 @@
   .qpv{margin:0 0 10px;flex-wrap:nowrap}.qpv .chip,.qpv .mini{min-height:38px;font-size:14px;font-family:inherit;padding:0 14px;border-radius:9px}.qpv .chip.on{background:#e3edf9}.qpv .sp{flex:1}
   .qpl{display:block!important;margin-top:10px}.qpd{display:grid;gap:5px;padding:4px 6px 6px;white-space:normal}.qpd div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.45}.qpd span{color:var(--sub)}.qpd p{margin:0;font-weight:500;overflow-wrap:anywhere;word-break:keep-all}
   .lt .nmr{cursor:pointer}
+.xan.rpw{grid-column:1/-1}.rp{margin-top:14px;padding-top:12px;border-top:1px solid rgba(20,40,70,.12)}.rp>h3{margin:0 0 8px;font-size:16px;word-break:keep-all}.rp>h3 em{font-style:normal;font-weight:500;font-size:12.5px;color:#4a5b6e;margin-left:8px;white-space:nowrap}.rpm{min-height:40px;padding:0 14px;width:auto;margin:2px 0 0}
+.rpd{font-size:14.5px;margin-bottom:10px;margin-top:8px;padding-top:10px;border-top:1px solid rgba(20,40,70,.12);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}.rpd h4{font-size:15px;margin:16px 0 6px}.rpd h4:first-child{margin-top:0}.rpd p{display:flex;gap:6px;margin:3px 0;font-size:inherit}.rpd p i{font-style:normal;flex:none}.rpd p.d{padding-left:16px}.rpd p.n{font-size:.9em;opacity:.78;padding-left:8px}
+.rps{overflow-x:auto;margin:6px 0 10px}.rps table{width:100%;min-width:560px;border-collapse:collapse;table-layout:fixed;font-size:.94em}.rps th{background:rgba(0,93,171,.09);text-align:center;padding:7px 8px;font-weight:700}.rps td{padding:7px 8px;border-top:1px solid rgba(20,40,70,.1);vertical-align:middle}.rps td.c{text-align:center}.rps td.l{text-align:left}
+.rpc{background:rgba(0,93,171,.055);border-radius:10px;padding:9px 11px;margin:6px 0}.rpc>b{display:block;margin-bottom:3px}.rpc>div{display:flex;gap:8px}.rpc span{flex:0 0 5.6em;opacity:.66;font-size:.92em}.rpd .rpc p{display:block;margin:1px 0;flex:1;min-width:0}
+.rpt{margin-bottom:12px}.rpx{margin-top:10px;background:rgba(0,93,171,.07);border-radius:10px;padding:10px 12px}.rpx h3{margin:0 0 4px;font-size:14px;color:var(--b)}
+.rpa{list-style:none;margin:0;padding:0}.rpa li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;padding:6px 0;margin:0;font-size:14.5px;line-height:1.55;word-break:keep-all}.rpa li+li{border-top:1px solid rgba(20,40,70,.1)}.rpa li>b{font-size:13.5px;line-height:1.7;color:var(--ink)}.rpa small{display:block;font-size:12.5px;color:#4a5b6e}
+@media (max-width:600px){.rpa li{grid-template-columns:minmax(0,1fr);gap:0;font-size:14px}}
+.xan .xy{margin-top:0}
 </style>
 </head>
 <body>
@@ -837,7 +845,7 @@ function tryLogin(pin,silent){
     $('tabs').style.display='flex';load('');
   }).catch(function(m){LOGGING=false;showLock(silent&&pin==='-'?'':silent?'':m)});
 }
-function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;showLock()}
+function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;XRP=null;XRO='';showLock()}
 function tabNames(){var n=MOB?(tab()?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',nat:'국가예산',gg:'경기도예산',imp:'불러오기'}:{dash:'세부사업',item:'예산과목',quick:'신속집행',nat:'국가예산',gg:'경기도',imp:'불러오기'}):{dash:'세부사업별',item:'예산과목별',quick:'신속집행',nat:'국가예산',gg:'경기도예산',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
 function setView(v){window.scrollTo(0,0);VIEW=v;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});render()}
 
@@ -1219,11 +1227,11 @@ function xAna(){
    ['군부대 주변지역·민관군 협력',[['상임위 심사','증액',1],['금액','미공개']],['기획재정위원회가 군부대 주변지역과 민·관·군 상생협력 지원을 늘리기로 함'],'미래전략담당관 사업과 바로 이어지는 예산. 확정 금액과 배분 방법을 도에 확인할 필요',[['g','']]],
    ['교부세율이 오르면 연천군은',[['지금','1,748억'],['23.42%일 때','2,142억',1],['늘어나는 금액','+394억']],['경기연구원이 교부세율을 19.24%에서 23.42%로 올렸을 때를 계산한 결과','연천군은 주민 1인당 95.4만 원 늘어 경기도 31개 시·군 중 가장 큼'],'실제로 정해진 금액이 아니라 가정한 계산. 교부세율 인상을 건의할 때 근거로 쓸 수 있음',[['e','169~201쪽']]]
   ];
-  function card(c){return '<section class="xb xan"><h2>'+c[0]+'</h2><div class="xk k'+c[1].length+'">'+c[1].map(function(x){return '<div class="'+(x[2]?'hi':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div><ul>'+c[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(c[3]?'<div class="xy"><b>연천군</b><p>'+c[3]+'</p></div>':'')+'<p class="xsrc">'+c[4].map(function(z){var b=XB[z[0]];return '<a href="'+b[1]+'" target="_blank" rel="noopener">'+b[0].replace(/,[^,]*$/,'').replace(/「2027년도 예산안 위원회별 분석\((.*?)\)」/,'「예산안 분석 · $1」')+(z[1]?' '+z[1]:'')+' ↗</a>'}).join('')+'</p></section>'}
+  function card(c){var rp=/친화공간 공모/.test(c[0])?rpBox('space'):'';return '<section class="xb xan'+(rp&&XRO?' rpw':'')+'"><h2>'+c[0]+'</h2><div class="xk k'+c[1].length+'">'+c[1].map(function(x){return '<div class="'+(x[2]?'hi':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div><ul>'+c[2].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(c[3]?'<div class="xy"><b>연천군</b><p>'+c[3]+'</p></div>':'')+rpAct(c[0])+rp+'<p class="xsrc">'+c[4].map(function(z){var b=XB[z[0]];return '<a href="'+b[1]+'" target="_blank" rel="noopener">'+b[0].replace(/,[^,]*$/,'').replace(/「2027년도 예산안 위원회별 분석\((.*?)\)」/,'「예산안 분석 · $1」')+(z[1]?' '+z[1]:'')+' ↗</a>'}).join('')+'</p></section>'}
   var L=XAS==='gg'?G:XAS==='yc'?[]:N,A=EXT.ana.filter(function(a){return !/주의할 변화/.test(a.h)}),src=XAS==='gg'?['f','g','h','e']:['a','b','c','j','d','i'];
   return '<div class="xs2" role="tablist">'+[xgg()?['gg','경기도예산 분석']:['nat','국가예산 분석'],['yc','연천군 예산']].map(function(x){return '<button role="tab" aria-selected="'+(XAS===x[0])+'" class="'+(XAS===x[0]?'on':'')+'" onclick="XAS=\''+x[0]+'\';render();window.scrollTo(0,0)">'+x[1]+'</button>'}).join('')+'</div>'+
     (XAS==='yc'?A.map(function(a){return '<section class="xb"><h2>'+esc(a.h)+'</h2><ul>'+a.p.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section>'}).join('')+'<p class="xn">'+esc(EXT.basis)+' 자료 정리일 '+esc(EXT.made.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1. $2. $3.'))+'</p>':
-    '<div class="xg2">'+L.map(card).join('')+'</div><section class="xb"><h2>참고한 자료</h2><ul class="xrf">'+src.map(function(k){return '<li><a href="'+XB[k][1]+'" target="_blank" rel="noopener">'+XB[k][0]+' ↗</a></li>'}).join('')+'</ul><p class="xn">쪽수는 PDF 파일 기준입니다. 예산정책처의 10월 분석은 정부안을 대상으로 한 것입니다. 국회 확정 금액을 확인한 것만 「확정」으로 적었습니다. 「연천군」 칸은 자료를 바탕으로 정리한 검토 의견이며 보고서에 적힌 내용이 아닙니다.</p></section>');
+    rpTop(XAS)+'<div class="xg2">'+L.map(card).join('')+'</div><section class="xb"><h2>참고한 자료</h2><ul class="xrf">'+src.map(function(k){return '<li><a href="'+XB[k][1]+'" target="_blank" rel="noopener">'+XB[k][0]+' ↗</a></li>'}).join('')+'</ul><p class="xn">쪽수는 PDF 파일 기준입니다. 예산정책처의 10월 분석은 정부안을 대상으로 한 것입니다. 국회 확정 금액을 확인한 것만 「확정」으로 적었습니다. 「연천군」 칸은 자료를 바탕으로 정리한 검토 의견이며 보고서에 적힌 내용이 아닙니다.</p></section>');
 }
 function sumBy(rows){
   var t={},T={budget:0,spent:0,n:0};
@@ -1574,6 +1582,27 @@ function qpRender(p){
   $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+(pl?'신속집행 대상 통계목만 계산합니다. ':'신속집행 대상 통계목의 추경을 반영한 예산현액과 실집행액입니다. ')+'사업을 누르면 추진 상황과 월별 전망이 나옵니다.</p>';ltFit();
 }
 function qpKeep(){var y=window.scrollY;render();window.scrollTo(0,y)}
+/* 보고서를 화면에 바로 보여 줌: 내용은 공개 화면 파일에 넣지 않고 서버(PIN 필요)에만 둠. 신속집행 저장 칸의 연도를 「보고서」로 써서 서버 코드는 그대로 씀 */
+var XRP=null,XRO='';
+function rpLoad(){
+  if(XRP)return;XRP={st:'load',L:[]};
+  run('getQuick',PIN,'보고서').then(function(d){XRP={st:'ok',L:rpRead(d)};if(isX())render()}).catch(function(){XRP={st:'fail',L:[]};if(isX())render()});
+}
+function rpRead(d){return (d&&d.items||[]).map(function(x){try{return x.memo.indexOf('보고서:')===0?JSON.parse(x.memo.slice(4)):null}catch(e){return null}}).filter(Boolean)}
+/* 다른 보고서는 그대로 두고 같은 id만 바꿔 저장 */
+function rpSave(R){R=[].concat(R);return run('getQuick',PIN,'보고서').then(function(d){var L=rpRead(d).filter(function(x){return !R.some(function(r){return r.id===x.id})});L=R.concat(L);
+  return run('saveQuick',PIN,'보고서',[],L.map(function(x){return {project:x.title,target:null,memo:'보고서:'+JSON.stringify(x)}}))}).then(function(){XRP=null;render();return true})}
+function rpBox(tab){
+  rpLoad();var L=XRP.L.filter(function(x){return x.tab===tab});if(!L.length)return XRP.st==='fail'?'<p class="xn">보고서를 불러오지 못했습니다. 화면을 다시 열어 주세요.</p>':'';
+  return L.map(function(x){var o=XRO===x.id,S=x.s;return '<div class="rp"><h3>'+esc(x.title)+'<em>'+esc(x.date)+' 검토안</em></h3><div class="xk k'+S.k.length+'">'+S.k.map(function(k){return '<div class="'+(k[2]?'hi':'')+'"><span>'+esc(k[0])+'</span><b>'+esc(k[1])+'</b></div>'}).join('')+'</div><ul>'+S.l.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'+(o?rpBody(x):'')+'<button class="mini rpm" aria-expanded="'+o+'" onclick="XRO=XRO?\'\':\''+esc(x.id)+'\';render()">'+(o?'접기':'전체 내용 펼치기')+'</button></div>'}).join('')}
+function rpBody(x){var br=function(s){return esc(s).replace(/\n/g,'<br>')};return '<div class="rpd">'+x.b.map(function(b){
+  if(b[0]==='t'){var W=b[1].reduce(function(a,c){return a+c},0);if(MOB&&!tab())return b[3].map(function(r){return '<div class="rpc"><b>'+br(r[0])+'</b>'+r.slice(1).map(function(c,i){return '<div>'+(r.length>2?'<span>'+br(b[2][i+1])+'</span>':'')+'<p>'+br(c)+'</p></div>'}).join('')+'</div>'}).join('');return '<div class="rps"><table><colgroup>'+b[1].map(function(w){return '<col style="width:'+(w/W*100).toFixed(1)+'%">'}).join('')+'</colgroup><thead><tr>'+b[2].map(function(h){return '<th>'+br(h)+'</th>'}).join('')+'</tr></thead><tbody>'+b[3].map(function(r){return '<tr>'+r.map(function(c,i){return '<td class="'+b[4][i]+'">'+br(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+  return b[0]==='h'?'<h4>'+esc(b[1])+'</h4>':'<p class="'+b[0]+'"><i>'+({o:'•',d:'-',n:'※'})[b[0]]+'</i><span>'+esc(b[1])+'</span></p>'}).join('')+'</div>'}
+/* 예산 분석 칸마다 연천군이 할 일(언제, 무엇, 누가 누구에게). 내용은 서버의 「예산 분석 대응 과제」에서 읽음 */
+function rpDo(L){return '<ol class="rpa">'+L.map(function(a){return '<li><b>'+esc(a[0])+'</b><div>'+esc(a[1])+'<small>'+esc(a[2])+'</small></div></li>'}).join('')+'</ol>'}
+function rpActs(){rpLoad();return XRP.L.filter(function(x){return x.tab==='act'})[0]}
+function rpAct(t){var A=rpActs(),L=A&&A.m[t];return L?'<div class="rpx"><h3>연천군 대응</h3>'+rpDo(L)+'</div>':''}
+function rpTop(k){var A=rpActs(),L=A&&A.top[k];return L?'<section class="xb rpt"><h2>먼저 할 일<em>'+esc(A.date)+' 검토안</em></h2>'+rpDo(L)+'</section>':''}
 var QUICK=null,QEDIT=false,QDRAFT=null,QTEAM='',QLOW=false;
 var QCOL={'신속집행':'#1d2733','목표 진도':'#c0392b'};
 function qc(n){return QCOL[n]||lc(n)}
