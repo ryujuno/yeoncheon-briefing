@@ -573,6 +573,11 @@ body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;p
 .ua{flex:1 1 11em;min-width:0;word-break:keep-all;overflow-wrap:anywhere}.ua b{font-size:16.5px;line-height:1.4;margin-right:7px}.ua small{display:block;font-size:13.5px;color:var(--sub);line-height:1.45}.uv{flex:0 1 auto;max-width:100%;text-align:right;margin-left:auto;word-break:keep-all;overflow-wrap:anywhere}.uv b{font-size:17px;line-height:1.35}.uv b::after{content:"▾";margin-left:5px;font-size:11px;color:var(--sub)}.ur[open] .uv b::after{content:"▴"}.uv i{font-style:normal;font-size:13px;font-weight:600;color:var(--sub)}.uv small{display:block;font-size:13.5px;color:var(--sub)}
 .ud{padding:2px 10px 12px}.ud p{margin:8px 0 0;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.ud p.uh{margin:0 0 5px;font-size:13.5px}.ud a,.ual a{color:var(--b)}.us a,.us span{display:inline-block;margin-right:12px;font-size:14px}.us span{color:var(--sub)}
 .ug{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.ug.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.ug.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.ug>div{background:rgba(120,140,165,.13);border-radius:9px;padding:7px 9px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}.ug span{display:block;font-size:12.5px;line-height:1.35;color:var(--sub)}.ug b{font-size:15.5px;line-height:1.35}.ur.ok .hi{background:rgba(30,96,190,.18)}.ur.no .hi{background:rgba(200,60,40,.16)}.ur.ck .hi{background:rgba(110,125,145,.28)}
+.aib{display:inline-block;border-radius:999px;padding:0 9px;font-size:12.5px;font-weight:700;line-height:1.7;background:rgba(107,79,216,.17);color:#5538bf;vertical-align:2px}.soon .sa{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:12px;background:color-mix(in srgb,var(--b) 6%,transparent)}.soonp .uh{margin:8px 0 0}.soon .tx .aib{display:inline-block}
+.bcmp h4{margin:16px 0 6px;font-size:16.5px}.shts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.sht{background:rgba(30,96,190,.09);border-radius:12px;padding:11px 14px;min-width:0;word-break:keep-all}.sht>span{font-size:14px;color:var(--sub)}.sht p{margin:2px 0;font-size:16px;line-height:1.5}.sht p b{font-size:20px;color:var(--b)}.sht p small{color:var(--sub);font-size:13px;margin-right:4px}.sht i{font-style:normal;color:var(--sub)}.sht>small{font-size:13px;color:var(--sub)}
+.shl{display:grid;gap:6px}.shr{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,4fr);gap:4px 14px;align-items:center;padding:9px 14px;border-radius:10px;background:rgba(120,140,165,.09);word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.5}.shr:nth-child(even){background:rgba(120,140,165,.16)}.shn b{font-size:16px}.shn small,.shv small{display:block;color:var(--sub);font-size:13px}.shv b{color:var(--b);font-size:16px;margin-right:6px}.shv em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap;background:rgba(30,96,190,.15);color:#0f4c9c}.shv em.dn{background:rgba(200,60,40,.14);color:#a12c17}.shv em.eq{background:rgba(110,125,145,.2);color:#3b4c60}.shw small{color:var(--sub);font-size:13px}.shw a{color:var(--b);white-space:nowrap}
+@media(max-width:900px){.shr{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.shn,.shw{grid-column:1/-1}}@media(max-width:560px){.soon .when{max-width:100%;box-sizing:border-box}.shts{grid-template-columns:minmax(0,1fr)}.soon .sa{flex-wrap:wrap;gap:7px 10px;padding:12px}}
+@media(prefers-color-scheme:dark){.aib{background:rgba(150,125,255,.26);color:#cfc2ff}.shv em{color:#8fc0ff}.shv em.dn{color:#ffab98}.shv em.eq{color:#c3cedb}}
 .unew{font-size:19px;margin:18px 2px 8px}.unew small{font-size:14px;font-weight:500;color:var(--sub);margin-left:4px}.unote{margin:10px 2px;line-height:1.6}.ual p{margin:7px 0 0;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.ual small{color:var(--sub)}
 @media(min-width:1001px){.ucol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.ucol .usec{margin:0}.ucol>.ck{grid-column:1/-1}}
 @media(max-width:480px){.uk{gap:6px}.uk button{padding:8px 9px}.uk span{font-size:13px}.uk b{font-size:19px}.ug.g4,.ug.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -744,7 +749,7 @@ async function initClaudeApp(){
 async function loadLocal(fromClick){
   try {
     const txt = await DESK.fs.readFile(LOCAL_DIR + "/news.json", "utf8");
-    D = JSON.parse(txt); localOK = true; loadSpeech();
+    D = JSON.parse(txt); localOK = true; loadSpeech(); loadShare();
     try { P = JSON.parse(await DESK.fs.readFile(LOCAL_DIR + "/docs/profiles.json", "utf8")); } catch(e){}
     mergeMyProfiles();
     applyMyKeywords(); $("#upd").textContent = "수집 " + D.generated_at + " (이 PC)"; render();
@@ -849,6 +854,7 @@ async function load(force){
   await refRestore();
   if (!refLocked() && !(REF_SITE && P && !force)) try { await loadProfiles(force); } catch(e){}
   applyMyKeywords(); bmPrune();
+  loadShare();
   showUpd(""); $("#upd").title = "앱을 열어 두면 1분마다, 다시 볼 때마다 새 수집본을 확인해 자동으로 바꿉니다";
   render();
 }
@@ -1052,6 +1058,77 @@ function applyMyKeywords(){
   }
 }
 
+/* ── 예산 집행현황 프로그램과 대조 : lab/budget/share.json(공개 자료)을 읽기만 함. 못 읽으면 관련 칸만 숨기고 나머지 화면은 그대로 ── */
+let SH = null;
+async function loadShare(){
+  try {
+    const r = await fetch("lab/budget/share.json", {cache:"no-cache", signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined});
+    if (!r.ok) return;
+    const d = await r.json(); if (!d || typeof d !== "object" || JSON.stringify(d) === JSON.stringify(SH)) return;
+    SH = d;
+    if (D && ["공모사업","예산서","지방우대"].includes(tab) && !home && !teamBoard){ const y = scrollY; render(); scrollTo(0, y); }
+  } catch(e){}
+}
+const shL = k => SH && Array.isArray(SH[k]) ? SH[k].filter(x => x && x.사업명) : [];
+const isUrl = u => /^https?:\/\//.test(u || "");
+const cNorm = t => String(t||"").replace(/\([^)]*\)/g,"").replace(/20\d\d년(도)?|제?\d+기|\d+곳|공모|모집|사업|참여|지방정부|지자체|신규|만들기|조성|육성|보급|확산|마을/g,"").replace(/[^가-힣A-Za-z0-9]/g,"");
+function sameCall(a, b){   // 예산 화면과 같은 기준으로 이름이 비슷한지 봄
+  const x = cNorm(a), y = cNorm(b); if (x.length < 3 || y.length < 3) return x === y && !!x;
+  if ((x.includes(y) || y.includes(x)) && Math.min(x.length, y.length) / Math.max(x.length, y.length) >= .6) return true;
+  const g = s => new Set([...s].slice(0,-1).map((c,i) => c + s[i+1])), p = g(x), q = g(y), n = [...p].filter(z => q.has(z)).length;
+  return 2 * n / (p.size + q.size) >= .6;
+}
+const AIG = /스마트\s?빌리지|스마트\s?도시|농기계\s?공유|AI\s?농기계|돌봄\s?로봇|무인\s?수요\s?응답|수요\s?응답형?\s?(?:교통|버스).{0,14}(?:무인|자율|AI)|(?:무인|자율주행|AI).{0,14}(?:수요\s?응답|DRT)|AI\s?정부\s?실험실|AI\s?라운지|(?:AI)?\s?디지털\s?배움터/i;
+const isAig = x => !!x.gongmo && (x.aig || AIG.test(x.title));
+// 예산에만 있는 공모 : 뉴스의 접수 중·곧 나올 공모·보도자료 공모와 같은 것은 빼고, 숨길 날짜가 지난 것도 뺌
+function shareCalls(){
+  const have = [...OPEN_CALLS.filter(c => dday(c.due) >= 0).map(c => c.title), ...SOON_CALLS.filter(c => dday(c.until) >= 0).map(c => c.t),
+                ...D.items.filter(x => x.gongmo && !x.open && !GM_NOT.test(x.title)).map(x => x.title)], out = [];
+  for (const [k, ai] of [["AI공모",1],["공모예상",0]]) for (const c of shL(k)){
+    if (c.숨길날짜 && dday(c.숨길날짜) < 0) continue;
+    const names = [c.사업명, ...[...String(c.볼점||"").matchAll(/「([^」]{6,})」/g)].map(m => m[1])];
+    if (names.some(n => have.some(h => sameCall(n, h)))) continue;
+    const d = out.find(o => sameCall(o.사업명, c.사업명)); if (d){ if (!isUrl(d.근거) && isUrl(c.근거)) d.근거 = c.근거; continue; }
+    out.push({...c, ai});
+  }
+  return out;
+}
+function sharePanel(){
+  const L = SH ? shareCalls() : []; if (!L.length) return "";
+  const tx = c => `<span class="when${/미발표|확인 필요/.test(c.시기) ? " tbd" : ""}">${esc(c.시기)}</span><span class="tx"><b>${esc(c.사업명)}${c.ai ? ' <span class="aib">AI</span>' : ""}</b><small>${esc(c.부처)} · 한 곳 지원 ${esc(c.한곳지원)} · 국가예산 ${esc(c.국가예산)}${c.예산상태 ? `(${esc(c.예산상태)})` : ""}</small><small>${esc(c.볼점)}</small></span>`;
+  return `<details class="panel soonp" open><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS["예산서"]}</svg>예산에서 본 공모<span class="n">${L.length}건</span><span class="ar"></span></summary><p class="uh">국가예산에는 있으나 뉴스에서 아직 공고를 찾지 못한 공모입니다(예산 집행현황 ${esc(SH.기준일 || "")} 자료).</p><ul class="soon">${L.map(c => `<li>${isUrl(c.근거) ? `<a href="${esc(c.근거)}" target="_blank" rel="noopener">${tx(c)}<span class="go" aria-hidden="true">›</span></a>` : `<div class="sa">${tx(c)}</div>`}</li>`).join("")}</ul></details>`;
+}
+// 예산서 탭 : 정부안(제출안)과 확정 금액
+const wonE = s => { const t = String(s||"").replace(/[,\s원]/g,""), m = /^(?:([\d.]+)조)?(?:([\d.]+)억)?$/.exec(t); return m && (m[1] || m[2]) ? (+m[1]||0) * 1e4 + (+m[2]||0) : t === "없음" ? 0 : null; };
+const wonN = s => String(s||"").replace(/[,\s원]/g,"");
+function shareBudget(){
+  if (!SH) return "";
+  const T = SH.총액 || {}, md = d => { const p = String(d||"").split("-"); return p.length === 3 ? `${+p[1]}. ${+p[2]}. 의결` : ""; };
+  const note = g => wonN((D.budget_links||[]).filter(l => l.group === g).map(l => l.note || "").join(" "));
+  const tot = (nm, k, a, g) => { const x = T[k]; if (!x) return ""; const n = note(g), bad = [x[a], x.확정].filter((v,i) => v && new RegExp(i ? "확정" : a).test(n) && !n.includes(wonN(v)));
+    return `<div class="sht"><span>${nm}</span><p><small>${a}</small>${esc(x[a] || "확인 필요")} <i aria-hidden="true">→</i> <small>확정</small><b>${esc(x.확정 || "확인 필요")}</b></p><small>${esc(md(x.의결일))}${bad.length ? ' <span class="xub al">뉴스 예산서 설명과 다름</span>' : ""}</small></div>`; };
+  const row = (x, a) => { const p = x[a], v = wonE(p), w = wonE(x.확정), st = v == null || w == null ? "" : v === 0 && w ? "새로 편성" : w > v ? "늘어남" : w < v ? "줄어듦" : "같음";
+    return `<div class="shr"><span class="shn"><b>${esc(x.사업명)}</b><small>${esc(x.부처 || x.분야 || "")}</small></span><span class="shv"><small>${a}</small>${esc(p || "확인 필요")}</span><span class="shv"><small>확정</small><b>${esc(x.확정 || "확인 필요")}</b>${st ? `<em class="${st === "줄어듦" ? "dn" : st === "같음" ? "eq" : ""}">${st}</em>` : ""}</span><span class="shw">${esc(x.볼점)} ${isUrl(x.근거) ? `<a href="${esc(x.근거)}" target="_blank" rel="noopener">근거 ↗</a>` : x.근거 ? `<small>${esc(x.근거)}</small>` : ""}</span></div>`; };
+  const sec = (h, L, a) => L.length ? `<h4>${h} <span class="status">${L.length}개 사업</span></h4><div class="shl">${L.map(x => row(x, a)).join("")}</div>` : "";
+  return `<section class="panel bcmp"><h3>정부안과 확정 금액 <span class="status">예산 집행현황 ${esc(SH.기준일 || "")} 자료 · 단위 원</span></h3><div class="shts">${tot("국가예산 총지출","국가예산","정부안","중앙부처")}${tot("경기도 본예산","경기도예산","제출안","경기도")}</div>
+    ${sec("국가예산 중 연천군 관련 사업", shL("국가예산"), "정부안")}${sec("경기도예산 중 연천군 관련 사업", shL("경기도예산"), "제출안")}</section>`;
+}
+// 지방우대 탭 : 구분·금액이 예산과 다르면 표시만 하고 고치지 않음
+function udDiff(x){
+  if (!SH || !x._b) return null; const L = shL("지방우대"); if (!L.length) return null;
+  const n = t => String(t||"").replace(/\s/g,""), b = L.find(y => n(y.사업명) === n(x.사업명)); if (!b) return ["예산 화면 목록에는 없는 사업"];
+  const o = [], v = g => (g||[]).map(k => k.지역 + " " + k.값).join(", ");
+  if (b.구분 !== x.구분) o.push(`구분 : 뉴스 ${x.구분} / 예산 ${b.구분}`);
+  if (n(v(b.지원)) !== n(v(x.지원))) o.push(`금액 : 뉴스 ${v(x.지원) || "없음"} / 예산 ${v(b.지원) || "없음"}`);
+  return o.length ? o : null;
+}
+function udCompare(A){
+  if (!SH || !shL("지방우대").length) return "";
+  const n = t => String(t||"").replace(/\s/g,""), L = A.map(x => [x.사업명, udDiff(x)]).filter(x => x[1]), only = shL("지방우대").filter(y => !A.some(x => n(x.사업명) === n(y.사업명)));
+  if (!L.length && !only.length) return `<p class="uh usame">예산 화면과 대조 : ${A.length}개 사업의 구분과 금액이 모두 같음 (예산 ${esc(SH.기준일 || "")} 자료)</p>`;
+  return `<section class="panel ual"><h3>예산과 다름 <i>${L.length + only.length}</i></h3><p class="uh">어느 쪽이 맞는지 확인이 필요합니다. 자동으로 바꾸지 않습니다.</p>${L.map(([t,o]) => `<p><b>${esc(t)}</b> ${o.map(esc).join(" · ")}</p>`).join("")}${only.map(y => `<p><b>${esc(y.사업명)}</b> 뉴스에는 없고 예산에는 「${esc(y.구분)}」으로 있음</p>`).join("")}</section>`;
+}
+
 function countFor(c){
   if (c === "오늘") return "";
   if (c === "지방우대") return udAll().filter(udTeam).length || "";
@@ -1066,7 +1143,7 @@ function countFor(c){
 const WORK_TABS = ["중앙부처","지방우대","경기도","연천군","국회","공모사업","연구기관"];
 /* 우수사례: 중앙부처 보도자료의 지방정부 우수사례 → 연천군 적용 가능성을 보는 참고 자료 */
 const isBest = x => x.cat === "우수사례";
-/* 지방우대: 21개 목록(업무 볼트 파일)과 원문에서 새로 확인된 사업을 적용·배제·확인 필요로 나눠 보여 줌. 자료는 news.json의 udae */
+/* 지방우대: 기본 목록(업무 볼트 파일)과 원문에서 새로 확인된 사업을 적용·배제·확인 필요로 나눠 보여 줌. 자료는 news.json의 udae */
 const isUdae = x => x.cat === "지방우대";
 const UD = () => (D && D.udae) || {사업:[], 새:[], 알림:[]};
 const UDK = {"적용":"ok","배제":"no","확인 필요":"ck"}, UDN = {"적용":"지방우대 적용","배제":"지방우대 배제","확인 필요":"확인 필요"};
@@ -1080,10 +1157,10 @@ const udOut = x => x.배제유형 || (/없음|제외/.test(udVal(x)) ? "신청 �
 const udTeam = x => !fTeams.size || (x.팀||[]).some(t => fTeams.has(t));
 const udHit = x => !q || q.toLowerCase().split(/\s+/).every(w => (x.사업명 + " " + x.부처_규모 + " " + x.판단).toLowerCase().includes(w));
 function udRow(x){
-  const k = UDK[x.구분], o = udOt(x), al = UD().알림.filter(a => a.사업명 === x.사업명), n = (x.지원||[]).length;
-  return `<div class="urw"><label class="tck"><input type="checkbox" class="sel" data-id="${x._i}" ${sel.has(x._i)?"checked":""} aria-label="${esc(x.사업명)} 선택"></label><details class="ur ${k}"><summary><span class="ua"><b>${esc(x.사업명)}</b>${x.구분 === "배제" ? `<span class="xub no">${udOut(x)}</span>` : ""}${x.자동 ? '<span class="xub ck">자동 분류, 검토 전</span>' : ""}${al.length ? '<span class="xub al">' + (al.some(a => /기준 바뀜/.test(a.말)) ? "기준 바뀜, 확인 필요" : "확인할 새 자료") + "</span>" : ""}<small>${esc(x.부처_규모)}</small></span>${n ? `<span class="uv"><b><i>연천</i> ${esc(udVal(x))}</b>${x.구분 !== "확인 필요" && o ? `<small>${esc(o.지역)} ${esc(o.값)}</small>` : ""}</span>` : '<span class="uv"><b></b></span>'}</summary>
+  const k = UDK[x.구분], o = udOt(x), al = UD().알림.filter(a => a.사업명 === x.사업명), n = (x.지원||[]).length, df = udDiff(x);
+  return `<div class="urw"><label class="tck"><input type="checkbox" class="sel" data-id="${x._i}" ${sel.has(x._i)?"checked":""} aria-label="${esc(x.사업명)} 선택"></label><details class="ur ${k}"><summary><span class="ua"><b>${esc(x.사업명)}</b>${x.구분 === "배제" ? `<span class="xub no">${udOut(x)}</span>` : ""}${x.자동 ? '<span class="xub ck">자동 분류, 검토 전</span>' : ""}${al.length ? '<span class="xub al">' + (al.some(a => /기준 바뀜/.test(a.말)) ? "기준 바뀜, 확인 필요" : "확인할 새 자료") + "</span>" : ""}${df ? '<span class="xub al">예산과 다름</span>' : ""}<small>${esc(x.부처_규모)}</small></span>${n ? `<span class="uv"><b><i>연천</i> ${esc(udVal(x))}</b>${x.구분 !== "확인 필요" && o ? `<small>${esc(o.지역)} ${esc(o.값)}</small>` : ""}</span>` : '<span class="uv"><b></b></span>'}</summary>
     <div class="ud">${n ? `<p class="uh">${esc(x.비교항목)}</p><div class="ug g${Math.min(n,4)}">${x.지원.map(g => `<div class="${g.연천군 ? "hi" : ""}"><span>${esc(g.지역)}</span><b>${esc(g.값)}</b></div>`).join("")}</div>` : ""}
-    <p>${esc(x.판단)}</p>${x.근거문장 ? `<p class="uq"><b>근거 문장</b> “${esc(x.근거문장)}”</p>` : ""}${x.확인_참고 ? `<p class="uq"><b>${/확인/.test(x.확인_참고) ? "확인할 것" : "참고"}</b> ${esc(x.확인_참고)}</p>` : ""}
+    ${df ? `<p class="uq"><b>예산과 다름</b> ${df.map(esc).join(" · ")}. 어느 쪽이 맞는지 확인 필요</p>` : ""}<p>${esc(x.판단)}</p>${x.근거문장 ? `<p class="uq"><b>근거 문장</b> “${esc(x.근거문장)}”</p>` : ""}${x.확인_참고 ? `<p class="uq"><b>${/확인/.test(x.확인_참고) ? "확인할 것" : "참고"}</b> ${esc(x.확인_참고)}</p>` : ""}
     ${al.map(a => `<p class="uq"><b>${esc(a.말)}</b> <a href="${esc(a.주소)}" target="_blank" rel="noopener">${esc(a.제목)}</a> (${esc(a.출처)}, ${esc(a.날짜.slice(5).replace("-",". "))}.)</p>`).join("")}
     ${(x.근거||[]).length ? `<p class="us">${x.근거.map(l => l.주소 ? `<a href="${esc(l.주소)}" target="_blank" rel="noopener">${esc(l.이름)} ↗</a>` : `<span>${esc(l.이름)}</span>`).join("")}</p>` : ""}</div></details></div>`;
 }
@@ -1098,8 +1175,9 @@ function udaeView(){
     <div class="uk">${["적용","배제","확인 필요"].map(k => `<button class="${UDK[k]} ${udF === k ? "on" : ""}" aria-pressed="${udF === k}" data-ud="${k}"><span>${UDN[k]}</span><b>${A.filter(x => x.구분 === k).length}개</b><small>새로 확인 ${all.filter(x => !x._b && x.구분 === k).length}</small></button>`).join("")}</div>
     ${fTeams.size ? `<p class="uh">${esc(t)} 관련 사업만 보는 중</p>` : ""}</section>
     ${al.length ? `<section class="panel ual"><h3>확인할 새 자료 <i>${al.length}</i></h3>${al.slice(0,6).map(a => `<p><span class="xub al">${esc(a.말)}</span> <b>${esc(a.사업명)}</b> <a href="${esc(a.주소)}" target="_blank" rel="noopener">${esc(a.제목)}</a> <small>${esc(a.출처)} · ${esc(a.날짜)}</small></p>`).join("")}</section>` : ""}
+    ${udCompare(A)}
     ${cols(B, 1)}
-    <h3 class="unew">새로 확인된 사업 <small>21개 목록에 없던 사업을 보도자료 원문에서 찾은 것</small></h3>${cols(N, 0)}
+    <h3 class="unew">새로 확인된 사업 <small>기본 ${A.length}개 목록에 없던 사업을 보도자료 원문에서 찾은 것</small></h3>${cols(N, 0)}
     <p class="status unote">${esc(u.기준일 || "")} 공개 자료 기준입니다. 줄을 누르면 권역별 금액과 근거가 나옵니다. 정부가 밝힌 지방우대 사업 61개의 전체 목록은 찾지 못해 확인한 것만 담았습니다. 시행지침에 예외가 생기면 구분이 바뀔 수 있습니다.</p>`;
 }
 const udItem = x => ({id:x._i, title:x.사업명, cat:"지방우대", source:String(x.부처_규모).split(" · ")[0], dept:"", date:(x.날짜 || String(UD().기준일 || "").split(/\D+/).filter(Boolean).map(s => s.padStart(2,"0")).join("-") || ymd(new Date())), link:((x.근거||[]).find(l => l.주소)||{}).주소 || "", kind:"지방우대 " + x.구분, summary:[], projects:[], _teams:x.팀 || [], _score:0, _ud:x});
@@ -1267,7 +1345,7 @@ function SECS(x, noRel){
 function card(x, others){
   const teams = udTag(x) + x._teams.map(TEAMTAG).join("");
   const projs = (x.projects||[]).map(p => `<span class="tag proj">★ ${esc(p)}</span>`).join("");
-  const gm = x.gongmo ? `<span class="tag gm">공모 · ${esc(x.gongmo)}</span>` : "";
+  const gm = x.gongmo ? `<span class="tag gm">공모 · ${esc(x.gongmo)}</span>${isAig(x) ? '<span class="aib">AI</span>' : ""}` : "";
   const same = others.length ? `<span class="tag same" data-g="${x.id}">같은 내용 ${others.length}건 더</span>` : "";
   const {b, html: secHTML} = SECS(x);
   const fullDiff = b.full.length > b.points.length || b.full.some(t => !b.points.includes(t));
@@ -1363,7 +1441,7 @@ function budgetView(){
     const m = /^([^(]+)\((.+)\)$/.exec(name), note = [m ? m[2] : "", l.note || ""].filter(Boolean);
     return `<a class="bgt" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="bgo">${esc(org || l.group)}</span><b>${esc(m ? m[1] : name)}</b>${note.map(t => `<span class="bgn">${esc(t).replace(/(?:\d[\d,.]*조\s?)?\d[\d,.]*(?:조|억)\s?원/g, s => `<em>${s}</em>`)}</span>`).join("")}<span class="bgu">${esc(host(l.url))} ↗</span></a>`; };
   const lk = `<div class="bgs">${groups.map(g => { const L = links.filter(l=>l.group===g); return `<section class="panel bgp" style="--n:${L.length}"><h3>${esc(g)} 예산서 <span class="status">${L.length}곳</span></h3><div class="bgg">${L.map(tile).join("")}</div></section>`; }).join("")}</div>`;
-  return lk + listView(budgetItems().filter(pass), '<h3 class="sech">예산 관련 보도자료·기사</h3>');
+  return shareBudget() + lk + listView(budgetItems().filter(pass), '<h3 class="sech">예산 관련 보도자료·기사</h3>');
 }
 function keywordView(){
   const teams = D._teams;
@@ -2076,7 +2154,7 @@ function render(){ document.body.classList.toggle("is-org", tab === "프로필" 
   else if (tab === "북마크") html = bookmarkView();
   else if (tab === "알림") html = notifyView();
   else if (tab === "예산서") html = budgetView();
-  else if (tab === "공모사업") html = soonPanel() + listView(D.items.filter(x => x.gongmo).filter(pass),
+  else if (tab === "공모사업") html = soonPanel() + sharePanel() + listView(D.items.filter(x => x.gongmo).filter(pass),
       '<div class="panel"><h3>연천군 신청 가능 공모사업</h3><div class="status">중앙부처·경기도 보도자료 중 공모·모집(교육 제외) 자료입니다. 지자체가 신청할 수 있는 접수 중 공모가 마감 빠른 순으로 맨 위에 나옵니다(신청 전 공고문 확인). 「비수도권 한정」은 수도권 인구감소지역 예외 건의 대상인지 검토하세요.</div></div>');
   else if (tab === "지방우대") html = udaeView();
   else if (tab === "우수사례") html = listView(D.items.filter(isBest).filter(pass),
