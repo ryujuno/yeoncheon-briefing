@@ -618,6 +618,9 @@
   .xck summary{cursor:pointer;font-size:15px;font-weight:700;line-height:1.7}.xck summary b{display:inline-block;border-radius:999px;padding:0 9px;font-size:12.5px;margin-left:4px;background:rgba(30,96,190,.13);color:#0f4c9c;white-space:nowrap}.xck summary b.d{background:rgba(214,120,20,.18);color:#8a4a06}.xck summary b.o{background:rgba(60,80,105,.12);color:#3b4c60}.xck ul{margin:8px 0 6px}.xck summary:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 45%,transparent)}
   .xb.bk.kb2{background:linear-gradient(rgba(60,80,105,.08),rgba(60,80,105,.08)),#fff}.bk .xr .v small{font-weight:500;display:inline;margin-left:5px}
   @media (max-width:700px){.xs.x7{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .qpv{margin:0 0 10px;flex-wrap:nowrap}.qpv .chip,.qpv .mini{min-height:38px;font-size:14px;font-family:inherit;padding:0 14px;border-radius:9px}.qpv .chip.on{background:#e3edf9}.qpv .sp{flex:1}
+  .qpl{display:block!important;margin-top:10px}.qpd{display:grid;gap:5px;padding:4px 6px 6px;white-space:normal}.qpd div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.45}.qpd span{color:var(--sub)}.qpd p{margin:0;font-weight:500;overflow-wrap:anywhere;word-break:keep-all}
+  .lt .nmr{cursor:pointer}
 </style>
 </head>
 <body>
@@ -1492,6 +1495,83 @@ var _rz;window.addEventListener('resize',function(){clearTimeout(_rz);_rz=setTim
 
 /* ── 신속집행 ──
    대상 사업(대상액 비우면 예산현액)·목표(구분·목표일·목표율)를 화면에서 정하고, 실적은 매일 10시 이호조 집행액으로 자동 계산 */
+/* ── 신속집행 세부집행계획 엑셀(기획감사담당관 양식) ──
+   우리 과 줄만 읽어 세부사업별 메모 칸에 담아 저장(서버는 그대로). 실적은 이호조 통계목별 실집행액에서 계획서와 같은 통계목만 더함 */
+var QPIMP=null,QPV='',QPO={};
+function qpOf(x){var m=String(x&&x.memo||'');if(m.slice(0,3)!=='계획:')return null;try{return JSON.parse(m.slice(3))}catch(e){return null}}
+function qpDate(v){if(v==null||v==='')return '';if(typeof v==='number'&&v>30000&&v<70000){var d=new Date(Math.round((v-25569)*864e5));return d.getUTCFullYear()+'. '+(d.getUTCMonth()+1)+'. '+d.getUTCDate()+'.'}
+  var m=/^(\d{4})\.\s*(\d{1,2})\.?\s*(\d{1,2})?\.?$/.exec(String(v).trim());return m?m[1]+'. '+(+m[2])+'.'+(m[3]?' '+(+m[3])+'.':''):String(v).trim()}
+function qpClean(v){return String(v==null?'':v).replace(/^[①-⑳]\s*/,'').replace(/\s+/g,' ').trim()}
+function qpParse(wb,file){
+  for(var i=0;i<wb.SheetNames.length;i++){
+    var A=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[i]],{header:1,raw:true,defval:null}),hr=-1,H=[];
+    for(var r=0;r<Math.min(A.length,8);r++){H=(A[r]||[]).map(key);if(H.indexOf('세부사업')>=0&&H.indexOf('통계목')>=0&&H.some(function(h){return /^대상액/.test(h)})&&H.some(function(h){return /목표액/.test(h)})){hr=r;break}}
+    if(hr<0)continue;
+    var at=function(re){for(var c=0;c<H.length;c++)if(re.test(H[c]))return c;return -1},N=function(v){return typeof v==='number'?v:num(v)||0},txt=A.slice(0,hr+1).map(function(x){return (x||[]).join(' ')}).join(' '),
+      C={d:at(/^부서/),p:at(/^세부사업$/),c:at(/^통계목코드/),n:at(/^통계목$/),g:at(/^대상액/),t:at(/목표액/),s:at(/^집행액/),a:at(/^추진상황/),b:at(/^사전절차/),x:at(/부진사유/),h:at(/^담당자/)},M=[],R=[],bad=[];
+    H.forEach(function(h,c){var m=/^(\d+)월까지전망/.exec(h);if(m)M.push([+m[1],c])});
+    var y=(/(20\d\d)\s*년/.exec(txt)||[])[1]||String(YEAR),half=/1\s*\/?\s*분기/.test(txt)?['1분기','03-31']:/하반기/.test(txt)?['하반기','12-31']:['상반기','06-30'],rt=/\*\s*(0?\.\d+)/.exec(String((A[hr]||[])[C.t]||''));
+    A.slice(hr+1).forEach(function(r){if(!r||key(r[C.d])!=='미래전략담당관'||!r[C.p])return;
+      var o={pj:String(r[C.p]).trim().replace(/\s{2,}/g,' '),c:String(r[C.c]||'').trim(),n:qpClean(r[C.n]),g:N(r[C.g]),s:N(r[C.s]),a:qpClean(r[C.a]),ad:qpDate(r[C.a+1]),b:qpClean(r[C.b]),bd:qpDate(r[C.b+1]),x:C.x<0?'':qpClean(r[C.x]),xd:C.x<0?'':qpDate(r[C.x+1]),h:C.h<0?'':String(r[C.h]||'').replace(/\([^)]*\)/g,'').trim(),m:M.map(function(z){return [z[0],N(r[z[1]])]})};
+      R.push(o);for(var k=1;k<o.m.length;k++)if(o.m[k][1]<o.m[k-1][1]){bad.push([o,o.m[k][0]+'월 누계 전망('+comma(o.m[k][1])+'원)이 '+o.m[k-1][0]+'월('+comma(o.m[k-1][1])+'원)보다 적음']);break}
+      [o.ad,o.bd].forEach(function(d,j){var q=/^(\d{4})\./.exec(d);if(q&&+q[1]<+y)bad.push([o,(j?'사전 절차':'추진 상황')+' 완료 예정이 '+d+'로 적혀 있음(연도 확인)'])});
+      if(o.s>o.g)bad.push([o,'집행액이 대상액보다 '+comma(o.s-o.g)+'원 많음'])});
+    if(!R.length)throw new Error('신속집행 계획 파일인데 미래전략담당관 줄이 없습니다.');
+    var md0=wb.Props&&wb.Props.ModifiedDate?new Date(wb.Props.ModifiedDate):null;
+    return {file:file,year:y,name:half[0],end:y+'-'+half[1],rate:rt?Math.round(+rt[1]*1000)/10:null,at:md0&&!isNaN(md0)?md0.getFullYear()+'-'+('0'+(md0.getMonth()+1)).slice(-2)+'-'+('0'+md0.getDate()).slice(-2):'',rows:R,bad:bad};
+  }
+  return null;
+}
+function qpDrawImp(){
+  var q=QPIMP,pv=$('pv'),g=0,s=0,f=0;q.rows.forEach(function(r){g+=r.g;s+=r.s;f+=r.m.length?r.m[r.m.length-1][1]:0});pv.style.display='';
+  pv.innerHTML='<h2><span class="num">2</span>신속집행 계획 미리 보기·저장 <span class="f">'+esc(q.file)+'</span></h2>'+
+    '<div class="sum"><b>'+esc(q.year)+'년 '+q.name+' 미래전략담당관 '+q.rows.length+'개 사업</b><br><span class="f">대상액 '+comma(g)+'원 · 목표 '+(q.rate==null?'목표율 없음':q.rate+'% = '+comma(g*q.rate/100)+'원')+' · 계획서 집행액 '+comma(s)+'원('+pct(s,g).toFixed(1)+'%)'+(q.at?' · 파일 저장일 '+q.at:'')+'</span></div>'+
+    (q.bad.length?'<div class="sum" style="margin-top:8px"><b class="low">계획서에서 확인할 곳 '+q.bad.length+'건</b><br>'+q.bad.map(function(b){return '<span class="f">'+esc(b[0].pj)+'('+esc(b[0].n)+') : '+esc(b[1])+'</span>'}).join('<br>')+'</div>':'')+
+    '<div class="tbl" style="max-height:44vh;margin-top:8px"><table><thead><tr><th>세부사업</th><th>통계목</th><th class="n">대상액</th><th class="n">집행액</th><th>담당</th></tr></thead><tbody>'+q.rows.map(function(r){return '<tr><td class="pj">'+esc(r.pj)+'</td><td>'+esc(r.n)+'</td><td class="n">'+comma(r.g)+'</td><td class="n">'+comma(r.s)+'</td><td>'+esc(r.h)+'</td></tr>'}).join('')+'</tbody></table></div>'+
+    '<div class="row" style="margin-top:10px"><span class="sp"></span><button class="go" id="saveBtn" onclick="qpSave(this)">'+esc(q.year)+'년 신속집행에 저장</button></div><p class="hint">저장하면 '+esc(q.year)+'년 신속집행의 대상 사업과 목표가 이 계획서 내용으로 바뀝니다. 예산과 집행 자료는 바뀌지 않습니다. 다른 부서 줄과 전화번호는 저장하지 않습니다.</p>';
+}
+function qpSave(btn){
+  var q=QPIMP,P={},o=[];q.rows.forEach(function(r){var k=key(r.pj);if(!P[k]){P[k]={project:r.pj,target:0,r:[]};o.push(P[k])}P[k].target+=r.g;var c={};for(var z in r)if(z!=='pj')c[z]=r[z];P[k].r.push(c)});
+  var items=o.map(function(x){return {project:x.project,target:x.target,memo:'계획:'+JSON.stringify({at:q.at,name:q.name,end:q.end,rate:q.rate,r:x.r})}});
+  btn.disabled=true;btn.textContent='저장 중…';
+  run('saveQuick',PIN,q.year,[{name:q.name,date:q.end,rate:q.rate}],items).then(function(){toast('저장했습니다. 대상 '+q.rows.length+'개 사업');QPIMP=null;QUICK=null;QEDIT=false;QPV='';QPO={};
+    document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v==='quick')});VIEW='quick';window.scrollTo(0,0);if(String(YEAR)!==q.year){ITEMS=null;load(q.year)}else render()}).catch(function(m){btn.disabled=false;btn.textContent='다시 저장';toast(m)});
+}
+/* 계획서 줄마다 지금 집행을 붙임. 이호조에 없는 사업은 계획서 집행액을 쓰고 표시함 */
+function qpRows(){
+  var T={},W={},R=[];DATA.rows.forEach(function(r){T[key(r.project)]=r.team});
+  QUICK.items.forEach(function(x){var p=qpOf(x);if(p)p.r.forEach(function(r){var L=ITEMS.rows.filter(function(i){return key(i.project)===key(x.project)&&(r.c&&i.code?String(i.code)===r.c:key(i.item)===key(r.n))}),b=0,s=0;L.forEach(function(i){b+=i.budget;s+=i.spent});
+    var tm=T[key(x.project)]||'';if(tm&&r.h&&!W[r.h])W[r.h]=tm;R.push({project:x.project,team:tm,p:p,r:r,miss:!L.length,b:L.length?b:r.g,now:L.length?s:r.s})})});
+  R.forEach(function(x){if(!x.team)x.team=W[x.r.h]||'미분류'});return R}
+function qpRender(p){
+  if(!ITEMS||ITEMS.year!==YEAR){p.innerHTML=ldBox('신속집행 자료를');run('getItems',PIN,YEAR).then(function(d){ITEMS=d;if(VIEW==='quick')renderQuick($('panel'))}).catch(function(m){p.innerHTML='<div class="loading warn">'+esc(m)+'</div>'});return}
+  var R=qpRows(),P=R[0].p,day=qDay(),live=day<=P.end;if(!QPV)QPV=live?'plan':'now';
+  var pl=QPV==='plan',B=function(x){return pl?x.r.g:x.b},S=function(x){return pl&&!live?x.r.s:x.now},sum=function(L,f){return L.reduce(function(a,x){return a+f(x)},0)},
+    F=function(x,d){var v=0;x.r.m.forEach(function(m){if(P.end.slice(0,4)+'-'+('0'+m[0]).slice(-2)+'-'+new Date(+P.end.slice(0,4),m[0],0).getDate()<=d)v=m[1]});return v},
+    low=function(L){if(!pl)return false;var g=sum(L,B),s=sum(L,S);return g>0&&(live?s<sum(L,function(x){return F(x,day)}):P.rate!=null&&pct(s,g)<P.rate)},
+    src=live?'이호조 '+md(day)+' 기준':'계획서'+(P.at?' '+md(P.at)+' 저장본':'')+' 기준',g=sum(R,B),s=sum(R,S),tg=P.rate==null?null:g*P.rate/100,fc=sum(R,function(x){return x.r.m.length?x.r.m[x.r.m.length-1][1]:0}),lm=(R[0].r.m[R[0].r.m.length-1]||[])[0];
+  var h=(live?staleBar(DATA.asOf,'신속집행'):'')+'<div class="chips qpv"><button class="chip'+(pl?' on':'')+'" onclick="QPV=\'plan\';render()">'+esc(P.name)+' 계획</button><button class="chip'+(pl?'':' on')+'" onclick="QPV=\'now\';render()">지금 집행</button><span class="sp"></span><button class="mini" onclick="setView(\'imp\')">계획 엑셀 바꾸기</button></div>'+
+    '<div class="cards qcards"><div class="card total"><div class="nm">'+esc(YEAR)+'년 '+(pl?esc(P.name)+' 신속집행':'신속집행 사업의 지금 집행')+' <span class="f">'+R.length+'개 사업 · '+UNIT+'</span></div><div class="tot"><div><div class="rate'+(low(R)?' low':'')+'">'+pct(s,g).toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px"><i style="width:'+Math.min(100,pct(s,g))+'%"></i></div></div>'+
+    '<div class="kv"><div><span>'+(pl?'대상액':'예산현액')+'</span><b>'+u(g)+'</b></div><div><span>'+(pl&&!live?'집행액':'실집행액')+'</span><b>'+u(s)+'</b></div><div><span>'+(pl?'미집행액':'잔액')+'</span><b>'+u(g-s)+'</b></div></div></div><div class="pace">'+esc(pl?src:'이호조 '+md(day)+' 기준')+'</div></div>'+
+    (pl?(tg==null?'':'<div class="card"><div class="nm">'+esc(P.name)+' 목표</div><div class="rate">'+P.rate+'<small>%</small></div><div class="f">'+u(tg)+'</div><div class="f eq">'+(tg>s?'목표까지 <b class="low">'+u(tg-s)+'</b>':'<b style="color:#00875a">달성</b>')+'</div></div>')+
+      (lm?'<div class="card"><div class="nm">'+lm+'월까지 전망</div><div class="rate">'+pct(fc,g).toFixed(1)+'<small>%</small></div><div class="f">'+u(fc)+'</div><div class="f eq">'+(tg==null?'':fc>=tg?'목표보다 '+u(fc-tg)+' 많음':'목표보다 <b class="low">'+u(tg-fc)+'</b> 적음')+'</div></div>':''):'')+'</div><div class="lower qpl"><section class="step flat" id="qtS"></section></div>';
+  p.innerHTML=h;
+  var tm={};R.forEach(function(x){(tm[x.team]=tm[x.team]||[]).push(x)});if(QTEAM&&!tm[QTEAM])QTEAM='';
+  var TL=TEAMS.concat('미분류').filter(function(t){return tm[t]}),V=R.filter(function(x){return !QTEAM||x.team===QTEAM}).sort(function(a,b){return TL.indexOf(a.team)-TL.indexOf(b.team)||B(b)-B(a)}),vb=sum(V,B),vs=sum(V,S);
+  setFix(QTEAM||(pl?P.name+' 신속집행':'신속집행 사업'),vb,vs,u(vb-vs),low(V));
+  var bt=function(t,l,L,c){var r=pct(sum(L,S),sum(L,B));return '<button class="tt'+(QTEAM===t?' on':'')+'" style="--c:'+c+'" onclick="QTEAM=\''+t+'\';render()"><span class="tn"><i></i>'+l+'</span><b class="'+(low(L)?'low':'')+'">'+r.toFixed(1)+'%</b><span class="bar"><i style="width:'+Math.min(100,r)+'%"></i></span></button>'},top='';
+  if(side()){top='<div class="tts'+(QTEAM?' has':'')+'">'+bt('','전체',R,'#005DAB')+TL.map(function(t){return bt(t,esc(desk()?t:t.replace(/팀$/,'')),tm[t],tc(t))}).join('')+'</div>';if(desk()){railT(top);top=''}}
+  else top=mTiles(QTEAM,R.map(function(x){return {team:x.team,budget:B(x),spent:S(x)}}),function(t){return "QTEAM=\'"+t+"\';render()"},function(){return false});
+  var W=tab()||!MOB,hd=pl?['대상액',live?'실집행액':'집행액',P.name+' 목표','집행률']:['예산현액','실집행액','잔액','집행률'];
+  h=top+'<table class="lt'+(W?' w t5':'')+'"><thead><tr>'+(W?'<th>세부사업 / 통계목</th>':'')+hd.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>';
+  V.forEach(function(x){var id=key(x.project)+x.r.c,b=B(x),s=S(x),rt=pct(s,b),lw=low([x]),t=P.rate==null?0:b*P.rate/100,op=QPO[id],ck=' onclick="QPO[\''+esc(id).replace(/'/g,'')+'\']=!QPO[\''+esc(id).replace(/'/g,'')+'\'];qpKeep()"',c=pl?[u(b),u(s),P.rate==null?'':u(t),rt.toFixed(1)+'%']:[u(b),u(s),u(b-s),rt.toFixed(1)+'%'],
+      sb=[esc(x.r.n),esc(x.r.h)].filter(Boolean).join(' · ')+(x.miss?' · <span class="warn">이호조 자료에 없음(계획서 금액)</span>':'');
+    h+=W?'<tr class="nu'+(op?' op':'')+'"'+ck+'><td class="nmc"><span class="dot" style="--c:'+tc(x.team)+'"></span><b>'+esc(x.project)+'</b><div class="f">'+sb+'</div></td>'+c.map(function(v,i){return '<td class="n'+(i===3?' rt'+(lw?' low':''):'')+'">'+v+(i===3?'<span class="bar" style="--c:'+(lw?'var(--bad)':'var(--a)')+'"><i style="width:'+Math.min(100,rt)+'%"></i></span>':'')+'</td>'}).join('')+'</tr>':two('',ck,'<b>'+esc(x.project)+'</b><div class="f">'+sb+'</div>',QTEAM?'':dotTag(x.team),c,lw);
+    if(op){var D=[];if(x.r.a)D.push(['추진 상황',x.r.a+(x.r.ad?'('+x.r.ad+' 예정)':'')]);if(x.r.b)D.push(['사전 절차',x.r.b+(x.r.bd?'('+x.r.bd+' 예정)':'')]);D.push(['누계 전망',x.r.m.map(function(m){return m[0]+'월 '+u(m[1])}).join(' · ')]);if(!pl||live)D.push(['계획서 집행액',u(x.r.s)]);if(!pl)D.push(['계획 때 대상액',u(x.r.g)]);if(x.r.x||x.r.xd)D.push(['부진 사유',[x.r.x,x.r.xd].filter(Boolean).join(' · ')]);
+      h+='<tr class="det"><td colspan="'+(W?5:4)+'"><div class="qpd">'+D.map(function(d){return '<div><span>'+d[0]+'</span><p>'+esc(d[1])+'</p></div>'}).join('')+'</div></td></tr>'}});
+  $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+(pl?'신속집행 대상 통계목만 계산합니다. ':'신속집행 대상 통계목의 추경을 반영한 예산현액과 실집행액입니다. ')+'사업을 누르면 추진 상황과 월별 전망이 나옵니다.</p>';ltFit();
+}
+function qpKeep(){var y=window.scrollY;render();window.scrollTo(0,y)}
 var QUICK=null,QEDIT=false,QDRAFT=null,QTEAM='',QLOW=false;
 var QCOL={'신속집행':'#1d2733','목표 진도':'#c0392b'};
 function qc(n){return QCOL[n]||lc(n)}
@@ -1523,11 +1603,12 @@ function renderQuick(p){if(desk())railT('');
     return;
   }
   if(QEDIT)return renderQuickEdit(p);
+  if(QUICK.items.some(qpOf))return qpRender(p);
   if(!QUICK.items.length){
     p.innerHTML='<section class="step" style="max-width:760px"><h2><span class="num">1</span>'+esc(YEAR)+'년 신속집행 대상 사업을 먼저 정해 주세요</h2>'+
       '<p>신속집행 대상 세부사업과 목표(예: 1분기·상반기 목표일·목표율)를 한 번 정해 두면, 매일 10시 갱신되는 이호조 집행액으로 신속집행률이 자동 계산됩니다.</p>'+
       '<ul class="hint" style="margin:6px 0 12px 18px;padding:0"><li>대상액은 비워 두면 그 사업의 예산현액을 씁니다. 인건비·반환금 등 제외분이 있으면 대상액을 직접 넣어 주세요.</li><li>목표율은 해마다 받는 신속집행 계획의 목표를 넣으면 됩니다.</li></ul>'+
-      '<button class="go" onclick="qEdit()">대상 사업·목표 정하기</button></section>';
+      '<button class="go" onclick="setView(\'imp\')">신속집행 계획 엑셀 불러오기</button> <button class="mini" onclick="qEdit()">직접 정하기</button></section>';
     return;
   }
   var R=qRows(),T={target:0,spent:0,n:R.length},tm={};
@@ -1962,23 +2043,24 @@ function mlabItemParse(wb,fileName,dept){
 /* ── 엑셀 불러오기: 본예산(세출예산사업명세서) 또는 이호조 집행현황(사업별예산집행현황목록) ── */
 function renderImp(p){
   p.innerHTML='<section class="step"><h2><span class="num">1</span>엑셀 끌어다 놓기</h2>'+
-    '<div class="drop" id="drop" onclick="$(\'xlIn\').click()"><b>이호조 집행현황 또는 본예산 엑셀(.xlsx)을 여기에 끌어다 놓으세요</b>어떤 파일인지 알아서 구분합니다. 누르면 파일을 고를 수 있습니다.</div>'+
+    '<div class="drop" id="drop" onclick="$(\'xlIn\').click()"><b>이호조 집행현황, 본예산, 신속집행 계획 엑셀(.xlsx)을 여기에 끌어다 놓으세요</b>어떤 파일인지 알아서 구분합니다. 누르면 파일을 고를 수 있습니다.</div>'+
     '<input type="file" id="xlIn" accept=".xlsx,.xls,.xlsm,.csv" style="display:none">'+
     '<p class="hint"><b>이호조 「통계목별조회」에서 「실집행액표시」를 켜고 받은 「통계목별조회목록」을 넣으면 세부사업별·예산과목별이 함께 바뀝니다.</b> 자동 갱신이 안 된 날에 여기에 끌어다 놓으세요(파일 이름의 날짜, 예: 261105를 기준일로 씀).<br>'+
-    '<b>세출예산사업명세서·세출예산서</b>: 본예산(팀·정책·단위·세부사업·국/균/도/군비)을 넣습니다. 단위(천원·원)는 파일 안내 문구로 알아냅니다. 저장은 모두 원 단위입니다.</p></section>'+
+    '<b>세출예산사업명세서·세출예산서</b>: 본예산(팀·정책·단위·세부사업·국/균/도/군비)을 넣습니다. 단위(천원·원)는 파일 안내 문구로 알아냅니다. 저장은 모두 원 단위입니다.<br><b>신속집행 세부집행계획</b>: 미래전략담당관 사업만 골라 신속집행 탭에 넣습니다.</p></section>'+
     '<section class="step" id="pv" style="display:none"></section>';
   var dz=$('drop');
   ['dragenter','dragover'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.add('over')})});
   ['dragleave','drop'].forEach(function(t){dz.addEventListener(t,function(e){e.preventDefault();dz.classList.remove('over')})});
   dz.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(f)readXl(f)});
   $('xlIn').onchange=function(){if(this.files[0])readXl(this.files[0])};
-  if(IMP)drawImp();
+  if(IMP)drawImp();else if(QPIMP)qpDrawImp();
 }
 function readXl(f){
   if(!window.XLSX){alert('엑셀 읽기 도구(SheetJS)를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return}
   $('drop').innerHTML='<b>읽는 중…</b>'+esc(f.name);
   f.arrayBuffer().then(function(buf){
     var wb=XLSX.read(new Uint8Array(buf),{type:'array'});
+    var qp=qpParse(wb,f.name);if(qp){QPIMP=qp;IMP=null;$('drop').innerHTML='<b>'+esc(f.name)+'</b>신속집행 세부집행계획 파일로 읽었습니다. 다른 파일로 바꾸려면 다시 끌어다 놓으세요.';qpDrawImp();return}QPIMP=null;
     // 이호조 집행현황 양식인지 먼저 확인
     for(var si=0;si<wb.SheetNames.length;si++){
       var aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[si]],{header:1,raw:true,defval:null});
