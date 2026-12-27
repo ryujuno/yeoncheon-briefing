@@ -629,6 +629,10 @@
 .rpa{list-style:none;margin:0;padding:0}.rpa li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:10px;padding:6px 0;margin:0;font-size:14.5px;line-height:1.55;word-break:keep-all}.rpa li+li{border-top:1px solid rgba(20,40,70,.1)}.rpa li>b{font-size:13.5px;line-height:1.7;color:var(--ink)}.rpa small{display:block;font-size:12.5px;color:#4a5b6e}
 @media (max-width:600px){.rpa li{grid-template-columns:minmax(0,1fr);gap:0;font-size:14px}}
 .xan .xy{margin-top:0}
+/* PC 왼쪽 메뉴: 지금 보는 화면 하나만 진하게(12-27). 아래 메뉴가 있으면 큰 메뉴는 파란 글씨만 */
+body.desk nav button{border-radius:8px}body.desk nav button.on,body.desk nav button.on:hover{border-left-color:transparent;background:var(--b);color:#fff}
+body.desk nav button.on:has(+#xsub),body.desk nav button.on:has(+#xsub):hover{background:none;color:var(--b);font-weight:800}
+#xsub a.on,#xsub a.on:hover{background:var(--b);color:#fff;font-weight:700}
 </style>
 </head>
 <body>
