@@ -29,7 +29,7 @@ a{color:var(--b)}
 .glass{background:var(--glass);border:1px solid rgba(255,255,255,.85);border-radius:14px;box-shadow:0 4px 16px rgba(20,50,90,.07)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#bsec .bg h3{margin:0 0 5px!important;padding:7px 10px;font-size:16.5px!important;font-weight:800;line-height:1.3;color:#0b2e66!important;background:rgba(11,46,102,.13);border-radius:9px;word-break:keep-all}@media(min-width:761px){#bsec{gap:14px!important}#bsec .bg button{padding-left:18px;min-height:37px}#bsec .bg button b{font-size:15.5px;font-weight:600}}.bwrap .bg button[aria-pressed=true],.bg button[aria-pressed=true],.qs button[aria-pressed=true]{background:#005dab;border-color:#005dab;box-shadow:none;color:#fff}.bg button[aria-pressed=true] *,.qs button[aria-pressed=true] *{color:#fff}.wyb{display:grid;gap:10px;margin:12px 0}.wyb:empty{display:none}.wyb>.dx{margin:0;min-width:0}.wyc{margin:10px 0}.wyc summary{cursor:pointer;font-weight:700;color:#0b4a86;padding:8px 0}#bmk .wyc{grid-column:1/-1}#bmk .wyc .wy{grid-template-columns:1fr!important}#bmk .wyc .wy ul{margin:0;padding:0;list-style:none}#bmk .wyc .wy li{border:0!important;padding:2px 0 2px 14px!important;margin:0;position:relative}#bmk .wyc .wy li::before{position:absolute;left:2px}.gw{margin:8px 0 0;font-size:16px;line-height:1.55;word-break:keep-all}.gw b{color:#0b4a86;margin-right:6px}.gb .gw{grid-column:1/-1;flex-basis:100%}</style>
+.lcf{margin:0 16px 10px;max-width:640px}.lsr{list-style:none;padding:0}.lcf svg{width:100%;height:auto}.ltw{overflow-x:auto}.ltw .ct td,.ltw .ct th{white-space:nowrap}.ltw .neg{color:#b3261e}.lsr{margin:4px 0 0}#bsec .bg h3{margin:0 0 5px!important;padding:7px 10px;font-size:16.5px!important;font-weight:800;line-height:1.3;color:#0b2e66!important;background:rgba(11,46,102,.13);border-radius:9px;word-break:keep-all}@media(min-width:761px){#bsec{gap:14px!important}#bsec .bg button{padding-left:18px;min-height:37px}#bsec .bg button b{font-size:15.5px;font-weight:600}}.bwrap .bg button[aria-pressed=true],.bg button[aria-pressed=true],.qs button[aria-pressed=true]{background:#005dab;border-color:#005dab;box-shadow:none;color:#fff}.bg button[aria-pressed=true] *,.qs button[aria-pressed=true] *{color:#fff}.wyb{display:grid;gap:10px;margin:12px 0}.wyb:empty{display:none}.wyb>.dx{margin:0;min-width:0}.wyc{margin:10px 0}.wyc summary{cursor:pointer;font-weight:700;color:#0b4a86;padding:8px 0}#bmk .wyc{grid-column:1/-1}#bmk .wyc .wy{grid-template-columns:1fr!important}#bmk .wyc .wy ul{margin:0;padding:0;list-style:none}#bmk .wyc .wy li{border:0!important;padding:2px 0 2px 14px!important;margin:0;position:relative}#bmk .wyc .wy li::before{position:absolute;left:2px}.gw{margin:8px 0 0;font-size:16px;line-height:1.55;word-break:keep-all}.gw b{color:#0b4a86;margin-right:6px}.gb .gw{grid-column:1/-1;flex-basis:100%}</style>
 </head>
 <body>
 <style>
@@ -935,6 +935,7 @@ const NM = {pop:1, age:1, birth:1, youth:1, fin:1, c5:1};
 const _pair = drawPair, _kind = drawKind, _gap = drawGap, _bench = drawBench, _best = drawBest, _rel = drawRel, _grp = drawGrp, _basic = drawBasic;
 drawPair = function(){
   _pair();
+  drawLoc();
   const {base, L:pl} = partners(), show = mob() ? pl.filter(u => ukey(u) === st.cp) : pl, F = Object.keys(NM), ok = MP.units.filter(u => F.every(k => sv(k, u) !== null)), val = (k, u) => k === "pop" ? Math.log(u.pop) : sv(k, u);
   const el = slot("wpair", $("ctable"), "beforebegin"); if (!ok.includes(base) || !show.length){ el.innerHTML = ""; return; }
   const sd = Object.fromEntries(F.map(k => { const a = ok.map(u => val(k, u)), m = a.reduce((x, y) => x + y) / a.length; return [k, Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length)]; }));
@@ -945,6 +946,12 @@ drawPair = function(){
     ...(only.length ? [["미등록 정책 검토 의견", only.map(k => { const w = mine && WY("kind", k); return `${k}(${show.filter(u => has(u, k)).map(uname).join("·")} 시행)${w ? ": " + w[w.length - 1][1][0] : ""}`; })]] : []),
     ["비교 시 유의사항", ["지표가 유사하더라도 면적, 재원, 인근 도시 접근성, 지정 여부가 상이하므로 원문 확인 필요", "미등록은 정부24 등록 기준으로 실제 미시행과 다를 수 있음"]]]);
 };
+const locCard = (k, o) => { const L = BM?.loc, x = L?.d[k]; return x ? `<details class="glass dx"${o ? " open" : ""}><summary><b>${esc(uname(uOf(k)))} 세부 진단</b><span>${esc(x.h)}</span></summary><figure class="lcf">${gsvg({t:"월별 순이동(전입 - 전출)", u:"명", k:"l", sg:1, few:1, x:L.x, s:[["순이동", x.mv]]})}</figure>${why(x.w)}</details>` : ""; };
+const locSrc = () => `<ul class="quiet lsr">${BM.loc.src.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+const drawLoc = () => { const el = slot("wloc", $("ctable")), L = BM?.loc; if (!isY(uOf(st.cb)) || !L){ el.innerHTML = ""; return; } const v = n => (n > 0 ? "+" : n < 0 ? "−" : "") + nf(Math.abs(n));
+  el.innerHTML = `<div class="head"><h2>유사 지역 10개 종합 진단</h2><small>지역 선택 시 원인 분석과 연천군 시사점 표시</small></div>${wbox("종합 분석", L.s)}<div class="glass ltw"><table class="ct"><thead><tr><th>지역</th>${["전년 순이동", "최근 순이동", "25~39세", "직업", "주택", "교육", "주거환경"].map(t => `<th class="num">${t}</th>`).join("")}</tr></thead><tbody>${L.t.map((r, i) => `<tr${i ? "" : ' class="meR"'}><td><b>${r[0]}</b></td>${r.slice(1, 8).map(n => `<td class="num${n < 0 ? " neg" : ""}">${v(n)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="quiet">단위: 명. 전년 2024. 10.~2025. 9., 최근 2025. 10.~2026. 9., 연령·사유는 2025년 기준</p>${Object.keys(L.d).map(k => locCard(k)).join("")}${locSrc()}`; };
+const _local = drawLocal;
+drawLocal = function(){ _local(); const c = locCard(st.ls + " " + st.lg, 1); slot("wlo", $("lcards"), "beforebegin").innerHTML = c ? c + locSrc() : ""; };
 drawKind = function(){
   _kind();
   const base = uOf(st.cb), k = st.ck, w = isY(base) && WY("kind", k), G = MP.units.filter(gun), n = near(base).filter(u => has(u, k)), on = G.filter(u => has(u, k)).length, el = slot("wkind", $("kt"), "beforebegin");
@@ -1286,7 +1293,7 @@ window.gateReady(() => boot());
 }
 </script>
 <div id="nv" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0b2e66;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:16px;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px rgba(10,30,60,.35)">새 화면 있음 <button style="border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#0b2e66">새로고침</button></div>
-<script>(() => { const V = "5737cc08ac1f", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
+<script>(() => { const V = "6b03829b77b0", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
 const look = async first => { try { const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v; if (!v || v === V) return; const k = "policy-v-" + v; if (first && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); return go(v); } B.style.display = "flex"; B.querySelector("button").onclick = () => go(v); } catch {} };
 look(true); document.addEventListener("visibilitychange", () => document.hidden || look()); setInterval(look, 6e5); })();</script>
 </body>
