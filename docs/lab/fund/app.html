@@ -111,6 +111,22 @@ th{font-weight:500;color:var(--muted);font-size:13px;white-space:nowrap}td.r,th.
 .pfpt{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.pfpt li{padding-left:1.2em;text-indent:-1.2em;word-break:keep-all;line-height:1.6}
 .pfm{font-size:18px}.pfm.f{color:#047857}.pfm.h{color:#b45309}.pfm.n{color:#b91c1c}.pfm.x{color:var(--muted)}
 .pfw{background:rgba(245,158,11,.07)}.pfref h3{margin:0 0 4px;font-size:18px}
+
+/* ── v46 ① 관리카드 / ② 성과 입력 분리 ── */
+.m2g{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;background:rgba(15,36,71,.05)}
+.m2g.pf{background:rgba(5,150,105,.08)}.m2l{font-size:13px;font-weight:800;color:#0f2447;min-width:64px}.m2g.pf .m2l{color:#065f46}.m2s{font-size:12px;color:var(--muted)}
+.mside:has(.m2g){flex-direction:column;align-items:stretch;gap:6px}
+.mperf{font-size:15px;font-weight:700;padding:10px 18px;border-radius:12px;border:2px solid #059669;background:#fff;color:#065f46;cursor:pointer;white-space:nowrap}
+.mperf:hover,.mperf.ok{background:#059669;color:#fff}
+.qperf{background:rgba(5,150,105,.07)}
+.pfpage .pkhd,.pfpage .pkrow{display:grid;grid-template-columns:minmax(0,3fr) 1fr 1fr 80px 90px 32px;gap:6px;align-items:center}
+.pfpage .pkhd{font-size:12px;color:#64748b;font-weight:700;margin:4px 0}.pfpage .pkrow{margin-bottom:6px}
+.pfpage .pkrow input{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid rgba(15,36,71,.18);border-radius:8px;font:inherit}
+.tdg{display:inline-block;margin-right:14px}
+.pfpage .pmn{height:auto!important;min-height:0!important;flex:0 0 auto;align-self:center;width:140px;padding:6px 8px;border:1px solid rgba(15,36,71,.18);border-radius:8px;font:inherit}
+.pfpage .pk-r{font-weight:700;color:#065f46;text-align:right}
+.pfpage .pfty button{padding:4px 10px;font-size:13px}
+.pfsrc{font-size:11px;color:var(--muted);margin-bottom:3px}.pfsrc.on{color:#065f46;font-weight:700}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -2420,12 +2436,12 @@ function vMine(){
   const row=p=>{const c=calcProject(p,T,S.settings.targetDate),im=impactOf(p);
     const tl=todoLine(p,cm),ok=/모두 채워져/.test(tl);
     return `<article class="panel mrow${ok?' mok':' mtodo'}"><div class="mhead"><div><h3>${ok?'<span class="mpill ok">✓ 완료</span>':'<span class="mpill">입력 필요</span>'}${esc(p.name)}</h3><div class="small muted">${progList().length>1?`<b class="ptag">${esc(progNameOf(progOf(p)))}</b> `:''}${p.y27?'2027년 배분 · ':''}${esc(p.dept||'')} · 배분 ${fmt(c.alloc)}백만원 · 집행 ${fmt(c.spent)}백만원(${fmt(c.rate,1)}%) · 집행액 기준 ${esc(ym(p.asOf)||'미입력')}</div></div>
-      <div class="mside">${p.y27||p.done?'':stHtml(state(p,c,T))}${S.canWrite&&canEditP(p)?`<button type="button" class="mgo${ok?' ok':''}" data-quick="${esc(p.id)}">${ok?'고치기':'✏️ 입력하기'}</button><button type="button" class="mced" data-ced="${esc(p.id)}">📄 관리카드 쓰기</button>`:`<span class="small muted">담당자${p.mgrExt?'(내선 '+esc(p.mgrExt)+')':''}만 입력</span>`}</div></div>
+      <div class="mside">${p.y27||p.done?'':stHtml(state(p,c,T))}${S.canWrite&&canEditP(p)?`${progOf(p)==='fund'?`<div class="m2g"><span class="m2l">① 관리카드</span><button type="button" class="mgo${ok?' ok':''}" data-ced="${esc(p.id)}">📄 ${p.cardAt?'관리카드 고치기':'관리카드 입력'}</button><small class="m2s">${p.cardAt?esc(ymd(String(p.cardAt).slice(0,10)))+' 저장':'아직 없음'}</small></div><div class="m2g pf"><span class="m2l">② 성과</span><button type="button" class="mperf${p.perfAt?' ok':''}" data-perfin="${esc(p.id)}">📈 ${p.perfAt?'성과 고치기':'성과 입력'}</button><small class="m2s">${p.perfAt?esc(ym(String(p.perfAsOf||p.perfAt).slice(0,7)))+' 기준':'아직 없음'}</small></div>`:`<button type="button" class="mgo${ok?' ok':''}" data-quick="${esc(p.id)}">${ok?'고치기':'✏️ 입력하기'}</button><button type="button" class="mced" data-ced="${esc(p.id)}">📄 관리카드 쓰기</button>`}`:`<span class="small muted">담당자${p.mgrExt?'(내선 '+esc(p.mgrExt)+')':''}만 입력</span>`}</div></div>
       ${tl}
       ${im&&im.rem>0?`<div class="impact small">남은 ${fmt(im.rem)}백만원을 모두 집행하면 ${progOf(p)==='fund'?'기초계정':progNameOf(progOf(p))} 전체 집행률이 <b>+${fmt(im.full,2)}%p</b> 오릅니다.</div>`:''}
       <div class="small muted">${p.updatedAt?`최종 저장 ${esc(ymd(String(p.updatedAt).slice(0,10)))}${p.updatedBy?' · '+esc(who(p.updatedBy)):''}`:'저장 기록 없음'} · 이전 관리카드 ${(S.hist||[]).filter(h=>h.pid===p.id).length}건 보관 · 현장 사진 ${photosOf(p.id).length}장</div></article>`};
   return myNote+`<div class="panel mguide"><h2>내 사업 입력하기 <small>3번만 누르면 끝납니다</small></h2>
-  <ol class="msteps"><li class="${d?'done':'now'}"><i>1</i><b>우리 부서 누르기</b><small>한 번 누르면 다음부터 자동</small></li><li class="${d?'now':''}"><i>2</i><b>노란 「입력하기」 누르기</b><small>사업마다 하나씩</small></li><li><i>3</i><b>3칸 채우고 「저장」</b><small>모르는 칸은 비워 둬도 됩니다</small></li></ol>
+  <ol class="msteps"><li class="${d?'done':'now'}"><i>1</i><b>우리 부서 누르기</b><small>한 번 누르면 다음부터 자동</small></li><li class="${d?'now':''}"><i>2</i><b>「관리카드」·「성과」 누르기</b><small>기금 사업은 ① 관리카드 ② 성과 따로 · 그 밖의 사업은 「입력하기」</small></li><li><i>3</i><b>칸 채우고 「저장」</b><small>모르는 칸은 비워 둬도 됩니다</small></li></ol>
   <div class="dpick" role="group" aria-label="부서 고르기">${depts.map(x=>`<button type="button" class="dchip${x===d?' on':''}" data-dept="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <select id="myDept" hidden><option value="">부서</option>${depts.map(x=>`<option${x===d?' selected':''}>${esc(x)}</option>`).join('')}</select>
   ${d?`<div class="mstat"><b>${esc(d)}</b> · 추진 중 ${act.length}건 중 ${need?`<span class="mneed">입력할 사업 ${need}건</span> 남았습니다`:'<span class="mdone">모두 입력했습니다 ✓</span>'}<small>취합 기준월 ${esc(ym(cm))} · 집행액은 총괄부서가 e호조 기준으로 넣습니다</small></div>`:''}</div>
@@ -2836,7 +2852,7 @@ function openQuick(id){
   <div class="q1">
    <div class="qbox"><div class="ql">① 이번 달 추진현황</div>
     <textarea id="q_progress" rows="2" placeholder="예) 실시설계 완료, 12월 공사 발주 예정">${esc(p.progress)}</textarea></div>
-   <div class="qbox"><div class="ql">② 성과 실적(${ym(today)} 기준)</div>
+   ${progOf(p)==='fund'?`<div class="qbox qperf"><div class="ql">② 성과</div><p class="small muted" style="margin:0 0 8px">성과지표·이용 실적·주민 체감 효과는 「② 성과 입력」에서 따로 넣습니다.</p><button type="button" class="mperf" data-perfin="${esc(p.id)}" data-fromq="1">📈 성과 입력 열기</button></div>`:''}<div class="qbox"${progOf(p)==='fund'?' hidden':''}><div class="ql">② 성과 실적(${ym(today)} 기준)</div>
     <label class="qrow"><span>공정률 <small class="muted">시설사업</small></span><input id="q_rate" type="number" inputmode="decimal" step="any" min="0" max="100" value="${esc(p.progressRate??'')}" aria-label="공정률"><span class="u">%</span></label>
     ${k.length?k.map((x,i)=>`<label class="qrow"><span>${esc(x.name)}${x.target!==''&&x.target!=null?` <small class="muted">목표 ${esc(x.target)}${esc(x.unit||'')}</small>`:''}</span><input class="qk" data-i="${i}" type="number" inputmode="decimal" step="any" value="${esc(x.actual)}" aria-label="${esc(x.name)} 실적"><span class="u">${esc(x.unit||'')}</span></label>`).join(''):
     `<p class="small muted" style="margin:0 0 6px">등록된 성과지표가 없습니다. 지표 하나를 바로 넣을 수 있습니다.</p>
@@ -2848,14 +2864,14 @@ function openQuick(id){
     <label class="qrow"><span>쓸 달</span><select id="q_planM">${mOpts.map(m=>`<option value="${m}"${pl[0]&&String(pl[0].date).slice(0,7)===m?' selected':''}>${ym(m)}</option>`).join('')}</select><span class="u"></span></label>
     <div id="qImp" class="impact small" role="status"></div></div>`}
   </div>
-  <details class="qmore"><summary>더 입력하기(누적 집행액 · 늦어지는 이유 · 향후계획 · 주요 성과 · 현장 사진)</summary>
+  <details class="qmore"><summary>더 입력하기(누적 집행액 · 늦어지는 이유 · 향후계획${progOf(p)==='fund'?'':' · 주요 성과'} · 현장 사진)</summary>
    <div class="ql" style="margin-top:8px">누적 집행액 <small class="muted">총괄부서 입력값 · 다를 때만 고치십시오</small></div>
    ${Y.map((y,i)=>`<label class="qrow"><span>${esc(y.year||'')}년 ${esc(tm.yr)} ${fmt(y.alloc)}</span><input class="qsp" data-i="${i}" type="number" inputmode="decimal" step="any" min="0" value="${esc(y.spent)}" aria-label="${esc(y.year)}년 누적 집행액"><span class="u">백만원</span></label>`).join('')}
    <label class="qrow"><span>기준월</span><select id="q_asOf">${[...new Set([p.asOf,...months(6)].filter(Boolean))].sort().reverse().map(m=>`<option value="${m}"${m===p.asOf?' selected':''}>${ym(m)}</option>`).join('')}</select><span class="u"></span></label>
    <label class="f">늦어지는 이유(있을 때만)<textarea id="q_delay" rows="2" placeholder="예) 토지보상 협의 지연">${esc(p.delay)}</textarea></label>
    <label class="f">향후계획<textarea id="q_next" rows="2" placeholder="예) 착공 ’27. 3., 준공 ’28. 12.">${esc(p.next)}</textarea></label>
-   <label class="f">주요 성과<textarea id="q_result" rows="2" placeholder="이용·정착·일자리 등 결과">${esc(p.result)}</textarea></label>
-   ${progOf(p)==='fund'?`<label class="f">주민 체감 효과(누가, 무엇을, 얼마나)<textarea id="q_benefit" rows="2">${esc(p.benefit)}</textarea></label>`:''}
+   <label class="f"${progOf(p)==='fund'?' hidden':''}>주요 성과<textarea id="q_result" rows="2" placeholder="이용·정착·일자리 등 결과">${esc(p.result)}</textarea></label>
+   ${progOf(p)==='fund'?`<label class="f" hidden>주민 체감 효과(누가, 무엇을, 얼마나)<textarea id="q_benefit" rows="2">${esc(p.benefit)}</textarea></label>`:''}
    <label class="f">추진 일정(착공·준공 예정 등)<input id="q_schedule" value="${esc(p.schedule||'')}" placeholder="예: 착공 ’27. 3. / 준공 ’28. 12."></label>
    <label class="f">담당자 이름<input id="q_manager" value="${esc(noPhone(p.manager))}"></label>
    <div class="ql" style="margin-top:8px">현장 사진</div>${photoInputHtml(p)}
@@ -3142,7 +3158,7 @@ function openCardEd(id){const p=findP(id);if(!p)return;
   const tlRow=x=>`<div class="tlrow">${ysel(x.y1,'y1')}${msel(x.m1,'m1')}<span class="tlw">~</span>${ysel(x.y2,'y2')}${msel(x.m2,'m2')}<input class="tlt" value="${esc(x.t||'')}" placeholder="예) 실시설계 용역 착수" aria-label="일정 내용"><button type="button" class="tlx" title="이 줄 지우기" aria-label="이 줄 지우기">✕</button></div>`;
   const ta=(k,ph)=>`<textarea class="ce ta" data-k="${k}" rows="1" placeholder="${ph}"${can?'':' readonly'}>${esc(p[k]||'')}</textarea>`;
   const inp=(k,ph,cls)=>`<input class="ce ${cls||''}" data-k="${k}" value="${esc(p[k]??'')}" placeholder="${ph}"${can?'':' readonly'}>`;
-  el.innerHTML=`<div class="cbar"><button type="button" id="cedClose">← 닫기</button><b class="ct">관리카드 쓰기</b><span class="cst" id="cedSt">${can?'칸을 눌러 바로 쓰면 됩니다 · Ctrl+S 저장':'읽기 전용(담당자·총괄만 고칠 수 있음)'}</span><span class="grow"></span><button type="button" id="cedHwp">한글로 내려받기</button>${can?'<button type="button" class="primary" id="cedSave">저장</button>':''}</div>
+  el.innerHTML=`<div class="cbar"><button type="button" id="cedClose">← 닫기</button><b class="ct">${progOf(p)==='fund'?'① 관리카드 입력':'관리카드 쓰기'}</b><span class="cst" id="cedSt">${can?'칸을 눌러 바로 쓰면 됩니다 · Ctrl+S 저장':'읽기 전용(담당자·총괄만 고칠 수 있음)'}</span><span class="grow"></span>${progOf(p)==='fund'?'<button type="button" id="cedToPerf">② 성과 입력으로</button>':''}<button type="button" id="cedHwp">한글로 내려받기</button>${can?'<button type="button" class="primary" id="cedSave">저장</button>':''}</div>
   <div class="cscroll"><article class="cpage">
    <div class="chd"><span class="cno">${esc(p.no||'')}</span><span class="cnm">${esc(p.name)}</span><span class="ctag">${esc(cardTitleTag(p))}</span></div>
    <h3>□ 사업개요</h3>
@@ -3159,6 +3175,8 @@ function openCardEd(id){const p=findP(id);if(!p)return;
    <h3>□ 추진현황</h3><div class="cl top"><span class="cb">○</span>${ta('progress','예) 실시설계 완료(’26. 8.), 12월 공사 발주 예정')}</div>
    <h3>□ 부진사유</h3><div class="cl top"><span class="cb">○</span>${ta('delay','늦어지는 이유가 있을 때만 (없으면 비워 둠)')}</div>
    <h3>□ 향후계획</h3><div class="cl top"><span class="cb">○</span>${ta('next','예) (’27. 3.) 착공 · 엔터로 줄을 나누면 ○ 줄이 늘어납니다')}</div>
+   ${!p.done&&!p.y27?(()=>{const pl=p.plans||[],t=thisMonth(),e=t.slice(0,4)+'-12',ms=[];for(let m=t;m<=e;m=nextMonth(m))ms.push(m);
+     return `<h3>□ 연말까지 집행 계획 <small>남은 기금 중 올해 더 쓸 금액 · 집행 신호등과 부족액 계산에 씁니다</small></h3><div class="cl"><span class="cb">○</span><span class="cw"><input class="cplan cn" type="number" step="any" inputmode="decimal" min="0" value="${pl.length===1?esc(pl[0].amount):''}" placeholder="${pl.length>1?'기존 '+pl.length+'건 유지':'없으면 비워 둠'}"${can?'':' readonly'}> 백만원을 <select class="cplanm"${can?'':' disabled'}>${ms.map(m=>`<option value="${m}"${pl[0]&&String(pl[0].date).slice(0,7)===m?' selected':''}>${ym(m)}</option>`).join('')}</select>에 집행 예정</span></div>`})():''}
    <table class="ctb cmgr"><tr><th>담당자</th><td>${esc(String(p.dept||'').replace(/\(.*\)\s*$/,''))}</td><td><input class="ce" data-k="manager" value="${esc(noPhone(p.manager))}" placeholder="이름 직급"${can?'':' readonly'}></td></tr></table>
   </article></div>`;
   el.hidden=false;document.documentElement.classList.add('ced-open');
@@ -3170,13 +3188,16 @@ function openCardEd(id){const p=findP(id);if(!p)return;
     box.addEventListener('click',e=>{const x=e.target.closest('.tlx');if(!x)return;x.parentElement.remove();if(!box.children.length)box.insertAdjacentHTML('beforeend',tlRow({}));mark()})}
   else el.querySelectorAll('#tlBox select,#tlBox input').forEach(e=>e.disabled=true);
   const collect=()=>{const d={};el.querySelectorAll('.ce').forEach(e=>{const k=e.dataset.k;d[k]=e.classList.contains('cn')?(e.value.trim()===''?'':n(e.value)):e.value.replace(/\s+$/,'')});
-    d.tl=[...box.querySelectorAll('.tlrow')].map(r=>{const g=k=>r.querySelector(`[data-k="${k}"]`).value;return{y1:g('y1'),m1:g('m1'),y2:g('y2'),m2:g('m2'),t:r.querySelector('.tlt').value.trim()}}).filter(x=>x.t||x.y1);return d};
+    d.tl=[...box.querySelectorAll('.tlrow')].map(r=>{const g=k=>r.querySelector(`[data-k="${k}"]`).value;return{y1:g('y1'),m1:g('m1'),y2:g('y2'),m2:g('m2'),t:r.querySelector('.tlt').value.trim()}}).filter(x=>x.t||x.y1);
+    {const pa=el.querySelector('.cplan');if(pa){const pl=p.plans||[];if(pa.value.trim()!=='')d.plans=n(pa.value)>0?[{date:monthEnd(el.querySelector('.cplanm').value),amount:n(pa.value),memo:'담당자 입력'}]:[];else if(pl.length<=1)d.plans=[]}}
+    return d};
   const save=async()=>{if(!can||!dirty)return true;st.textContent='저장하는 중…';
     try{const d=collect();await saveDoc('projects/'+p.id,{...d,cardAt:new Date().toISOString()},'update');Object.assign(p,d);dirty=false;st.textContent='저장했습니다 · 이전 관리카드는 날짜와 함께 보관됩니다';st.className='cst ok';return true}
     catch(e){st.textContent=e.message||'저장하지 못했습니다';st.className='cst warn';return false}};
   const close=async()=>{if(dirty&&!confirm('저장하지 않은 내용이 있습니다. 저장하지 않고 닫을까요?'))return;el.hidden=true;document.documentElement.classList.remove('ced-open');render()};
   $('#cedClose').onclick=close;if(can)$('#cedSave').onclick=save;
   $('#cedHwp').onclick=async()=>{if(dirty&&!(await save()))return;cardHwpxSave([p],false)};
+  {const tp=$('#cedToPerf');if(tp)tp.onclick=async()=>{if(dirty&&!(await save()))return;el.hidden=true;document.documentElement.classList.remove('ced-open');openPerfEd(p.id)}}
   el.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}if(e.key==='Escape')close()};
   setTimeout(()=>{const f=el.querySelector('.ce:not([readonly])');f&&f.focus()},50);
 }
@@ -3287,11 +3308,11 @@ function vPerf(){const P=S.perf,tab=S.pftab||'proj';
       <div class="panel tile t4"><div class="k">주민 요구 1~3순위 분야 기금 비중</div><div class="v num">${fmt(sm.top3Share,1)}<small>%</small></div><div class="small num">= 3,260백만원 ÷ 32,000백만원 × 100</div></div></div>
     <div class="panel"><h2>사업별 추진·성과 현황</h2><p class="small muted">누적 집행률 = 누적 기금 집행액 ÷ 누적 기금 집행계획 × 100(간담회 실태조사표, ${esc(ym(P.asOf||''))} 기준). 사업명을 누르면 관리카드로 이동합니다.</p>
     <div class="scroll"><table class="pft"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:17%"><col></colgroup><thead><tr><th>사업</th><th>추진 상태</th><th>누적 집행률</th><th>성과지표(목표·실적)</th></tr></thead><tbody>
-    ${L.map(x=>{const k=pfLamp(x.rate),pid=(x.pids||[])[0],has=pid&&S.allProjects.some(q=>q.id===pid);
+    ${L.map(x=>{const k=pfLamp(x.rate),pid=(x.pids||[])[0],has=pid&&S.allProjects.some(q=>q.id===pid),lv=pfLive(x.pids),kp=lv&&pfKpisOf(lv).length?pfKpisOf(lv):(x.kpis||[]);
       return `<tr class="pfr ${x.done?'done':''}"><th scope="row">${has?`<button type="button" class="pfn" data-pfgo="${esc(pid)}">${esc(x.name)}</button>`:esc(x.name)}<small>${x.sub?esc(x.sub)+' · ':''}${x.type==='SW'?'프로그램(SW)':'시설(HW)'}</small></th>
       <td><span class="pfs ${x.done?'ok':''}">${esc(x.status)}</span></td>
       <td>${x.rate!=null?`<b class="num pfv ${k}">${fmt(x.rate,1)}%</b><div class="pfbar2"><i class="${k}" style="width:${Math.min(100,x.rate)}%"></i></div>`:'<b class="num pfv">연도별</b>'}<div class="ocalc">${esc(x.rateNote||'')}</div></td>
-      <td><ul class="pfk">${(x.kpis||[]).map(([t,a,b])=>`<li><span class="pft-${t==='실적'?'a':t==='목표'?'g':'e'}">${esc(t)}</span>${esc(a)} <b>${esc(b)}</b></li>`).join('')}</ul></td></tr>`}).join('')}
+      <td>${lv?`<div class="pfsrc on">담당자 입력 · ${esc(ym(lv.perfAsOf||String(lv.perfAt).slice(0,7)))} 기준</div>`:'<div class="pfsrc">간담회 자료(’26. 7.)</div>'}<ul class="pfk">${kp.map(([t,a,b])=>`<li><span class="pft-${t==='실적'?'a':t==='목표'?'g':'e'}">${esc(t)}</span>${esc(a)} <b>${esc(b)}</b></li>`).join('')}</ul></td></tr>`}).join('')}
     </tbody></table></div></div>`;
   }else if(tab==='pop'){const Q=P.pop||{};
     body=`<div class="panel"><h2>인구감소지역 지정 전후 인구 변화</h2><p class="small muted">지정(2021. 10.) 이전 5년과 이후 4년 10개월 비교. 증감 = 뒤 시점 − 앞 시점, 증감률 = 증감 ÷ 앞 시점 × 100.</p>
@@ -3314,6 +3335,71 @@ function vPerf(){const P=S.perf,tab=S.pftab||'proj';
   }
   return head+body}
 srcOf=(o=>function(v,t,bt){if(v==='perf')return S.perf&&S.perf.source?S.perf.source:'행정안전부·경기도 성과관리 간담회 자료';return o(v,t,bt)})(srcOf);
+
+/* ───── v46 ② 성과 입력(지방소멸대응기금) ───── */
+const PF_HW=[['state','운영 상태','예) 운영 중(’25. 4. 개관) / 준공 전(’28. 12. 준공 예정)','t'],['users','연간 이용자 수','명','n'],['userChar','이용자 특성','예) 65세 이상 관내 어르신 중심','t'],['local','관내 이용 비율','%','n'],['useRate','정원 대비 이용률','%','n'],['operator','운영 주체·운영비 조달','예) (사)대한노인회 연천군지회 위탁, 군비 운영','t'],['low','미활용·저활용 사유(있을 때만)','예) 동절기 이용 감소','t']];
+const PF_SW=[['parts','연간 참여자 수','명','n'],['partChar','참여자 특성','예) 관내 청년(19~39세) 예비창업자','t'],['plocal','관내 참여 비율','%','n'],['partRate','정원 대비 참여율','%','n'],['after','참여 이후 연계 실적(정착·취업·창업)','예) 창업 2명, 관내 취업 3명','t']];
+function pfTypeOf(p){return p.ptype||(/프로젝트|프로그램|지원|운영|교육|돌봄|기본소득|서비스/.test(p.name||'')&&!/건립|조성|구축|정비|확충|설치|도입/.test(p.name||'')?'SW':'HW')}
+function openPerfEd(id){const p=findP(id);if(!p)return;
+  const can=S.canWrite&&S.confirmed&&canEditP(p),M=p.perfm||{},K=(Array.isArray(p.kpis)&&p.kpis.length?p.kpis:[{name:'',target:'',actual:'',unit:''}]);
+  let el=$('#cardEd');if(!el){el=document.createElement('div');el.id='cardEd';el.className='ced';document.body.appendChild(el)}
+  const ro=can?'':' readonly',ty=pfTypeOf(p),today=thisMonth();
+  const kRowP=x=>`<div class="pkrow"><input class="pk-n" value="${esc(x.name||'')}" placeholder="지표 이름 예) 연간 이용자 수"${ro}><input class="pk-t" type="number" step="any" inputmode="decimal" value="${esc(x.target??'')}" placeholder="목표"${ro}><input class="pk-a" type="number" step="any" inputmode="decimal" value="${esc(x.actual??'')}" placeholder="실적"${ro}><input class="pk-u" value="${esc(x.unit||'')}" placeholder="단위"${ro}><span class="pk-r num"></span>${can?'<button type="button" class="tlx pk-x" aria-label="이 줄 지우기">✕</button>':''}</div>`;
+  const fld=(a,pre)=>a.map(([k,l,ph,t])=>`<div class="cl${t==='t'?' top':''}"><span class="cb">○ ${esc(l)} :</span>${t==='n'?`<span class="cw"><input class="pm pmn" data-k="${k}" type="number" step="any" inputmode="decimal" value="${esc(M[k]??'')}"${ro}> ${esc(ph)}</span>`:`<textarea class="pm ta" data-k="${k}" rows="1" placeholder="${esc(ph)}"${ro}>${esc(M[k]||'')}</textarea>`}</div>`).join('');
+  el.innerHTML=`<div class="cbar"><button type="button" id="cedClose">← 닫기</button><b class="ct">② 성과 입력</b><span class="cst" id="cedSt">${can?'칸을 눌러 바로 쓰면 됩니다 · Ctrl+S 저장':'읽기 전용(담당자·총괄만 고칠 수 있음)'}</span><span class="grow"></span><button type="button" id="pfToCard">① 관리카드로</button>${can?'<button type="button" class="primary" id="cedSave">저장</button>':''}</div>
+  <div class="cscroll"><article class="cpage pfpage">
+   <div class="chd"><span class="cno">${esc(p.no||'')}</span><span class="cnm">${esc(p.name)}</span><span class="ctag">성과 · ${esc(p.dept||'')}</span></div>
+   <div class="cl"><span class="cb">○ 기준월 :</span><span class="cw"><select id="pfAsOf"${can?'':' disabled'}>${[...new Set([p.perfAsOf,...months(12)].filter(Boolean))].sort().reverse().map(m=>`<option value="${m}"${m===(p.perfAsOf||today)?' selected':''}>${ym(m)}</option>`).join('')}</select> · 사업 유형 <span class="seg pfty" role="group" aria-label="사업 유형">${[['HW','시설(HW)'],['SW','프로그램(SW)'],['BOTH','둘 다']].map(([v,l])=>`<button type="button" data-ty="${v}" aria-pressed="${ty===v}"${can?'':' disabled'}>${l}</button>`).join('')}</span></span></div>
+   <h3>□ 성과지표 <small>목표와 현재 실적을 숫자로 · 달성률 = 실적 ÷ 목표 × 100</small></h3>
+   <div class="pkhd"><span>지표 이름</span><span>목표</span><span>실적</span><span>단위</span><span>달성률</span></div>
+   <div id="pkBox">${K.map(kRowP).join('')}</div>${can?'<button type="button" class="tladd" id="pkAdd">+ 지표 한 줄 더</button>':''}
+   <div id="pfHW"${ty==='SW'?' hidden':''}><h3>□ 시설 운영·활용 현황 <small>행안부 성과관리 보고 항목</small></h3>${fld(PF_HW)}</div>
+   <div id="pfSW"${ty==='HW'?' hidden':''}><h3>□ 프로그램 운영 실적 <small>행안부 성과관리 보고 항목</small></h3>${fld(PF_SW)}</div>
+   <h3>□ 주요 성과</h3><div class="cl top"><span class="cb">○</span><textarea class="pq ta" data-k="result" rows="1" placeholder="시설 준공이 아니라 이용·정착·일자리 등 결과 중심으로"${ro}>${esc(p.result||'')}</textarea></div>
+   <h3>□ 주민 체감 효과</h3><div class="cl top"><span class="cb">○</span><textarea class="pq ta" data-k="benefit" rows="1" placeholder="누가, 무엇을, 얼마나 — 예) 전곡읍 어르신 연 7,200명이 무료 이용"${ro}>${esc(p.benefit||'')}</textarea></div>
+   <h3>□ 주민 의견</h3><div class="cl top"><span class="cb">○</span><textarea class="pq ta" data-k="voice" rows="1" placeholder="만족도 조사·건의 등(있을 때만)"${ro}>${esc(p.voice||'')}</textarea></div>
+  </article></div>`;
+  el.hidden=false;el.onkeydown=null;document.documentElement.classList.add('ced-open');
+  const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};el.querySelectorAll('textarea.ta').forEach(t=>{grow(t);t.addEventListener('input',()=>grow(t))});
+  let dirty=false,tyv=ty;const st=$('#cedSt'),mark=()=>{if(!can)return;dirty=true;st.textContent='저장하지 않은 내용이 있습니다';st.className='cst warn'};
+  const box=$('#pkBox'),rate=()=>box.querySelectorAll('.pkrow').forEach(r=>{const t=r.querySelector('.pk-t').value,a=r.querySelector('.pk-a').value,o=r.querySelector('.pk-r');o.textContent=t!==''&&a!==''&&n(t)?fmt(n(a)/n(t)*100,1)+'%':'-'});rate();
+  const pg=el.querySelector('.cpage');pg.addEventListener('input',()=>{mark();rate()});pg.addEventListener('change',mark);
+  el.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{tyv=b.dataset.ty;el.querySelectorAll('[data-ty]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#pfHW').hidden=tyv==='SW';$('#pfSW').hidden=tyv==='HW';el.querySelectorAll('#pfHW textarea.ta,#pfSW textarea.ta').forEach(grow);mark()});
+  if(can){$('#pkAdd').onclick=()=>{box.insertAdjacentHTML('beforeend',kRowP({}));mark();box.lastElementChild.querySelector('.pk-n').focus()};
+    box.addEventListener('click',e=>{const x=e.target.closest('.pk-x');if(!x)return;x.parentElement.remove();if(!box.children.length)box.insertAdjacentHTML('beforeend',kRowP({}));mark();rate()})}
+  const collect=()=>{const kp=[...box.querySelectorAll('.pkrow')].map(r=>{const g=c=>r.querySelector(c).value.trim();return{name:g('.pk-n'),target:g('.pk-t')===''?'':n(g('.pk-t')),actual:g('.pk-a')===''?'':n(g('.pk-a')),unit:g('.pk-u')}}).filter(x=>x.name);
+    const pm={};el.querySelectorAll('.pm').forEach(e=>{const v=e.value.trim();if(v!=='')pm[e.dataset.k]=e.classList.contains('pmn')?n(v):v});
+    const d={kpis:kp,perfm:pm,ptype:tyv,perfAsOf:$('#pfAsOf').value,perfAt:new Date().toISOString()};el.querySelectorAll('.pq').forEach(e=>d[e.dataset.k]=e.value.replace(/\s+$/,''));
+    if(kp.some(x=>x.actual!==''))d.kpiAsOf=d.perfAsOf;return d};
+  const save=async()=>{if(!can||!dirty)return true;st.textContent='저장하는 중…';
+    try{const d=collect();await saveDoc('projects/'+p.id,d,'update');Object.assign(p,d);dirty=false;st.textContent='저장했습니다 · 성과 분석 화면에 바로 반영됩니다';st.className='cst ok';return true}
+    catch(e){st.textContent='저장하지 못했습니다: '+(e&&e.message||e);st.className='cst warn';return false}};
+  const close=async()=>{if(dirty&&!confirm('저장하지 않은 내용이 있습니다. 저장하지 않고 닫을까요?'))return;el.hidden=true;document.documentElement.classList.remove('ced-open');document.removeEventListener('keydown',kd);render()};
+  const kd=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!el.hidden){e.preventDefault();save()}else if(e.key==='Escape'&&!el.hidden)close()};document.addEventListener('keydown',kd);
+  $('#cedClose').onclick=close;if(can)$('#cedSave').onclick=save;
+  $('#pfToCard').onclick=async()=>{if(dirty&&!(await save()))return;el.hidden=true;document.documentElement.classList.remove('ced-open');document.removeEventListener('keydown',kd);openCardEd(p.id)};
+}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-perfin]');if(!t)return;e.preventDefault();
+  if(t.dataset.fromq&&typeof dlg!=='undefined'&&dlg.open){if(form.dataset.dirty&&!confirm('간단 입력 창에 저장하지 않은 내용이 있습니다. 닫고 성과 입력으로 갈까요?'))return;dlg.close()}
+  openPerfEd(t.dataset.perfin)});
+/* 기금 사업: 입력할 것도 ① 관리카드 / ② 성과로 나눠 보여 줌(앞의 todoLine을 대신함) */
+function todoLine(p,cm){if(p.done&&progOf(p)!=='fund')return '';const a=[],b=[],ed=S.canWrite&&canEditP(p),fund=progOf(p)==='fund';
+  if(!p.done&&(p.progAsOf||'')<cm)a.push(`추진현황(${ym(cm)})`);
+  if(!p.done&&!p.y27&&n(p.alloc)>n(p.spent)&&!(p.plans||[]).length)a.push('연말까지 집행 예정액');
+  if(fund){if(!p.perfAt)b.push('성과지표·이용 실적');else if((p.perfAsOf||'')<cm)b.push(`성과 실적(${ym(cm)})`)}
+  else if(!p.done){const pr=p.progressRate!==''&&p.progressRate!=null;if(!(p.kpis||[]).length){if(!pr)a.push('성과지표(또는 공정률)');else if((p.rateAsOf||'')<cm)a.push(`공정률(${ym(cm)})`)}else if((p.kpiAsOf||'')<cm)a.push(`성과 실적(${ym(cm)})`)}
+  if(!a.length&&!b.length)return '<div class="todo ok small">입력할 항목이 모두 채워져 있습니다.</div>';
+  const L=(lab,t,btn)=>t.length?`<span class="tdg">${lab}${t.map(x=>`<b>${esc(x)}</b>`).join(' · ')} ${ed?btn:''}</span>`:'';
+  return `<div class="todo small">이번에 입력할 것: ${fund?L('① 관리카드 ',a,`<button type="button" class="lnk" data-ced="${esc(p.id)}">관리카드 입력</button>`)+L('② 성과 ',b,`<button type="button" class="lnk" data-perfin="${esc(p.id)}">성과 입력</button>`):L('',a,`<button type="button" class="lnk" data-quick="${esc(p.id)}">입력하기</button>`)}</div>`}
+/* 성과 분석 화면: 담당자가 입력한 성과(projects.perfAt)를 간담회 자료보다 먼저 보여 줌 */
+function pfLive(pids){const L=(pids||[]).map(id=>S.allProjects.find(q=>q.id===id)).filter(q=>q&&q.perfAt);return L.sort((a,b)=>a.perfAt<b.perfAt?1:-1)[0]||null}
+function pfKpisOf(q){const o=(q.kpis||[]).map(k=>{const r=k.target!==''&&k.target!=null&&k.actual!==''&&k.actual!=null&&n(k.target)?` (달성률 ${fmt(n(k.actual)/n(k.target)*100,1)}% = ${fmt(k.actual)} ÷ ${fmt(k.target)} × 100)`:'';
+  return k.actual!==''&&k.actual!=null?['실적',k.name,fmt(k.actual)+(k.unit||'')+(k.target!==''&&k.target!=null?' / 목표 '+fmt(k.target)+(k.unit||''):'')+r]:['목표',k.name,(k.target===''||k.target==null?'-':fmt(k.target))+(k.unit||'')]});
+  const M=q.perfm||{};if(M.users!=null&&!o.some(r=>/이용자/.test(r[1])))o.push(['실적','연간 이용자',fmt(M.users)+'명']);if(M.parts!=null&&!o.some(r=>/참여자/.test(r[1])))o.push(['실적','연간 참여자',fmt(M.parts)+'명']);if(M.useRate!=null)o.push(['실적','정원 대비 이용률',fmt(M.useRate,1)+'%']);if(M.after)o.push(['실적','연계 실적',M.after]);return o}
+
+/* ───── v47 기금 사업: 간단 입력 창 대신 ① 관리카드 화면 ───── */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-quick]');if(!t)return;const p=findP(t.dataset.quick);
+  if(p&&progOf(p)==='fund'){e.preventDefault();e.stopImmediatePropagation();openCardEd(p.id)}},true);
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
 </script>
