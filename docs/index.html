@@ -595,6 +595,40 @@ body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;p
 .morebtn{display:block;width:100%;min-height:52px;margin:14px 0;border:0;border-radius:12px;background:rgba(31,111,209,.12);color:var(--ink);font:700 16px var(--ui);cursor:pointer}.morebtn small{font-weight:500;color:var(--sub);margin-left:6px}
 @media(max-width:900px){.tgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-color-scheme:dark){.tteam em{color:#ffb482}}
+/* 태블릿: 반쪽만 쓰던 칸을 넓게, 예산서는 한 줄에 */
+@media (max-width:1199px){.pcols{grid-template-columns:minmax(0,1fr)}.brand p{display:none}}
+body.is-ref .dock{display:none}.soonp summary .n,.soonp summary .ar,.shv b,.sht p b{white-space:nowrap}
+body.desk nav.tabs button,body.desk nav.tabs button.on{border-left-color:transparent;border-radius:8px}body.desk nav.tabs button.on{background:color-mix(in srgb,var(--b) 17%,transparent)}
+@media (min-width:901px) and (max-width:1300px){.shr{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1.9fr) minmax(0,3fr)}}
+@media (min-width:641px) and (max-width:1100px){.sec{grid-template-columns:5.2em minmax(0,1fr)}.tck .sel{width:19px;height:19px;margin:0}}
+@media (min-width:641px) and (max-width:760px){body:not(.desk) nav.tabs button{padding:6px 5px}body:not(.desk) nav.tabs button .n{display:none}}
+@media (min-width:641px) and (max-width:900px){.shr{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1.3fr)}.shn{grid-column:auto}}
+@media (max-height:480px){body:not(.desk) .bar{position:static}body:not(.desk) .dock{padding:5px 10px}}/* 휴대폰 가로: 위 메뉴가 화면을 덮지 않게 */
+/* 휴대폰: 빈 여백 줄임 — 이름표는 위에, 내용은 전체 너비로. 글자를 크게 써도 옆으로 넘치지 않게 */
+@media (max-width:640px){
+ html,body{overflow-wrap:anywhere}
+ main{padding-left:8px;padding-right:8px}.bar .wrap{padding-left:8px;padding-right:8px}
+ body:not(.desk) .bar .wrap{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}body:not(.desk) .bar .wrap>*{flex:1 1 100%;min-width:0;max-width:100%;margin-top:0;margin-bottom:0}
+ body:not(.desk) .bar .wrap>.homebtn{flex:0 0 auto;margin:0;padding:0;width:42px;height:42px;font-size:0;line-height:1;justify-content:center;align-items:center}body:not(.desk) .bar .wrap>.homebtn::before{content:"←";font-size:21px}body:not(.desk) .bar .wrap>.searchrow{flex:1 1 0;margin:0}
+ .searchrow .btn.icon{padding:7px 9px}.oat{white-space:normal}
+ .panel{padding:12px 11px}.card{padding:12px 11px;position:relative;gap:0}
+ .card .sel{position:absolute;left:11px;top:12px;margin:0;width:20px;height:20px}.card .sel~.body .src,.card .sel~.body .cmeta{padding-left:28px;min-height:22px}
+ .sec{grid-template-columns:minmax(0,1fr);gap:3px}.sec .sh{justify-self:start;padding:2px 9px}.sec .sb,.pts,.facts,.fact{min-width:0;max-width:100%}
+ .pcard{position:relative;gap:0;padding:16px 0}.pchk{position:absolute;left:0;top:18px;z-index:1}.pchk input{width:20px;height:20px;margin:0}.ptitle b{padding-left:28px}.pphoto{margin-left:10px}
+ .pdl{grid-template-columns:minmax(0,1fr);gap:0;margin:10px 0}.pdl dt{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--b);font-weight:700}.pdl dd{line-height:1.6}.pdl dd .pd{padding-left:.75em}
+ .pcols ul{padding-left:16px}
+ .splk{padding:9px 10px}.splk .nw{flex-direction:column;gap:0;margin-top:4px}
+ .addkw input{min-width:0}.addkw .btn{flex:none}
+ .oblk{padding:12px 9px}.oblk .ou{padding:11px 10px}.owrow>div{padding:9px 10px}.oman,.oorg,.bth,.bl{min-width:0}.oorg span,.och span{min-width:0}
+ .hteams{grid-template-columns:repeat(auto-fit,minmax(max(30%,6.2em),1fr))}.refs,body:not(.desk) .refs{grid-template-columns:repeat(auto-fill,minmax(max(17%,3.9em),1fr))}.rtile{white-space:normal}
+ .tside{grid-template-columns:minmax(0,1fr)}.tteam button{grid-template-columns:auto minmax(0,1fr) auto auto}
+ .tck .sel{width:20px;height:20px;margin:0}.panel h3:has(.status),.panel h3:has(small){flex-wrap:wrap}.ocs button{padding:11px 2px;font-size:15px}.sht p b,.shv b{white-space:normal}
+ .urw{position:relative;grid-template-columns:minmax(0,1fr)}.urw>.tck{position:absolute;left:0;top:0;padding:11px 8px 8px 0;z-index:1}.urw .ur summary{padding:9px 0 9px 28px}.urw .ur[open]{padding-right:0}
+ .wkrow{position:relative}.wkck{position:absolute;left:0;top:0;padding:11px 8px 8px 0;z-index:1}.wkrow .wkh{padding-left:26px;min-height:22px;padding-right:34px}.wkrow .bmk{position:absolute;right:0;top:0;margin:4px -4px 0 0}
+ .tlist li{display:block;padding:12px 0}.tlist .tck{position:absolute;left:0;top:0;padding:12px 8px 8px 0;z-index:1}.tlist .wkh{padding-left:26px;padding-right:32px;min-height:22px}.tlist .bmk{position:absolute;right:0;top:0;margin:4px -4px 0 0}
+ .bin{padding:7px}.bw,.bt{padding:8px 9px}.bth{font-size:16px}.bin.bg{grid-template-columns:repeat(auto-fill,minmax(min(100%,9.8em),1fr))}
+ .och{display:flex;flex-wrap:wrap}.och span{padding:6px 10px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -647,7 +681,7 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}
 </header>
 </div>
 <div class="bar"><div class="wrap">
-  <button class="btn soft homebtn" id="homeBtn">← 처음 화면</button>
+  <button class="btn soft homebtn" id="homeBtn" aria-label="처음 화면">← 처음 화면</button>
   <div class="searchrow"><input id="q" type="search" placeholder="검색 (제목·요약·부처)"><span class="upd" id="upd"></span><button class="btn soft icon" id="bellBtn" title="새 자료 알림 설정" aria-label="알림 설정"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button><button class="btn soft icon" id="reload" title="새로 불러오기">↻</button></div>
   <div class="teambar" id="teambar"></div>
   <nav class="tabs" id="tabs"></nav>
@@ -2135,7 +2169,7 @@ function bindSpeech(){
   const q = $("#spQ"); if (q && q.addEventListener){ let tm, comp = false; const go = () => { clearTimeout(tm); tm = setTimeout(() => { if (comp || spQ === q.value.trim()) return; spQ = q.value.trim(); render(); const n = $("#spQ"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 450); };
     q.addEventListener("compositionstart", () => comp = true); q.addEventListener("compositionend", () => { comp = false; go(); }); q.addEventListener("input", go); }
 }
-function render(){ document.body.classList.toggle("is-org", tab === "프로필" && pview === "조직도" && !home && !teamBoard);
+function render(){ document.body.classList.toggle("is-ref", ["프로필","군수님말씀"].includes(tab) && !home && !teamBoard); document.body.classList.toggle("is-org", tab === "프로필" && pview === "조직도" && !home && !teamBoard);
   document.body.classList.toggle("is-home", home);
   if (home){
     $("#main").innerHTML = homeView();
@@ -2207,6 +2241,7 @@ function bind(){
 }
 function updSel(){ $("#selcnt").textContent = "선택 " + sel.size + "건"; $("#clearSel").innerHTML = `<span class="lg">선택 </span>해제${sel.size ? "(" + sel.size + ")" : ""}`; }
 
+if (window.screen && window.screen.width <= 640) $("#q").placeholder = "검색";
 $("#homeBtn").onclick = () => { fTeams = new Set(); teamBoard = false; if (location.hash) location.hash = ""; else { home = true; render(); } window.scrollTo(0,0); };
 $("#main").addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-bm]"); if (!b) return; e.preventDefault(); bmToggle(b.dataset.bm);
   if (tab === "북마크" && !home && !teamBoard) return render();
