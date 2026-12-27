@@ -86,6 +86,31 @@ th{font-weight:500;color:var(--muted);font-size:13px;white-space:nowrap}td.r,th.
 .pgc .go{margin-top:auto;color:var(--accent);font-weight:600}
 .home.pgrid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
 .home2{counter-reset:none!important}
+
+/* ── v45 성과 분석 ── */
+.pfbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pft{width:100%;min-width:760px;table-layout:fixed;border-collapse:separate;border-spacing:0 6px}
+.pft th,.pft td{border:0!important;padding:10px 12px;vertical-align:top;word-break:keep-all;overflow-wrap:break-word}
+.pft thead th{font-size:13px;color:var(--muted);font-weight:700;background:transparent!important}
+.pft tbody tr>*{background:rgba(15,36,71,.045)}
+.pft tbody tr>*:first-child{border-radius:10px 0 0 10px}.pft tbody tr>*:last-child{border-radius:0 10px 10px 0}
+.pft tbody tr.done>*{background:rgba(5,150,105,.07)}
+.pft tbody th{font-weight:700;text-align:left}.pft tbody th small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.pft .r{text-align:right}.pft .c{text-align:center}.pft .pfhi{background:rgba(37,99,235,.08)!important;font-weight:700}
+.pft td.neg{color:#b91c1c}.pft td.pos{color:#047857}
+.pfn{all:unset;cursor:pointer;color:#0f2447;text-decoration:underline;text-underline-offset:3px}.pfn:focus-visible{outline:2px solid var(--accent)}
+.pfs{display:inline-block;font-size:13px;padding:3px 9px;border-radius:999px;background:rgba(15,36,71,.08)}.pfs.ok{background:rgba(5,150,105,.15);color:#065f46;font-weight:700}
+.pfv{font-size:20px}.pfv.good{color:#047857}.pfv.warn{color:#b45309}.pfv.crit{color:#b91c1c}
+.pfbar2{height:7px;border-radius:9px;background:rgba(15,36,71,.1);margin:4px 0}.pfbar2 i{display:block;height:100%;border-radius:9px}
+.pfbar2 i.good{background:#10b981}.pfbar2 i.warn{background:#f59e0b}.pfbar2 i.crit{background:#ef4444}
+.pft .ocalc{font-size:12px;color:var(--muted)}
+.pft td:has(.pfk){text-align:left!important}.pft tbody th{text-align:left!important}.pflink{margin:4px 0 0;font-size:13px}.pft td.barcell{background-image:none!important}
+.pfk{list-style:none;margin:0;padding:0;display:grid;gap:4px}.pfk li{font-size:14px;word-break:keep-all}
+.pfk li>span{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;margin-right:6px}
+.pft-a{background:rgba(5,150,105,.15);color:#065f46}.pft-g{background:rgba(37,99,235,.12);color:#1e40af}.pft-e{background:rgba(100,116,139,.15);color:#334155}
+.pfpt{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.pfpt li{padding-left:1.2em;text-indent:-1.2em;word-break:keep-all;line-height:1.6}
+.pfm{font-size:18px}.pfm.f{color:#047857}.pfm.h{color:#b45309}.pfm.n{color:#b91c1c}.pfm.x{color:var(--muted)}
+.pfw{background:rgba(245,158,11,.07)}.pfref h3{margin:0 0 4px;font-size:18px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -155,10 +180,12 @@ nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);bord
   <a href="#summary" data-v="summary">집행 총괄</a>
   <a href="#shortfall" data-v="shortfall">일정·부족액</a>
   <a href="#map" data-v="map">사업 위치 지도</a>
-</span><span class="ng"><em>③ 취합·보고</em>
+</span><span class="ng"><em>③ 성과</em>
+  <a href="#perf" data-v="perf">성과 분석</a>
+</span><span class="ng"><em>④ 취합·보고</em>
   <a href="#cards" data-v="cards">관리카드 취합</a>
   <a href="#invest" data-v="invest">투자계획 자료</a>
-</span><span class="ng"><em>④ 계획·인구·안내</em>
+</span><span class="ng"><em>⑤ 계획·인구·안내</em>
   <a href="#plan" data-v="plan">기본계획</a>
   <a href="#population" data-v="population">인구현황</a>
   <a href="#guide" data-v="guide">현행화 안내</a>
@@ -234,6 +261,7 @@ nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);bord
 .hbar .track{height:14px}
 .quote{border-left:3px solid var(--accent);padding:4px 12px;margin:0}
 </style>
+<section id="v-perf" class="stack" hidden></section>
 <section id="v-population" class="stack" hidden></section>
 <style>
 .board{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(250px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;align-items:start}
@@ -2572,9 +2600,9 @@ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.id)return;
   if(t.id==='invCopy')copy(investText(),$('#invMsg'));
   else if(t.id==='invXls')saveFile(`${stamp()}_${progName().replace(/[^\w가-힣 ]/g,' ').trim()}_투자계획서_작성자료.xls`,investXls(),$('#invMsg'),'엑셀 파일을 저장했습니다. 엑셀에서 열 때 형식 경고가 나오면 「예」를 누르십시오.')});
 
-const VIEWS={map:vMap,invest:vInvest,mine:vMine,guide:()=>vGuide()+progPanel()+xferPanel(),home:vHome,summary:vSummary,cards:vCards,shortfall:vShortfall,plan:vPlan,population:vPopulation,vitality:vVitality};
+const VIEWS={perf:vPerf,map:vMap,invest:vInvest,mine:vMine,guide:()=>vGuide()+progPanel()+xferPanel(),home:vHome,summary:vSummary,cards:vCards,shortfall:vShortfall,plan:vPlan,population:vPopulation,vitality:vVitality};
 /* ───── 보고서형 표기: 화면 제목, 그림·표 번호, 자료 출처 ───── */
-const VMETA={map:['사업 위치','사업 위치 지도'],mine:['사업부서','관리카드 입력'],guide:['운영 안내','자료 현행화 방법'],summary:['지방소멸대응기금','집행 총괄'],cards:['지방소멸대응기금','사업별 관리카드'],shortfall:['지방소멸대응기금','집행 일정과 목표 대비 부족액'],invest:['지방소멸대응기금','투자계획서 작성 자료'],plan:['제2차 인구감소지역대응 기본계획(2027~2031)','2027년 시행계획(안) 사업 현황'],population:['연천군 인구현황',''],vitality:['인구감소지역 재지정','인구활력지수 모의 산출']};
+const VMETA={map:['사업 위치','사업 위치 지도'],mine:['사업부서','관리카드 입력'],guide:['운영 안내','자료 현행화 방법'],summary:['지방소멸대응기금','집행 총괄'],cards:['지방소멸대응기금','사업별 관리카드'],shortfall:['지방소멸대응기금','집행 일정과 목표 대비 부족액'],invest:['지방소멸대응기금','투자계획서 작성 자료'],plan:['제2차 인구감소지역대응 기본계획(2027~2031)','2027년 시행계획(안) 사업 현황'],population:['연천군 인구현황',''],perf:['지방소멸대응기금','사업 성과 분석'],vitality:['인구감소지역 재지정','인구활력지수 모의 산출']};
 function basisText(){const as=scoped().map(p=>p.asOf||'').filter(Boolean).sort();return as.length?(as[0]===as[as.length-1]?`집행액 ${ym(as[0])} 기준`:`집행액 ${ym(as[0])}~${ym(as[as.length-1])} 기준 혼재`):''}
 const UNITS=[[/사업별 집행률|누적 집행률/,'%'],[/배분연도별/,'백만원, %'],[/부서별 집행/,'개, 백만원, %'],[/일정과 과부족/,'백만원, %'],[/전략별 재원/,'개, 백만원'],[/신규 배분 조정/,'백만원'],[/분포와 연천군/,'지수(0~1)'],[/앞뒤 순위/,'위, 지수'],
  [/과거 · 현재 · 목표/,'명, %'],[/주요 지표/,'명, 세대, %'],[/읍면별 인구 지표|읍면별 세대|세대수·세대당/,'명, 세대'],[/연령구조 비교/,'%'],[/합계출산율/,'명(여성 1명당)'],[/모\(母\)|전입 사유/,'명, %'],[/혼인/,'건'],[/가구원수별/,'가구, %'],[/89곳 인구 증감률/,'%, 명'],[/경기북부 6개/,'명, %, 명/㏊'],[/상위 5곳/,''],[/전국 비교 순위/,'개, 위, %'],[/증감률 분포/,'%'],[/상위 10곳/,'명, %'],[/구분별 지표 평균/,'지표별 단위'],[/경기·인천 인구감소/,'지수, 위'],[/졸업.*필요/,'지표별 단위'],[/조합 시나리오/,'지수, 위'],[/지표 조정/,''],
@@ -2671,7 +2699,7 @@ function decorate(el,v){
   let m=VMETA[v];if(m&&/^(summary|cards|shortfall|invest)$/.test(v))m=[progName(),m[1]];if(!m||(el.querySelector('.empty')&&el.querySelectorAll('.panel').length===1))return;
   const fund=v==='summary'||v==='cards'||v==='shortfall'||v==='mine'||v==='invest',acc=v==='mine'?'부서별 전체 사업':accLabel(),bt=basisText();
   const title=v==='population'?(POPTABS.find(t=>t[0]===S.ptab)||['',''])[1]:m[1];
-  const vb=fund?`${acc}${bt?' · '+bt:''} · 단위 백만원`:v==='population'?'2026. 11. 말 주민등록 기준':v==='guide'?'2026. 12. 10. 기준':v==='plan'?'2026. 11. 13. 초안 기준 · 단위 백만원':v==='map'?mapBasis():'107곳 지표 근사 산출 · 내부 검토용';
+  const vb=fund?`${acc}${bt?' · '+bt:''} · 단위 백만원`:v==='population'?'2026. 11. 말 주민등록 기준':v==='guide'?'2026. 12. 10. 기준':v==='plan'?'2026. 11. 13. 초안 기준 · 단위 백만원':v==='perf'?(S.perf&&S.perf.asOf?ym(S.perf.asOf)+' 기준 · 행안부 성과관리 간담회 자료':'성과 자료 미등록'):v==='map'?mapBasis():'107곳 지표 근사 산출 · 내부 검토용';
   const _src=fund?`자료: 연천군 ${v==='mine'?'사업':progName()} 관리카드·e호조 집행현황${bt?'('+bt+')':''}`:v==='population'?'자료: 행정안전부 주민등록 인구통계, 통계청 KOSIS':v==='plan'?'자료: 연천군 제2차 인구감소지역대응 기본계획, 2027년 시행계획(안)':v==='map'?MAP_SRC:'자료: 인구감소지역 89곳·관심지역 18곳 지표(KOSIS 수집)를 재구성한 근사치 · 내부 검토용';
   const chn={map:8,mine:2,summary:1,cards:2,shortfall:3,invest:3,plan:4,population:5,vitality:6,guide:7}[v]||1;
   el.insertAdjacentHTML('afterbegin',`<div class="vhead"><div class="vleft"><span class="vch">제${chn}장</span><span class="vbar" aria-hidden="true"></span><div><div class="vk">${esc(m[0])}</div><div class="vt">${esc(title)}</div></div></div><div class="vb">${esc(vb)}<button type="button" class="shot" data-shot="view">화면 전체 이미지 저장</button></div></div>`);
@@ -2696,7 +2724,7 @@ function render(){
   const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';S.view=v;
   document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   Object.keys(VIEWS).forEach(k=>{const el=$('#v-'+k);el.hidden=k!==v;if(k===v){el.innerHTML=termFix(VIEWS[k](),k);decorate(el,v)}});
-  $('#fundbar').hidden=v==='map'||v==='mine'||v==='guide'||v==='population'||v==='plan'||v==='vitality'||v==='home';
+  $('#fundbar').hidden=v==='perf'||v==='map'||v==='mine'||v==='guide'||v==='population'||v==='plan'||v==='vitality'||v==='home';
   document.querySelectorAll('[data-acc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.acc===S.acc)));
   {const ps=$('#progSel'),L=progList();if(ps&&document.activeElement!==ps)ps.innerHTML=L.map(x=>`<option value="${esc(x.id)}"${x.id===S.prog?' selected':''}>${esc(x.name)}</option>`).join('');$('#accSeg').hidden=!isFund()}
   if(document.activeElement!==$('#setRate'))$('#setRate').value=S.settings.targetRate;
@@ -2957,6 +2985,8 @@ form.addEventListener('click',async e=>{const t=e.target;
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('dialog'))return;
   if(t.dataset.planOpen)openPlan(t.dataset.planOpen);
   else if(t.dataset.ptab){S.ptab=t.dataset.ptab;render()}
+  else if(t.dataset.pftab){S.pftab=t.dataset.pftab;render()}
+  else if(t.dataset.pfgo){goCard(t.dataset.pfgo)}
   else if(t.dataset.pmode){S.pmode=t.dataset.pmode;render()}
   else if(t.id==='copyPlan')copy(planTsv(),$('#planMsg'));
   else if(t.dataset.acc){S.acc=t.dataset.acc;S.dept='';render()}
@@ -3081,6 +3111,7 @@ async function startApp(){
   },fail);
   db.collection('plan').onSnapshot(snap=>{S.plan=snap.docs.map(d=>({...d.data(),id:d.id}));if(!snap.metadata.fromCache)S.planOk=true;render()},fail);
   db.doc('ref/fund27').onSnapshot(snap=>{S.fund27=snap.exists?snap.data():null;render()},fail);
+  try{db.doc('ref/perf').onSnapshot(snap=>{S.perf=snap.exists?snap.data():null;S.perfOk=true;if(S.view==='perf')render()},()=>{})}catch(e){}
   db.collection('settings').onSnapshot(snap=>{S.setDocs={};snap.docs.forEach(d=>S.setDocs[d.id]=d.data());S.programs=S.setDocs.programs||{list:[]};applyProg();render();try{mapIntroData()}catch(e){}},fail);
   try{db.collection('trend').onSnapshot(snap=>{S.trend=snap.docs.map(d=>d.data());if(S.view==='summary')render()},()=>{})}catch(e){}
   try{db.collection('photo').orderBy('at','desc').limit(500).onSnapshot(snap=>{S.photos=snap.docs.map(d=>d.data());if(S.view==='cards'||S.view==='mine')render()},()=>{})}catch(e){}
@@ -3238,6 +3269,51 @@ function vHome(){const PL=progList(),now=new Date(),td=`${now.getFullYear()}. ${
   <table class="otb"><colgroup><col style="width:22%"><col style="width:16%"><col style="width:40%"><col style="width:22%"></colgroup><thead><tr><th>사업군</th><th>집행 신호등</th><th>집행률</th><th>사업별 신호</th></tr></thead><tbody>${rows}</tbody></table>
   <ul class="onote"><li>○ 집행 신호등: 오늘까지 지나야 할 진도(목표 집행률을 연말까지 날짜로 나눈 값) 대비 — <b class="c-good">정상</b> 진도 이상, <b class="c-warn">주의</b> 진도의 80% 이상, <b class="c-crit">경보</b> 80% 미만</li>
   <li>○ 집행률 = 집행액 ÷ 배분액 × 100 (e호조 실집행 기준, 사업군 줄을 누르면 관리카드로 이동)</li></ul></div>`}
+
+/* ───── v45 성과 분석(지방소멸대응기금) — 저장소 ref/perf ───── */
+const PFTABS=[['proj','사업별 성과'],['pop','인구·정주여건 변화'],['eval','행안부 성과관리 대비'],['ref','참고자료']];
+function pfLamp(r){return r==null?'':r>=80?'good':r>=40?'warn':'crit'}
+function vPerf(){const P=S.perf,tab=S.pftab||'proj';
+  if(!P)return `<div class="panel empty"><h2>성과 자료가 아직 등록되지 않았습니다</h2><p class="muted">${S.perfOk?'성과 자료(관리카드 실적, 행안부 간담회 자료 등)를 균발이에게 주시면 등록합니다.':'저장소에서 성과 자료를 불러오는 중입니다…'}</p></div>`;
+  const sm=P.summary||{},L=P.projects||[];
+  const head=`<div class="bar pfbar"><div class="seg" role="group" aria-label="성과 화면">${PFTABS.map(x=>`<button type="button" data-pftab="${x[0]}" aria-pressed="${tab===x[0]}">${x[1]}</button>`).join('')}</div><span class="small muted">${esc(ym(P.asOf||''))} 기준 · 자료: ${esc(P.source||'')}</span></div>`;
+  let body='';
+  if(tab==='proj'){
+    const rated=L.filter(x=>x.rate!=null),avg=rated.reduce((t,x)=>t+x.rate,0)/(rated.length||1);
+    body=`<div class="tiles">
+      <div class="panel tile t1"><div class="k">’22~’26년 기초계정 기금</div><div class="v num">${fmt(sm.fund/100)}<small>억원 · ${sm.n}개 사업</small></div><div class="small num">= ${fmt(sm.fund)}백만원 ÷ 100</div></div>
+      <div class="panel tile t2"><div class="k">완료 사업</div><div class="v num">${sm.done}<small>개 / ${sm.n}개</small></div><div class="small num">완료율 ${fmt(sm.done/sm.n*100,1)}% = ${sm.done} ÷ ${sm.n} × 100</div></div>
+      <div class="panel tile t3"><div class="k">프로그램(SW) 사업</div><div class="v num">${sm.sw}<small>개</small></div><div class="small">청년 일+자리 프로젝트가 유일</div></div>
+      <div class="panel tile t4"><div class="k">주민 요구 1~3순위 분야 기금 비중</div><div class="v num">${fmt(sm.top3Share,1)}<small>%</small></div><div class="small num">= 3,260백만원 ÷ 32,000백만원 × 100</div></div></div>
+    <div class="panel"><h2>사업별 추진·성과 현황</h2><p class="small muted">누적 집행률 = 누적 기금 집행액 ÷ 누적 기금 집행계획 × 100(간담회 실태조사표, ${esc(ym(P.asOf||''))} 기준). 사업명을 누르면 관리카드로 이동합니다.</p>
+    <div class="scroll"><table class="pft"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:17%"><col></colgroup><thead><tr><th>사업</th><th>추진 상태</th><th>누적 집행률</th><th>성과지표(목표·실적)</th></tr></thead><tbody>
+    ${L.map(x=>{const k=pfLamp(x.rate),pid=(x.pids||[])[0],has=pid&&S.allProjects.some(q=>q.id===pid);
+      return `<tr class="pfr ${x.done?'done':''}"><th scope="row">${has?`<button type="button" class="pfn" data-pfgo="${esc(pid)}">${esc(x.name)}</button>`:esc(x.name)}<small>${x.sub?esc(x.sub)+' · ':''}${x.type==='SW'?'프로그램(SW)':'시설(HW)'}</small></th>
+      <td><span class="pfs ${x.done?'ok':''}">${esc(x.status)}</span></td>
+      <td>${x.rate!=null?`<b class="num pfv ${k}">${fmt(x.rate,1)}%</b><div class="pfbar2"><i class="${k}" style="width:${Math.min(100,x.rate)}%"></i></div>`:'<b class="num pfv">연도별</b>'}<div class="ocalc">${esc(x.rateNote||'')}</div></td>
+      <td><ul class="pfk">${(x.kpis||[]).map(([t,a,b])=>`<li><span class="pft-${t==='실적'?'a':t==='목표'?'g':'e'}">${esc(t)}</span>${esc(a)} <b>${esc(b)}</b></li>`).join('')}</ul></td></tr>`}).join('')}
+    </tbody></table></div></div>`;
+  }else if(tab==='pop'){const Q=P.pop||{};
+    body=`<div class="panel"><h2>인구감소지역 지정 전후 인구 변화</h2><p class="small muted">지정(2021. 10.) 이전 5년과 이후 4년 10개월 비교. 증감 = 뒤 시점 − 앞 시점, 증감률 = 증감 ÷ 앞 시점 × 100.</p>
+    <div class="scroll"><table class="pft"><thead><tr><th>구분</th>${(Q.cols||[]).map((c,i)=>`<th class="r${i===2||i===5?' pfhi':''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>
+    ${(Q.rows||[]).map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v,i)=>`<td class="r num${i===2||i===5?' pfhi':''}${/^△/.test(v)?' neg':/^\+/.test(v)?' pos':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <ul class="pfpt">${(Q.points||[]).map(x=>`<li>○ ${esc(x)}</li>`).join('')}</ul><div class="pflink"><a href="#population">월별 주민등록인구는 「인구현황」 화면에서 보기 →</a></div></div>
+    <div class="panel"><h2>정주여건 지표 변화(사회조사)</h2><p class="small muted">${esc(Q.surveyNote||'')}</p><div class="scroll"><table class="pft"><thead><tr><th>지표</th><th class="r">값</th><th class="r">변화</th></tr></thead><tbody>
+    ${(Q.survey||[]).map(r=>`<tr><th scope="row">${esc(r[0])}</th><td class="r num">${esc(r[1])}</td><td class="r num ${r[3]==='bad'?'neg':'pos'}">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }else if(tab==='eval'){const F=P.evalFrame||{hw:[],sw:[]},mk=v=>v===2?'<span class="pfm f" title="자료 있음">●</span>':v===1?'<span class="pfm h" title="목표치·일부만">◐</span>':v===0?'<span class="pfm n" title="자료 없음">○</span>':'<span class="pfm x">-</span>';
+    const tbl=(ty,cols,lab)=>{const rows=L.filter(x=>ty==='hw'?x.type!=='SW':(x.type==='SW'||(x.check&&x.check.part!=null)));
+      return `<div class="panel"><h2>${lab} 성과관리 점검</h2><p class="small muted">● 실적 자료 있음 · ◐ 목표치 또는 일부만 · ○ 자료 없음 — 행안부 성과관리 간담회(2026. 8. 28.) 보고 항목 기준</p><div class="scroll"><table class="pft pfe"><thead><tr><th>사업</th>${cols.map(c=>`<th class="c">${esc(c[1])}</th>`).join('')}<th class="c">채움</th></tr></thead><tbody>
+      ${rows.map(x=>{const c=x.check||{},vals=cols.map(k=>c[k[0]]),got=vals.filter(v=>v!=null).reduce((t,v)=>t+v,0),max=vals.filter(v=>v!=null).length*2;
+        return `<tr><th scope="row">${esc(x.name)}</th>${vals.map(v=>`<td class="c">${mk(v)}</td>`).join('')}<td class="c num">${max?fmt(got/max*100,0)+'%':'-'}</td></tr>`}).join('')}</tbody></table></div></div>`};
+    body=`<div class="panel pfw"><h2>행안부가 지적할 수 있는 점(간담회 「아쉬운 점」)</h2><ul class="pfpt">${(P.weak||[]).map(x=>`<li>○ ${esc(x)}</li>`).join('')}</ul></div>
+    ${tbl('hw',F.hw,'시설(HW) 사업')}${tbl('sw',F.sw,'프로그램(SW) 사업')}
+    <div class="panel"><h2>’27년 투자계획 — 주민 요구 반영 방향</h2><p class="small muted">${esc((P.plan27||{}).note||'')}</p><div class="scroll"><table class="pft"><thead><tr><th>사업</th><th>분야</th><th class="r">기금(백만원)</th><th class="r">비중(%)</th></tr></thead><tbody>
+    ${(()=>{const R=(P.plan27||{}).rows||[],T=R.reduce((t,r)=>t+r[1],0);return R.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[2])}</td><td class="r num">${fmt(r[1])}</td><td class="r num">${fmt(r[1]/T*100,1)}</td></tr>`).join('')+`<tr class="total"><th scope="row">계</th><td></td><td class="r num">${fmt(T)}</td><td class="r num">100.0</td></tr>`})()}</tbody></table></div></div>`;
+  }else{
+    body=(P.refs||[]).map(r=>`<div class="panel pfref"><h3>${esc(r.title)}</h3><div class="small muted">${esc(r.date)} · ${esc(r.by)} · ${esc(r.pages)}</div><ul class="pfpt">${(r.points||[]).map(x=>`<li>○ ${esc(x)}</li>`).join('')}</ul><div class="small muted">원본 파일: ${esc(r.file||'')} (내부 자료 — 원본은 담당자 보관)</div></div>`).join('')||'<div class="panel empty"><p class="muted">등록된 참고자료가 없습니다.</p></div>';
+  }
+  return head+body}
+srcOf=(o=>function(v,t,bt){if(v==='perf')return S.perf&&S.perf.source?S.perf.source:'행정안전부·경기도 성과관리 간담회 자료';return o(v,t,bt)})(srcOf);
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
 </script>
