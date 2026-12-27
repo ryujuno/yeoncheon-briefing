@@ -938,7 +938,7 @@ function xNews(){
   if(XN)return;XN={st:'load',open:[],soon:[],press:[],at:''};var me=XN,bad=0;
   function done(){if(XN===me&&isX()&&(EXS==='call'||EXS==='my'||EXS==='up'||EXS==='ai')&&EXT){var y=window.scrollY;renderExt($('panel'));window.scrollTo(0,y)}}
   var A=fetch(XNB+'index.html',{cache:'no-cache',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var o=xArr(t,'OPEN_CALLS'),q=xArr(t,'SOON_CALLS');me.sh=t.indexOf('lab/budget/share.json')>=0;me.old=/생활편의 ?복합센터/.test(JSON.stringify([o,q]));me.open=xNm(o);me.soon=xNm(q)}).catch(function(){bad++}),
-  B=fetch(XNB+'news.json',{cache:'no-cache',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){me.at=d.generated_at||'';me.ud=d.udae||null;me.bl=(d.budget_links||[]).map(function(x){return [x.group,String(x.note||'')]});me.ai=(d.items||[]).filter(function(x){return (x.cat==='중앙부처'||x.cat==='경기도')&&XAR.test(x.title)&&/공모|모집|공고|예산|지원 ?사업/.test(x.title)&&!XNOT.test(x.title)}).map(function(x){return {t:x.title,w:x.source,d:String(x.date).slice(0,10),l:x.link}});me.press=(d.items||[]).filter(function(x){return x.gongmo&&(x.cat==='중앙부처'||x.cat==='경기도')&&!XNOT.test(x.title)}).map(function(x){return {t:x.title,w:x.source,d:String(x.date).slice(0,10),l:x.link,g:x.gongmo,p:(x.summary||[]).slice(0,2)}})}).catch(function(){bad++});
+  B=fetch(XNB+'news.json',{cache:'no-cache',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){me.at=d.generated_at||'';me.ud=d.udae||null;xUdSync(me.ud);me.bl=(d.budget_links||[]).map(function(x){return [x.group,String(x.note||'')]});me.ai=(d.items||[]).filter(function(x){return (x.cat==='중앙부처'||x.cat==='경기도')&&XAR.test(x.title)&&/공모|모집|공고|예산|지원 ?사업/.test(x.title)&&!XNOT.test(x.title)}).map(function(x){return {t:x.title,w:x.source,d:String(x.date).slice(0,10),l:x.link}});me.press=(d.items||[]).filter(function(x){return x.gongmo&&(x.cat==='중앙부처'||x.cat==='경기도')&&!XNOT.test(x.title)}).map(function(x){return {t:x.title,w:x.source,d:String(x.date).slice(0,10),l:x.link,g:x.gongmo,p:(x.summary||[]).slice(0,2)}})}).catch(function(){bad++});
   Promise.all([A,B]).then(function(){me.st=bad===2?'fail':bad?'part':'ok';done()});
 }
 var XNOT=/교육|참가자|자문단|수강생|훈련생|연수생|강좌|특강|아카데미|서포터즈|기자단|봉사자|직원|인턴|채용|공모전|공모주|시상|수상|선정 ?결과|콘테스트/;   // 뉴스 프로그램과 같은 기준
@@ -1128,13 +1128,17 @@ function xAi(){
 }
 /* 뉴스 프로그램과 대조: 같은 사업의 구분·금액·마감일이 다르면 알려 줌 */
 function xKey(t){return key(t).replace(/\([^)]*\)/g,'').replace(/[^가-힣A-Za-z0-9]/g,'')}
+/* 지방우대 판정은 뉴스 프로그램 목록 하나만 씀(12-27). 위의 XU는 뉴스를 못 읽을 때만 쓰는 예비 */
+var XUL=0;
+function xUdSync(U){var S={'적용':'ok','배제':'no','확인 필요':'ck'},L=(U&&U['사업']||[]).filter(function(x){return S[x['구분']]&&(x['지원']||[]).length});if(L.length<10)return;var A={};XU.forEach(function(m){if(m.a)A[xKey(m.n)]=m.a});
+  XU=L.map(function(x){return {s:S[x['구분']],n:esc(x['사업명']),a:A[xKey(x['사업명'])],w:esc(x['부처_규모']||''),h:esc(x['비교항목']||''),k:x['지원'].map(function(k){return [esc(k['지역']),esc(k['값']),k['연천군']?1:0]}),p:esc(x['판단']||''),q:esc(x['확인_참고']||''),l:(x['근거']||[]).map(function(l){return [esc(l['이름']),/^https:\/\//.test(l['주소']||'')?esc(l['주소']):'']})}});if(U['기준일'])XUD=esc(U['기준일']);XUL=1}
 function xNewsUd(){   // 뉴스 프로그램에만 있는 지방우대 사업을 같은 모양으로
   var U=XN&&XN.ud;if(!U)return [];var S={'적용':'ok','배제':'no','확인 필요':'ck'};
   return (U['새']||[]).concat(U['사업']||[]).filter(function(x){return !x['자동']&&S[x['구분']]&&(x['지원']||[]).some(function(k){return k['연천군']})&&!XU.some(function(m){return xKey(m.n)===xKey(x['사업명'])||m.a&&xKey(m.a)===xKey(x['사업명'])})}).map(function(x){
     return {s:S[x['구분']],n:esc(x['사업명']),w:esc(x['부처_규모']||''),h:esc(x['비교항목']||''),k:x['지원'].map(function(k){return [esc(k['지역']),esc(k['값']),k['연천군']?1:0]}),p:esc(x['판단']||''),q:esc(x['확인_참고']||''),l:(x['근거']||[]).map(function(l){return [esc(l['이름']),/^https:\/\//.test(l['주소']||'')?esc(l['주소']):'']}),nw:1}})}
 function xChk(up){
   if(!XN||XN.st==='load'||XN.st==='fail')return '';var same=0,D=[],on=[],nw=[];if(up)nw=xNewsUd().map(function(x){return x.n});else{var MM=xMerge();nw=MM.L.filter(function(c){return c.nw}).concat(MM.rest).filter(function(c){return xgg()===/경기/.test(c.w)&&!XP.some(function(x){return xSame({t:x[0],l:x[7]},c)})}).map(function(c){return esc(c.t)})}
-  if(up){var U=XN.ud;if(!U)return '';var nm={ok:'적용',no:'배제',ck:'확인 필요'},am=function(w){return (/(확정|정부안) ([\d조억,. ]+억)/.exec(w||'')||[]).slice(1).join(' ')};
+  if(up){if(!XN.ud||!XUL)return '<p class="xn">뉴스 프로그램 목록을 읽지 못해 저장된 목록을 보여 줍니다.</p>';return '<p class="xn xck">뉴스 프로그램과 같은 목록입니다('+(XU.length+xNewsUd().length)+'개'+(XN.at?', '+updTxt(XN.at).replace(' 갱신','')+' 수집':'')+'). 구분은 뉴스 프로그램에서 고치면 여기도 함께 바뀝니다.</p>';var U=XN.ud;var nm={ok:'적용',no:'배제',ck:'확인 필요'},am=function(w){return (/(확정|정부안) ([\d조억,. ]+억)/.exec(w||'')||[]).slice(1).join(' ')};
     XU.forEach(function(m){var h=(U['사업']||[]).concat(U['새']||[]).filter(function(x){return xKey(x['사업명'])===xKey(m.n)||m.a&&xKey(m.a)===xKey(x['사업명'])})[0];if(!h){on.push(m.n);return}
       var a=[],k=(h['지원']||[]).filter(function(z){return z['연천군']})[0],me=m.k.filter(function(z){return z[2]})[0];if(h['구분']!==nm[m.s])a.push('예산 '+nm[m.s]+' / 뉴스 '+h['구분']);else if(k&&m.s!=='ck'&&k['값']!==me[1])a.push('연천군 금액이 예산 '+me[1]+' / 뉴스 '+k['값']);if(am(m.w)&&am(h['부처_규모'])&&am(m.w)!==am(h['부처_규모']))a.push('예산 '+am(m.w)+' / 뉴스 '+am(h['부처_규모']));
       if(a.length)D.push([m.n,a.join(', ')]);else same++})}
