@@ -686,8 +686,6 @@
   <button data-v="quick">신속집행</button>
   <button data-v="nat">국가예산</button>
   <button data-v="gg">경기도예산</button>
-  <span class="ng">도구</span>
-  <button data-v="imp">엑셀 불러오기</button>
 </nav>
 <main id="panel"><div class="ldbox" role="status" aria-live="polite"><div class="ldsp"></div><b>예산 집행현황을 불러오는 중입니다…</b><small>잠시만 기다려 주세요 (5~10초 걸릴 수 있습니다)</small></div></main>
 <script>
@@ -1238,14 +1236,14 @@ function staleBar(asOf,what){
   if(!asOf)return '<div class="stale">⚠ '+what+' 이호조 집행 자료가 아직 들어오지 않았습니다. <span>지금 보이는 집행액은 0이거나 예전 값입니다. 매일 10시 조회 예약 작업을 확인해 주세요.</span></div>';
   var g=bizGap(asOf.slice(0,10),t),late=g>=2||(g===1&&new Date().getHours()>=11);
   if(!late)return '';
-  return '<div class="stale">⚠ '+what+' 자료가 '+(+asOf.slice(5,7))+'. '+(+asOf.slice(8,10))+'. 이후 들어오지 않았습니다(평일 '+g+'일 지남). <span>화면의 숫자는 마지막으로 받은 값입니다. 매일 10시 갱신이 되었는지 확인하거나, 받은 엑셀을 「엑셀 불러오기」에 넣어 주세요.</span></div>';
+  return '<div class="stale">⚠ '+what+' 자료가 '+(+asOf.slice(5,7))+'. '+(+asOf.slice(8,10))+'. 이후 들어오지 않았습니다(평일 '+g+'일 지남). <span>화면의 숫자는 마지막으로 받은 값입니다. 매일 10시 갱신이 되었는지 확인해 주세요.</span></div>';
 }
 
 /* ── 집행현황 ── */
 function renderDash(p){
   if(!DATA.rows.length){
-    p.innerHTML='<section class="step"><h2><span class="num">1</span>'+esc(YEAR)+'년 예산이 아직 없습니다</h2><p>「엑셀 불러오기」에서 세출예산사업명세서 엑셀을 끌어다 놓으면 미래전략담당관 세부사업이 들어옵니다.</p>'+
-      '<button class="go" onclick="setView(\'imp\')">엑셀 불러오기</button></section>';return}
+    p.innerHTML='<section class="step"><h2><span class="num">1</span>'+esc(YEAR)+'년 예산이 아직 없습니다</h2><p>본예산 자료가 저장되면 미래전략담당관 세부사업이 나옵니다.</p>'+
+      '</section>';return}
   var S=sumBy(DATA.rows);
   if(side()){p.innerHTML=staleBar(DATA.asOf,'세부사업별')+'<section class="step flat" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();return}
   // 휴대폰: 팀별 숫자는 위 팀 타일로 봄(아래에 되풀이하지 않음)
@@ -1550,7 +1548,7 @@ function qpRender(p){
     F=function(x,d){var v=0;x.r.m.forEach(function(m){if(P.end.slice(0,4)+'-'+('0'+m[0]).slice(-2)+'-'+new Date(+P.end.slice(0,4),m[0],0).getDate()<=d)v=m[1]});return v},
     low=function(L){if(!pl)return false;var g=sum(L,B),s=sum(L,S);return g>0&&(live?s<sum(L,function(x){return F(x,day)}):P.rate!=null&&pct(s,g)<P.rate)},
     src=live?'이호조 '+md(day)+' 기준':'계획서'+(P.at?' '+md(P.at)+' 저장본':'')+' 기준',g=sum(R,B),s=sum(R,S),tg=P.rate==null?null:g*P.rate/100,fc=sum(R,function(x){return x.r.m.length?x.r.m[x.r.m.length-1][1]:0}),lm=(R[0].r.m[R[0].r.m.length-1]||[])[0];
-  var h=(live?staleBar(DATA.asOf,'신속집행'):'')+'<div class="chips qpv"><button class="chip'+(pl?' on':'')+'" onclick="QPV=\'plan\';render()">'+esc(P.name)+' 계획</button><button class="chip'+(pl?'':' on')+'" onclick="QPV=\'now\';render()">지금 집행</button><span class="sp"></span><button class="mini" onclick="setView(\'imp\')">계획 엑셀 바꾸기</button></div>'+
+  var h=(live?staleBar(DATA.asOf,'신속집행'):'')+'<div class="chips qpv"><button class="chip'+(pl?' on':'')+'" onclick="QPV=\'plan\';render()">'+esc(P.name)+' 계획</button><button class="chip'+(pl?'':' on')+'" onclick="QPV=\'now\';render()">지금 집행</button></div>'+
     '<div class="cards qcards"><div class="card total"><div class="nm">'+esc(YEAR)+'년 '+(pl?esc(P.name)+' 신속집행':'신속집행 사업의 지금 집행')+' <span class="f">'+R.length+'개 사업 · '+UNIT+'</span></div><div class="tot"><div><div class="rate'+(low(R)?' low':'')+'">'+pct(s,g).toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px"><i style="width:'+Math.min(100,pct(s,g))+'%"></i></div></div>'+
     '<div class="kv"><div><span>'+(pl?'대상액':'예산현액')+'</span><b>'+u(g)+'</b></div><div><span>'+(pl&&!live?'집행액':'실집행액')+'</span><b>'+u(s)+'</b></div><div><span>'+(pl?'미집행액':'잔액')+'</span><b>'+u(g-s)+'</b></div></div></div><div class="pace">'+esc(pl?src:'이호조 '+md(day)+' 기준')+'</div></div>'+
     (pl?(tg==null?'':'<div class="card"><div class="nm">'+esc(P.name)+' 목표</div><div class="rate">'+P.rate+'<small>%</small></div><div class="f">'+u(tg)+'</div><div class="f eq">'+(tg>s?'목표까지 <b class="low">'+u(tg-s)+'</b>':'<b style="color:#00875a">달성</b>')+'</div></div>')+
@@ -1608,7 +1606,7 @@ function renderQuick(p){if(desk())railT('');
     p.innerHTML='<section class="step" style="max-width:760px"><h2><span class="num">1</span>'+esc(YEAR)+'년 신속집행 대상 사업을 먼저 정해 주세요</h2>'+
       '<p>신속집행 대상 세부사업과 목표(예: 1분기·상반기 목표일·목표율)를 한 번 정해 두면, 매일 10시 갱신되는 이호조 집행액으로 신속집행률이 자동 계산됩니다.</p>'+
       '<ul class="hint" style="margin:6px 0 12px 18px;padding:0"><li>대상액은 비워 두면 그 사업의 예산현액을 씁니다. 인건비·반환금 등 제외분이 있으면 대상액을 직접 넣어 주세요.</li><li>목표율은 해마다 받는 신속집행 계획의 목표를 넣으면 됩니다.</li></ul>'+
-      '<button class="go" onclick="setView(\'imp\')">신속집행 계획 엑셀 불러오기</button> <button class="mini" onclick="qEdit()">직접 정하기</button></section>';
+      '<button class="go" onclick="qEdit()">대상 사업·목표 정하기</button></section>';
     return;
   }
   var R=qRows(),T={target:0,spent:0,n:R.length},tm={};
