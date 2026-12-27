@@ -928,6 +928,7 @@ const YB = {"414000000109":[27,"산모·신생아 건강관리 서비스 이용�
 /* 정부24에 적힌 접수기간이 지난 정책 표시(해마다 다시 받는 사업일 수 있음) */
 const past = d => { d = String(d || ""); if (/상시|보장|연중|수시|예산 ?소진/.test(d)) return false; const m = [...d.matchAll(/~\s*(?:(20\d\d)|['’](\d\d))\s*[.\-년]\s*(\d{1,2})(?:\s*[.\-월]\s*(\d{1,2}))?/g)]; if (!m.length) return false; const T = Math.max(...m.map(x => +new Date(+(x[1] || "20" + x[2]), x[4] ? x[3] - 1 : +x[3], x[4] ? +x[4] + 1 : 1))); return T <= Date.now(); };
 const brief = r => { r.x = past(r.due) ? "등록된 접수기간 종료" : ""; const y = YB[r.id], n = (r.ct || "").length; ["sum", "tg", "ct", "due", "ap", "k", "note"].forEach(k => { if (r[k]) r[k] = gw(r[k]); }); if (y && y[0] === n) { r.s2 = y[1]; r.t2 = y[2]; } else { r.s2 = BR.body(r.sum, r.ct); if (/\d\s*(?:천|백|만|억)*\s*원/.test(r.ct || "") && !/\d\s*(?:천|백|만|억)*\s*원/.test(r.s2)) r.s2 += " (금액·기준은 원문 참조)"; r.t2 = BR.who(r.tg, r.sum); } };
+for (const k in KIND){ const f = KIND[k]; KIND[k] = (n, r) => r?.kx ? r.kx.includes(k) : f(n, r); }   // 원문을 읽어 정한 정책 유형을 먼저 씀
 /* 비교·기본사회 분석 사유 */
 const WY = (g, k) => BM?.why?.[g]?.[k], slot = (id, ref, pos = "afterend") => $(id) || (ref.insertAdjacentHTML(pos, `<div id="${id}" class="wyb"></div>`), $(id));
 const wbox = (t, w, o = 1, c = "") => w ? `<details class="glass dx"${o ? " open" : ""}><summary><b>${t}</b>${c ? `<span>${c}</span>` : ""}</summary>${why(w)}</details>` : "";
@@ -1275,7 +1276,7 @@ async function boot(saved){
   if (saved?.st) st = {...st, ...saved.st};
   $("fc").textContent = "자료 불러오는 중"; draw0();
   const j = async u => { const r = await fetch(u, {cache:"no-cache"}); if (!r.ok) throw new Error(r.status); return r.json(); };
-  try { D = await j("policies.json"); D.items.forEach(brief); const I = Object.fromEntries(D.items.map(r => [r.id, r])); MP?.units.forEach(u => u.rep.forEach(x => { if (I[x.i]) x.c = I[x.i].s2; })); }
+  try { D = await j("policies.json"); D.items.forEach(brief); D.items.forEach(r => { if (r.sx) r.s2 = r.sx; }); const I = Object.fromEntries(D.items.map(r => [r.id, r])); MP?.units.forEach(u => u.rep.forEach(x => { if (I[x.i]) x.c = I[x.i].s2; })); }
   catch { $("note").textContent = "정책 자료 불러오기 실패, 화면 새로고침 필요"; $("note").hidden = false; $("fc").textContent = ""; return; }
   const opt = (id, first, l) => $(id).innerHTML = `<option value="">${first}</option>` + l.map(x => `<option>${esc(x)}</option>`).join("");
   opt("sido", "전국", [...new Set(D.items.map(r => r.sido))]);
@@ -1293,7 +1294,7 @@ window.gateReady(() => boot());
 }
 </script>
 <div id="nv" style="display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;background:#0b2e66;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-size:16px;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 8px 24px rgba(10,30,60,.35)">새 화면 있음 <button style="border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:#0b2e66">새로고침</button></div>
-<script>(() => { const V = "6b03829b77b0", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
+<script>(() => { const V = "163f1cc3cfb8", B = document.getElementById("nv"), go = v => location.replace(location.pathname + "?v=" + v);
 const look = async first => { try { const v = (await (await fetch("version.json?" + Date.now(), {cache:"no-store"})).json()).v; if (!v || v === V) return; const k = "policy-v-" + v; if (first && !sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); return go(v); } B.style.display = "flex"; B.querySelector("button").onclick = () => go(v); } catch {} };
 look(true); document.addEventListener("visibilitychange", () => document.hidden || look()); setInterval(look, 6e5); })();</script>
 </body>
