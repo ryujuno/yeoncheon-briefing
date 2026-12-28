@@ -637,6 +637,10 @@ body.desk nav button.on:has(+#xsub),body.desk nav button.on:has(+#xsub):hover{ba
 @media (max-width:600px){.cft table{font-size:13px}.cft th,.cft td{padding:6px 4px}.cft td small{font-size:12px}}
 .stale.nx{background:#e8f1fb;border-color:#bcd4ee;color:#0f4c9c}.stale.nx span{color:#3b4c60}
 .cft{margin-top:10px}
+.dvs{margin-bottom:10px}.dvt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.dvt button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;color:#4a5b6e;cursor:pointer;width:auto;margin:0;white-space:nowrap}.dvt button.on{background:var(--b);border-color:var(--b);color:#fff;font-weight:700}
+.dvh{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.dvh h2{flex:1;min-width:0;word-break:keep-all}.dvh button{width:auto;margin:0;white-space:nowrap;min-height:38px;padding:0 12px}.xb+.xb{margin-top:12px}
+.xb .cft td b{font-weight:700}@media (max-width:600px){.cft .hm{display:none}.dvt button{padding:6px 10px;font-size:13px}}
+@media (max-width:370px){.cft table{font-size:12.5px}.cft th,.cft td{padding:6px 3px}}
 </style>
 </head>
 <body>
@@ -853,7 +857,7 @@ function tryLogin(pin,silent){
     $('tabs').style.display='flex';load('');
   }).catch(function(m){LOGGING=false;showLock(silent&&pin==='-'?'':silent?'':m)});
 }
-function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;XRP=null;XRO='';showLock()}
+function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;XRP=null;XRO='';DV='now';showLock()}
 function tabNames(){var n=MOB?(tab()?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',nat:'국가예산',gg:'경기도예산',imp:'불러오기'}:{dash:'세부사업',item:'예산과목',quick:'신속집행',nat:'국가예산',gg:'경기도',imp:'불러오기'}):{dash:'세부사업별',item:'예산과목별',quick:'신속집행',nat:'국가예산',gg:'경기도예산',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
 function setView(v){window.scrollTo(0,0);VIEW=v;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});render()}
 
@@ -1264,10 +1268,11 @@ function renderDash(p){
   if(!DATA.rows.length){
     p.innerHTML='<section class="step"><h2><span class="num">1</span>'+esc(YEAR)+'년 예산이 아직 없습니다</h2><p>본예산 자료가 저장되면 미래전략담당관 세부사업이 나옵니다.</p>'+
       '</section>';return}
+  if(dvNow()!=='now')return dvDraw(p);
   var S=sumBy(DATA.rows);
-  if(side()){p.innerHTML=staleBar(DATA.asOf,'세부사업별')+'<section class="step flat" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();return}
+  if(side()){p.innerHTML=staleBar(DATA.asOf,'세부사업별')+dvBar()+'<section class="step flat" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();return}
   // 휴대폰: 팀별 숫자는 위 팀 타일로 봄(아래에 되풀이하지 않음)
-  p.innerHTML=staleBar(DATA.asOf,'세부사업별')+'<section class="step flat" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();
+  p.innerHTML=staleBar(DATA.asOf,'세부사업별')+dvBar()+'<section class="step flat" id="tblS"></section><section class="step" id="chS" style="margin-top:12px"></section>';drawTable();drawChart();
 }
 
 function drawTable(bodyOnly){
@@ -1594,7 +1599,7 @@ function qpKeep(){var y=window.scrollY;render();window.scrollTo(0,y)}
 var XRP=null,XRO='';
 function rpLoad(){
   if(XRP)return;XRP={st:'load',L:[]};
-  run('getQuick',PIN,'보고서').then(function(d){XRP={st:'ok',L:rpRead(d)};xConf();if(isX())render()}).catch(function(){XRP={st:'fail',L:[]};if(isX())render()});
+  run('getQuick',PIN,'보고서').then(function(d){XRP={st:'ok',L:rpRead(d)};xConf();if(isX()||VIEW==='dash')render()}).catch(function(){XRP={st:'fail',L:[]};if(isX()||VIEW==='dash')render()});
 }
 function rpRead(d){return (d&&d.items||[]).map(function(x){try{return x.memo.indexOf('보고서:')===0?JSON.parse(x.memo.slice(4)):null}catch(e){return null}}).filter(Boolean)}
 /* 다른 보고서는 그대로 두고 같은 id만 바꿔 저장 */
@@ -1620,6 +1625,83 @@ function xConfBox(){var F=xConfR();if(!F)return '';var L=F.ch.filter(function(c)
   L.sort(function(a,b){return (b[0]===XME)-(a[0]===XME)||(a[3]-a[2])-(b[3]-b[2])});
   return '<section class="xb"><h2>군의회에서 바뀐 사업<em>천원</em></h2><div class="xk k3"><div class="hi"><span>줄어든 금액</span><b>'+xeok(-S(L))+'</b></div><div><span>줄어든 사업</span><b>'+L.length+'개</b></div><div><span>그중 '+XME+'</span><b>'+xeok(-S(me))+'</b></div></div>'+
     '<div class="cft"><table><thead><tr><th>세부사업</th><th>예산안</th><th>확정</th><th>차이</th></tr></thead><tbody>'+L.concat(U).map(function(c){return '<tr class="'+(c[0]===XME?'me':'')+'"><td>'+esc(c[1])+'<small>'+esc(c[0])+'</small></td><td>'+q(c[2])+'</td><td><b>'+q(c[3])+'</b></td><td>'+(c[3]>c[2]?'+':'−')+q(Math.abs(c[3]-c[2]))+'</td></tr>'}).join('')+'</tbody></table></div>'+(F.note?'<p class="xn">'+esc(F.note)+'</p>':'')+'</section>'}
+/* 세부사업별 안의 보기 셋: 집행현황 / 이월 구분 / 작년 대비.
+   이월 구분은 통계목 자료의 부기 칸(명시이월·사고이월)으로, 작년 대비는 서버의 「작년 대비」 자료(tab: cmp, 천원)로 그림 */
+var DV='now',DVA=false;
+function cmpR(){rpLoad();return XRP.L.filter(function(x){return x.tab==='cmp'})[0]}
+function dvNow(){var C=cmpR();if(DV==='yy'&&!(C&&+C.year===+YEAR))return 'now';if(DV==='cf'&&+YEAR>+todayYmd().slice(0,4))return 'now';return DV}
+function dvBar(){var C=cmpR(),d=dvNow(),L=[['now','집행현황']];if(+YEAR<=+todayYmd().slice(0,4))L.push(['cf','이월 구분']);if(C)L.push(['yy',+C.year===+YEAR?'작년 대비':C.year+'년 작년 대비']);
+  return L.length<2?'':'<div class="xs2 dvs" role="tablist">'+L.map(function(x){return '<button role="tab" aria-selected="'+(d===x[0])+'" class="'+(d===x[0]?'on':'')+'" onclick="dvGo(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>'}
+function dvGo(k){DV=k;DVA=false;var C=cmpR();if(k==='yy'&&C&&+C.year!==+YEAR){TEAM='';ITEM_TEAM='';QTEAM='';ITEMS=null;QUICK=null;QEDIT=false;load(C.year);return}render();window.scrollTo(0,0)}
+function dvTeams(){return '<div class="dvt">'+[''].concat(TEAMS).map(function(t){return '<button class="'+(TEAM===t?'on':'')+'" aria-pressed="'+(TEAM===t)+'" onclick="TEAM=\''+t+'\';DVA=false;render()">'+(t||'전체')+'</button>'}).join('')+'</div>'}
+function dvChip(L){return '<div class="xk k'+L.length+'">'+L.map(function(x){return '<div class="'+(x[2]?'hi':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('')+'</div>'}
+function sg(v){return v>0?'+'+u(v):v<0?'−'+u(-v):'0'}
+function dvTbl(H,R){return '<div class="cft"><table><thead><tr>'+H.map(function(h){return '<th class="'+(h[1]||'')+'">'+h[0]+'</th>'}).join('')+'</tr></thead><tbody>'+R.map(function(r){return '<tr class="'+(r.k||'')+'">'+r.v.map(function(c,i){return '<td class="'+(H[i][1]||'')+'">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function dvNm(a,b){return esc(a)+(b?'<small>'+esc(b)+'</small>':'')}
+function dvDraw(p){
+  var d=dvNow();
+  if(d==='cf'){if(!ITEMS||String(ITEMS.year)!==String(YEAR)){p.innerHTML=dvBar()+ldBox('통계목 자료를');run('getItems',PIN,YEAR).then(function(x){ITEMS=dropDepositItems(x);if(VIEW==='dash')render()}).catch(function(m){p.innerHTML=dvBar()+'<div class="loading warn">'+esc(m)+'</div>'});return}p.innerHTML=dvBar()+dvTeams()+cfHtml()}
+  else p.innerHTML=dvBar()+dvTeams()+yyHtml()}
+
+/* ── 이월 구분 ── */
+var CFK=['사고이월','명시이월','올해 예산'];
+function cfData(){var R=ITEMS.rows.filter(function(r){return !TEAM||r.team===TEAM}),G={};CFK.forEach(function(k){G[k]={k:k,b:0,s:0,n:0,L:[]}});
+  R.forEach(function(r){var g=G[/이월$/.test(r.sub||'')?r.sub:'올해 예산'];g.b+=r.budget;g.s+=r.spent;g.n++;if(r.budget-r.spent>=1)g.L.push(r)});
+  CFK.forEach(function(k){G[k].L.sort(function(a,b){return (b.budget-b.spent)-(a.budget-a.spent)})});return {G:G,has:ITEMS.rows.some(function(r){return /이월$/.test(r.sub||'')})}}
+function cfHtml(){var D=cfData(),G=D.G,T={b:0,s:0};CFK.forEach(function(k){T.b+=G[k].b;T.s+=G[k].s});
+  if(!D.has)return '<section class="xb"><h2>이월 구분</h2><p>이 연도의 자료에는 이월 구분이 없습니다. 이호조 통계목별조회 엑셀을 넣을 때 함께 저장됩니다.</p></section>';
+  var cr=G['사고이월'].b-G['사고이월'].s+G['명시이월'].b-G['명시이월'].s,all=T.b-T.s,H=[['구분'],['예산현액','hm'],['실집행액'],['잔액'],['집행률']];
+  return '<section class="xb"><div class="dvh"><h2>'+esc(YEAR)+'년 잔액<em>'+(ITEMS.asOf?kdate(ITEMS.asOf)+' 기준 · ':'')+UNIT+'</em></h2><button class="mini" onclick="cfHwpx()">한글로 내려받기</button></div>'+
+    dvChip([['남은 돈',xeok(all/1000),1],['작년에서 넘어온 돈',xeok(cr/1000)],['올해 예산',xeok((all-cr)/1000)]])+
+    dvTbl(H,CFK.slice().reverse().map(function(k){var g=G[k];return {v:[k,u(g.b),u(g.s),'<b>'+u(g.b-g.s)+'</b>',pct(g.s,g.b).toFixed(1)+'%']}}).concat([{k:'me',v:['합계',u(T.b),u(T.s),'<b>'+u(all)+'</b>',pct(T.s,T.b).toFixed(1)+'%']}]))+
+    '<p class="xn">잔액에는 이미 계약해서 곧 나갈 돈도 들어 있습니다. 내년으로 넘길 금액은 계약 여부를 확인해 정해야 합니다.</p></section>'+
+    CFK.map(function(k){var g=G[k],L=g.L,m=k==='올해 예산'&&!DVA&&L.length>12,done=g.n-L.length;if(!g.n)return '';
+      return '<section class="xb"><h2>'+k+(k==='올해 예산'?'':' 잔액')+'<em>남은 통계목 '+L.length+'건</em></h2>'+(k==='사고이월'&&L.length?'<div class="xy"><b>확인</b><p>이미 한 번 넘어온 돈이라 다시 넘기기 어려울 수 있음. 올해 안에 집행할 수 있는지 재정부서에 먼저 확인할 필요</p></div>':'')+
+        (L.length?dvTbl([['세부사업'],['예산현액','hm'],['실집행액'],['잔액'],['집행률']],(m?L.slice(0,12):L).map(function(r){return {v:[dvNm(r.project,r.team+' · '+r.item),u(r.budget),u(r.spent),'<b>'+u(r.budget-r.spent)+'</b>',pct(r.spent,r.budget).toFixed(1)+'%']}})):'<p>모두 집행했습니다.</p>')+
+        (m?'<button class="mini rpm" onclick="DVA=true;render()">나머지 '+(L.length-12)+'건 더 보기</button>':'')+(done&&L.length?'<p class="xn">모두 집행한 '+done+'건은 뺐습니다.</p>':'')+'</section>'}).join('')}
+
+/* ── 작년 대비 ── C.rows=[팀, 세부사업, 작년, 예산안, 확정, 비고], C.gone=[팀, 세부사업, 작년, 비고] */
+function yyData(){var C=cmpR(),f=function(r){return !TEAM||r[0]===TEAM},R=C.rows.filter(f),X=C.gone.filter(f),d=function(r){return r[4]-r[2]},S=function(A,i){return A.reduce(function(a,r){return a+r[i]},0)};
+  var by=function(a,b){return Math.abs(d(b))-Math.abs(d(a))};
+  var G=[['새로 생긴 사업',R.filter(function(r){return !r[2]&&r[4]}).sort(by)],['늘어난 사업',R.filter(function(r){return r[2]&&d(r)>0}).sort(by)],['줄어든 사업',R.filter(function(r){return r[2]&&d(r)<0}).sort(by)],['없어진 사업',X.map(function(r){return [r[0],r[1],r[2],0,0,r[3]]}).sort(by)],['작년과 같은 사업',R.filter(function(r){return r[2]&&!d(r)})]].filter(function(g){return g[1].length});
+  return {C:C,G:G,p:S(R,2)+S(X,2),a:S(R,4),cut:S(R,4)-S(R,3)}}
+function yyNote(r){return (r[3]&&r[3]!==r[4]?'군의회 '+sg((r[4]-r[3])*1000):'')+(r[5]?(r[3]&&r[3]!==r[4]?' · ':'')+r[5]:'')}
+function yyHtml(){var D=yyData(),C=D.C,py=C.year-1,df=D.a-D.p,H=[['세부사업'],[py+'년'],[C.year+'년'],['변동']],k=function(v){return u(v*1000)};
+  var tm=TEAM?'':'<section class="xb"><h2>팀별<em>'+UNIT+'</em></h2>'+dvTbl([['팀'],[py+'년'],[C.year+'년'],['변동']],TEAMS.map(function(t){var a=0,b=0;C.rows.forEach(function(r){if(r[0]===t){a+=r[2];b+=r[4]}});C.gone.forEach(function(r){if(r[0]===t)a+=r[2]});return {v:[t,k(a),k(b),'<b>'+sg((b-a)*1000)+'</b>']}}).concat([{k:'me',v:['합계',k(D.p),k(D.a),'<b>'+sg(df*1000)+'</b>']}]))+'</section>';
+  return '<section class="xb"><div class="dvh"><h2>'+C.year+'년 확정예산과 작년 본예산<em>'+(TEAM||XME)+'</em></h2><button class="mini" onclick="yyHwpx()">한글로 내려받기</button></div>'+
+    dvChip([[py+'년 본예산',xeok(D.p)],[C.year+'년 확정',xeok(D.a),1],['변동'+(D.p?' '+(df<0?'−':'+')+Math.abs(df/D.p*100).toFixed(1)+'%':''),(df<0?'−':'+')+xeok(Math.abs(df))]])+(D.cut?'<p>군의회에서 '+xeok(-D.cut)+' 원이 줄어든 뒤의 금액입니다.</p>':'')+'<p class="xn">'+esc(C.note)+'</p></section>'+tm+
+    D.G.map(function(g){var s=g[1].reduce(function(a,r){return a+r[4]-r[2]},0);return '<section class="xb"><h2>'+g[0]+'<em>'+g[1].length+'개'+(s?' · '+sg(s*1000)+' '+UNIT:'')+'</em></h2>'+dvTbl(H,g[1].map(function(r){var n=yyNote(r);return {v:[dvNm(r[1],r[0]+(n?' · '+n:'')),k(r[2]),k(r[4]),'<b>'+sg((r[4]-r[2])*1000)+'</b>']}}))+'</section>'}).join('')}
+
+/* ── 한글 출력 ── 예산과목별 한글 출력과 같은 글꼴·표 틀. rows=[{v:[칸], k:'grp'|'tot'|''}] */
+function hx(){return UNIT==='백만원'?[1e6,'백만원']:[1000,'천원']}
+function dvFile(o,name){if(inKakao()){alert('카카오톡 안에서는 한글 파일을 내려받을 수 없습니다. 휴대폰 인터넷 앱으로 열어 주세요.');return}
+  if(!window.JSZip){alert('한글 파일 만들기 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return}
+  var t=new Date(),yy=String(t.getFullYear()).slice(2)+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2);
+  tblHwpx(o).then(function(b){return saveHwpx(b,yy+'_'+name+'_v1.hwpx')}).then(function(m){toast(m)}).catch(function(e){alert('한글 파일을 만들지 못했습니다: '+(e&&e.message||e))})}
+function cfHwpx(){var D=cfData(),G=D.G,U=hx(),n=function(v){return comma(v/U[0])},pc=function(s,b){return pct(s,b).toFixed(1)},T=[0,0],R=[];CFK.forEach(function(k){T[0]+=G[k].b;T[1]+=G[k].s});
+  R.push({k:'tot',v:['합계',n(T[0]),n(T[1]),n(T[0]-T[1]),pc(T[1],T[0])]});
+  CFK.forEach(function(k){var g=G[k];if(!g.n)return;R.push({k:'grp',v:[k,n(g.b),n(g.s),n(g.b-g.s),pc(g.s,g.b)]});g.L.forEach(function(r){R.push({v:[r.project+' · '+r.item,n(r.budget),n(r.spent),n(r.budget-r.spent),pc(r.spent,r.budget)]})})});
+  var cr=G['사고이월'].b-G['사고이월'].s+G['명시이월'].b-G['명시이월'].s,al=T[0]-T[1],who=TEAM||XME;
+  dvFile({title:'□ '+YEAR+'년 '+who+' 이월 구분별 집행잔액'+(ITEMS.asOf?'('+kdate(ITEMS.asOf)+' 기준)':''),lines:['○ 집행잔액 '+n(al)+U[1]+' = 이월예산 '+n(cr)+U[1]+' + 올해 예산 '+n(al-cr)+U[1],'○ 사고이월 잔액 '+n(G['사고이월'].b-G['사고이월'].s)+U[1]+' : 연내 집행 가능 여부 재정부서 확인 필요'],unit:U[1]+', %',W:[19690,7700,7700,7700,5400],head:['세부사업 · 통계목','예산현액','실집행액','실집행잔액','집행률'],al:'lrrrr',rows:R,notes:['※ 잔액이 남은 통계목만 표시, 예치금 제외','※ 출처 : 이호조 통계목별조회(실집행액), '+U[1]+' 미만 반올림']},YEAR+'년 '+who+' 이월 구분별 집행잔액')}
+function yyHwpx(){var D=yyData(),C=D.C,py=C.year-1,U=hx(),n=function(v){return comma(v*1000/U[0])},t=function(v){return v<0?'△'+n(-v):n(v)},who=TEAM||XME,df=D.a-D.p,R=[{k:'tot',v:['합계',n(D.p),n(D.a),t(df),'']}];
+  D.G.forEach(function(g){var a=0,b=0;g[1].forEach(function(r){a+=r[2];b+=r[4]});R.push({k:'grp',v:[g[0]+'('+g[1].length+'개)',n(a),n(b),t(b-a),'']});g[1].forEach(function(r){var m=(r[3]&&r[3]!==r[4]?'군의회 '+t(r[4]-r[3]):'')||r[5]||'';R.push({v:[r[1],n(r[2]),n(r[4]),t(r[4]-r[2]),m||r[0]]})})});
+  dvFile({title:'□ '+C.year+'년 '+who+' 확정예산 작년 대비 변동',lines:['○ '+C.year+'년 확정 '+n(D.a)+U[1]+' - '+py+'년 본예산 '+n(D.p)+U[1]+' = '+t(df)+U[1]+(D.p?'('+(df/D.p*100).toFixed(1)+'%)':'')].concat(D.cut?['○ 군의회 감액 '+n(-D.cut)+U[1]+' 반영']:[]),unit:U[1],W:[17590,7100,7100,7300,9100],head:['세부사업',py+'년 본예산',C.year+'년 확정','변동','비고'],al:'lrrrl',rows:R,notes:['※ '+C.note,'※ 비고는 군의회 조정액, 변경 내용 또는 담당 팀']},C.year+'년 '+who+' 확정예산 작년 대비 변동')}
+function tblHwpx(o){
+  var A=MLAB_HWPX,BF=A.ids.BF,CP=A.ids.CP,PP=A.ids.PP,pid=1,MG=283,W=o.W,r=0,H=0;
+  function X(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function P(pp,cp,t){return '<hp:p id="'+(pid++)+'" paraPrIDRef="'+pp+'" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="'+cp+'"><hp:t>'+X(t)+'</hp:t></hp:run></hp:p>'}
+  function em(t){var s=0;for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);s+=c===32?.3:c<128?.52:.92}return s*1200}
+  function row(c,k){var h=Math.max.apply(null,c.map(function(t,i){return Math.max(1,Math.ceil(em(t)/(W[i]-MG*2)))}))*1560+282;H+=h;
+    var s='<hp:tr>'+c.map(function(t,i){return '<hp:tc name="" header="'+(k==='head'?1:0)+'" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="'+(BF[k]||BF.cell)+'"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">'+P(k==='head'?PP.tc:o.al[i]==='r'?PP.tr:PP.tl,CP.tbl,t)+'</hp:subList><hp:cellAddr colAddr="'+i+'" rowAddr="'+r+'"/><hp:cellSpan colSpan="1" rowSpan="1"/><hp:cellSz width="'+W[i]+'" height="'+h+'"/><hp:cellMargin left="'+MG+'" right="'+MG+'" top="141" bottom="141"/></hp:tc>'}).join('')+'</hp:tr>';r++;return s}
+  var rows=row(o.head,'head')+o.rows.map(function(x){return row(x.v,x.k)}).join('');
+  var body='<hp:p id="'+(pid++)+'" paraPrIDRef="'+PP.title+'" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="'+CP.title+'">'+A.secPr+'<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl></hp:run><hp:run charPrIDRef="'+CP.title+'"><hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT" sideChar="-"/></hp:ctrl><hp:t>'+X(o.title)+'</hp:t></hp:run></hp:p>';
+  o.lines.forEach(function(t){body+=P(PP.body,CP.body,t)});body+=P(PP.unit,CP.note,'(단위 : '+o.unit+')');
+  body+='<hp:p id="'+(pid++)+'" paraPrIDRef="'+PP.tl+'" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="'+CP.tbl+'"><hp:tbl id="1000000001" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="TABLE" repeatHeader="1" rowCnt="'+r+'" colCnt="'+W.length+'" cellSpacing="0" borderFillIDRef="'+BF.cell+'" noAdjust="0"><hp:sz width="'+W.reduce(function(a,c){return a+c},0)+'" widthRelTo="ABSOLUTE" height="'+H+'" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/><hp:outMargin left="0" right="0" top="0" bottom="1500"/><hp:inMargin left="'+MG+'" right="'+MG+'" top="141" bottom="141"/>'+rows+'</hp:tbl><hp:t/></hp:run></hp:p>';
+  o.notes.forEach(function(t){body+=P(PP.note,CP.note,t)});
+  var zip=new JSZip(),F={createFolders:false},ti=o.title.replace('□ ','');zip.file('mimetype','application/hwp+zip',{compression:'STORE',createFolders:false});
+  [['version.xml',A.version],['Contents/header.xml',A.header],['Contents/section0.xml',A.secOpen+body+'</hs:sec>'],['Preview/PrvText.txt',ti],['settings.xml',A.settings],['META-INF/container.rdf',A.rdf],['Contents/content.hpf',A.hpf.replace('@@ITEMS@@','').replace('<opf:title/>','<opf:title>'+X(ti)+'</opf:title>')],['META-INF/container.xml',A.container],['META-INF/manifest.xml',A.manifest]].forEach(function(f){zip.file(f[0],f[1],F)});
+  return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/hwp+zip'});
+}
 var QUICK=null,QEDIT=false,QDRAFT=null,QTEAM='',QLOW=false;
 var QCOL={'신속집행':'#1d2733','목표 진도':'#c0392b'};
 function qc(n){return QCOL[n]||lc(n)}
