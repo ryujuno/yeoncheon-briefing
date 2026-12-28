@@ -389,7 +389,7 @@ header{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;bac
 /* PC */
 /* 4대 기본법 바로 보기 */
 #base4{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 100%}#base4 b{font-size:14.5px;color:var(--sub);margin-right:3px;white-space:nowrap}
-#base4 a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px;border-radius:10px;background:color-mix(in srgb,var(--b) 9%,transparent);color:var(--b);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}#base4 a:hover{background:color-mix(in srgb,var(--b) 17%,transparent)}#base4 a:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 40%,transparent)}#base4 span{font-size:12px;opacity:.7}
+#base4 button{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px;border-radius:10px;background:color-mix(in srgb,var(--b) 9%,transparent);color:var(--b);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}#base4 button:hover{background:color-mix(in srgb,var(--b) 17%,transparent)}#base4 button:focus-visible{outline:3px solid color-mix(in srgb,var(--b) 40%,transparent)}#base4 span{font-size:12px;opacity:.7}
 body.desk header p{display:none}
 @media print{#base4{display:none}}
 body.desk{padding-left:296px;padding-right:24px}
@@ -421,22 +421,42 @@ body.tile .fitem{padding:15px 18px 16px}body.tile .fitem .acts .btn{min-height:4
 #jg .rgrid,#jik .rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#jg td,#jg th{white-space:normal!important}#rJg td:last-child,#rCom td:last-child{min-width:5.5em}@media (max-width:1300px){#jg .rgrid{grid-template-columns:minmax(0,1fr)}}@media (max-width:900px){#jik .rgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){#wRefWrap{display:none!important}body.tile .tc i::before{content:"안 본 "}}
 #rules .bl{border:0;padding:0;border-radius:0}.rules2 h3+*{margin-top:4px}@media (max-width:1100px){.bill{grid-template-columns:minmax(0,1fr)}.bill>.acts{grid-column:1;grid-row:auto;order:3;flex-wrap:wrap}}
-body.tile header{flex-wrap:wrap}body.tile header>.brand{display:contents}body.tile #base4{order:99}body.tile #base4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}body.tile #base4 b{display:none}body.tile #base4 a{min-height:44px;padding:0 6px;letter-spacing:-.03em}
+body.tile header{flex-wrap:wrap}body.tile header>.brand{display:contents}body.tile #base4{order:99}body.tile #base4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}body.tile #base4 b{display:none}body.tile #base4 button{min-height:44px;padding:0 6px;letter-spacing:-.03em}
 @media (max-width:700px){body.tile #base4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:960px){body.desk #side{gap:9px;padding-top:11px}body.desk .tbox{gap:5px;padding:8px 10px}body.desk .tcs{gap:4px}body.desk .tc,body.desk .tab{min-height:36px;padding-top:4px;padding-bottom:4px}body.desk .tgl{margin-top:5px;padding-top:7px}}
 /* 한눈에: 요약 숫자 한 줄, 카드 간격 줄임 */
 @media (min-width:701px){#fHero button{flex-direction:row-reverse;gap:9px;min-height:46px;padding:4px 8px}#fHero b{font-size:23px}}
 body.desk .fg{gap:9px}body.desk .fitem{position:relative;padding:12px 20px 10px}body.desk .fitem .nm{margin:2px 0 5px;line-height:1.4}body.desk .sec{margin:5px 0;line-height:1.5}body.desk .pts li{margin:0}body.desk .sec .sh{padding:2px 0}body.desk .cl{margin-top:3px}body.desk .cl .lnk,body.desk .cl a{min-height:30px}body.desk .facts{margin:5px 0 0}
 body.desk .fitem:not(:has(.pk))>.acts{position:absolute;right:18px;top:13px;margin:0}body.desk .fitem:not(:has(.pk)):has(>.acts)>.cmeta,body.desk .fitem:not(:has(.pk)):has(>.acts)>.nm{padding-right:292px}body.desk .fitem>.acts .btn{min-height:38px;padding:5px 14px}
-@media (min-width:701px){body.tile #side .tl{display:none}body.tile #side{gap:8px}body.tile .tc{min-height:54px;padding:6px 11px;font-size:16.5px}body.tile .tab,body.tile .tab.on{min-height:70px;gap:4px;padding:7px 2px 6px;font-size:14px}body.tile .tab .ic{width:32px;height:32px;border-radius:10px}body.tile #base4{grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center}body.tile #base4 b{display:block;margin:0 4px 0 2px}body.tile #base4 a{min-height:42px}body.tile .fitem{padding:13px 18px 14px}body.tile .fitem .nm{margin:3px 0 6px}body.tile .sec{margin:6px 0}}
+@media (min-width:701px){body.tile #side .tl{display:none}body.tile #side{gap:8px}body.tile .tc{min-height:54px;padding:6px 11px;font-size:16.5px}body.tile .tab,body.tile .tab.on{min-height:70px;gap:4px;padding:7px 2px 6px;font-size:14px}body.tile .tab .ic{width:32px;height:32px;border-radius:10px}body.tile #base4{grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center}body.tile #base4 b{display:block;margin:0 4px 0 2px}body.tile #base4 button{min-height:42px}body.tile .fitem{padding:13px 18px 14px}body.tile .fitem .nm{margin:3px 0 6px}body.tile .sec{margin:6px 0}}
 @media (max-width:700px){body.tile #base4 b{display:block;grid-column:1/-1;margin:0 2px}}
 /* PC 왼쪽 메뉴 아이콘 */
 body.desk .tab,body.desk .tab.on{display:flex;align-items:center;gap:10px;padding-left:10px}body.desk .tab .ic{display:grid;width:27px;height:27px;border-radius:8px}body.desk .tab .ic svg{width:66%;height:66%}
 body.desk .tc::before{width:21px;height:21px;border-radius:0;flex:none;-webkit-mask:var(--ti) center/contain no-repeat;mask:var(--ti) center/contain no-repeat}body.desk .tc{gap:9px}
 .tc[data-t="전체"]{--ti:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3C/svg%3E")}.tc[data-t="인구정책팀"]{--ti:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223.2%22/%3E%3Cpath%20d%3D%22M3%2020c0-3.6%202.6-6%206-6s6%202.4%206%206%22/%3E%3Cpath%20d%3D%22M15.5%205.2a3.2%203.2%200%200%201%200%205.6M17.5%2014.4c2.200.8%203.500%202.900%203.500%205.600%22/%3E%3C/svg%3E")}.tc[data-t="균형발전팀"]{--ti:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204%203%206.500v13.500l6-2.500%206%202.500%206-2.500V4l-6%202.500z%22/%3E%3Cpath%20d%3D%22M9%204v13.500M15%206.500V20%22/%3E%3C/svg%3E")}.tc[data-t="투자유치팀"]{--ti:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V9l5%203.500V9l5%203.500V4h6v16z%22/%3E%3Cpath%20d%3D%22M8%2016h.01M12%2016h.01M16%2016h.01%22/%3E%3C/svg%3E")}.tc[data-t="정책사업팀"]{--ti:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%205H6v16h12V5h-3%22/%3E%3Cpath%20d%3D%22M9%203h6v4H9z%22/%3E%3Cpath%20d%3D%22m9%2014%202.200%202.200L15.500%2012%22/%3E%3C/svg%3E")}.tc[data-t="민군협력팀"]{--ti:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l8%203v6c0%204.600-3.300%207.700-8%209-4.700-1.300-8-4.400-8-9V6z%22/%3E%3Cpath%20d%3D%22m8.500%2012%202.500%202.500%204.500-4.500%22/%3E%3C/svg%3E")}.tc[data-t="공통"]{--ti:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h6a2%202%200%200%201%202%202v13a2%202%200%200%200-2-2H4zM20%205h-6a2%202%200%200%200-2%202v13a2%202%200%200%201%202-2h6z%22/%3E%3C/svg%3E")}
 /* PC: 4대 기본법을 제목 오른쪽에 */
-body.desk header{flex-wrap:nowrap;gap:16px}body.desk header>.brand{display:contents}body.desk #base4{order:2;flex:none;border-left:1px solid var(--line);padding-left:16px;display:grid;grid-template-columns:auto auto auto;gap:5px 6px}body.desk #base4 b{grid-row:1/3;align-self:center;margin-right:4px}body.desk #base4 a{min-height:33px}body.desk header h1{order:1;flex:none;white-space:nowrap}body.desk header>.sp,body.desk header>#install{order:3}
-@media (min-width:1500px){body.desk #base4{display:flex;flex-wrap:nowrap}body.desk #base4 a{min-height:38px}}
+body.desk header{flex-wrap:nowrap;gap:16px}body.desk header>.brand{display:contents}body.desk #base4{order:2;flex:none;border-left:1px solid var(--line);padding-left:16px;display:grid;grid-template-columns:auto auto auto;gap:5px 6px}body.desk #base4 b{grid-row:1/3;align-self:center;margin-right:4px}body.desk #base4 button{min-height:33px}body.desk header h1{order:1;flex:none;white-space:nowrap}body.desk header>.sp,body.desk header>#install{order:3}
+@media (min-width:1500px){body.desk #base4{display:flex;flex-wrap:nowrap}body.desk #base4 button{min-height:38px}}
+/* 4대 기본법 제목탭 · 행동 수칙 */
+#base4 button.on{background:var(--b);color:#fff}body.tile #base4{grid-template-columns:auto repeat(5,minmax(0,1fr))}
+@media (min-width:1500px){body.desk #base4 button{padding:0 14px}}
+@media (max-width:1499px){body.desk header #base4{display:flex;flex-wrap:nowrap;gap:5px;padding-left:12px}body.desk header #base4 b{display:none}body.desk header #base4 button{padding:0 9px;font-size:14.5px;letter-spacing:-.04em;min-height:38px}}
+@media (max-width:1330px){body.desk header #base4{display:grid;grid-template-columns:repeat(3,auto)}body.desk header #base4 button{min-height:33px}}
+@media (min-width:701px){body.tile #base4 button{font-size:14.5px;padding:0 3px}}
+@media (max-width:700px){body.tile #base4{grid-template-columns:repeat(2,minmax(0,1fr))}body.tile #base4 button:first-of-type{grid-column:1/-1}}
+#base{gap:0}.bsub{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-bottom:14px}.bsub button{border:0;border-radius:11px;min-height:46px;padding:4px 6px;background:rgba(0,93,171,.07);color:var(--ink);font:inherit;font-weight:700;font-size:16px;letter-spacing:-.03em;cursor:pointer}.bsub i{font-style:normal;color:var(--b);margin-right:5px}.bsub button:hover{background:rgba(0,93,171,.14)}.bsub button.on,.bsub button.on i{background:var(--b);color:#fff}
+.bh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.bh>div{flex:1;min-width:0}.bh h3{margin:0;font-size:23px;letter-spacing:-.03em}.bh p{margin:2px 0 0;color:var(--sub);font-size:16px}.bf,.bf span{white-space:nowrap!important}.bf{display:inline-flex!important;flex-direction:row;align-items:center;gap:5px;flex:none;background:var(--b);color:#fff!important;border-radius:10px;padding:10px 15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ball{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.bg0{background:rgba(0,93,171,.045);border-radius:16px;padding:8px}.bgh,.bw{width:100%;border:0;background:none;text-align:left;font:inherit;cursor:pointer;color:var(--ink);border-radius:11px}
+.bgh{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:8px 10px}.bgh i,.bm h4 i{font-style:normal;background:var(--b);color:#fff;border-radius:9px;min-width:32px;height:32px;padding:0 8px;display:inline-grid;place-items:center;font-size:16px;font-weight:800}.bgh b{font-size:20px;letter-spacing:-.03em}.bgh span{color:var(--sub);font-size:15px}
+.bw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px;min-height:48px;background:rgba(255,255,255,.85);margin-top:5px;font-size:16px;line-height:1.45}.bw b{color:var(--b);letter-spacing:-.02em}.bw:hover,.bgh:hover{background:#e3edf8}
+.bm{scroll-margin-top:12px;margin-bottom:22px}.bm h4{margin:0;font-size:20px;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}.bk{margin:7px 0 0;padding:10px 14px;border-radius:11px;background:rgba(0,93,171,.1);color:#0b2e66;font-weight:700;font-size:17.5px;line-height:1.5}
+.bcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}.bcs.one{grid-template-columns:minmax(0,1fr)}.bc{background:rgba(0,93,171,.035);border-radius:14px;padding:15px 17px;min-width:0}.bc h5{margin:0;font-size:18.5px;line-height:1.4;letter-spacing:-.02em}.bj{margin:1px 0 0;font-size:15px}.bj a,.bp a{color:var(--b);font-weight:700;text-decoration:none;white-space:nowrap}
+.br{list-style:none;margin:8px 0 0;padding:0;font-size:16.5px;line-height:1.55}.br li{padding-left:15px;position:relative;margin:3px 0}.br li::before{content:"-";position:absolute;left:3px;color:var(--b);font-weight:800}
+.bs p{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.9);font-size:16.5px;line-height:1.55}.bs{margin-top:11px}.bs b{display:block;font-size:14.5px;color:var(--sub)}.bs .no{background:rgba(198,40,40,.055)}.bs .no b{color:#b3261e}.bs .ok{background:rgba(26,127,67,.08)}.bs .ok b{color:#176b39}
+.bp{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:#3a4756}.bp b{color:#0b2e66}.bn{margin:4px 0 0;color:var(--sub);font-size:14.5px;line-height:1.55}
+@media (max-width:1000px){.ball{grid-template-columns:minmax(0,1fr)}.bsub button{font-size:15px;padding:4px 2px}}
+@media (max-width:700px){.bcs{grid-template-columns:minmax(0,1fr)}.bsub button{font-size:clamp(13.5px,3.9vw,16px)}.bsub button:first-child{grid-column:1/-1}.bsub{grid-template-columns:repeat(3,minmax(0,1fr))}.bsub.blaw{grid-template-columns:repeat(2,minmax(0,1fr))}.bsub.blaw button:first-child{grid-column:auto}.bw{grid-template-columns:minmax(0,1fr);gap:0}.bc{padding:13px}}
+@media print{.bsub{display:none}.bcs{display:block}.bc{break-inside:avoid;margin-bottom:8px}}
 /* 경기도 조례 감시 */
 .gga{list-style:none;margin:8px 0 0;padding:10px 14px;border-radius:10px;background:rgba(0,93,171,.055)}.gga li{margin:4px 0;line-height:1.55}.gga b{color:var(--b);font-weight:700}
 /* 조례 자동 검토 */
@@ -446,6 +466,7 @@ body.desk .tab,body.desk .tab.on{border-left:0;border-radius:10px}
 .laws .lw,.laws .lw.on{border-left:0!important;box-shadow:none;border-radius:10px}
 @media print{#side{display:none}body.desk{padding-left:12px}}
 
+.b4 .all0{grid-column:1/-1;background:var(--b)!important;color:#fff!important;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}.b4 .all0 span{font-size:14px;font-weight:500}#base .bh h3{font-size:21px}
 html{-webkit-text-size-adjust:100%;height:auto}body{height:auto;min-height:100vh;display:block;padding:calc(8px + env(safe-area-inset-top)) 10px calc(84px + env(safe-area-inset-bottom));max-width:1180px;margin:0 auto;overflow:visible;overflow-wrap:break-word}
 body.is-home{padding-bottom:calc(24px + env(safe-area-inset-bottom))}body.is-home .bnav,body:not(.is-home) #home{display:none}
 :root{--t1:14.5px;--t2:16.5px;--t3:18px;--t4:19.5px;--t5:21px}
@@ -456,7 +477,7 @@ header a.up{margin-left:auto;flex:none;color:var(--b);font-weight:700;font-size:
 #home{display:flex;flex-direction:column;gap:12px}#home h2{margin:6px 2px 0;font-size:var(--t3);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}#home h2 small{font-size:var(--t1);font-weight:500;color:var(--sub)}
 .tt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tt button{border:0;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px;min-height:64px;text-align:left;cursor:pointer}.tt b{font-size:clamp(15.5px,4.5vw,18px);letter-spacing:-.03em;line-height:1.35}.tt span{font-size:13px;opacity:.9}.tt button:active,.ig button:active{transform:scale(.98)}
 .ig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.ig button{border:1px solid var(--line);background:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 0 9px;font-weight:700;font-size:clamp(12.5px,3.5vw,15.5px);cursor:pointer;line-height:1.3;white-space:nowrap;letter-spacing:-.03em}.ig i{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff}.ig svg{width:25px;height:25px}
-@media (max-width:599px){.hnow{padding:13px 14px}.hnow h3{margin-bottom:8px}.hnow ol{margin-top:9px}.hnow li button{padding:9px 0;gap:3px}.hnow li b{font-size:16.5px}.st span{padding:4px 2px}.st b{font-size:21px;line-height:1.2}.hnow .all{min-height:44px}.hnow em{font-size:15px;line-height:1.45}}.b4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.b4 a{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:46px;padding:0 13px;border-radius:12px;background:rgba(0,93,171,.09);color:var(--b);font-weight:700;font-size:clamp(14.5px,4.1vw,16.5px);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.b4 span{font-size:12px;opacity:.7}@media (min-width:701px){.b4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:599px){.hnow{padding:13px 14px}.hnow h3{margin-bottom:8px}.hnow ol{margin-top:9px}.hnow li button{padding:9px 0;gap:3px}.hnow li b{font-size:16.5px}.st span{padding:4px 2px}.st b{font-size:21px;line-height:1.2}.hnow .all{min-height:44px}.hnow em{font-size:15px;line-height:1.45}}.b4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.b4 button{border:0;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:46px;padding:0 13px;border-radius:12px;background:rgba(0,93,171,.09);color:var(--b);font-weight:700;font-size:clamp(14.5px,4.1vw,16.5px);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.b4 span{font-size:12px;opacity:.7}@media (min-width:701px){.b4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .hnow{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.hnow h3{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:10px}.hnow h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 16%,transparent);margin-left:4px}.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st span{background:#eef4fb;border-radius:10px;text-align:center;padding:7px 2px;font-size:13px;color:var(--sub)}.st b{display:block;font-size:23px;line-height:1.3;color:var(--b)}
 .hnow ol{list-style:none;margin:12px 0 0;padding:0}.hnow li button{width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:13px 0;display:flex;flex-direction:column;gap:5px;cursor:pointer;color:var(--ink)}.hnow li:first-child button{border-top:2px solid var(--b)}.hnow li b{font-size:17.5px;line-height:1.4;letter-spacing:-.02em}.hnow em{font-style:normal;font-size:15.5px;line-height:1.5;color:#3a4756;padding-left:14px;position:relative}.hnow em::before{content:"-";position:absolute;left:2px;color:var(--b);font-weight:800}.hnow .all{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:48px;font-weight:700;color:var(--b);cursor:pointer}
 .crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.crumb button{border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:700;padding:8px 13px;min-height:44px;cursor:pointer}.crumb{gap:11px;flex-wrap:nowrap;padding:2px 2px 0}.crumb button{flex:none;white-space:nowrap}.crumb b{flex:none;font-size:clamp(20px,6.1vw,24px);letter-spacing:-.03em;white-space:nowrap}.crumb span{margin-left:auto;color:var(--sub);font-size:13px;text-align:right;line-height:1.3}
@@ -562,7 +583,7 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,93,171,.12
   <div class="brand"><h1><span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span> 법제</h1></div><a class="up" href="../">업무도구</a></header>
 <main id="home">
   <div class="hnow" id="hNow"></div>
-  <h2>4대 기본법 <small>현행 전문 바로 보기</small></h2><div class="b4"><a href="https://www.law.go.kr/법령/지방자치법" rel="noopener" target="_blank" title="「지방자치법」 현행 전문(법제처)">지방자치법<span aria-hidden="true">↗</span></a><a href="https://www.law.go.kr/법령/행정기본법" rel="noopener" target="_blank" title="「행정기본법」 현행 전문(법제처)">행정기본법<span aria-hidden="true">↗</span></a><a href="https://www.law.go.kr/법령/행정절차법" rel="noopener" target="_blank" title="「행정절차법」 현행 전문(법제처)">행정절차법<span aria-hidden="true">↗</span></a><a href="https://www.law.go.kr/법령/행정업무의운영및혁신에관한규정" rel="noopener" target="_blank" title="「행정업무의 운영 및 혁신에 관한 규정」 현행 전문(법제처)">행정업무운영규정<span aria-hidden="true">↗</span></a></div>
+  <h2>4대 기본법 <small>행동 수칙과 사례</small></h2><div class="b4"><button data-b="전체" class="all0"><b>공무원 행동 수칙</b><span>업무별 수칙과 사례 53건</span></button><button data-b="자치">지방자치법</button><button data-b="기본">행정기본법</button><button data-b="절차">행정절차법</button><button data-b="업무">행정업무운영규정</button></div>
   <h2>팀별로 보기</h2><div class="tt" id="hTeams"></div>
   <h2>법제 자료</h2><div class="ig"><button data-nav="news"><i style="background:#1a55a3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg></i>새 소식</button><button data-nav="laws"><i style="background:#0b2e66"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M8 20h8M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg></i>법률별</button><button data-nav="flow"><i style="background:#22B24B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 3 4M7 18h7a3 3 0 0 0 3-4"/></svg></i>흐름도</button><button data-nav="jg"><i style="background:#2270cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 11h4"/><path d="m10 16 1.5 1.5L15 14"/></svg></i>전결</button><button data-nav="help"><i style="background:#5c6b7a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg></i>사용법</button></div>
   <div class="foot">미래전략담당관 · 국회 의안정보 · 법제처</div>
@@ -622,8 +643,9 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,93,171,.12
       <p class="rsrc" style="margin-top:8px"><a href="https://www.law.go.kr/자치법규/연천군 사무전결 처리규칙" rel="noopener">사무전결 처리규칙 보기 ↗</a></p></div>
   </div>
 </section></div>
+<div class="scr" data-s="base" hidden><section class="card" id="base"><div id="baseBox"></div></section></div>
 <div class="scr" data-s="help" hidden><section class="pane card help" id="help"><h3>휴대폰에서 볼 수 있는 것</h3><dl>
-<dt>4대 기본법</dt><dd>지방자치법, 행정기본법, 행정절차법, 행정업무운영규정의 현행 전문을 법제처에서 바로 엶</dd>
+<dt>4대 기본법</dt><dd>공무원 행동 수칙을 업무별(대분류 6개, 중분류 29개)로 정리. 법 이름을 누르면 그 법의 수칙만 보이고, 「법제처 전문」으로 현행 전문을 엶</dd>
 <dt>새 소식</dt><dd>본회의를 앞둔 법안, 새 발의, 공포된 법령, 의견 등록 마감이 가까운 법안, 한 달 안에 바뀐 경기도 조례. 빨간 점은 이 휴대폰에서 아직 안 본 소식</dd>
 <dt>경기도 조례</dt><dd>팀별 관련 경기도 조례 39건을 하루 한 번 확인. 「법률별 현황」 맨 위 「경기도 조례」에 목록과 최근 바뀐 조문</dd>
 <dt>공통(확인용)</dt><dd>공무원 공통 법률. 챙길 것과 안 본 소식에서 빠지고, 「공통」을 누르면 볼 수 있음</dd>
@@ -1153,9 +1175,304 @@ $('rJg').innerHTML = '<tr><th>단위업무</th><th>전결권자</th></tr>' + JG.
 $('rCom').innerHTML = '<tr><th>공통 사항</th><th>전결권자</th></tr>' + COMMON.map((r) => '<tr><td>' + esc(r[0]).replace(' — ', ': ') + '</td><td>' + esc(r[1]) + '</td></tr>').join('');
 }
 </script>
+<script>/* 4대 기본법 행동 수칙: 조문은 법제처 현행(2026. 12. 28. 확인), 「대법원」은 실제 판례, 「사례」는 이해를 돕기 위해 만든 가상 사례 */
+(() => {
+const BOX = document.getElementById('baseBox'); if (!BOX) return;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const PREC = {
+  a: ['2006추38', '세 자녀 이상 가정에 양육비를 주는 정선군 조례안. 주민의 권리 제한·의무 부과가 아니므로 법률의 개별 위임이 없어도 적법'],
+  b: ['2007추134', '법률 위임 없이 보육시설 종사자 정년을 정한 서울 중구 조례안. 직업의 자유를 제한하므로 무효'],
+  c: ['96누18380', '담당공무원이 관련 법규상 허용된다고 하여 종교법인이 건축을 준비했는데 이후 형질변경을 불허한 사건. 신뢰보호 원칙 위반'],
+  d: ['87누373', '위반행위 뒤 3년여 동안 조치가 없다가 가장 무거운 운전면허 취소를 한 사건. 신뢰와 법적 안정성을 해쳐 지나치게 가혹'],
+  e: ['96다49650', '주택사업계획을 승인하면서 사업과 관련 없는 토지를 기부채납하게 한 조건. 부당결부금지 원칙 위반으로 위법(다만 이 사건에서 당연무효는 아님)'],
+  f: ['2003두6573', '보완할 수 있는 소방 사항을 이유로 보완 요구 없이 곧바로 건축허가 신청을 거부한 사건. 재량권 범위를 벗어남'],
+  g: ['99두5870', '지하수 개발 신고 수리를 취소하면서 사전 통지와 의견 제출 기회를 주지 않은 사건. 미리 말로 알렸거나 당사자가 약속했더라도 위법'],
+  h: ['2002두8350', '협약에 「청문을 하지 않는다」는 조항을 넣고 유희시설 사업시행자 지정을 취소한 사건. 협약으로 청문을 뺄 수 없어 위법'],
+  i: ['90누1786', '어떤 거래가 위반인지 특정하지 않고 주류도매업 면허를 취소한 사건. 상대방이 사정을 알았더라도 흠이 고쳐지지 않아 위법'],
+  j: ['2011도11109', '소방공무원이 시정보완명령을 말로만 전한 사건. 문서로 하지 않은 처분은 원칙적으로 무효'],
+  k: ['2006다18228', '행정지도가 한계를 벗어나지 않으면 배상책임이 없지만, 위법한 행정지도로 어업권을 행사하지 못하게 한 손해는 배상 대상'],
+  l: ['99도636', '상관에게는 위법한 행위를 명령할 직권이 없고, 하급자도 위법한 명령에 따를 의무가 없음'],
+};
+/* [조, 제목, [수칙], 상황, 하면 안 되는 처리, 바른 처리, [판례]] */
+const L = [
+{ k: '자치', n: '지방자치법', f: '지방자치법', u: '지방자치법', d: '군이 할 수 있는 일의 범위, 조례·예산·의회 절차', c: [
+  ['28', '조례로 정할 수 있는 것과 없는 것', ['법령의 범위에서 군 사무에 관해 조례 제정', '주민의 권리 제한, 의무 부과, 벌칙은 법률의 위임이 있어야 함'],
+    '「연천군 인구유입시책에 관한 조례」를 고쳐 전입 지원 대상을 늘리고, 전입 가구에 거주 사실 신고 의무를 새로 지우려 함',
+    '지원과 의무 부과를 같은 조례 개정안에 넣고 법률 위임 여부를 확인하지 않음',
+    '지원 확대는 조례로 추진. 신고 의무는 위임한 법률이 있는지 먼저 확인하고, 없으면 「지원을 받기 위한 조건」으로 바꿀 수 있는지 법제 부서와 검토', ['a', 'b']],
+  ['12', '법령과 도 조례 위반 금지', ['법령을 위반한 사무 처리 금지', '군은 경기도 조례를 위반해 사무를 처리할 수 없음(제12조제3항)', '군 조례·규칙도 도 조례·규칙을 위반할 수 없음(제30조)'],
+    '경기도 조례가 개정되었는데 같은 분야의 군 조례는 예전 기준 그대로임',
+    '「우리 군 조례가 우선」이라고 보고 그대로 집행',
+    '바뀐 도 조례 조문과 군 조례를 대조하고, 어긋나는 조문은 개정 전까지의 처리 방법을 도 담당 부서와 협의. 이 프로그램의 「경기도 조례」에서 변경 여부 확인'],
+  ['15', '국가사무는 군이 결정할 수 없음', ['국방, 외교, 국세 등 국가의 존립에 필요한 사무는 법률에 다른 규정이 없으면 처리 불가', '국가하천, 일반국도, 철도 등 전국 규모의 사무도 같음'],
+    '주민이 군사시설 보호구역을 풀어 달라고 요청함',
+    '「군에서 해제하겠습니다」라고 답변',
+    '해제 권한이 군(郡)에 없음을 알리고, 관할 부대 협의와 국방부 건의 등 군이 할 수 있는 절차와 일정으로 답변'],
+  ['32', '조례 의결 뒤 공포까지의 기한', ['의회 의장은 의결일부터 5일 이내에 이송', '군수는 이송받고 20일 이내에 공포하거나, 이유를 붙여 재의 요구', '조례안 일부에 대한 재의 요구나 수정 재의 요구는 불가', '이송된 날부터 5일 이내에 도지사에게 보고(제35조)', '특별한 규정이 없으면 공포한 날부터 20일이 지나 효력 발생'],
+    '소관 조례 개정안이 의회에서 의결됨',
+    '공포 예정일을 정하지 않고 지원 사업부터 시작',
+    '이송일을 기준으로 도 보고, 공포, 효력 발생일을 달력에 표시하고 효력 발생 후 집행. 예: 2026. 12. 16. 공포하면 다음 날부터 20일째가 2027. 1. 5.이므로 1. 6.부터 효력 발생'],
+  ['47', '의회 의결을 먼저 받아야 하는 일', ['조례, 예산, 결산, 기금의 설치·운용', '대통령령으로 정하는 중요 재산의 취득·처분과 공공시설의 설치·처분', '법령과 조례에 없는 예산 외의 의무 부담이나 권리 포기', '외국 지방자치단체와의 교류·협력'],
+    '기업과 투자협약을 맺으면서 「군이 5년 동안 기반시설 비용을 부담한다」는 조항을 넣으려 함',
+    '업무협약은 내부 결재로 충분하다고 보고 서명',
+    '예산 외의 의무 부담인지 예산·법제 부서와 확인하고, 해당하면 의결을 받은 뒤 체결. 확정 전이면 「예산 확보와 의회 의결을 전제로 협의한다」로 작성'],
+  ['142', '예산은 의결된 목적과 금액 안에서', ['예산안은 회계연도 시작 40일 전까지 군의회에 제출', '예산을 바꿀 필요가 있으면 추가경정예산안을 편성해 의결(제145조)', '예비비 지출은 다음 해 의회의 승인(제144조)', '예산안이 늦어지면 법정 경비, 이미 승인된 계속사업 등만 전년도에 준해 집행(제146조)'],
+    '연도 중 공모사업에 선정되어 군비 부담이 새로 생김',
+    '비슷한 다른 사업 예산으로 먼저 집행',
+    '추가경정예산 편성을 요청하고, 국·도비를 예산 성립 전에 쓸 수 있는지는 「지방재정법」에 따라 예산 부서에 별도로 확인'],
+  ['48', '의회 자료 요구와 출석·답변', ['본회의나 위원회는 의결로 안건과 직접 관련된 서류를 요구할 수 있음. 폐회 중에는 의장이 요구', '요구가 있으면 출석해 답변(제51조)', '행정사무감사는 매년 1회, 군은 9일 이내(제49조)', '감사·조사 서류를 정당한 사유 없이 기한까지 내지 않으면 500만원 이하 과태료(제49조)'],
+    '행정사무감사 자료에 개인정보가 들어 있어 제출이 망설여짐',
+    '사유를 알리지 않고 기한을 넘김',
+    '기한 안에 제출하되 개인정보 등은 가리고, 내지 못하는 부분은 근거와 사유를 문서로 함께 제출. 수치는 기준일과 출처 표기'],
+  ['117', '맡길 수 있는 사무와 없는 사무', ['위임·위탁은 조례나 규칙에 근거', '민간 위탁은 조사·검사·관리 등 주민의 권리·의무와 직접 관련되지 않는 사무만', '위임받은 사무를 다시 맡기려면 맡긴 기관의 승인'],
+    '정착지원 상담과 지원금 대상자 결정을 민간단체에 한꺼번에 맡기려 함',
+    '대상자 결정과 환수까지 위탁 계약에 포함',
+    '상담, 홍보, 현황 조사는 조례 근거를 확인해 위탁하고, 대상자 결정과 환수는 군이 직접 처리'],
+  ['17', '주민 참여와 정보 공개', ['주민은 생활에 영향을 주는 정책의 결정·집행에 참여할 권리', '주민은 재산과 공공시설을 이용하고 고르게 행정 혜택을 받을 권리', '의정활동, 조직, 재무 등 지방자치정보는 공개(제26조)'],
+    '주민행복마을 대상지 선정 기준을 묻는 주민이 있음',
+    '「내부 자료라 알려드릴 수 없습니다」로 끝냄',
+    '공개할 수 있는 선정 기준과 절차를 안내하고, 나머지는 정보공개 청구 방법을 알림'],
+] },
+{ k: '기본', n: '행정기본법', f: '행정기본법', u: '행정기본법', d: '모든 행정이 지켜야 할 원칙과 처분의 기준', c: [
+  ['8', '근거 없는 제한·의무 부과 금지', ['행정작용은 법률에 위반되면 안 됨', '권리 제한, 의무 부과, 국민생활에 중요한 영향을 주는 일은 법률에 근거'],
+    '지원사업 지침에 신청자의 다른 재산까지 신고하게 하는 규정을 넣으려 함',
+    '내부 지침만으로 의무를 만들고 어기면 불이익을 줌',
+    '근거 법률과 조례를 먼저 적고, 근거가 없는 의무는 빼거나 지원 심사에 꼭 필요한 자료 요청으로 한정'],
+  ['9', '합리적 이유 없는 차별 금지', ['같은 것은 같게, 다르게 대할 때는 합리적 이유', '선정 기준은 공고 전에 확정'],
+    '귀농 지원사업에서 신청자 두 명의 조건이 같은데 한 명만 추천됨',
+    '「지역에 잘 정착할 것 같아서」처럼 기준에 없는 이유로 판단',
+    '공고한 배점표로 평가하고, 동점 처리 기준까지 미리 공고. 다르게 판단한 이유는 심사 기록에 남김'],
+  ['10', '비례 원칙: 필요한 만큼만', ['목적 달성에 유효하고 적절할 것', '필요한 최소한도에 그칠 것', '침해되는 이익이 공익보다 크지 않을 것'],
+    '지원금 수령자가 보고서를 며칠 늦게 냄',
+    '사정을 살피지 않고 전액 환수 결정',
+    '조례·지침의 환수 기준을 확인하고 독촉, 일부 제재, 전액 환수 순으로 필요한 정도를 비교해 결정. 비교한 내용을 검토서에 기록'],
+  ['12', '신뢰보호: 말 한마디도 공적인 약속이 될 수 있음', ['국민의 정당하고 합리적인 신뢰 보호', '오랫동안 권한을 쓰지 않아 쓰지 않을 것으로 믿게 했다면 행사 제한', '공익이나 제3자의 이익을 현저히 해칠 우려가 있으면 예외'],
+    '투자 상담에서 업체가 「이 땅에 공장을 지을 수 있나요」라고 물음',
+    '관계 부서 확인 없이 「됩니다. 진행하세요」라고 답변',
+    '「관계 법령 검토와 허가 부서 협의가 필요해 지금은 확답할 수 없습니다」라고 답하고, 확인 뒤 문서로 회신. 상담 내용은 기록', ['c', 'd']],
+  ['13', '관련 없는 의무를 붙이지 않기', ['행정작용과 실질적인 관련이 없는 의무 부과 금지', '조건(부관)은 목적에 맞고, 실질적 관련이 있고, 필요한 최소한이어야 함(제17조)', '재량이 없는 처분은 법률에 근거가 있어야 조건을 붙일 수 있음(제17조)'],
+    '공장 설립을 승인하면서 지역 축제 후원을 조건으로 넣자는 의견이 나옴',
+    '승인 조건에 후원 금액을 적음',
+    '진입도로 정비처럼 사업과 직접 관련된 최소한의 조건만 붙이고, 후원은 승인과 완전히 분리', ['e']],
+  ['14', '어느 때의 법을 적용할지', ['새 법령은 이미 끝난 사실에는 적용하지 않음', '신청에 따른 처분은 처분할 때의 법령', '제재는 위반했을 때의 법령. 다만 나중에 위반이 아니게 되거나 기준이 가벼워지면 바뀐 법령'],
+    '지원금 신청 뒤 심사하는 사이에 조례가 개정됨',
+    '신청한 날의 조례로만 판단',
+    '부칙의 경과조치를 먼저 확인하고, 특별한 규정이 없으면 처분하는 때의 조례를 적용'],
+  ['6', '기간 계산', ['일반 기간은 「민법」 준용', '권익 제한이나 의무 부과 기간은 첫날을 넣고, 말일이 토요일·공휴일이어도 그날 끝남. 다만 국민에게 불리하면 예외', '법령 시행일을 셀 때는 공포한 날을 넣지 않고, 말일이 휴일이어도 그날 끝남(제7조)'],
+    '15일 사용 정지를 2027. 1. 4.부터 시작함',
+    '첫날을 빼고 1. 19.까지로 안내',
+    '첫날을 넣어 1. 18.까지로 안내(4일 + 14일 = 18일). 문서에는 시작일과 끝나는 날을 모두 적음'],
+  ['18', '잘못 준 혜택을 되돌릴 때', ['위법·부당한 처분은 소급해 취소할 수 있음. 신뢰를 보호할 이유가 있으면 앞으로만 취소', '혜택을 준 처분을 취소할 때는 당사자 불이익과 공익을 비교', '거짓·부정한 방법, 위법을 알았거나 중대한 과실로 몰랐던 경우는 비교 생략 가능', '적법한 처분은 법정 사유, 사정 변경, 중대한 공익이 있을 때 앞으로만 철회(제19조)'],
+    '담당자 착오로 자격이 안 되는 사람에게 지원금을 줌',
+    '받은 사람의 사정을 보지 않고 바로 전액 환수 통보',
+    '착오가 군에 있는지, 받은 사람이 알았는지를 나누어 확인하고 불이익과 공익을 비교. 환수하더라도 사전 통지와 의견 제출을 먼저 거침'],
+  ['23', '제재할 수 있는 기간', ['위반행위가 끝난 날부터 5년이 지나면 인허가 정지·취소, 영업소 폐쇄 등 제재처분 불가', '거짓·부정한 방법, 조사 방해, 안전·환경을 심각하게 해칠 우려가 있으면 예외', '다른 법률에 다른 기간이 있으면 그 법률'],
+    '6년 전에 끝난 위반이 점검에서 발견됨',
+    '기간을 확인하지 않고 정지 처분 통지',
+    '위반이 끝난 날, 예외 사유, 개별법의 기간을 확인하고 처분 가능 여부를 먼저 판단'],
+  ['36', '이의신청 처리 기한', ['당사자는 처분을 받은 날부터 30일 이내에 신청', '행정청은 받은 날부터 14일 이내에 결과 통지. 부득이하면 10일 범위에서 한 차례 연장', '결과를 알릴 때 행정심판·행정소송 기간(90일)도 안내'],
+    '지원 제외 결정에 이의신청이 2026. 12. 1. 접수됨',
+    '일반 민원으로 보고 기한을 관리하지 않음',
+    '2026. 12. 15.까지 결과 통지(1일 + 14일). 늦어지면 그 전에 연장 사유와 새 기한을 통지'],
+  ['4', '적극행정과 법령 해석', ['공공의 이익을 위해 적극적으로 추진', '법령 내용에 의문이 있으면 소관 중앙행정기관에 해석 요청(제40조)', '고의나 중대한 과실이 없는 적극행정은 징계 면제 규정 있음(「지방공무원법」 제75조의2)'],
+    '법령이 모호해 새 지원 방식을 써도 되는지 판단이 어려움',
+    '「전례가 없다」는 이유로 검토 없이 반려',
+    '법령 해석을 요청하거나 적극행정위원회에 의견을 구하고, 검토한 자료와 판단 이유를 남긴 뒤 추진'],
+] },
+{ k: '절차', n: '행정절차법', f: '행정절차법', u: '행정절차법', d: '처분·예고·행정지도를 하는 순서와 방법', c: [
+  ['17', '신청은 받고, 흠은 보완 요구', ['접수 보류·거부, 부당한 반려 금지', '흠이 있으면 상당한 기간을 정해 지체 없이 보완 요구', '기간 안에 보완하지 않으면 이유를 구체적으로 밝혀 반려 가능', '접수하면 접수증 교부(대통령령으로 정한 경우 제외)'],
+    '신혼부부 이자 지원 신청서에 소득 서류가 빠짐',
+    '「서류를 다 갖춰서 다시 오세요」 하고 돌려보냄',
+    '접수한 뒤 빠진 서류와 제출 기한을 적어 보완 요구. 처리기간을 늘릴 때는 한 번만, 사유와 예정일을 통지(제19조)', ['f']],
+  ['21', '불이익한 처분은 사전 통지와 의견 제출', ['처분 제목, 원인 사실, 내용, 근거, 의견 제출 방법과 기한을 미리 통지', '의견 제출 기간은 10일 이상을 고려해 정함', '인허가 취소, 신분·자격 박탈, 법인 설립허가 취소는 청문(제22조)', '청문은 시작 10일 전까지 통지'],
+    '의무 거주기간을 채우지 않은 사람에게 지원금을 환수하려 함',
+    '전화로 알린 뒤 바로 환수 고지서 발송',
+    '환수 사유와 금액 산출식, 근거 조문, 의견 제출 기한을 적은 사전 통지서를 보내고, 의견을 검토한 뒤 결정', ['g', 'h']],
+  ['23', '이유 제시: 무엇이 왜 문제인지', ['처분할 때 근거와 이유 제시', '신청을 모두 받아들인 경우, 단순·반복적이거나 경미해 이유를 명백히 아는 경우, 긴급한 경우는 예외', '예외라도 단순·반복·경미하거나 긴급한 처분은 당사자가 요청하면 제시'],
+    '공모사업 신청 단체를 선정에서 제외함',
+    '「심사 결과 선정되지 않았습니다」만 적음',
+    '근거 조문, 적용한 기준, 해당 사실을 함께 적음. 예: 「공고문 제3호의 자격 요건 중 관내 소재 기간 1년을 충족하지 못함(확인일 기준 8개월)」', ['i']],
+  ['24', '처분은 문서로, 담당자와 불복 방법까지', ['처분은 문서가 원칙. 전자문서는 당사자 동의나 전자 신청이 있을 때', '긴급하거나 경미하면 말·전화·문자 가능. 요청하면 지체 없이 문서 교부', '행정청, 담당자의 소속·성명·연락처 기재', '행정심판·행정소송 가능 여부, 절차, 기간 안내(제26조)'],
+    '현장 점검에서 불법 시설물을 발견함',
+    '「이번 주까지 철거하세요」라고 말로만 명령',
+    '현장에서는 사실 확인과 안내만 하고, 명령은 절차를 거쳐 문서로 통지. 문서 끝에 담당자 연락처와 불복 방법 기재', ['j']],
+  ['27의2', '제출된 의견은 검토하고 답하기', ['상당한 이유가 있으면 반영', '반영하지 않았고 당사자가 처분을 안 날부터 90일 이내에 요청하면 이유를 서면으로 설명', '말로 낸 의견은 요지와 진술자를 서면으로 기록(제27조)'],
+    '사전 통지를 받은 사람이 전화로 사정을 설명함',
+    '「서면이 아니라서 의견으로 볼 수 없다」고 답변',
+    '통화 요지, 진술자, 일시를 기록하고 반영 여부와 이유를 검토서에 적음'],
+  ['14', '송달: 도달해야 효력이 생김', ['우편, 교부, 정보통신망으로 송달. 전자 송달은 받는 사람이 동의한 경우만', '문서가 도달한 때 효력 발생(제15조)', '주소를 알 수 없거나 송달할 수 없으면 관보·공보·게시판·일간신문 중 하나 이상과 인터넷에 공고. 공고일부터 14일이 지나야 효력', '문서 이름, 받는 사람, 발송 방법과 날짜 기록 보존'],
+    '환수 통지서가 「수취인 불명」으로 돌아옴',
+    '한 번 보냈으니 통지한 것으로 처리',
+    '주소를 다시 확인해 재발송하고, 그래도 안 되면 개인정보를 가려 공고. 등기 등 발송 증거 보관'],
+  ['40의2', '확약은 문서로, 협의를 거친 뒤', ['신청할 수 있는 처분에 대해 앞으로 하겠다·하지 않겠다는 약속은 문서로', '다른 기관과 협의가 필요하면 확약 전에 협의', '지킬 수 없게 되면 지체 없이 당사자에게 통지'],
+    '투자기업이 「허가를 내주겠다는 확답」을 요구함',
+    '담당자가 문자로 「허가 문제없습니다」라고 답변',
+    '허가 부서와 관계기관 협의를 마친 뒤, 결재를 받은 문서로만 확약. 협의 전이면 진행 상황만 안내'],
+  ['41', '조례·규칙 입법예고', ['법령등(조례·규칙 포함)을 제정·개정·폐지하려면 예고', '자치법규 예고기간은 20일 이상(제43조)', '제출된 의견은 존중해 처리하고, 낸 사람에게 결과 통지(제44조)', '예고 뒤 중요한 내용이 바뀌면 그 부분을 다시 예고', '단순 자구 변경, 상위 법령의 단순 집행 등은 생략 가능'],
+    '소관 조례를 급히 고쳐야 해 예고 기간을 줄이자는 의견이 나옴',
+    '사유를 검토하지 않고 5일만 예고',
+    '20일을 확보하도록 의회 일정을 거꾸로 계산. 생략하거나 줄이려면 해당 사유를 결재 문서에 적고 법제 부서와 확인'],
+  ['46', '정책·계획 행정예고', ['정책, 제도, 계획을 세우거나 바꾸면 예고', '예고기간 20일 이상. 긴급하면 줄일 수 있으나 10일 이상', '긴급한 경우, 단순 집행, 국민의 권리·의무나 일상생활과 관련이 없는 경우 등은 생략 가능', '국민의 권리·의무에 직접 영향을 주는 계획은 관련 이익을 비교(제40조의4)'],
+    '정주 여건 개선 계획에 토지 이용을 제한하는 내용이 들어감',
+    '내부 방침으로 확정한 뒤 주민에게 통보',
+    '행정예고로 의견을 받고, 주민·토지 소유자·공익 사이의 비교 검토를 계획서에 기록'],
+  ['48', '행정지도: 권고는 권고로', ['필요한 최소한도, 부당한 강요 금지', '따르지 않았다는 이유로 불이익 금지', '취지, 내용, 신분을 밝히고, 상대방이 서면을 요구하면 교부(제49조)'],
+    '마을에 행사 참여를 권하면서 참여율이 낮은 마을을 지원 대상에서 빼려 함',
+    '「참여하지 않으면 내년 사업에서 불이익이 있다」고 안내',
+    '자율 참여임을 밝히고 불이익을 연결하지 않음. 지원 기준에 넣어야 한다면 공고된 기준으로 따로 정함', ['k']],
+  ['40의3', '위반 사실 공표와 오류 정정', ['공표는 법률에 근거하고, 사전에 증거를 확인하고 당사자에게 의견 제출 기회 부여', '공표가 사실과 다르면 같은 방법으로 같은 기간 이상 정정', '처분서의 오기·계산 착오는 지체 없이 정정하고 통지(제25조)'],
+    '환수 통지서의 금액 계산이 틀린 것을 발견함',
+    '「다음 고지 때 바로잡겠다」며 그대로 둠',
+    '바로 고쳐서 다시 통지하고, 고친 금액의 산출식을 함께 적음'],
+] },
+{ k: '업무', n: '행정업무운영규정', f: '행정업무의 운영 및 혁신에 관한 규정', u: '행정업무의운영및혁신에관한규정', d: '문서 작성·결재·발송·인계 방법', c: [
+  ['7', '문서는 쉽고 정확하게', ['어문규범에 맞는 한글로 간결하고 명확하게', '일반화되지 않은 약어와 전문용어는 피하고, 필요하면 괄호에 원어', '날짜는 온점, 시각은 24시각제와 쌍점(예: 2026. 12. 28. 14:00)', '개방형 문서 형식으로 요지와 키워드를 포함해 작성(제5조)'],
+    '정책 보고서에 「MRO 클러스터 FS 착수」라고 씀',
+    '약어를 풀지 않고 그대로 발송',
+    '「항공기 정비(MRO) 산업단지 타당성 조사 착수」처럼 풀어 쓰고, 첫머리에 요지와 키워드를 적음'],
+  ['6', '문서가 효력을 갖는 때', ['결재권자가 서명(전자 서명 포함)해 결재하면 성립', '받는 사람에게 도달하면 효력 발생', '공고문서는 따로 정하지 않으면 고시·공고한 날부터 5일이 지난 때 효력'],
+    '공고문에 효력 발생일을 적지 않음',
+    '공고한 날부터 바로 적용',
+    '공고문에 시행일을 분명히 적음. 적지 않았다면 5일이 지난 뒤부터 적용'],
+  ['9', '검토와 협조, 다른 의견은 적기', ['결재 전에 보조·보좌기관의 검토', '다른 부서 업무와 관련되면 그 부서의 협조', '의견이 다르면 기안문을 고치거나 기안문·별지에 의견 표시'],
+    '군비 부담이 있는 공모 신청서를 급히 결재받아야 함',
+    '예산 부서 협조를 빼고 결재한 뒤 알림',
+    '예산·법제 등 관련 부서를 협조자로 넣고, 「군비 확보 조건부 동의」 같은 의견도 기안문이나 별지에 그대로 남김'],
+  ['10', '전결권자를 임의로 올리거나 내리지 않기', ['위임전결 사항은 훈령이나 규칙으로 정함', '결재권자가 없으면 직무대리자가 대결하고, 중요한 문서는 나중에 보고', '전결권자를 올리거나 내려 기안·검토·결재하면 징계 등 조치 대상(제67조)'],
+    '담당관 전결 사항인데 민감한 사안이라 팀장 선에서 끝내려 함',
+    '전결 규정과 다르게 결재선 지정',
+    '전결 규정대로 결재선을 지정. 헷갈리면 이 프로그램의 「전결권한」에서 확인. 부재 중이면 대결로 처리하고 사후 보고'],
+  ['11', '결재한 문서는 바로 등록', ['문서를 생산하면 지체 없이 생산등록번호를 받아 등록', '등록하지 않으면 징계 등 조치 대상(제67조)', '기안부터 보존까지 전자문서시스템이나 업무관리시스템에서 처리(제5조)'],
+    '업무 협의 결과를 메신저와 개인 파일로만 보관함',
+    '담당자가 바뀌면서 근거 자료가 사라짐',
+    '결정 사항은 내부결재나 회의 결과보고로 만들어 등록. 메신저 대화는 문서로 옮겨 정리'],
+  ['17', '결재받은 문서는 마음대로 고치지 않기', ['일부를 지우거나 고치면 다시 작성해 결재', '종이문서의 명백한 오기 등 경미한 사항만 정해진 방법으로 수정', '이미 보낸 문서의 받는 곳을 바꾸거나 더하려면 처리과장의 승인(제15조)'],
+    '결재 뒤 붙임 표의 금액이 틀린 것을 발견함',
+    '붙임 파일만 몰래 바꿔 다시 보냄',
+    '고친 문서를 다시 결재받고, 이미 보낸 곳에는 「정정 통보」로 바뀐 내용을 알림'],
+  ['13', '발신 명의와 발송 방법', ['대외 문서의 발신 명의는 행정기관의 장(군수), 기관 안의 부서끼리는 부서장', '내부결재 문서에는 발신 명의를 적지 않음', '행정기관이 아닌 곳에는 홈페이지나 공무원에게 부여된 전자우편 등 공무원임을 확인할 수 있는 방법으로 발송(제16조)', '중요한 문서는 등기 등 발송을 증명할 수 있는 방법(제16조)'],
+    '기업에 검토 의견을 빨리 보내야 함',
+    '개인 전자우편이나 개인 메신저로 의견서 전송',
+    '결재 후 군수 명의 문서로, 업무용 전자우편이나 문서 시스템을 이용해 발송'],
+  ['18', '접수한 문서는 기한을 정해 처리', ['처리과에서 접수하고 접수일시와 등록번호 표시', '처리담당자에게 인계, 필요하면 공람', '결재권자는 처리기한과 방법을 지시하고 담당자를 따로 지정할 수 있음', '업무협조를 늦춘 책임이 있으면 징계 등 조치 대상(제67조)'],
+    '도에서 온 자료 제출 공문이 우리 팀 업무인지 분명하지 않음',
+    '「우리 업무가 아니다」라며 며칠 동안 두었다가 넘김',
+    '받은 날 바로 담당을 협의하고, 정해지지 않으면 결재권자에게 담당 지정을 요청'],
+  ['61', '인계·인수는 시스템으로 빠짐없이', ['조직 개편, 인사발령, 업무분장 조정 때 업무의 모든 사항이 구체적으로 나타나게 작성', '업무관리시스템이나 전자문서시스템 이용', '되풀이되는 업무는 업무편람 작성·활용(제62조)'],
+    '정기 인사로 기금 담당자가 바뀜',
+    '말로만 설명하고 비밀번호와 파일 위치를 알려 줌',
+    '진행 중인 사업, 집행 잔액, 제출 기한, 미결 민원, 관련 문서번호를 인계서에 적어 시스템으로 인계'],
+  ['63', '정책실명과 회의 기록', ['주요 정책의 참여자 소속·직급·성명·의견과 계획서·보고서를 기록·관리', '정책 결정 회의는 일시, 참석자, 발언내용, 결정사항 등을 기록', '보도자료에는 담당부서, 담당자, 연락처 기재'],
+    '현안회의에서 사업 방향이 바뀌었는데 기록이 없음',
+    '나중에 「누가 결정했는지 모른다」는 상황이 됨',
+    '회의 당일 결과보고를 작성해 결정 내용, 이유, 다른 의견까지 적고 등록'],
+  ['54', '정책연구 결과 공개', ['지방자치단체의 정책연구 결과는 조례에 따라 정책연구관리시스템에 공개', '「공공기관의 정보공개에 관한 법률」의 비공개 정보는 제외'],
+    '인구정책 연구용역이 끝남',
+    '책자만 받아 보관하고 공개 여부를 검토하지 않음',
+    '공개 대상인지 조례로 확인해 등록하고, 비공개 부분은 근거를 적어 가림'],
+] },
+{ k: '의무', n: '공무원 의무', f: '지방공무원법', u: '지방공무원법', d: '4대 기본법과 함께 지켜야 할 신분상 의무', c: [
+  ['48', '성실의 의무', ['법규를 지키며 성실히 직무 수행', '직무 태만은 징계 사유(제69조)'],
+    '보조금 정산 기한을 놓침', '늦은 사실을 숨기고 날짜를 거꾸로 적음', '바로 보고하고 지연 사유와 보완 계획을 문서로 남김'],
+  ['49', '복종의 의무와 의견 진술', ['소속 상사의 직무상 명령에 복종', '명령에 대한 의견을 진술할 수 있음', '종교에 따른 차별을 명령하면 따르지 않을 수 있음(제51조의2)'],
+    '특정 업체가 선정되도록 평가표를 고치라는 지시를 받음', '지시라는 이유로 점수를 바꿈', '근거 조문을 들어 어렵다는 의견을 말하고 기록을 남김. 계속되면 감사 부서 상담이나 신고', ['l']],
+  ['51', '친절·공정, 종교 중립', ['주민 전체의 봉사자로서 친절하고 공정하게', '종교에 따른 차별 없이 직무 수행(제51조의2)'],
+    '아는 사람이 지원사업 순서를 앞당겨 달라고 부탁함', '「한 번만」이라며 먼저 처리', '접수 순서와 기준대로 처리하고, 누구에게나 같은 안내문으로 설명'],
+  ['52', '비밀 엄수', ['직무상 알게 된 비밀을 지킴'],
+    '개발 예정지를 묻는 지인의 연락을 받음', '「곧 발표되니 참고하라」며 위치를 알려 줌', '공개된 내용만 안내. 발표 전 자료는 개인 메신저나 외부 저장소에 올리지 않음'],
+  ['53', '청렴의 의무', ['직무와 관련한 사례·증여·향응을 주거나 받지 않음. 간접적인 경우도 같음', '직무 관계가 없더라도 소속 상사에게 선물하거나 소속 공무원에게 받지 않음'],
+    '용역업체가 명절 선물을 사무실로 보냄', '「작은 선물」이라며 나누어 가짐', '바로 돌려보내고 감사 부서(청탁방지담당관)에 신고. 돌려준 기록을 남김'],
+  ['50', '직장 이탈 금지', ['상사의 허가나 정당한 이유 없이 직장을 떠나지 않음'],
+    '출장이 일찍 끝나 개인 일을 보려 함', '출장 시간 그대로 두고 개인 일을 봄', '복귀하거나 남은 시간은 연가·외출로 신청'],
+  ['56', '영리 업무·겸직', ['공무 외 영리 업무 금지', '다른 직무를 겸하려면 소속 기관장의 허가'],
+    '주말에 강의를 하거나 영상 채널로 수익을 얻으려 함', '근무 외 시간이라 괜찮다고 보고 시작', '시작 전에 인사 부서에 겸직 허가 대상인지 확인하고 신청'],
+  ['57', '정치적 중립', ['정당·정치단체 결성에 관여하거나 가입 금지', '선거에서 특정 정당·후보를 지지·반대하기 위한 투표 권유, 서명운동, 게시물, 모금 등 금지', '다른 공무원에게 시키는 것도 금지'],
+    '지인이 단체 대화방에 올린 후보 지지 글을 널리 알려 달라고 함', '업무 단체방에 옮겨 적음', '참여하지 않음. 누리소통망의 공감·공유도 문제가 될 수 있어 선거관리위원회나 감사 부서에 확인'],
+  ['58', '공무 외 집단행위 금지', ['노동운동이나 그 밖의 공무 외 집단행위 금지. 사실상 노무 종사자는 예외', '노동조합 활동은 「공무원의 노동조합 설립 및 운영 등에 관한 법률」을 따로 확인'],
+    '근무시간에 개인 단체의 항의 모임 참여를 권유받음', '여러 직원이 함께 자리를 비우고 참여', '근무시간 집단행동은 하지 않고, 의견은 고충 상담이나 직장협의회 등 정해진 통로로 제출'],
+  ['55', '품위 유지', ['직무 안팎에서 품위를 손상하는 행위 금지', '징계 시효는 3년. 금품 관련 등은 5년, 성 관련 비위는 10년(제73조의2)'],
+    '회식 뒤 음주운전을 하려 함', '「가까운 거리」라며 운전', '차를 두고 대중교통이나 대리운전 이용. 동료도 함께 말림'],
+  ['67의4', '신고자 보호', ['신고를 막거나 취소하도록 강요 금지', '신고를 이유로 불이익 금지', '신고자가 누구인지 알 수 있는 사실을 동의 없이 알리지 않음'],
+    '부서의 예산 집행 문제가 신고된 사실을 알게 됨', '누가 신고했는지 찾으려 함', '신고자를 추측하거나 말하지 않고, 자료 요청에 사실대로 협조'],
+] },
+];
+/* 대분류 → 중분류 → [법, 조]. 모든 수칙은 한 곳에만 넣음 */
+const T = [
+  ['민원·상담', '신청을 받고 묻는 말에 답할 때', [
+    ['접수와 보완', '접수부터 하고, 빠진 것은 기한을 정해 보완 요구', ['절차17']],
+    ['상담과 답변', '확인되지 않은 일은 확답하지 않고 문서로 회신', ['기본12', '절차40의2', '자치15']],
+    ['공정한 응대', '아는 사람이라고 먼저 해 주지 않고, 기준은 공개', ['의무51', '자치17']],
+    ['의견·이의신청', '받은 날을 기록하고 이의신청은 14일 이내에 결과 통지', ['기본36', '절차27의2']]]],
+  ['지원·처분', '대상자를 고르고, 돈을 주거나 되돌려 받을 때', [
+    ['대상자 선정', '공고한 기준으로만 평가하고, 근거 없는 의무는 넣지 않기', ['기본9', '기본8']],
+    ['조건 붙이기', '사업과 직접 관련된 최소한의 조건만', ['기본13']],
+    ['불이익 처분 절차', '사전 통지 → 의견 제출(취소는 청문) → 결정', ['절차21', '기본10']],
+    ['통지서 작성·발송', '근거와 이유, 담당자, 불복 방법을 적어 문서로 보내기', ['절차23', '절차24', '절차14']],
+    ['취소·환수·정정', '누구 잘못인지 나누고 불이익과 공익을 비교', ['기본18', '기본23', '절차40의3']],
+    ['적용 시점과 기간', '처분할 때의 법령을 적용하고, 끝나는 날을 문서에 적기', ['기본14', '기본6']]]],
+  ['조례·정책', '조례를 고치고 계획을 세울 때', [
+    ['조례로 할 수 있는 일', '의무나 벌칙은 법률의 위임부터 확인', ['자치28', '자치12']],
+    ['예고와 공포', '입법예고 20일 → 의회 의결 → 20일 이내 공포', ['절차41', '자치32']],
+    ['계획 수립과 기록', '행정예고 20일, 회의와 결정 이유는 기록', ['절차46', '업무63', '업무54']],
+    ['권고와 협조 요청', '따르지 않아도 불이익을 주지 않기', ['절차48']],
+    ['적극행정', '모호하면 해석을 요청하고 판단 이유를 남기기', ['기본4']]]],
+  ['예산·의회', '돈을 쓰고, 의회와 일하고, 사무를 맡길 때', [
+    ['의회 의결', '군이 새로 부담하는 약속은 서명 전에 의결 대상인지 확인', ['자치47']],
+    ['예산 집행', '의결된 목적과 금액 안에서, 바뀌면 추경', ['자치142']],
+    ['자료 제출과 답변', '기한 안에 내고, 못 내는 부분은 사유를 문서로', ['자치48']],
+    ['위임·위탁', '주민의 권리·의무를 정하는 일은 민간에 맡기지 않기', ['자치117']]]],
+  ['문서·결재', '기안하고, 결재받고, 보내고, 넘겨줄 때', [
+    ['문서 작성', '쉬운 말로, 요지부터, 날짜와 숫자는 정해진 방법으로', ['업무7']],
+    ['협조와 결재', '관련 부서 협조를 받고, 전결권자를 바꾸지 않기', ['업무9', '업무10']],
+    ['등록과 수정', '결재하면 바로 등록, 고치면 다시 결재', ['업무11', '업무17']],
+    ['발송과 접수', '업무용 수단으로 보내고, 받은 문서는 바로 담당 지정', ['업무13', '업무6', '업무18']],
+    ['인계·인수', '사업, 잔액, 기한을 시스템으로 빠짐없이', ['업무61']]]],
+  ['복무·청렴', '공무원으로서 늘 지킬 것(「지방공무원법」)', [
+    ['성실과 지시', '부당한 지시에는 의견을 말하고 기록', ['의무48', '의무49']],
+    ['청렴과 비밀', '받지 않고, 알게 된 것을 말하지 않기', ['의무53', '의무52']],
+    ['근무와 겸직', '자리를 비우거나 다른 일을 하려면 먼저 허가', ['의무50', '의무56']],
+    ['정치 중립·집단행위', '지지·반대 글을 옮기거나 권유하지 않기', ['의무57', '의무58']],
+    ['품위와 신고자 보호', '음주운전 금지, 신고자를 찾거나 말하지 않기', ['의무55', '의무67의4']]]],
+];
+const jo = (a) => '제' + a.replace(/의.*/, '') + '조' + (/의/.test(a) ? a.slice(a.indexOf('의')) : '');
+const law = (k) => L.find((x) => x.k === k), SP = (x) => [x.slice(0, 2), x.slice(2)], find = (x) => { const [k, a] = SP(x), l = law(k); return [l, l.c.find((c) => c[0] === a)]; };
+const LS = L.filter((x) => x.k !== '의무'), HEAD = document.getElementById('base4');
+let cur = '전체';
+const A = (u, t, c) => '<a' + (c ? ' class="' + c + '"' : '') + ' href="' + esc(encodeURI(u)) + '" target="_blank" rel="noopener">' + t + '<span aria-hidden="true"> ↗</span></a>';
+const card = (l, c) => '<article class="bc"><h5>' + esc(c[1]) + '</h5><p class="bj">' + A('https://www.law.go.kr/법령/' + l.u + '/' + jo(c[0]), '「' + (l.k === '업무' ? '행정업무운영규정' : l.f) + '」 ' + jo(c[0])) + '</p>' +
+  '<ul class="br">' + c[2].map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>' +
+  '<div class="bs"><p><b>사례</b>' + esc(c[3]) + '</p><p class="no"><b>✕ 잘못된 처리</b>' + esc(c[4]) + '</p><p class="ok"><b>○ 바른 처리</b>' + esc(c[5]) + '</p></div>' +
+  (c[6] || []).map((p) => '<p class="bp"><b>대법원 ' + PREC[p][0] + '</b> ' + esc(PREC[p][1]) + ' ' + A('https://www.law.go.kr/판례/(' + PREC[p][0] + ')', '판결문') + '</p>').join('') + '</article>';
+const cards = (a) => '<div class="bcs' + (a.length === 1 ? ' one' : '') + '">' + a.map((x) => card(...find(x))).join('') + '</div>';
+const draw = () => {
+  const l = law(cur), n = T.findIndex((t) => t[0] === cur), t = T[n];
+  const bt = (k, h, c) => '<button data-b="' + k + '" class="' + (c || '') + (k === cur ? ' on' : '') + '" aria-pressed="' + (k === cur) + '">' + h + '</button>';
+  BOX.innerHTML = '<div class="bsub" role="group" aria-label="대분류 고르기">' + bt('전체', '전체 보기') + T.map((x, i) => bt(x[0], '<i>' + (i + 1) + '</i>' + x[0])).join('') + '</div>' +
+    (HEAD ? '' : '<div class="bsub blaw" role="group" aria-label="법으로 보기">' + LS.map((x) => bt(x.k, x.n)).join('') + '</div>') +
+    (l ? '<div class="bh"><div><h3>「' + l.f + '」 수칙</h3><p>' + l.d + '</p></div>' + A('https://www.law.go.kr/법령/' + l.u, '법제처 전문', 'bf') + '</div>' +
+        T.map((x, i) => { const a = x[2].flatMap((m) => m[2]).filter((y) => SP(y)[0] === cur); return a.length ? '<section class="bm"><h4><i>' + (i + 1) + '</i>' + x[0] + '</h4>' + cards(a) + '</section>' : ''; }).join('')
+      : t ? '<div class="bh"><div><h3>' + (n + 1) + '. ' + t[0] + '</h3><p>' + t[1] + '</p></div></div>' + t[2].map((m, j) => '<section class="bm" id="bm-' + n + '-' + j + '"><h4><i>' + (n + 1) + '-' + (j + 1) + '</i>' + m[0] + '</h4><p class="bk">' + esc(m[1]) + '</p>' + cards(m[2]) + '</section>').join('')
+      : '<div class="bh"><div><h3>공무원 행동 수칙</h3><p>지금 하는 일을 눌러 상세 수칙과 사례 확인</p></div></div><div class="ball">' + T.map((x, i) => '<section class="bg0"><button class="bgh" data-b="' + x[0] + '"><i>' + (i + 1) + '</i><b>' + x[0] + '</b><span>' + x[1] + '</span></button>' + x[2].map((m, j) => '<button class="bw" data-b="' + x[0] + '" data-a="' + i + '-' + j + '"><b>' + m[0] + '</b><span>' + esc(m[1]) + '</span></button>').join('') + '</section>').join('') + '</div>') +
+    '<p class="bn">※ 조문은 2026. 12. 28. 법제처 현행 법령 기준. 「사례」는 이해를 돕기 위해 만든 가상 사례이고 「대법원」은 실제 판례(일부는 옛 법령에 따른 판결). 실제 처리는 개별 법령·조례와 법제·감사 부서 확인 필요' + (cur === '자치' ? '. 「지방자치법」은 2027. 4. 14.과 10. 14.에 개정 조문 시행 예정(통장·이장의 임무, 지방자치단체 사이의 협약 등)' : '') + '</p>';
+  if (HEAD) HEAD.querySelectorAll('[data-b]').forEach((b) => { const on = document.body.dataset.tab === 'base' && (b.dataset.b === cur || (b.dataset.b === '전체' && !law(cur))); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+};
+const top = () => { (getComputedStyle(document.body).overflowY === 'auto' ? document.body : window).scrollTo(0, 0); scrollTo(0, 0); };
+const show = (k, a) => { cur = law(k) || T.some((t) => t[0] === k) ? k : '전체'; draw(); const e = a && document.getElementById('bm-' + a); if (e) e.scrollIntoView({ block: 'start' }); else top(); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#home [data-b],#baseBox [data-b]');
+  if (!b) { if (e.target.closest('.tab,#teams [data-t]')) setTimeout(draw, 0); return; }
+  if (window.MLAB_SHELL && window.MLAB_SHELL.base) return window.MLAB_SHELL.base(b.dataset.b, b.dataset.a);
+  document.querySelectorAll('.pane').forEach((p) => { p.hidden = p.id !== 'base'; });
+  document.querySelectorAll('.tab').forEach((x) => x.classList.remove('on')); document.body.dataset.tab = 'base';
+  show(b.dataset.b, b.dataset.a);
+});
+window.MLAB_BASE = { show };
+draw();
+})();
+</script>
 <script>(() => {
 const $ = (id) => document.getElementById(id), W = window.MLAB_WATCH, F = window.MLAB_FEED, esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const COL = ['#5c6b7a', '#0b2e66', '#123d7e', '#1a55a3', '#2270cc', '#1f78b4'], TITLE = { news: '새 소식', laws: '법률별 현황', law: '법률별 현황', flow: '입법 흐름도', jg: '전결권한', help: '사용법' };
+const COL = ['#5c6b7a', '#0b2e66', '#123d7e', '#1a55a3', '#2270cc', '#1f78b4'], TITLE = { news: '새 소식', laws: '법률별 현황', law: '법률별 현황', flow: '입법 흐름도', jg: '전결권한', help: '사용법', base: '행동 수칙' };
 const pos = {}; let cur = '';
 const home = () => {
   const c = W.data() ? F.counts() : {};
@@ -1173,9 +1490,10 @@ const route = () => {
   document.querySelectorAll('.scr').forEach((e) => { e.hidden = e.dataset.s !== (s === 'laws' || s === 'news' ? 'watch' : s); });
   document.querySelectorAll('.bnav button').forEach((b) => { const on = b.dataset.nav === s; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'home') home();
-  else { $('cTitle').textContent = TITLE[k]; $('crumb').hidden = false; $('cBack').textContent = v === 'law' ? '← 목록' : '← 처음'; }
+  else { $('cTitle').textContent = TITLE[k]; $('crumb').hidden = false; $('cBack').textContent = v === 'law' || (v === 'base' && arg && arg !== '전체') ? '← 목록' : '← 처음'; }
   $('crumb').hidden = v === 'home';
   if (s === 'news' || s === 'laws') { W.setView(s === 'news' ? 'news' : 'law'); $('newsOnly').hidden = s !== 'news'; $('lawList').hidden = v === 'law'; $('lawDetail').hidden = v !== 'law'; $('pick').hidden = v === 'law'; $('lawOpt').hidden = v !== 'law' && !W.query(); if (v === 'law' && arg) W.setLaw(arg); if (s === 'laws' && v !== 'law' && W.query()) { $('lawList').hidden = true; $('lawDetail').hidden = false; } }
+  if (s === 'base') { const [a, b] = (arg || '전체').split('~'); window.MLAB_BASE.show(a, b); if (b) { cur = h; moving = false; return; } }
   const key = h || 'home'; cur = key; scrollTo(0, moving ? 0 : pos[key] || 0); moving = false;
 };
 let moving = false;
@@ -1187,10 +1505,10 @@ document.addEventListener('click', (e) => {
   else if (it) { moving = true; W.setTeam('전체'); $('wq').value = ''; go('news'); setTimeout(() => { const x = F.show(it.dataset.item); if (x) x.scrollIntoView({ block: 'start' }); }, 60); }
   else if (lw) { moving = true; go('law=' + encodeURIComponent(lw.dataset.l)); }
 }, true);
-$('cBack').onclick = () => { if (location.hash.startsWith('#law=')) go('laws'); else go(''); };
+$('cBack').onclick = () => { if (location.hash.startsWith('#law=')) go('laws'); else if (location.hash.startsWith('#base=') && decodeURIComponent(location.hash) !== '#base=전체') go('base=' + encodeURIComponent('전체')); else go(''); };
 $('wq').addEventListener('input', () => setTimeout(() => { if (location.hash.startsWith('#laws')) { const q = W.query(); $('lawList').hidden = !!q; $('lawDetail').hidden = !q; $('lawOpt').hidden = !q; } }, 220));
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - at > 18e5) { at = Date.now(); W.reload(); } }); let at = Date.now();
-window.MLAB_SHELL = { home: () => { if (document.body.classList.contains('is-home')) home(); } };
+window.MLAB_SHELL = { base: (k, a) => { moving = true; go('base=' + encodeURIComponent(k) + (a ? '~' + a : '')); }, home: () => { if (document.body.classList.contains('is-home')) home(); } };
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 route();
 })();
