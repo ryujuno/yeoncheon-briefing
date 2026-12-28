@@ -918,7 +918,13 @@ const OPEN_CALLS = [
    link:"https://www.hankyung.com/article/202612147890h",
    facts:[["접수","12. 28.~2027. 1. 15."],["규모","마을 4곳, 최대 3년 단계별 지원"],["대상","산촌지역 마을 운영조직"],["설명회","12. 23. 오후 2시(온라인)"]],
    points:["숲·경관·임산물·전통문화를 여행상품으로 만드는 마을을 뽑아 지원함","마을이 직접 신청하거나 관할 지자체를 거쳐 신청 가능","2027. 2월 말 최종 선정 예정"],
-   action:"연천군 읍·면이 「산림기본법」상 산촌에 해당하는지 확인한 뒤 희망 마을 안내 필요"}
+   action:"연천군 읍·면이 「산림기본법」상 산촌에 해당하는지 확인한 뒤 희망 마을 안내 필요"},
+  {id:"oc-muindrt27", source:"국토교통부·한국교통안전공단", date:"2026-12-28", start:"2027-01-11", due:"2027-03-05", teams:["균형발전팀"],
+   title:"2027년 무인 수요응답형 교통(DRT) 지원사업 공모(교통취약지역·시간대)",
+   link:"https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795461",
+   facts:[["구분","일반 공모사업(담당 경제교통과)"],["접수","2027. 1. 11.~3. 5."],["규모","전국 50개 노선·구역, 1곳당 연 최대 10억 원(국비 7억 + 지방비 3억), 최대 3년"],["접수처","경기도가 시·군, 자율주행 기업 등과 컨소시엄을 꾸려 신청"],["설명회","12. 29. 오후, 정부세종청사(누구나 참석)"],["문의","국토교통부 044-201-5424, 5425"]],
+   points:["농어촌·벽오지, 심야·새벽 시간대에 부르면 오는 자율주행 교통을 지원함(차량 임차비, 운영비)","임시운행허가 실적과 여객 유상운송 특례 실적이 있는 기관을 각각 포함해야 함","2027년 운전석, 2028년 조수석에 안전관리자가 타고 2029년 완전 무인 운행을 목표로 함","공모 방안은 의견수렴을 거쳐 2027. 1월 초 확정 예정"],
+   action:"경제교통과에서 경기도와 컨소시엄 참여 협의 필요, 수도권 군 지역도 국비 70%가 적용되는지 확인"}
 ];
 // 아직 접수가 시작되지 않은 공모(until 지나면 숨김)
 const SOON_CALLS = [
@@ -936,7 +942,7 @@ const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-$
 const dday = due => Math.round((new Date(due + "T00:00:00") - new Date(ymd(new Date()) + "T00:00:00")) / 864e5);
 function addOpenCalls(){
   D.items = D.items.filter(x => !x.open);
-  for (const c of OPEN_CALLS) if (dday(c.due) >= 0) D.items.push({...c, open:true, cat:"공모", kind:c.start && dday(c.start) > 0 ? `${+c.start.slice(5,7)}. ${+c.start.slice(8,10)}. 접수 시작` : "접수 중 공모", grp:c.id, teams:[], projects:[], kws:[], score:20,
+  for (const c of OPEN_CALLS) if (dday(c.due) >= 0) D.items.push({...c, open:true, cat:"공모", kind:c.start && dday(c.start) > 0 ? `${+c.start.slice(5,7)}. ${+c.start.slice(8,10)}. 접수 시작` : "접수 중 공모", grp:c.id, teams:c.teams || [], projects:[], kws:[], score:20,
     summary:[...c.points], gongmo:"지자체 대상 - 연천 신청 검토"});
   for (const x of D.items) if (x.open){ const r = (UD().규칙||[]).find(r => new RegExp(r[1], "i").test(x.title)); if (r) x.ud = [r[2], r[0]]; }
 }
