@@ -1643,21 +1643,30 @@ function dvDraw(p){
   if(d==='cf'){if(!ITEMS||String(ITEMS.year)!==String(YEAR)){p.innerHTML=dvBar()+ldBox('통계목 자료를');run('getItems',PIN,YEAR).then(function(x){ITEMS=dropDepositItems(x);if(VIEW==='dash')render()}).catch(function(m){p.innerHTML=dvBar()+'<div class="loading warn">'+esc(m)+'</div>'});return}p.innerHTML=dvBar()+dvTeams()+cfHtml()}
   else p.innerHTML=dvBar()+dvTeams()+yyHtml()}
 
-/* ── 이월 구분 ── */
+/* ── 이월 구분 ── 계약 금액과 처리 방침은 서버의 「이월 계약」 자료(tab: cf, 원)로.
+   rows=[[세부사업, 통계목코드, 부기, 계약했고 지출만 남은 돈]], plan=[[세부사업, 부기, 짧은 비고, 처리 내용]]. 기준 시각이 통계목 자료와 같을 때만 씀 */
 var CFK=['사고이월','명시이월','올해 예산'];
-function cfData(){var R=ITEMS.rows.filter(function(r){return !TEAM||r.team===TEAM}),G={};CFK.forEach(function(k){G[k]={k:k,b:0,s:0,n:0,L:[]}});
-  R.forEach(function(r){var g=G[/이월$/.test(r.sub||'')?r.sub:'올해 예산'];g.b+=r.budget;g.s+=r.spent;g.n++;if(r.budget-r.spent>=1)g.L.push(r)});
-  CFK.forEach(function(k){G[k].L.sort(function(a,b){return (b.budget-b.spent)-(a.budget-a.spent)})});return {G:G,has:ITEMS.rows.some(function(r){return /이월$/.test(r.sub||'')})}}
-function cfHtml(){var D=cfData(),G=D.G,T={b:0,s:0};CFK.forEach(function(k){T.b+=G[k].b;T.s+=G[k].s});
+function cfR(){rpLoad();return XRP.L.filter(function(x){return x.tab==='cf'&&String(x.year)===String(YEAR)})[0]}
+function cfKey(p,c,s){return key(p)+'|'+key(c).replace(/\D/g,'')+'|'+(s||'')}
+function cfData(){var R=ITEMS.rows.filter(function(r){return !TEAM||r.team===TEAM}),G={},C=cfR(),M=null,Q={};
+  if(C){(C.plan||[]).forEach(function(x){Q[key(x[0])+'|'+x[1]]=x});if(C.asOf===ITEMS.asOf){M={};C.rows.forEach(function(x){M[cfKey(x[0],x[1],x[2])]=x[3]})}}
+  CFK.forEach(function(k){G[k]={k:k,b:0,s:0,c:0,n:0,L:[],q:[]}});
+  R.forEach(function(r){var g=G[/이월$/.test(r.sub||'')?r.sub:'올해 예산'],x=r.budget-r.spent,c=M?Math.max(0,Math.min(x,M[cfKey(r.project,r.code,r.sub)]||0)):0,q=Q[key(r.project)+'|'+(r.sub||'')];
+    g.b+=r.budget;g.s+=r.spent;g.c+=c;g.n++;if(x>=1){g.L.push({r:r,c:c,q:q});if(q)g.q.push(q)}});
+  CFK.forEach(function(k){G[k].L.sort(function(a,b){return (b.r.budget-b.r.spent)-(a.r.budget-a.r.spent)})});return {G:G,M:!!M,has:ITEMS.rows.some(function(r){return /이월$/.test(r.sub||'')})}}
+function cfHtml(){var D=cfData(),G=D.G,M=D.M,T={b:0,s:0,c:0};CFK.forEach(function(k){T.b+=G[k].b;T.s+=G[k].s;T.c+=G[k].c});
   if(!D.has)return '<section class="xb"><h2>이월 구분</h2><p>이 연도의 자료에는 이월 구분이 없습니다. 이호조 통계목별조회 엑셀을 넣을 때 함께 저장됩니다.</p></section>';
-  var cr=G['사고이월'].b-G['사고이월'].s+G['명시이월'].b-G['명시이월'].s,all=T.b-T.s,H=[['구분'],['예산현액','hm'],['실집행액'],['잔액'],['집행률']];
+  var cr=G['사고이월'].b-G['사고이월'].s+G['명시이월'].b-G['명시이월'].s,all=T.b-T.s;
+  var hd=function(n){return M?[[n],['예산현액','hm'],['실집행액','hm'],['잔액'],['계약됨'],['계약 안 됨']]:[[n],['예산현액','hm'],['실집행액'],['잔액'],['집행률']]};
+  var vs=function(n,b,s,c){return M?[n,u(b),u(s),u(b-s),u(c),'<b>'+u(b-s-c)+'</b>']:[n,u(b),u(s),'<b>'+u(b-s)+'</b>',pct(s,b).toFixed(1)+'%']};
   return '<section class="xb"><div class="dvh"><h2>'+esc(YEAR)+'년 잔액<em>'+(ITEMS.asOf?kdate(ITEMS.asOf)+' 기준 · ':'')+UNIT+'</em></h2><button class="mini" onclick="cfHwpx()">한글로 내려받기</button></div>'+
-    dvChip([['남은 돈',xeok(all/1000),1],['작년에서 넘어온 돈',xeok(cr/1000)],['올해 예산',xeok((all-cr)/1000)]])+
-    dvTbl(H,CFK.slice().reverse().map(function(k){var g=G[k];return {v:[k,u(g.b),u(g.s),'<b>'+u(g.b-g.s)+'</b>',pct(g.s,g.b).toFixed(1)+'%']}}).concat([{k:'me',v:['합계',u(T.b),u(T.s),'<b>'+u(all)+'</b>',pct(T.s,T.b).toFixed(1)+'%']}]))+
-    '<p class="xn">잔액에는 이미 계약해서 곧 나갈 돈도 들어 있습니다. 내년으로 넘길 금액은 계약 여부를 확인해 정해야 합니다.</p></section>'+
+    dvChip(M?[['남은 돈',xeok(all/1000)],['계약됨',xeok(T.c/1000)],['계약 안 됨',xeok((all-T.c)/1000),1]]:[['남은 돈',xeok(all/1000),1],['작년에서 넘어온 돈',xeok(cr/1000)],['올해 예산',xeok((all-cr)/1000)]])+
+    dvTbl(hd('구분'),CFK.slice().reverse().map(function(k){var g=G[k];return {v:vs(k,g.b,g.s,g.c)}}).concat([{k:'me',v:vs('합계',T.b,T.s,T.c)}]))+
+    '<p class="xn">'+(M?'계약됨은 이호조 원인행위액에서 실집행액을 뺀 돈으로, 계약이나 지출 결정을 마치고 나갈 일만 남은 금액입니다.':'잔액에는 이미 계약해서 곧 나갈 돈도 들어 있습니다. 내년으로 넘길 금액은 계약 여부를 확인해 정해야 합니다.')+'</p></section>'+
     CFK.map(function(k){var g=G[k],L=g.L,m=k==='올해 예산'&&!DVA&&L.length>12,done=g.n-L.length;if(!g.n)return '';
-      return '<section class="xb"><h2>'+k+(k==='올해 예산'?'':' 잔액')+'<em>남은 통계목 '+L.length+'건</em></h2>'+(k==='사고이월'&&L.length?'<div class="xy"><b>확인</b><p>이미 한 번 넘어온 돈이라 다시 넘기기 어려울 수 있음. 올해 안에 집행할 수 있는지 재정부서에 먼저 확인할 필요</p></div>':'')+
-        (L.length?dvTbl([['세부사업'],['예산현액','hm'],['실집행액'],['잔액'],['집행률']],(m?L.slice(0,12):L).map(function(r){return {v:[dvNm(r.project,r.team+' · '+r.item),u(r.budget),u(r.spent),'<b>'+u(r.budget-r.spent)+'</b>',pct(r.spent,r.budget).toFixed(1)+'%']}})):'<p>모두 집행했습니다.</p>')+
+      return '<section class="xb"><h2>'+k+(k==='올해 예산'?'':' 잔액')+'<em>남은 통계목 '+L.length+'건</em></h2>'+g.q.map(function(q){return '<div class="xy"><b>처리</b><p>'+esc(q[0])+' : '+esc(q[3])+'</p></div>'}).join('')+
+        (k==='사고이월'&&L.length>g.q.length?'<div class="xy"><b>확인</b><p>이미 한 번 넘어온 돈이라 다시 넘기기 어려울 수 있음. 올해 안에 집행할 수 있는지 재정부서에 먼저 확인할 필요</p></div>':'')+
+        (L.length?dvTbl(hd('세부사업'),(m?L.slice(0,12):L).map(function(x){var r=x.r;return {v:vs(dvNm(r.project,r.team+' · '+r.item+(x.q?' · '+x.q[2]:'')),r.budget,r.spent,x.c)}})):'<p>모두 집행했습니다.</p>')+
         (m?'<button class="mini rpm" onclick="DVA=true;render()">나머지 '+(L.length-12)+'건 더 보기</button>':'')+(done&&L.length?'<p class="xn">모두 집행한 '+done+'건은 뺐습니다.</p>':'')+'</section>'}).join('')}
 
 /* ── 작년 대비 ── C.rows=[팀, 세부사업, 작년, 예산안, 확정, 비고], C.gone=[팀, 세부사업, 작년, 비고] */
@@ -1678,11 +1687,13 @@ function dvFile(o,name){if(inKakao()){alert('카카오톡 안에서는 한글 �
   if(!window.JSZip){alert('한글 파일 만들기 도구를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');return}
   var t=new Date(),yy=String(t.getFullYear()).slice(2)+('0'+(t.getMonth()+1)).slice(-2)+('0'+t.getDate()).slice(-2);
   tblHwpx(o).then(function(b){return saveHwpx(b,yy+'_'+name+'_v1.hwpx')}).then(function(m){toast(m)}).catch(function(e){alert('한글 파일을 만들지 못했습니다: '+(e&&e.message||e))})}
-function cfHwpx(){var D=cfData(),G=D.G,U=hx(),n=function(v){return comma(v/U[0])},pc=function(s,b){return pct(s,b).toFixed(1)},T=[0,0],R=[];CFK.forEach(function(k){T[0]+=G[k].b;T[1]+=G[k].s});
-  R.push({k:'tot',v:['합계',n(T[0]),n(T[1]),n(T[0]-T[1]),pc(T[1],T[0])]});
-  CFK.forEach(function(k){var g=G[k];if(!g.n)return;R.push({k:'grp',v:[k,n(g.b),n(g.s),n(g.b-g.s),pc(g.s,g.b)]});g.L.forEach(function(r){R.push({v:[r.project+' · '+r.item,n(r.budget),n(r.spent),n(r.budget-r.spent),pc(r.spent,r.budget)]})})});
-  var cr=G['사고이월'].b-G['사고이월'].s+G['명시이월'].b-G['명시이월'].s,al=T[0]-T[1],who=TEAM||XME;
-  dvFile({title:'□ '+YEAR+'년 '+who+' 이월 구분별 집행잔액'+(ITEMS.asOf?'('+kdate(ITEMS.asOf)+' 기준)':''),lines:['○ 집행잔액 '+n(al)+U[1]+' = 이월예산 '+n(cr)+U[1]+' + 올해 예산 '+n(al-cr)+U[1],'○ 사고이월 잔액 '+n(G['사고이월'].b-G['사고이월'].s)+U[1]+' : 연내 집행 가능 여부 재정부서 확인 필요'],unit:U[1]+', %',W:[19690,7700,7700,7700,5400],head:['세부사업 · 통계목','예산현액','실집행액','실집행잔액','집행률'],al:'lrrrr',rows:R,notes:['※ 잔액이 남은 통계목만 표시, 예치금 제외','※ 출처 : 이호조 통계목별조회(실집행액), '+U[1]+' 미만 반올림']},YEAR+'년 '+who+' 이월 구분별 집행잔액')}
+function cfHwpx(){var D=cfData(),G=D.G,M=D.M,U=hx(),n=function(v){return comma(v/U[0])},T=[0,0,0],R=[],q=[];CFK.forEach(function(k){T[0]+=G[k].b;T[1]+=G[k].s;T[2]+=G[k].c;q=q.concat(G[k].q)});
+  var v=function(t,b,s,c){return [t,n(b),n(s),n(b-s)].concat(M?[n(c),n(b-s-c)]:[pct(s,b).toFixed(1)])};
+  R.push({k:'tot',v:v('합계',T[0],T[1],T[2])});
+  CFK.forEach(function(k){var g=G[k];if(!g.n)return;R.push({k:'grp',v:v(k,g.b,g.s,g.c)});g.L.forEach(function(x){R.push({v:v(x.r.project+' · '+x.r.item,x.r.budget,x.r.spent,x.c)})})});
+  var cr=G['사고이월'].b-G['사고이월'].s+G['명시이월'].b-G['명시이월'].s,al=T[0]-T[1],who=TEAM||XME,sa=G['사고이월'];
+  dvFile({title:'□ '+YEAR+'년 '+who+' 이월 구분별 집행잔액'+(ITEMS.asOf?'('+kdate(ITEMS.asOf)+' 기준)':''),lines:['○ 집행잔액 '+n(al)+U[1]+' = 이월예산 '+n(cr)+U[1]+' + 올해 예산 '+n(al-cr)+U[1]].concat(M?['○ 집행잔액 '+n(al)+U[1]+' = 계약됨 '+n(T[2])+U[1]+' + 계약 안 됨 '+n(al-T[2])+U[1]]:[],q.map(function(x){return '○ '+x[0]+' '+x[1]+' : '+x[3]}),sa.L.length>sa.q.length?['○ 사고이월 잔액 '+n(sa.b-sa.s)+U[1]+' : 연내 집행 가능 여부 재정부서 확인 필요']:[]),
+    unit:U[1]+(M?'':', %'),W:M?[13690,6900,6900,6900,6900,6900]:[19690,7700,7700,7700,5400],head:['세부사업 · 통계목','예산현액','실집행액','집행잔액'].concat(M?['계약됨','계약 안 됨']:['집행률']),al:M?'lrrrrr':'lrrrr',rows:R,notes:['※ 잔액이 남은 통계목만 표시, 예치금 제외'].concat(M?['※ 계약됨 = 원인행위액 - 실집행액(계약·지출 결정을 마친 미집행액)']:[],['※ 출처 : 이호조 통계목별조회, '+U[1]+' 미만 반올림'])},YEAR+'년 '+who+' 이월 구분별 집행잔액')}
 function yyHwpx(){var D=yyData(),C=D.C,py=C.year-1,U=hx(),n=function(v){return comma(v*1000/U[0])},t=function(v){return v<0?'△'+n(-v):n(v)},who=TEAM||XME,df=D.a-D.p,R=[{k:'tot',v:['합계',n(D.p),n(D.a),t(df),'']}];
   D.G.forEach(function(g){var a=0,b=0;g[1].forEach(function(r){a+=r[2];b+=r[4]});R.push({k:'grp',v:[g[0]+'('+g[1].length+'개)',n(a),n(b),t(b-a),'']});g[1].forEach(function(r){var m=(r[3]&&r[3]!==r[4]?'군의회 '+t(r[4]-r[3]):'')||r[5]||'';R.push({v:[r[1],n(r[2]),n(r[4]),t(r[4]-r[2]),m||r[0]]})})});
   dvFile({title:'□ '+C.year+'년 '+who+' 확정예산 작년 대비 변동',lines:['○ '+C.year+'년 확정 '+n(D.a)+U[1]+' - '+py+'년 본예산 '+n(D.p)+U[1]+' = '+t(df)+U[1]+(D.p?'('+(df/D.p*100).toFixed(1)+'%)':'')].concat(D.cut?['○ 군의회 감액 '+n(-D.cut)+U[1]+' 반영']:[]),unit:U[1],W:[17590,7100,7100,7300,9100],head:['세부사업',py+'년 본예산',C.year+'년 확정','변동','비고'],al:'lrrrl',rows:R,notes:['※ '+C.note,'※ 비고는 군의회 조정액, 변경 내용 또는 담당 팀']},C.year+'년 '+who+' 확정예산 작년 대비 변동')}
