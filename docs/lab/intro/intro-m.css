@@ -122,3 +122,9 @@
 
 /* 영상은 기기 다크 모드의 영향을 받지 않게(브라우저 자동 어둡게·색 반전 제외) */
 #mapIntro,#mapIntro *{color-scheme:only light;forced-color-adjust:none}
+
+/* 마지막 구호 글자색: 삼성 인터넷 등은 다크 모드에서 CSS 그라데이션 색을 바꾸므로, 색이 바뀌지 않는 그림(PNG)으로 같은 그라데이션을 입힘 */
+#mapIntro .mi-fin .g1,#mapIntro .mi-fin .g2{background-size:100% 100%;background-repeat:no-repeat}
+#mapIntro .mi-fin .g1{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAAECAIAAADu9naTAAAAjUlEQVR42u2TQRLDMAgDV/1g39lXqofUCbZxMuk16ISFAMGM9f4YAAPG6BfvJNhbrI5skQHkkMJB01Khz5EKcxmbI3smN70S8i//Tdn57+cq2zf3H+Zq2DcUKt13uFjG70/N2Ummdfnh5HRKJ1jKrJMpK7eTTOvyG26vbjLeFvCLQuHBqA9QqA9QKDwVX2X0l4IRzPnUAAAAAElFTkSuQmCC")}
+#mapIntro .mi-fin .g2{background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAAECAIAAADu9naTAAAAUklEQVR42mP8fzGNgYGB4T8DFKAx0MUZiVY5aiYxhjOS6AxGFAa6ILKByCaTpRhFI7Wtwx4CVLIOa1jh0MjEMApGwQgGoxlgFIxmgFEwCkYqAAAs61kLirO81AAAAABJRU5ErkJggg==")}
+#mapIntro .mi-line{background:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAACCAYAAAC3zQLZAAAAhUlEQVR42u2SwQoDMQhEn/r/n6z2kKS4aQubwy4LzYBgxjfMJZKZANpHyn6Vd1fPSS+VjDZ4393aO5T0cbM3l15vduDazb5yx47PLIVb6ZizSx2AWCAaiDqM3QK6N+784EQDCjdnKdxKx5w93xFgPnGBdI/KSQDz5IO8S3vaB9ja2vpLvQCXePABLNy5tAAAAABJRU5ErkJggg==") 0 0/100% 100% no-repeat}
