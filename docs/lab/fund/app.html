@@ -2590,7 +2590,7 @@ const setPath=()=>isFund()?'settings/main':'settings/prog_'+S.prog;
 const trendOf=()=>(S.trend||[]).filter(t=>(t.program||'fund')===S.prog);
 function applyProg(){if(!progList().some(x=>x.id===S.prog))S.prog='fund';
   S.projects=S.allProjects.filter(p=>progOf(p)===S.prog);
-  S.settings={...SET0,...(S.setDocs[setPath().slice(9)]||{})};
+  S.settings={...SET0,...(S.setDocs[setPath().slice(9)]||{})};if(typeof ycYearFix==='function')ycYearFix();
   if(!isFund())S.acc='전체';else if(S.acc==='전체'&&S.accFrom!=='fund')S.acc='기초';S.accFrom=S.prog}
 function goProg(id){S.prog=id;try{localStorage.setItem('ycProg',id)}catch(x){}S.acc=id==='fund'?'기초':'전체';S.accFrom=id;S.dept='';S.open=new Set();applyProg();if(location.hash==='#summary')render();else location.hash='#summary';window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-goprog]');if(t)goProg(t.dataset.goprog);if(e.target.closest&&e.target.closest('#introAgain'))showIntro(true)});
@@ -3539,8 +3539,10 @@ function monthPlanPanel(){const list=scoped();if(!list.length)return '';const T=
 
 /* ───── v53 집행 분석 틀 · 관리카드 바로 인쇄 ───── */
 function planFuture(p){const t=thisMonth();return (p.plans||[]).reduce((a,x)=>a+(String(x.date||'').slice(0,7)>=t?n(x.amount):0),0)}
-function analysisPanel(){const list=scoped();if(!list.length)return '';const T=n(S.settings.targetRate);
+const YC_ALLOC27=10000; /* 2027년 지방소멸대응기금 예산 100억원(백만원 단위). 사업으로 등록된 2027년 배분분은 여기서 뺌 */
+function analysisPanel(){const list=scoped().filter(p=>p.account!=='광역');if(!list.length)return '';const T=n(S.settings.targetRate);
   const R=list.map(p=>{const al=n(p.alloc),sp=n(p.spent),pl=Math.min(planFuture(p),Math.max(0,al-sp));return {p,al,sp,pl,left:Math.max(0,al-sp-pl)}});
+  const Y27=Math.max(0,YC_ALLOC27-list.filter(p=>p.y27||p._y27).reduce((a,p)=>a+n(p.alloc),0));if(Y27>0)R.push({p:{id:'__y27',name:'2027년 예산(100억원)'},al:Y27,sp:0,pl:0,left:Y27,x:1});
   const A=R.reduce((a,r)=>a+r.al,0),Sp=R.reduce((a,r)=>a+r.sp,0),Pl=R.reduce((a,r)=>a+r.pl,0);if(!A)return '';
   const need=A*T/100,after=Sp+Pl,short=Math.max(0,need-after),pc=v=>v/A*100;
   let rest=short;const fill={};[...R].sort((a,b)=>b.left-a.left).forEach(r=>{if(rest>0&&r.left>0){const u=Math.min(rest,r.left);fill[r.p.id]=u;rest-=u}});
@@ -3548,14 +3550,15 @@ function analysisPanel(){const list=scoped();if(!list.length)return '';const T=n
   const w=v=>Math.max(0,Math.min(100,pc(v)));
   const mx=Math.max(...R.map(r=>r.al),1),seg=(v,al)=>al?Math.max(0,v/al*100):0;
   const chip=r=>r.al<=0?'':r.sp>=r.al-0.5?'<span class="anc g">집행 끝</span>':fill[r.p.id]?`<span class="anc r">${fmt(fill[r.p.id],0)} 더 집행 필요</span>`:r.left>0.5?`<span class="anc y">예정 없는 금액 ${fmt(r.left,0)}</span>`:'<span class="anc g">예정대로면 충분</span>';
-  return `<div class="panel anl"><h2>집행 분석 <span class="small muted">모든 사업이 예정대로 집행되면 얼마나 더 필요한가 · 단위 백만원</span></h2>
-   <div class="anhero ${short>0?'bad':'ok'}"><div class="anq">${short>0?`목표 ${fmt(T,0)}%까지 <b>${fmt(short,0)}백만원</b> 더 집행해야 합니다`:`예정대로 집행하면 목표 ${fmt(T,0)}%를 <b>달성</b>합니다`}</div>
-   <div class="anstep"><span>지금 <b>${fmt(pc(Sp),1)}%</b></span><i>＋ 예정 ${fmt(Pl,0)}</i><span>예정대로면 <b>${fmt(pc(after),1)}%</b></span><i>${short>0?`＋ 부족 ${fmt(short,0)}`:`여유 ${fmt(pc(after)-T,1)}%p`}</i><span>목표 <b>${fmt(T,0)}%</b></span></div>
+  return `<div class="panel anl"><h2>집행 분석 <span class="small muted">모든 사업이 예정대로 집행되면 얼마나 더 필요한가 · 2027년 예산 100억원 포함 · 광역계정 제외 · 단위 백만원</span></h2>
+   <div class="anhero ${short>0?'bad':'ok'}">${(()=>{const blk=(ti,sub,a)=>{const sh=Math.max(0,a*T/100-after),q=v=>v/a*100;return `<div class="an2c"><div class="an2t">${ti}<small>${sub}</small></div><div class="anq">${sh>0?`목표 ${fmt(T,0)}%까지 <b>${fmt(sh,0)}백만원</b> 더 집행해야 합니다`:`예정대로 집행하면 목표 ${fmt(T,0)}%를 <b>달성</b>합니다`}</div>
+   <div class="anstep"><span>지금 <b>${fmt(q(Sp),1)}%</b></span><i>＋ 예정 ${fmt(Pl,0)}</i><span>예정대로면 <b>${fmt(q(after),1)}%</b></span><i>${sh>0?`＋ 부족 ${fmt(sh,0)}`:`여유 ${fmt(q(after)-T,1)}%p`}</i><span>목표 <b>${fmt(T,0)}%</b></span></div></div>`};
+   return Y27>0&&A-Y27>0?`<div class="an2">${blk('2026년까지 집행률',`배분액 ${fmt(A-Y27,0)}`,A-Y27)}${blk('2027년까지 전체 집행률',`배분액 ${fmt(A,0)} · 2027년 예산 100억원 포함`,A)}</div>`:`<div class="an2" style="grid-template-columns:1fr">${blk('전체 집행률',`배분액 ${fmt(A,0)}`,A)}</div>`})()}
    <div class="anlbar"><span class="a1" style="width:${w(Sp)}%"></span><span class="a2" style="width:${w(Pl)}%"></span>${short>0?`<span class="a3" style="width:${w(short)}%"></span>`:''}<u style="left:${Math.min(100,T)}%"></u></div>
    <div class="anscale" aria-hidden="true">${[0,10,20,30,40,50,60,70,80,90,100].map(v=>`<span class="${v%20?'mn':''}${v===Math.round(T)?' tg':''}" style="left:${v}%"><i></i>${v%20&&v!==Math.round(T)?'':`<b>${v}%${v===Math.round(T)?' 목표':''}</b>`}</span>`).join('')}</div>
-   <div class="small anlf">산출식: 배분액 ${fmt(A,0)} × ${fmt(T,0)}% − (집행 ${fmt(Sp,0)} + 예정 ${fmt(Pl,0)}) = <b>${fmt(Math.max(0,short),0)}</b> · 어느 사업이든 100백만원(1억원)을 집행하면 전체 집행률 <b>+${fmt(100/A*100,2)}%p</b>${rest>0.5?` · <b class="c-crit">남은 기금을 모두 집행해도 ${fmt(rest,0)}이 모자랍니다.</b>`:''}</div></div>
+   <div class="small anlf"><span class="anfx">산출식: 배분액 ${fmt(A,0)} × ${fmt(T,0)}% − (집행 ${fmt(Sp,0)} + 예정 ${fmt(Pl,0)}) = <b>${fmt(Math.max(0,short),0)}</b> · 어느 사업이든 100백만원(1억원)을 집행하면 전체 집행률 <b>+${fmt(100/A*100,2)}%p</b></span>${rest>0.5?`<b class="c-crit">남은 기금을 모두 집행해도 ${fmt(rest,0)}이 모자랍니다.</b>`:''}</div></div>
    <div class="small anlg"><span class="k a1"></span>지금까지 집행 <span class="k a2"></span>예정액 <span class="k a0"></span>예정 없는 남은 기금 <span class="k a3"></span>목표까지 부족 · 막대 길이는 배분액 크기(클수록 전체 집행률을 크게 움직임)</div>
-   <div class="anrows">${[...R].sort((a,b)=>b.al-a.al).map(r=>`<div class="anrow"><div class="ann"><button type="button" class="lnk" data-open="${esc(r.p.id)}">${esc(r.p.name)}</button><small>배분 ${fmt(r.al,0)} · 비중 ${fmt(pc(r.al),1)}%</small></div>
+   <div class="anrows">${[...R].sort((a,b)=>b.al-a.al).map(r=>`<div class="anrow"><div class="ann">${r.x?`<span class="y27n">${esc(r.p.name)}</span>`:`<button type="button" class="lnk" data-open="${esc(r.p.id)}">${esc(r.p.name)}</button>`}<small>배분 ${fmt(r.al,0)} · 비중 ${fmt(pc(r.al),1)}%</small></div>
      <div class="anb"><div class="anbar" style="width:${Math.max(3,r.al/mx*100)}%"><span class="a1" style="width:${seg(r.sp,r.al)}%"></span><span class="a2" style="width:${seg(r.pl,r.al)}%"></span></div></div>
      <div class="anv"><b>${fmt(r.al?r.sp/r.al*100:0,1)}%</b>${r.pl?` → <b class="to">${fmt(r.al?(r.sp+r.pl)/r.al*100:0,1)}%</b>`:''}<small>${r.pl?`전체 집행률 +${fmt(pc(r.pl),2)}%p`:(r.sp>=r.al-0.5?'&nbsp;':'예정액 미입력')}</small></div>
      <div class="anj">${chip(r)}</div></div>`).join('')}</div>
@@ -3824,6 +3827,72 @@ html body .anlg .k.a3{background:#ff3b30!important}
 html body .anhero .anscale{color:rgba(255,255,255,.9)!important}
 html body .anhero .anscale .tg{color:#ffd60a!important}
 html body .anhero .anscale .tg b{font-weight:900!important;font-size:13px!important}
+`;const put=()=>document.head.appendChild(st);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
+
+/* ───── v55 화면 다듬기 · 다크 모드 · 연도 전환 ───── */
+(function(){const st=document.createElement('style');st.id='thFix';st.textContent=`
+/* 1. 머리글: 낱말 단위로 줄넘김 */
+html body header.top.hero,html body header.top.hero *{overflow-wrap:normal!important;word-break:keep-all!important}
+html body header.top.hero .hmeta,html body header.top.hero .hmeta *{white-space:normal!important}
+/* 2. 좁은 화면: 사업군 카드를 화면 너비에 맞게 */
+@media(max-width:900px){
+html body .otb:not(#_){display:block!important;width:100%!important;min-width:0!important}
+html body .otb:not(#_) thead{display:none!important}
+html body .otb:not(#_) tbody{display:block!important;width:100%!important}
+html body .otb:not(#_) tbody tr{display:block!important;width:100%!important;box-sizing:border-box!important;background:#f2f4f7!important;border-radius:16px!important;padding:12px 14px!important;margin:0 0 10px!important}
+html body .otb:not(#_) tbody td,html body .otb:not(#_) tbody th{display:block!important;width:100%!important;box-sizing:border-box!important;border:0!important;padding:4px 0!important;background:none!important;text-align:left!important}
+html body .otb:not(#_) .osig{white-space:normal!important}
+html body .otb:not(#_) .osig .hs{font-size:14px!important;padding:6px 10px!important;margin:2px 4px 2px 0!important}
+html body .otb:not(#_) .osig .hs b{font-size:17px!important}
+html body #v-home>*{padding-left:14px!important;padding-right:14px!important}
+}
+/* 3. 다크 모드: 내용 전체를 밝기만 뒤집고(색상은 유지), 로고·신호등·사진은 원래대로 */
+@media (prefers-color-scheme:dark){
+html{background:#0b1320!important}
+html body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(5,10,20,.66)}
+html body:not(.cap) .wrap,html body:not(.cap)>#cardEd,html body:not(.cap)>dialog,html body:not(.cap)>.toast,html body:not(.cap)>#toast{filter:invert(1) hue-rotate(180deg)}
+html body:not(.cap) .wrap img,html body:not(.cap) .wrap .hlogo2,html body:not(.cap) .wrap .hlamp,html body:not(.cap) .wrap .tl3,html body:not(.cap) .wrap video,html body:not(.cap)>#cardEd img,html body:not(.cap)>#cardEd .cbar,html body:not(.cap) .wrap .mprev,html body:not(.cap) .wrap .photo{filter:invert(1) hue-rotate(180deg)}
+html body:not(.cap) header.top.hero,html body:not(.cap) main .panel,html body:not(.cap) .tiles>*,html body:not(.cap) #v-mine .mrow,html body:not(.cap) #v-home>*,html body:not(.cap) .vhead,html body:not(.cap) #fundbar,html body:not(.cap) #v-map>*:not(.vhead){box-shadow:none!important;background:rgba(255,255,255,.96)!important}
+}
+`;const put=()=>{document.head.appendChild(st);if(!document.querySelector('meta[name="color-scheme"]')){const m=document.createElement('meta');m.name='color-scheme';m.content='light dark';document.head.appendChild(m)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(put,0));else setTimeout(put,0)})();
+/* 연도 전환: 예산 프로그램 집행 자료의 연도(ref/budsync.year)를 따름. 그 값이 아직 없으면 오늘 날짜의 연도 */
+function ycYear(){const b=+(S.budsync&&S.budsync.year)||0;return b>=2026?b:new Date().getFullYear()}
+function ycYearFix(){try{const y=ycYear();if(S.settings&&String(S.settings.targetDate||'').slice(0,4)<String(y))S.settings.targetDate=y+'-12-31';
+  if(y>=2027)(S.allProjects||[]).forEach(p=>{if(p.y27){p._y27=true;p.y27=false}})}catch(e){}}
+{const _r54=render;render=function(){ycYearFix();return _r54.apply(this,arguments)}}
+
+(function(){const st=document.createElement('style');st.id='thBtn';st.textContent=`
+/* 단추: PC 업무도구(런처) 단추를 본뜸 — 단추 색을 옅게 깐 바탕 + 같은 색 가는 테두리 + 색 글자, 모서리는 각지게(6px) */
+html body:not(#_) button:not(.hlamp):not(.tl3),html body:not(#_) a.btn,html body:not(#_) .btn,html body:not(#_) input[type=button],html body:not(#_) input[type=submit],html body .seg:not(#_) button,html body #v-mine .dchip:not(#_){border-radius:6px!important}
+html body .seg:not(#_),html body #v-mine .dpick:not(#_){border-radius:8px!important}
+html body .ofc:not(#_) .obtn,html body #v-mine .m2g:not(#_) .mgo,html body #v-mine .m2g:not(#_) .mperf,html body #v-mine:not(#_) .mprt,html body #v-mine .m2g:not(#_) .mprt{--c:#0b2e66;background:color-mix(in srgb,var(--c) 11%,#fff)!important;color:var(--c)!important;border:0!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 26%,transparent),0 3px 10px rgba(20,50,90,.07)!important;border-radius:6px!important;font-weight:800!important;text-decoration:none!important;transition:background .15s,box-shadow .15s,transform .15s}
+html body .ofc:not(#_) .obtn{font-size:16px!important;padding:11px 20px!important;display:inline-flex!important;align-items:center!important;white-space:nowrap!important}
+html body #v-mine .m2g:not(#_) .mgo{--c:#005DAB}
+html body #v-mine .m2g:not(#_) .mperf{--c:#1f6fd1}
+html body #v-mine:not(#_) .mprt,html body #v-mine .m2g:not(#_) .mprt{--c:#5c6b7a}
+html body .ofc:not(#_) .obtn:hover,html body #v-mine .m2g:not(#_) .mgo:hover,html body #v-mine .m2g:not(#_) .mperf:hover,html body #v-mine:not(#_) .mprt:hover{background:color-mix(in srgb,var(--c) 18%,#fff)!important;color:var(--c)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),0 8px 18px rgba(20,50,90,.12)!important;transform:translateY(-1px)}
+/* 집행률 선은 각지게. 결론 상자의 「지금」 구간은 흰색 대신 노랑, 목표선은 흰색 */
+html body:not(#_) .anhero .anlbar,html body:not(#_) .anhero .anlbar *,html body:not(#_) .fill,html body:not(#_) .track,html body:not(#_) .anbar,html body:not(#_) .anbar span,html body:not(#_) .obar,html body:not(#_) .obar *{border-radius:0!important}
+html body:not(#_) .anhero:not(#_) .anlbar .a1{background:#ffd60a!important}
+html body:not(#_) .anhero:not(#_) .anlbar u{background:#fff!important;width:4px!important;box-shadow:0 0 0 1px rgba(0,20,60,.55)!important}
+html body:not(#_) .anhero .anscale .tg{color:#fff!important}
+@media (max-width:600px){html body:not(#_) .anhero .anscale span:last-child b{display:none!important}}
+@media (prefers-color-scheme:dark){html body:not(.cap) .wrap .anhero .anlbar{filter:invert(1) hue-rotate(180deg)!important}}
+/* 결론 상자의 집행률 선과 눈금은 뺌(숫자 단계와 산출식만 남김) */
+html body:not(#_) .anhero .anlbar,html body:not(#_) .anhero .anscale{display:none!important}
+/* 결론 상자의 산출식도 뺌(모자람 경고만 남김) */
+html body:not(#_) .anhero .anlf .anfx{display:none!important}
+html body:not(#_) .anhero .anlf{background:none!important;padding:0!important;margin-top:10px!important}
+html body:not(#_) .anrow .ann .y27n{font-weight:800;color:#0b2e66}
+/* 결론 상자: 2026년 배분까지 / 2027년 예산 포함 두 칸으로 구분 */
+html body:not(#_) .anhero .an2{display:grid!important;grid-template-columns:1fr 1fr;gap:14px}
+html body:not(#_) .anhero .an2c{background:rgba(255,255,255,.12)!important;border-radius:10px!important;padding:16px 18px!important;min-width:0}
+html body:not(#_) .anhero .an2t{font-size:15px!important;font-weight:800!important;color:#fff!important;opacity:.92;margin:0 0 6px!important;letter-spacing:-.01em}
+html body:not(#_) .anhero .an2t small{font-weight:500;opacity:.85;font-size:12.5px;margin-left:6px}
+html body:not(#_) .anhero .an2c .anq{font-size:22px!important;line-height:1.35!important;margin:0 0 10px!important}
+html body:not(#_) .anhero .an2c .anq b{font-size:28px!important}
+html body:not(#_) .anhero .an2c .anstep{flex-wrap:wrap!important;gap:6px 8px!important}
+@media (max-width:900px){html body:not(#_) .anhero .an2{grid-template-columns:1fr}}
 `;const put=()=>document.head.appendChild(st);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();

@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <style>
   html,body{margin:0;height:100%;background:#eef3fa;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1f2937}
   .box{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
@@ -14,7 +15,7 @@
   label{font-size:13px;color:#4b5563;margin-top:4px}
   input{font-size:16px;padding:10px 12px;border:1px solid #c7d2e3;border-radius:10px}
   input#pw{letter-spacing:.3em;text-align:center;font-size:20px}
-  button{margin-top:8px;background:#1f3864;color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
+  button{margin-top:8px;background:#1f3864;color:#fff;border:0;border-radius:4px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
   button:disabled{opacity:.6;cursor:wait}
   .err{min-height:18px;font-size:13px;color:#c0392b}
   .small{font-size:12px;color:#9ca3af}
@@ -42,6 +43,27 @@
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .lglogo{line-height:0;margin:0 0 10px;cursor:pointer}.lglogo svg{width:100%;height:auto;display:block}
   @media (prefers-reduced-motion:reduce){.lglogo *{animation:none!important}}
+  html,body,form,p,h1,label{word-break:keep-all}
+  .me{display:none;align-items:center;gap:10px;background:#f2f5fa;border-radius:12px;padding:12px 14px;margin-top:4px}
+  .me b{flex:1;font-size:16px;color:#1f3864;min-width:0}.me b small{display:block;font-size:12.5px;font-weight:500;color:#6b7280;margin-top:2px}
+  .me button,.sub button{margin:0;background:#fff;color:#1f3864;border:1px solid #c7d2e3;border-radius:4px;padding:7px 10px;font-size:13px;font-weight:600}
+  form.known .me{display:flex}form.known .idf{display:none}
+  .sub{display:none;gap:8px;justify-content:flex-end}form.known .sub{display:flex}
+  .back{display:block;text-align:center;margin-top:6px;font-size:14px;font-weight:700;color:#1f3864;text-decoration:none;padding:10px;border:1px solid #c7d2e3;border-radius:10px;background:#fff}
+  .back:hover{background:#f2f5fa}
+  @media (prefers-color-scheme:dark){
+    html,body{background:#0d1420;color:#e9eef6}
+    form{background:#172131;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+    h1{color:#8fc2ff}p{color:#a9b6c6}label{color:#c4cfdc}.small{color:#8493a5}
+    input{background:#0f1826;border-color:#2a3646;color:#e9eef6}input::placeholder{color:#6f7f93}
+    button#go{background:#2f7fe0;color:#fff}
+    .err{color:#ff8a80}
+    .me{background:#0f1826}.me b{color:#e9eef6}.me b small{color:#a9b6c6}
+    .me button,.sub button,.back{background:#172131;color:#8fc2ff;border-color:#2a3646}.back:hover{background:#1d2a3d}
+    #lgn_tg stop:nth-child(1){stop-color:#8fc2ff}#lgn_tg stop:nth-child(2){stop-color:#5aa6ff}#lgn_tg stop:nth-child(3){stop-color:#3fe0bd}
+    .lglogo svg [fill="#0053a5"]{fill:#6db3ff}.lglogo svg [fill="#00a73c"]{fill:#48d47a}.lglogo svg [fill="#616060"]{fill:#c4ccd6}
+    .lglogo svg [fill="#0b2e66"]{fill:#2a5cab}.lglogo svg [fill="#123d7e"]{fill:#2f6abd}
+  }
 </style>
 </head>
 <body>
@@ -67,16 +89,19 @@
   </g>
 </svg></div>
   <h1>미래전략담당관 총괄 사업 현황판</h1>
-  <p>미래전략담당관 인구정책팀·균형발전팀 업무용 화면입니다.<br>소속·이름, 내선번호, 비밀번호를 입력하십시오.</p>
-  <label for="who">소속·이름(수정 이력에 남습니다)</label>
-  <input id="who" placeholder="예) 복지정책과 홍길동" maxlength="30" required>
-  <label for="ext">내선번호</label>
-  <input id="ext" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예) 2025" required>
+  <p>미래전략담당관 인구정책팀·균형발전팀 업무용 화면입니다.<br><span id="hint">소속·이름, 내선번호, 비밀번호를 입력하십시오.</span></p>
+  <div class="me" id="me"><b id="meTxt"></b></div>
+  <div class="sub"><button type="button" id="meEdit">다른 사람으로 들어가기</button><button type="button" id="meClear">이 기기에서 지우기</button></div>
+  <label for="who" class="idf">소속·이름(수정 이력에 남습니다)</label>
+  <input id="who" class="idf" placeholder="예) 복지정책과 홍길동" maxlength="30" required>
+  <label for="ext" class="idf">내선번호</label>
+  <input id="ext" class="idf" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="예) 2025" required>
   <label for="pw">비밀번호 <span style="font-weight:400;color:#6b7280">(총괄 담당자는 총괄 비밀번호)</span></label>
   <input id="pw" type="password" maxlength="40" required>
   <button id="go" type="submit">들어가기</button>
   <div class="err" id="err" role="alert"></div>
-  <div class="small">공용 PC에서는 사용 후 브라우저 창을 닫으십시오.</div>
+  <div class="small">이 기기에는 소속·이름과 내선번호만 기억합니다(비밀번호는 기억하지 않음). 공용 PC에서는 「이 기기에서 지우기」를 누르고 창을 닫으십시오.</div>
+  <a class="back" href="../">← 업무도구 첫 화면으로</a>
 </form></div>
 <script>
 (function(){var L=document.getElementById('lglogo');if(!L)return;function R(){L.classList.remove('play');void L.getBoundingClientRect();L.classList.add('play')}L.addEventListener('click',R);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(R,5000);})();
@@ -84,8 +109,14 @@ function ycRpc(fn,args){return fetch('https://script.google.com/macros/s/AKfycbx
 (function(){
   var f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go'),who=document.getElementById('who');
   var ext=document.getElementById('ext');try{who.value=localStorage.getItem('ycWho')||'';ext.value=localStorage.getItem('ycExt')||''}catch(e){}
+  function known(on){f.classList.toggle('known',!!on);document.getElementById('hint').textContent=on?'비밀번호만 입력하십시오.':'소속·이름, 내선번호, 비밀번호를 입력하십시오.';
+    if(on){var m=document.getElementById('meTxt');m.textContent=who.value;var sm=document.createElement('small');sm.textContent='내선 '+ext.value+' · 이 기기에 기억됨';m.appendChild(sm)}}
+  known(who.value.trim()&&/^[0-9]{3,5}$/.test(ext.value));
+  document.getElementById('meEdit').addEventListener('click',function(){known(false);who.focus();who.select()});
+  document.getElementById('meClear').addEventListener('click',function(){try{localStorage.removeItem('ycWho');localStorage.removeItem('ycExt');sessionStorage.removeItem('ycTok')}catch(e){}
+    who.value='';ext.value='';document.getElementById('pw').value='';known(false);err.textContent='이 기기에 기억된 소속·이름과 내선번호를 지웠습니다.';who.focus()});
   function enter(r,editor){editor=editor+(r.ext?' (내선 '+r.ext+')':'');
-    if(!r.html){fetch('app.html?v=2612310014',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(h){r.html=h;enter2(r,editor)}).catch(function(){go.disabled=false;go.textContent='들어가기';err.textContent='현황판 화면을 불러오지 못했습니다. 새로고침하십시오.'});return}
+    if(!r.html){fetch('app.html?v=2612310101',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(h){r.html=h;enter2(r,editor)}).catch(function(){go.disabled=false;go.textContent='들어가기';err.textContent='현황판 화면을 불러오지 못했습니다. 새로고침하십시오.'});return}
     enter2(r,editor)}
   function enter2(r,editor){
     try{sessionStorage.setItem('ycTok',r.token)}catch(e){}
