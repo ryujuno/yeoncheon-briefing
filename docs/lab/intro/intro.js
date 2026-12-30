@@ -13,8 +13,10 @@ function emdOf(lng,lat){const e=EMD.find(e=>e.r.some(r=>inRing(lng,lat,r)));retu
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>Number(n).toLocaleString('ko-KR');
 const MI={el:null,timers:[]};
-function end(skip){if(!MI.el)return;const el=MI.el;MI.el=null;MI.timers.forEach(clearTimeout);document.removeEventListener('keydown',key);el.classList.add('out');setTimeout(()=>el.remove(),skip?250:900)}
+function end(skip){if(!MI.el)return;const el=MI.el;MI.el=null;lightOnly(false,skip?250:900);MI.timers.forEach(clearTimeout);document.removeEventListener('keydown',key);el.classList.add('out');setTimeout(()=>el.remove(),skip?250:900)}
 function key(e){if(e.key==='Escape')end(true)}
+/* 영상은 기기 다크 모드와 상관없이 원래 색으로: 재생 중에만 브라우저의 자동 어둡게(색 반전)를 끔 */
+function lightOnly(on,delay){let m=document.getElementById('miScheme');if(on){if(!m){m=document.createElement('meta');m.id='miScheme';m.name='color-scheme';m.content='only light';document.head.appendChild(m)}}else if(m){setTimeout(()=>{if(!MI.el)m.remove()},delay||0)}}
 function start(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   /* 축소 버전으로 열릴 때와, 「항상 위」를 바꿔 창이 다시 열린 직후에는 시작 화면을 건너뜀 */
@@ -37,7 +39,7 @@ function start(){
   const wide=items.filter(o=>o.wide).length,nemd=new Set(pts.map(o=>o.emd).filter(Boolean)).size;
   let ni=0;
   const names=`<div class="mn-h">추진 사업 <b>${all}</b>건</div><div class="mn-cols">`+groups.map(q=>`<div class="mn-col" style="--c:${q.col}"><div class="mn-g"><i></i>${esc(q.name)} <b>${q.a.length}건</b></div><ol>${q.a.map(o=>`<li style="--d:${(0.2+(ni++)*0.03).toFixed(2)}s">${esc(o.name)}${o.wide?' <small>군 전역</small>':o.emd?` <small>${esc(o.emd)}</small>`:''}</li>`).join('')}</ol></div>`).join('')+'</div>';
-  const el=document.createElement('div');el.id='mapIntro';el.setAttribute('role','dialog');el.setAttribute('aria-label','업무도구 시작 화면');
+  lightOnly(true);const el=document.createElement('div');el.id='mapIntro';el.setAttribute('role','dialog');el.setAttribute('aria-label','업무도구 시작 화면');
   el.innerHTML=`<div class="mi-burst"></div><div class="mi-top"><div class="mi-k">연천군 사업 위치도</div><div class="mi-t">미래전략담당관 총괄 사업 <b>추진</b> 현황</div></div>
   <div class="mi-stage"><svg viewBox="-20 -20 ${P.W+40} ${P.H+40}" aria-hidden="true"><defs><filter id="miGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><g class="mi-areas">${areas}</g><g>${labels}</g><g id="miPts">${dots}</g></svg>
   <div class="mi-side"><div class="mi-big"><span id="miN">0</span><small>건</small></div><div class="mi-sub">총사업비 <b id="miC">0</b>억원</div><div class="mi-leg">${leg}</div></div></div>
