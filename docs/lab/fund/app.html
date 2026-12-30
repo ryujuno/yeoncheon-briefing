@@ -3678,6 +3678,17 @@ html body #v-mine .m2g{background:rgba(255,255,255,.7)!important}html body #v-mi
 html body #v-map>*:not(.vhead){background:rgba(255,255,255,.90)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px!important;padding:14px 16px!important;box-shadow:0 6px 24px rgba(30,70,120,.10)!important}
 html body header.top.hero .hmeta:not(#_) button,html body header.top.hero:not(#_) button.shotmode,html body header.top.hero:not(#_) .hmeta button *{color:#005DAB!important;background:rgba(255,255,255,.9)!important;border:1.5px solid #c9d8ea!important;text-shadow:none!important;opacity:1!important}
 @media(max-width:760px){html body header.top.hero .hrow{flex-wrap:wrap!important;gap:8px!important}html body header.top.hero .hrow>*{min-width:0!important}html body header.top.hero .htt,html body header.top.hero .hmeta{flex:1 1 100%!important;width:100%!important;max-width:100%!important;align-items:flex-start!important;text-align:left!important}html body header.top.hero .hmeta *{white-space:normal!important;word-break:keep-all!important}html body .wrap{padding:12px 10px 90px!important}html body .vhead,html body #fundbar{padding:8px 12px!important}}
+/* 내 사업 줄 여백 줄이기: ①·② 칸을 옆으로 나란히 */
+@media(min-width:1100px){
+html body #v-mine .mside{width:auto!important;grid-template-columns:1fr 1fr!important;gap:6px 8px!important;flex:0 0 auto!important}
+html body #v-mine .mside>*:not(.m2g){grid-column:1/-1!important;justify-self:end!important}
+html body #v-mine .m2g{grid-template-columns:auto 170px auto!important;min-height:0!important;padding:8px 12px!important;gap:1px 10px!important}
+html body #v-mine .m2g .mgo,html body #v-mine .m2g .mperf{min-height:42px!important;padding:8px 10px!important;font-size:15px!important}
+}
+html body #v-mine .mrow{padding:14px 18px!important}
+html body #v-mine .mrow>*{margin-top:6px!important;margin-bottom:0!important}html body #v-mine .mrow>*:first-child{margin-top:0!important}
+html body #v-mine .impact,html body #v-mine .todo{padding:7px 12px!important}
+html body main .stack{gap:12px!important}
 `;const put=()=>document.head.appendChild(st);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
