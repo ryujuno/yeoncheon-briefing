@@ -191,6 +191,7 @@ th{font-weight:500;color:var(--muted);font-size:13px;white-space:nowrap}td.r,th.
 .anlbar span{display:block;height:100%}
 .a1{background:#2f62c9}.a2{background:rgba(47,98,201,.42)}.a3{background:rgba(220,38,38,.38)}.a0{background:rgba(15,36,71,.10)}
 .anlbar u{position:absolute;top:0;bottom:0;width:2px;background:#0f172a}
+.anscale{position:relative;height:26px;margin:0 0 4px}.anscale span{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}.anscale span:first-child{transform:none;align-items:flex-start}.anscale span:last-child{transform:translateX(-100%);align-items:flex-end}.anscale i{display:block;width:2px;height:8px;background:currentColor;opacity:.7}.anscale .mn i{height:5px;width:1px;opacity:.5}.anscale b{font-size:12px;font-weight:700;margin-top:2px;white-space:nowrap}
 .anlf{margin:10px 0 0;line-height:1.6;color:#475569}
 .anlg{margin:4px 0 10px}.anlg .k{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}.anlg .k:first-child{margin-left:0}
 .anrow{display:grid;grid-template-columns:minmax(180px,1.5fr) 2.2fr 150px 190px;gap:6px 16px;align-items:center;padding:9px 12px;border-radius:10px}
@@ -3551,6 +3552,7 @@ function analysisPanel(){const list=scoped();if(!list.length)return '';const T=n
    <div class="anhero ${short>0?'bad':'ok'}"><div class="anq">${short>0?`목표 ${fmt(T,0)}%까지 <b>${fmt(short,0)}백만원</b> 더 집행해야 합니다`:`예정대로 집행하면 목표 ${fmt(T,0)}%를 <b>달성</b>합니다`}</div>
    <div class="anstep"><span>지금 <b>${fmt(pc(Sp),1)}%</b></span><i>＋ 예정 ${fmt(Pl,0)}</i><span>예정대로면 <b>${fmt(pc(after),1)}%</b></span><i>${short>0?`＋ 부족 ${fmt(short,0)}`:`여유 ${fmt(pc(after)-T,1)}%p`}</i><span>목표 <b>${fmt(T,0)}%</b></span></div>
    <div class="anlbar"><span class="a1" style="width:${w(Sp)}%"></span><span class="a2" style="width:${w(Pl)}%"></span>${short>0?`<span class="a3" style="width:${w(short)}%"></span>`:''}<u style="left:${Math.min(100,T)}%"></u></div>
+   <div class="anscale" aria-hidden="true">${[0,10,20,30,40,50,60,70,80,90,100].map(v=>`<span class="${v%20?'mn':''}${v===Math.round(T)?' tg':''}" style="left:${v}%"><i></i>${v%20&&v!==Math.round(T)?'':`<b>${v}%${v===Math.round(T)?' 목표':''}</b>`}</span>`).join('')}</div>
    <div class="small anlf">산출식: 배분액 ${fmt(A,0)} × ${fmt(T,0)}% − (집행 ${fmt(Sp,0)} + 예정 ${fmt(Pl,0)}) = <b>${fmt(Math.max(0,short),0)}</b> · 어느 사업이든 100백만원(1억원)을 집행하면 전체 집행률 <b>+${fmt(100/A*100,2)}%p</b>${rest>0.5?` · <b class="c-crit">남은 기금을 모두 집행해도 ${fmt(rest,0)}이 모자랍니다.</b>`:''}</div></div>
    <div class="small anlg"><span class="k a1"></span>지금까지 집행 <span class="k a2"></span>예정액 <span class="k a0"></span>예정 없는 남은 기금 <span class="k a3"></span>목표까지 부족 · 막대 길이는 배분액 크기(클수록 전체 집행률을 크게 움직임)</div>
    <div class="anrows">${[...R].sort((a,b)=>b.al-a.al).map(r=>`<div class="anrow"><div class="ann"><button type="button" class="lnk" data-open="${esc(r.p.id)}">${esc(r.p.name)}</button><small>배분 ${fmt(r.al,0)} · 비중 ${fmt(pc(r.al),1)}%</small></div>
@@ -3689,6 +3691,139 @@ html body #v-mine .mrow{padding:14px 18px!important}
 html body #v-mine .mrow>*{margin-top:6px!important;margin-bottom:0!important}html body #v-mine .mrow>*:first-child{margin-top:0!important}
 html body #v-mine .impact,html body #v-mine .todo{padding:7px 12px!important}
 html body main .stack{gap:12px!important}
+/* ── 감마 견본 디자인(색·배경은 그대로): 각진 흰 카드 + 어긋난 단색 그림자 + 큰 제목 + 색 결론 상자 + 가는 줄 표 ── */
+html body header.top.hero,html body main .panel,html body .tiles>*,html body #v-mine .mrow,html body main .mrow,html body #v-home>*,html body .vhead,html body #fundbar,html body #v-map>*:not(.vhead){border-radius:0!important;background:rgba(255,255,255,.95)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:12px 12px 0 rgba(11,46,102,.78)!important}
+html body .vhead,html body #fundbar{box-shadow:8px 8px 0 rgba(11,46,102,.78)!important}
+html body main .stack{gap:26px!important}
+html body header.top.hero{margin-bottom:26px!important}
+html body .vhead,html body #fundbar{margin-bottom:20px!important}
+html body main .panel{padding:26px 30px!important}
+html body main .panel h2{font-size:26px!important;font-weight:900!important;letter-spacing:-.03em!important;color:#16263a!important;margin:0 0 14px!important}
+html body main .panel h2 .small,html body main .panel h2 small{font-size:14px!important;font-weight:600!important}
+html body .vhead .vt{font-size:30px!important;font-weight:900!important}
+html body main .panel>p,html body main .panel>.anlf,html body main .budp>p,html body main .budp .budl{border-radius:0!important;background:#f1f5fa!important}
+/* 결론 상자: 단색 + 흰 글자 */
+html body .anhero{border-radius:0!important;background:#005DAB!important;padding:26px 30px!important}
+html body .anhero.ok{background:#16803c!important}
+html body .anhero .anq{color:#fff!important;font-size:30px!important;font-weight:900!important;line-height:1.25!important}
+html body .anhero .anq b{color:#ffe27a!important;font-size:38px!important}
+html body .anhero .anstep{color:#fff!important}
+html body .anhero .anstep span{border-radius:0!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:16px!important;font-weight:700!important}
+html body .anhero .anstep span b{color:#fff!important;font-size:20px!important}
+html body .anhero .anstep i{color:rgba(255,255,255,.85)!important}
+html body .anhero .anlf,html body .anhero .anlf *{background:none!important;color:rgba(255,255,255,.92)!important;padding:0!important}
+html body .anhero .anlbar{border-radius:0!important;background:rgba(255,255,255,.22)!important;height:18px!important}
+html body .anhero .anlbar .a1{background:#fff!important}html body .anhero .anlbar .a2{background:#9fd0ff!important}html body .anhero .anlbar .a3{background:#ff8d82!important}html body .anhero .anlbar u{background:#ffe27a!important;width:3px!important}
+/* 집행률 큰 칸도 같은 방식 */
+html body .sumhead{background:rgba(255,255,255,.95)!important}
+/* 표: 바탕 없이 가는 줄 */
+html body main:not(#_) table{border-spacing:0!important;border-collapse:collapse!important}
+html body main:not(#_) tbody td,html body main:not(#_) tbody th{background:none!important;border-radius:0!important;border-bottom:1px solid #dfe6ee!important;padding-top:11px!important;padding-bottom:11px!important}
+html body main:not(#_) thead th{border-bottom:2px solid #16263a!important;color:#16263a!important;font-weight:800!important;font-size:14px!important}
+html body main:not(#_) tbody tr.mptot>*,html body main:not(#_) tfoot td{background:#eef4fb!important}
+html body main:not(#_) table td.mpok{background:#e3f6ea!important}
+html body .otb:not(#_) tbody td,html body .otb:not(#_) tbody th{border-bottom:1px solid #dfe6ee!important}
+html body .anrow{border-radius:0!important;background:none!important;border-bottom:1px solid #dfe6ee!important}
+html body .anrow:nth-child(odd){background:none!important}
+/* 단추·꼬리표·막대: 각지게 */
+html body main button,html body dialog button,html body .seg button,html body #fundbar select,html body #fundbar input,html body .anc,html body .otb .osig .hs,html body #v-mine .m2g,html body #v-mine .m2g .mgo,html body #v-mine .m2g .mperf,html body .impact,html body .todo,html body .trial{border-radius:0!important}
+html body .fill,html body .track,html body .anbar,html body .anbar span{border-radius:0!important}
+html body header.top.hero nav .ng-in a{border-radius:0!important}
+@media(max-width:760px){html body header.top.hero,html body main .panel,html body .tiles>*,html body #v-mine .mrow,html body #v-home>*,html body .vhead,html body #fundbar{box-shadow:6px 6px 0 rgba(11,46,102,.78)!important}html body main .panel{padding:16px 14px!important}html body main .panel h2{font-size:20px!important}html body .anhero .anq{font-size:21px!important}html body .anhero .anq b{font-size:26px!important}html body main .stack{gap:16px!important}}
+/* ── ①관리카드·②성과 칸: D안(각진 테두리 단추, 남색+청록) ── */
+html body #v-mine .mside:not(#_){display:grid!important;grid-template-columns:auto auto!important;justify-content:end!important;align-items:start!important;gap:8px 12px!important;width:max-content!important;max-width:100%!important;flex:0 0 auto!important}
+html body #v-mine .mside:not(#_)>*:not(.m2g){grid-column:1/-1!important;justify-self:end!important}
+html body #v-mine .m2g:not(#_){display:grid!important;grid-template-columns:auto auto!important;grid-template-areas:"b p" "s s"!important;align-items:center!important;gap:4px 8px!important;padding:0!important;background:none!important;min-height:0!important;border:0!important}
+html body #v-mine .m2g.pf:not(#_){grid-template-columns:auto!important;grid-template-areas:"b" "s"!important}
+html body #v-mine .m2g:not(#_) .m2l{display:none!important}
+html body #v-mine .m2g:not(#_) .m2s{grid-area:s!important;justify-self:center!important;font-size:12.5px!important;color:#6b7a8a!important}
+html body #v-mine .m2g:not(#_) .mgo,html body #v-mine .m2g:not(#_) .mperf{grid-area:b!important;width:auto!important;height:46px!important;min-height:46px!important;padding:0 20px!important;font-size:15.5px!important;font-weight:800!important;margin:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;white-space:nowrap!important}
+html body #v-mine .m2g:not(#_) .mgo{border:2px solid #0b2e66!important;color:#0b2e66!important}
+html body #v-mine .m2g:not(#_) .mperf{border:2px solid #1668c7!important;color:#1668c7!important}
+html body #v-mine .m2g:not(#_) .mgo::before{content:"● ①";margin-right:6px}
+html body #v-mine .m2g:not(#_) .mperf::before{content:"● ②";margin-right:6px}
+html body #v-mine .m2g:not(#_) .mgo::first-letter,html body #v-mine .m2g:not(#_) .mperf::first-letter{color:#f59e0b;font-size:11px}
+html body #v-mine .m2g:not(#_) .mgo.ok::first-letter,html body #v-mine .m2g:not(#_) .mperf.ok::first-letter{color:#9fb3c8}
+html body #v-mine .m2g:not(#_) .mgo:hover{background:#0b2e66!important;color:#fff!important}
+html body #v-mine .m2g:not(#_) .mperf:hover{background:#1668c7!important;color:#fff!important}
+html body #v-mine .m2g:not(#_) .mprt{grid-area:p!important;height:46px!important;padding:0 14px!important;margin:0!important;font-size:0!important;background:#fff!important;border:2px solid #c9d6e4!important;border-radius:0!important;color:#5c6b7a!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important}
+html body #v-mine .m2g:not(#_) .mprt::before{content:"🖨 인쇄";font-size:14px;font-weight:700}
+@media(max-width:760px){html body #v-mine .mside:not(#_){grid-template-columns:1fr!important;justify-content:start!important;width:100%!important}html body #v-mine .m2g:not(#_) .mgo,html body #v-mine .m2g:not(#_) .mperf{padding:0 12px!important;font-size:14.5px!important}}
+/* ── 「우리 부서 누르기」 다시 디자인: 가는 단계 줄 + 같은 크기 부서 칸 ── */
+html body #v-mine .msteps:not(#_){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 0!important;margin:0 0 16px!important;padding:0 0 12px!important;border-bottom:1px solid #dfe6ee!important}
+html body #v-mine .msteps:not(#_) li{display:flex!important;align-items:center!important;gap:8px!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important}
+html body #v-mine .msteps:not(#_) li+li::before{content:"";width:34px;height:2px;background:#c9d6e4;margin:0 12px}
+html body #v-mine .msteps:not(#_) i{width:26px!important;height:26px!important;font-size:14px!important;border-radius:0!important;background:#c9d6e4!important;color:#fff!important}
+html body #v-mine .msteps:not(#_) b{font-size:15px!important;color:#6b7a8a!important;font-weight:700!important}
+html body #v-mine .msteps:not(#_) small{display:none!important}
+html body #v-mine .msteps:not(#_) li.now i{background:#0b2e66!important;color:#fff!important}
+html body #v-mine .msteps:not(#_) li.now b{color:#0b2e66!important;font-weight:900!important;font-size:16px!important}
+html body #v-mine .msteps:not(#_) li.now small{display:inline!important;font-size:13px!important;color:#5c6b7a!important;margin-left:2px}
+html body #v-mine .msteps:not(#_) li.done i{background:#5b8fd0!important}
+html body #v-mine .msteps:not(#_) li.done b{color:#16263a!important}
+html body #v-mine .dpick:not(#_){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:8px!important;margin:0 0 14px!important}
+html body #v-mine .dpick:not(#_)::before{content:"우리 부서를 누르십시오";grid-column:1/-1;font-size:13px;font-weight:800;color:#16263a}
+html body #v-mine .dchip:not(#_){width:100%!important;min-height:0!important;height:42px!important;padding:0 8px!important;font-size:15px!important;font-weight:700!important;border-radius:0!important;border:1.5px solid #c9d6e4!important;background:#fff!important;color:#16263a!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;box-shadow:none!important}
+html body #v-mine .dchip:not(#_):hover{border-color:#0b2e66!important;background:#f1f5fa!important}
+html body #v-mine .dchip.on:not(#_){background:#0b2e66!important;border-color:#0b2e66!important;color:#fff!important}
+html body #v-mine .dchip.on:not(#_)::before{content:"✓ "}
+html body #v-mine .mstat:not(#_){border-radius:0!important;background:#f1f5fa!important;padding:12px 16px!important;font-size:16px!important}
+@media(max-width:760px){html body #v-mine .dpick:not(#_){grid-template-columns:repeat(2,1fr)!important}html body #v-mine .msteps:not(#_) li+li::before{width:14px;margin:0 6px}html body #v-mine .msteps:not(#_) li.now small{display:none!important}}
+/* ── 휴대폰 UI(아이폰·갤럭시) 참고: 둥근 큰 카드, 부드러운 그림자, 채움·옅은 채움 단추, 알약 칩, 구분 조절 막대 ── */
+html body header.top.hero,html body main .panel,html body .tiles>*,html body #v-mine .mrow,html body main .mrow,html body #v-home>*,html body .vhead,html body #fundbar,html body #v-map>*:not(.vhead){border-radius:24px!important;background:rgba(255,255,255,.93)!important;box-shadow:0 8px 28px rgba(20,50,90,.16)!important}
+html body .vhead,html body #fundbar{border-radius:18px!important;box-shadow:0 4px 16px rgba(20,50,90,.12)!important}
+html body main .stack{gap:16px!important}html body header.top.hero{margin-bottom:16px!important}html body .vhead,html body #fundbar{margin-bottom:14px!important}
+html body main .panel{padding:22px 24px!important}
+html body main .panel>p,html body main .panel>.anlf,html body main .budp>p,html body main .budp .budl{border-radius:14px!important;background:#f2f4f7!important}
+html body .anhero{border-radius:20px!important}
+html body .anhero .anstep span{border-radius:999px!important}
+html body .anhero .anlbar,html body .fill,html body .track,html body .anbar,html body .anbar span{border-radius:999px!important}
+html body main button,html body dialog button,html body #fundbar select,html body #fundbar input{border-radius:12px!important}
+html body .seg button,html body .anc,html body .otb .osig .hs{border-radius:999px!important}
+html body .impact,html body .todo,html body .trial{border-radius:14px!important}
+html body button.primary{border-radius:12px!important}
+/* 내 사업: 단계 = 가는 진행 표시 */
+html body #v-mine .msteps:not(#_){border-bottom:0!important;padding:0!important;margin:0 0 14px!important;gap:6px 0!important}
+html body #v-mine .msteps:not(#_) i{border-radius:50%!important;width:24px!important;height:24px!important;font-size:13px!important}
+html body #v-mine .msteps:not(#_) li.now i{background:#0a6fd8!important}
+html body #v-mine .msteps:not(#_) li.now b{color:#16263a!important}
+html body #v-mine .msteps:not(#_) li.done i{background:#9db9dc!important}
+/* 부서 = 알약 칩(고르면 파랑 채움) */
+html body #v-mine .dpick:not(#_){display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:14px!important;background:#f2f4f7!important;border-radius:18px!important;margin:0 0 12px!important}
+html body #v-mine .dpick:not(#_)::before{content:"우리 부서";flex:1 0 100%;font-size:13px;font-weight:700;color:#6b7a8a}
+html body #v-mine .dchip:not(#_){width:auto!important;height:40px!important;padding:0 16px!important;border-radius:999px!important;border:0!important;background:#fff!important;color:#16263a!important;font-size:15px!important;font-weight:600!important;box-shadow:0 1px 2px rgba(20,50,90,.10)!important}
+html body #v-mine .dchip:not(#_):hover{background:#e8f1fd!important;color:#0a6fd8!important}
+html body #v-mine .dchip.on:not(#_){background:#0a6fd8!important;color:#fff!important;font-weight:700!important;box-shadow:0 4px 10px rgba(10,111,216,.32)!important}
+html body #v-mine .mstat:not(#_){border-radius:14px!important;background:#f2f4f7!important}
+/* 단추: 관리카드 = 파랑 채움, 성과 = 옅은 파랑 채움, 인쇄 = 회색 채움 */
+html body #v-mine .m2g:not(#_) .mgo,html body #v-mine .m2g:not(#_) .mperf,html body #v-mine .m2g:not(#_) .mprt{border-radius:14px!important;border:0!important;height:46px!important}
+html body #v-mine .m2g:not(#_) .mgo{background:#0a6fd8!important;color:#fff!important;box-shadow:0 4px 12px rgba(10,111,216,.30)!important}
+html body #v-mine .m2g:not(#_) .mperf{background:#e3efff!important;color:#0a5fc0!important}
+html body #v-mine .m2g:not(#_) .mprt{background:#eef0f3!important;color:#3d4b5a!important}
+html body #v-mine .m2g:not(#_) .mgo.ok{background:#e3efff!important;color:#0a5fc0!important;box-shadow:none!important}
+html body #v-mine .m2g:not(#_) .mgo::before{content:"①"!important}html body #v-mine .m2g:not(#_) .mperf::before{content:"②"!important}
+html body #v-mine .m2g:not(#_) .mgo::first-letter,html body #v-mine .m2g:not(#_) .mperf::first-letter{color:inherit!important;font-size:inherit!important}
+html body #v-mine .m2g:not(#_) .mgo:hover{background:#085fbd!important;color:#fff!important}
+html body #v-mine .m2g:not(#_) .mperf:hover{background:#d2e5ff!important;color:#0a5fc0!important}
+html body header.top.hero nav .ng-in a{border-radius:12px 12px 0 0!important}
+@media(max-width:760px){html body header.top.hero,html body main .panel,html body .tiles>*,html body #v-mine .mrow,html body #v-home>*{border-radius:20px!important;box-shadow:0 6px 18px rgba(20,50,90,.14)!important}html body .vhead,html body #fundbar{box-shadow:0 3px 10px rgba(20,50,90,.10)!important}html body #v-mine .dpick:not(#_){display:flex!important}html body #v-mine .m2g:not(#_) .mgo,html body #v-mine .m2g:not(#_) .mperf{flex:1}}
+/* 녹색 줄이기: 신호등(정상) 말고는 파랑 계열로 */
+html body main:not(#_) table td.mpok:not(#_){background:#e3efff!important;color:#0a5fc0!important}
+html body .anc.g{background:#e3efff!important;color:#0a5fc0!important}
+html body .anhero.ok{background:#005DAB!important}
+html body main .mpill.ok{background:#e3efff!important;color:#0a5fc0!important}
+/* 결론 상자 막대 색 진하게 */
+html body .anhero:not(#_) .anlbar{height:24px!important;background:rgba(0,20,60,.45)!important}
+html body .anhero:not(#_) .anlbar .a1{background:#ffffff!important}
+html body .anhero:not(#_) .anlbar .a2{background:#19c2ff!important}
+html body .anhero:not(#_) .anlbar .a3{background:#ff3b30!important}
+html body .anhero:not(#_) .anlbar u{background:#ffd60a!important;width:4px!important}
+html body .anhero:not(#_) .anstep span{background:rgba(0,20,60,.38)!important}
+html body .anlg .k.a2,html body .anbar .a2{background:#19a8ff!important}
+html body .anlg .k.a3{background:#ff3b30!important}
+html body .anhero .anscale{color:rgba(255,255,255,.9)!important}
+html body .anhero .anscale .tg{color:#ffd60a!important}
+html body .anhero .anscale .tg b{font-weight:900!important;font-size:13px!important}
 `;const put=()=>document.head.appendChild(st);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
