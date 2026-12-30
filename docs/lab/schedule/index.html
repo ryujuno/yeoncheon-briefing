@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>[미래 LAB] 일정</title>
 <meta name="theme-color" content="#0b2e66">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-192.png">
@@ -281,6 +282,73 @@
 @keyframes ldRise{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
 @keyframes ldWave{0%,55%,100%{transform:none;filter:none}25%{transform:translateY(-16px);filter:brightness(1.35)}}
 @media (prefers-reduced-motion:reduce){.mL-load *{animation:none!important}}
+  /* 지난 일정(시간표) */
+  .tte.past,.blk2.past{opacity:.42;filter:saturate(.55)}
+  .tte.past:hover,.blk2.past:hover{opacity:.8}
+  .tg2{margin-left:4px}
+  /* 비밀번호 화면: 업무도구로 돌아가기 */
+  .pcard .pback{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:#005DAB;text-decoration:none;padding:6px 10px;border-radius:8px}
+  .pcard .pback:active{background:rgba(0,93,171,.08)}
+
+  /* ── 다크 모드 ── */
+  @media (prefers-color-scheme:dark){
+    html{background:#0d1420}
+    :root{--b:#5aa6ff;--ink:#e9eef6;--sub:#a9b6c6;--line:rgba(255,255,255,.14);--card:#172131;--card2:#1c2738;--grid:#2a3646}
+    body{background:radial-gradient(60% 45% at 8% 30%,rgba(31,111,209,.22),transparent 70%),radial-gradient(55% 40% at 95% 55%,rgba(34,178,75,.16),transparent 70%),linear-gradient(160deg,#0c1524,#0d1a19) fixed}
+    #mLtg stop:nth-child(1){stop-color:#8fc2ff}#mLtg stop:nth-child(2){stop-color:#5aa6ff}#mLtg stop:nth-child(3){stop-color:#3fe0bd}
+    .mL-slg path[fill="#0053a5"]{fill:#6db3ff}.mL-slg path[fill="#00a73c"]{fill:#48d47a}.mL-slg path[fill="#616060"]{fill:#c4ccd6}
+    .badge{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+    .mirae{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#8fc2ff;-webkit-text-fill-color:#8fc2ff}
+    .lab{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#3fe0bd;-webkit-text-fill-color:#3fe0bd}
+    .gbar{background:linear-gradient(90deg,#2f7fe0 0 50%,#2fbf5f 50% 100%)}
+    header h1 small{background:rgba(90,166,255,.16)}
+    .btn{background:rgba(255,255,255,.07);border-color:var(--line);color:var(--ink)}
+    .btn.pri,.pcard button,.alm .chip[aria-pressed=true],#pmode button[aria-pressed=true],.dstrip .on{background:#1f6fd1;border-color:#1f6fd1;color:#fff}
+    #bellBtn.on{background:rgba(242,169,0,.18);border-color:#F2A900;color:#ffd77a}
+    .tabs{background:rgba(23,33,49,.92);border-color:var(--line)}
+    .tabs button{color:var(--sub)}
+    .tabs button[aria-selected=true]{background:linear-gradient(90deg,#1f6fd1,#2f8fe6);color:#fff}
+    .legend button,#pmode,.dstrip button{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--ink)}
+    .dstrip .sun{color:#ff8a8f}.dstrip .sat{color:#7db8ff}
+    .dstrip .td{background:rgba(245,168,0,.16);border-color:#F5A800}
+    .day .cnt,.tthd .cnt,.wk2 .dh .cnt{background:rgba(255,255,255,.1);color:var(--sub)}
+    .day.red,.tthd .hn,.ttside .sd.red{color:#ff8a8f}.day.blue,.ttside .sd.blue{color:#7db8ff}
+    .day.today,.tthd.today{background:#c88a00;color:#1a1200}
+    .dayg.today{background:rgba(245,168,0,.10);border-color:#c88a00}
+    .ev{border-color:rgba(255,255,255,.12);box-shadow:none}
+    .vB table{background:rgba(10,16,26,.55);color:var(--ink)}
+    .vB th,.vB td{border-color:rgba(255,255,255,.08)}
+    .ev .desc{background:rgba(10,16,26,.6);color:var(--ink)}
+    div.tt:not(.ev .tt),.ttside{background:rgba(23,33,49,.78);border-color:var(--line)}
+    .bar .btn,.nav .btn{background:rgba(255,255,255,.07);color:var(--ink);border-color:var(--line)}
+    .day.today .cnt,.tthd.today .cnt{background:rgba(26,18,0,.28);color:#1a1200}
+    .dh.today .cnt{background:rgba(26,18,0,.28);color:#1a1200}
+    .tt .row{border-top-color:rgba(255,255,255,.07)}
+    .tt .hl{background:rgba(255,255,255,.04);color:var(--sub)}
+    .tt .row.now{background:rgba(245,168,0,.10)}
+    .tte .nm,.ttside .sn,.vB .ttB{color:var(--ink)}
+    .wk2,.month{background:var(--card);border-color:var(--grid)}
+    .wk2 .dh,.wk2 .corner,.wk2 .hl,.wk2 .cell.ad,.month .hd{background:var(--card2);border-color:var(--grid);color:var(--sub)}
+    .wk2 .cell,.mc{background:var(--card);border-color:var(--grid)}
+    .wk2 .dh.today{background:#c88a00;color:#1a1200}
+    .wk2 .cell.today,.mc.today{background:rgba(245,168,0,.10)}
+    .mc.other{background:#121a27;color:#5f6c7c}
+    .modal{background:rgba(0,0,0,.6)}
+    .mbox,.soon{background:var(--card);color:var(--ink)}
+    .mbox pre{background:#111926;border-color:var(--grid);color:var(--ink)}
+    .alm .chip{background:rgba(255,255,255,.06);color:var(--ink)}
+    .alm .sw{background:#3a4658}
+    .pin{background:#0d1420}
+    .pcard{background:var(--card);border-color:var(--grid);color:var(--ink)}
+    .pcard p{color:var(--sub)}
+    .pcard input{background:#0f1724;border-color:#34445a;color:var(--ink)}
+    .pcard .pback{color:#7db8ff}
+    .pcard .err{color:#ff8a8f}
+    .mlload{background:var(--card);border-color:var(--grid);color:var(--ink)}.mlload small{color:var(--sub)}
+    .lock{background:rgba(185,28,28,.2);border-color:#7f1d1d;color:#fca5a5}
+    .outr,.empty{color:var(--sub)}
+    #upd{color:#7db8ff}
+  }
 </style>
 </head>
 <body>
@@ -343,10 +411,11 @@
   <section id="pinBox" class="pin hide">
     <div class="pcard">
       <h2><span class="badge"><span class="mirae">미래</span> <span class="lab">LAB</span></span> 일정 현황판</h2>
-      <p>비밀번호 네 자리 입력</p>
+      <p>비밀번호 입력</p>
       <input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="12" aria-label="비밀번호">
       <button id="pinGo">열기</button>
       <div class="err" id="pinErr"></div>
+      <a class="pback" href="../">← 업무도구 첫 화면으로</a>
     </div>
   </section>
 
@@ -447,9 +516,9 @@ async function load_(pin, fromForm, quiet){
     showPin('자료를 받지 못했습니다(' + String(err || '알 수 없음').slice(0,40) + ').'); return;
   }
   store.set(pin);
-  EVENTS = Array.isArray(res.events) ? res.events : [];
+  EVENTS = mergeDup(Array.isArray(res.events) ? res.events.map(x => Object.assign({}, x)) : []);
   UPDATED = res.updated || '';
-  cacheSet({ updated: UPDATED, events: EVENTS, h: pinH(pin) });
+  cacheSet({ updated: UPDATED, events: res.events, h: pinH(pin) });
   showMain(); render(); try { checkAlm(); } catch(x){}
 }
 
@@ -484,7 +553,7 @@ function render(){
 
   if (PMODE === 'tt' && (VIEW === 'today' || (!isPC() && VIEW === 'week'))) { renderTT(true); return; }
   const list = $('list'); list.textContent = ''; list.classList.add('lst');
-  const evs = EVENTS.filter(e => inRange(e, from, to) && !OFF.has(e.cat));
+  const evs = EVENTS.filter(e => inRange(e, from, to) && catOn(e));
   if (!evs.length) {
     list.append(el('div', 'empty', VIEW === 'today' ? '오늘 등록된 일정이 없습니다.' : VIEW === 'week' ? '이번 주 등록된 일정이 없습니다.' : '다가오는 일정이 없습니다.'));
   } else {
@@ -515,7 +584,7 @@ function card(e){
   const col = PCOL[e.cat] || PCOL['주요행사'], m = meta(e);
   const tm = e.allDay ? '종일' + (e.endDate && e.endDate !== e.date ? ' ~ ' + label(e.endDate) : '') : esc(e.start) + (e.end ? ' ~ ' + esc(e.end) : '');
   const rows = [['장소', e.location], ['참석', m.att], ['내용', m.cont]].filter(r => r[1]);
-  let h = '<div class="hdB"><div class="tmB">' + tm + '<span class="tagB" style="background:' + deep(col) + '">' + esc(pfx(e)) + '</span></div>' +
+  let h = '<div class="hdB"><div class="tmB">' + tm + tagsH(e, 'tagB') + '</div>' +
           '<div class="ttB">' + pvb(e) + esc(bare(e)) + '</div></div>' +
           (rows.length ? '<table>' + rows.map(r => '<tr><th style="background:' + tint(col, .1) + ';color:' + deep(col) + '">' + r[0] + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>' : '');
   if (e.desc) h += '<div class="desc">' + esc(String(e.desc).trim()) + '</div>';
@@ -532,8 +601,13 @@ const monday = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getD
 const hol = (d) => HOL[ymd(d)] || '';
 const red = (d) => d.getDay() === 0 || !!hol(d);
 const rgb = (h) => [1,3,5].map(i => parseInt(h.substr(i,2),16));
-const tint = (h, a) => 'rgb(' + rgb(h).map(v => Math.round(v*a + 255*(1-a))).join(',') + ')';
-const deep = (h) => 'rgb(' + rgb(h).map(v => Math.round(v*.62)).join(',') + ')';
+const DKQ = window.matchMedia('(prefers-color-scheme: dark)'); let DARK = DKQ.matches;
+const DBG = [23,33,49];
+const tint = (h, a) => DARK ? 'rgb(' + rgb(h).map((v, k) => Math.round(v*Math.min(1, a*1.5) + DBG[k]*(1-Math.min(1, a*1.5)))).join(',') + ')'
+                            : 'rgb(' + rgb(h).map(v => Math.round(v*a + 255*(1-a))).join(',') + ')';
+const deep = (h) => DARK ? 'rgb(' + rgb(h).map(v => Math.round(v*.45 + 255*.55)).join(',') + ')' : 'rgb(' + rgb(h).map(v => Math.round(v*.62)).join(',') + ')';
+const tagc = (h) => DARK ? 'rgb(' + rgb(h).map(v => Math.round(v*.85)).join(',') + ')' : deep(h);
+try { DKQ.addEventListener('change', () => { DARK = DKQ.matches; if (!$('main').classList.contains('hide')) render(); }); } catch(x) {}
 const sty = (e, a) => { const c = PCOL[e.cat] || PCOL['주요행사'], dm = e.cat === '담당관'; a = a || .16;
   return 'background:' + tint(c, a) + ';border-color:' + tint(c, dm ? .8 : .45) + ';color:' + deep(c) + (dm ? ';border-width:1.5px' : ''); };
 const PRIV = /\s*[\[(（]\s*비공개\s*[\])）]\s*/g;
@@ -541,21 +615,42 @@ const isPriv = (e) => { PRIV.lastIndex = 0; return PRIV.test(e.title || ''); };
 const bare = (e) => String(e.title || '').replace(PRIV, ' ').trim();
 const short = (t) => String(t || '').replace(/팀$/, '').slice(0, 2);
 const pfx = (e) => e.cat === '팀' ? short(e.team) : e.cat === '담당관' ? '담당관' + (e.team ? '·' + short(e.team) : '') : e.cat === '군수' ? '군수님' + (e.team ? '·' + short(e.team) : '') : '주요행사';
+const evs = (e) => [e].concat(e.also || []);
+const catOn = (e) => evs(e).some(x => !OFF.has(x.cat));
+const pfxs = (e) => evs(e).map(pfx).join('·');
+const tagsH = (e, cls) => evs(e).map((x, k) => '<span class="' + cls + (k ? ' tg2' : '') + '" style="background:' + tagc(PCOL[x.cat] || PCOL['주요행사']) + '">' + esc(pfx(x)) + '</span>').join('');
+const isPast = (e) => { const now = new Date(), end = parse(e.endDate || e.date);
+  if (e.allDay) { end.setHours(23, 59, 0, 0); } else { const [h, m] = String(e.end || e.start || '0:0').split(':').map(Number); end.setHours(h || 0, m || 0, 0, 0); if (!e.end) end.setHours(end.getHours() + 1); }
+  return now > end; };
+function mergeDup(list){   // 같은 날·같은 시각·같은 제목이 군수님·담당관 등으로 두 번 오면 한 칸으로
+  const out = [], seen = new Map();
+  const key = (e) => [e.date, e.endDate || '', e.allDay ? 1 : 0, e.start || '', bare(e).replace(/\s+/g, '')].join('|');
+  list.slice().sort((a, b) => (ORD[a.cat] ?? 9) - (ORD[b.cat] ?? 9)).forEach(e => {
+    if (e.also) { out.push(e); return; }
+    const k = key(e), f = seen.get(k);
+    if (f && f.cat !== e.cat && !evs(f).some(x => x.cat === e.cat)) {
+      (f.also = f.also || []).push(e);
+      if (!f.location && e.location) f.location = e.location;
+      if (!f.desc && e.desc) f.desc = e.desc;
+    } else { seen.set(k, e); out.push(e); }
+  });
+  return out;
+}
 const pvb = (e) => isPriv(e) ? '<span class="pvb">🔒 비공개</span>' : '';
 const meta = (e) => { const d = e.desc || '', g = (re) => { const m = d.match(re); return m ? m[m.length-1].trim() : ''; };
   return { att: g(/^참석\s*[:：]\s*(.+)$/m) || g(/^○\s*참\s*석[^:：\n]{0,6}[:：]\s*(.+)$/m),
            cont: g(/^내용\s*[:：]\s*(.+)$/m) || g(/^○\s*(주요\s*)?내\s*용[^:：\n]{0,4}[:：]\s*(.+)$/m) }; };
 const lines = (e) => { const m = meta(e); return (m.att ? '<div class="m2"><b>(참석)</b> ' + esc(m.att) + '</div>' : '') + (m.cont ? '<div class="m2"><b>(내용)</b> ' + esc(m.cont) + '</div>' : ''); };
 const ORD = { '군수':0, '담당관':1, '팀':2, '주요행사':3 };
-const onDay = (d) => { const k = ymd(d); return EVENTS.filter(e => !OFF.has(e.cat) && e.date <= k && (e.endDate || e.date) >= k)
+const onDay = (d) => { const k = ymd(d); return EVENTS.filter(e => catOn(e) && e.date <= k && (e.endDate || e.date) >= k)
   .sort((a,b) => (b.allDay - a.allDay) || (a.start || '').localeCompare(b.start || '') || ORD[a.cat] - ORD[b.cat]); };
 const REG = []; const reg = (e) => { REG.push(e); return REG.length - 1; };
 const hm = (d) => String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 const range = () => { const T = new Date(); return [ymd(addD(T, -7)), ymd(addD(T, 60))]; };
 
 function blk(e){
-  return '<div class="blk2' + (isPriv(e) ? ' priv' : '') + '" style="' + sty(e) + '" data-i="' + reg(e) + '">' +
-    '<div class="t"><span class="tmx">' + (e.allDay ? '종일' : esc(e.start)) + '</span> ' + pvb(e) + '<span class="px">(' + esc(pfx(e)) + ')</span> ' + esc(bare(e)) +
+  return '<div class="blk2' + (isPriv(e) ? ' priv' : '') + (isPast(e) ? ' past' : '') + '" style="' + sty(e) + '" data-i="' + reg(e) + '">' +
+    '<div class="t"><span class="tmx">' + (e.allDay ? '종일' : esc(e.start)) + '</span> ' + pvb(e) + '<span class="px">(' + esc(pfxs(e)) + ')</span> ' + esc(bare(e)) +
     (e.location ? ' <span class="lc">(' + esc(e.location) + ')</span>' : '') + '</div>' + lines(e) + '</div>';
 }
 function renderPC(){
@@ -598,8 +693,8 @@ function renderPC(){
     for (let i = 0; i < 42; i++) { const d = addD(gs, i), ev = onDay(d);
       g += '<div class="mc' + (d.getMonth() !== m ? ' other' : '') + (ymd(d) === T ? ' today' : '') + (red(d) ? ' red' : d.getDay() === 6 ? ' blue' : '') + '"><div class="n">' + d.getDate() +
         (hol(d) ? '<span class="hn">' + esc(hol(d)) + '</span>' : '') + '</div>' +
-        ev.map(e => '<div class="mev' + (isPriv(e) ? ' priv' : '') + '" style="' + sty(e, .2) + '" data-i="' + reg(e) + '" title="' + esc('(' + pfx(e) + ') ' + bare(e)) + '">' +
-          (isPriv(e) ? '🔒' : '') + (e.allDay ? '' : esc(e.start) + ' ') + '(' + esc(pfx(e)) + ') ' + esc(bare(e)) + '</div>').join('') + '</div>'; }
+        ev.map(e => '<div class="mev' + (isPriv(e) ? ' priv' : '') + '" style="' + sty(e, .2) + '" data-i="' + reg(e) + '" title="' + esc('(' + pfxs(e) + ') ' + bare(e)) + '">' +
+          (isPriv(e) ? '🔒' : '') + (e.allDay ? '' : esc(e.start) + ' ') + '(' + esc(pfxs(e)) + ') ' + esc(bare(e)) + '</div>').join('') + '</div>'; }
     h += g + '</div>';
   }
   list.classList.remove('lst'); list.innerHTML = h;
@@ -622,9 +717,9 @@ function legend(){
 function showEv(e){
   const c = PCOL[e.cat] || PCOL['주요행사'];
   const when = label(e.date) + (e.endDate && e.endDate !== e.date ? ' ~ ' + label(e.endDate) : '') + (e.allDay ? ' 종일' : ' ' + e.start + (e.end ? ' ~ ' + e.end : ''));
-  $('mbox').innerHTML = '<h3 style="color:' + deep(c) + '">' + pvb(e) + esc('(' + pfx(e) + ') ' + bare(e)) + '</h3>' +
+  $('mbox').innerHTML = '<h3 style="color:' + deep(c) + '">' + pvb(e) + esc('(' + pfxs(e) + ') ' + bare(e)) + '</h3>' +
     (isPriv(e) ? '<p style="margin:0 0 8px;color:#B3261E;font-weight:700;font-size:13px">비공개(5) 일정입니다. 외부 공유·게시에 주의해 주세요.</p>' : '') +
-    '<p style="margin:0 0 8px"><b>' + esc((e.cat === '군수' ? '군수님' : e.cat) + (e.team ? ' · ' + e.team : '')) + '</b> · ' + esc(when) + (e.location ? '<br>장소: ' + esc(e.location) : '') + '</p>' + lines(e) +
+    '<p style="margin:0 0 8px"><b>' + esc(evs(e).map(x => (x.cat === '군수' ? '군수님' : x.cat) + (x.team ? ' · ' + x.team : '')).join(' / ')) + '</b> · ' + esc(when) + (e.location ? '<br>장소: ' + esc(e.location) : '') + '</p>' + lines(e) +
     (e.desc ? '<pre>' + esc(String(e.desc).trim()) + '</pre>' : '') + '<div style="text-align:right;margin-top:10px"><button class="btn pri" id="mclose">닫기</button></div>';
   $('modal').classList.add('on'); $('mclose').onclick = () => $('modal').classList.remove('on');
 }
@@ -639,7 +734,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
 $('pinGo').onclick = () => { const p = $('pinIn').value.trim(); if (!p) { $('pinErr').textContent = '비밀번호를 입력해 주세요.'; return; }
   const c = cacheGet();
   if (c && c.h === pinH(p) && Array.isArray(c.events) && c.events.length) {   // 맞는 PIN이면 저장해 둔 일정을 바로 보여 주고 뒤에서 갱신
-    store.set(p); EVENTS = c.events; UPDATED = c.updated || ''; showMain(); render(); load(p, false, true); return; }
+    store.set(p); EVENTS = mergeDup(c.events); UPDATED = c.updated || ''; showMain(); render(); load(p, false, true); return; }
   $('pinErr').textContent = '확인 중…'; load(p, true); };
 $('pinIn').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('pinGo').click(); });
 $('reload').onclick = () => { const p = store.get(); p ? load(p, false, EVENTS.length > 0) : showPin(); };
@@ -663,18 +758,18 @@ function beep(){ if (!ALM.sound) return; try { const a = new (window.AudioContex
 function pop(k, e, sub){
   const w = $('soonWrap'), box = el('div', 'soon'), c = PCOL[e.cat] || PCOL['주요행사'], m = meta(e);
   box.innerHTML = '<div class="bl">⏰</div><div class="w"><div class="k">' + esc(k) + '</div>' +
-    '<div class="t" style="color:' + deep(c) + '">' + pvb(e) + '(' + esc(pfx(e)) + ') ' + esc(bare(e)) + '</div>' +
+    '<div class="t" style="color:' + deep(c) + '">' + pvb(e) + '(' + esc(pfxs(e)) + ') ' + esc(bare(e)) + '</div>' +
     '<div class="m">' + esc([e.location ? '장소 ' + e.location : '', m.att ? '참석 ' + m.att : '', sub || ''].filter(Boolean).join(' · ')) + '</div></div>';
   const x = el('button', 'btn', '닫기'); x.onclick = () => box.remove(); box.append(x); w.prepend(box);
   setTimeout(() => box.remove(), 10*60000);
-  try { if (nPerm() === 'granted') new Notification('⏰ ' + k + ' (' + pfx(e) + ')', { body: bare(e) + (e.location ? ' · ' + e.location : ''), tag: k + e.title }); } catch(x){}
+  try { if (nPerm() === 'granted') new Notification('⏰ ' + k + ' (' + pfxs(e) + ')', { body: bare(e) + (e.location ? ' · ' + e.location : ''), tag: k + e.title }); } catch(x){}
   beep();
 }
 function checkAlm(){
   if (!ALM.on || !EVENTS.length) return;
   const now = Date.now(), T = ymd(new Date());
   EVENTS.forEach(e => {
-    if (!ALM.cats.includes(e.cat)) return;
+    if (!evs(e).some(x => ALM.cats.includes(x.cat))) return;
     if (e.allDay) {
       if (!ALM.morning) return;
       const t8 = parse(T); t8.setHours(8, 30, 0, 0);
@@ -739,8 +834,8 @@ document.querySelectorAll('#pmode button').forEach(b => b.onclick = () => { PMOD
 function ttCard(e){
   const col = PCOL[e.cat] || PCOL['주요행사'];
   const tm = e.allDay ? '종일' + (e.endDate && e.endDate !== e.date ? ' ~' + label(e.endDate) : '') : esc(e.start) + (e.end ? ' ~ ' + esc(e.end) : '');
-  return '<div class="tte' + (isPriv(e) ? ' priv' : '') + '" style="' + sty(e, .16) + '" data-i="' + reg(e) + '">' +
-    '<div class="k">' + tm + '<span class="tg" style="background:' + deep(col) + '">' + esc(pfx(e)) + '</span></div>' +
+  return '<div class="tte' + (isPriv(e) ? ' priv' : '') + (isPast(e) ? ' past' : '') + '" style="' + sty(e, .16) + '" data-i="' + reg(e) + '">' +
+    '<div class="k">' + tm + tagsH(e, 'tg') + '</div>' +
     '<div class="nm">' + pvb(e) + esc(bare(e)) + '</div>' + (e.location ? '<div class="lc">📍 ' + esc(e.location) + '</div>' : '') + '</div>';
 }
 function renderTT(noLegend){
@@ -781,7 +876,7 @@ function renderTT(noLegend){
       side += '<div class="sd' + (red(x) ? ' red' : x.getDay() === 6 ? ' blue' : '') + '">' + label(ymd(x)) + (hol(x) ? ' <span class="hn">' + esc(hol(x)) + '</span>' : '') + '</div>' +
         es.map(e => { const col = PCOL[e.cat] || PCOL['주요행사'];
           return '<div class="si' + (isPriv(e) ? ' priv' : '') + '" style="' + sty(e, .12) + '" data-i="' + reg(e) + '"><span class="st">' + (e.allDay ? '종일' : esc(e.start)) + '</span>' +
-            '<span class="tg" style="background:' + deep(col) + '">' + esc(pfx(e)) + '</span><span class="sn">' + pvb(e) + esc(bare(e)) + '</span></div>'; }).join(''); }
+            tagsH(e, 'tg') + '<span class="sn">' + pvb(e) + esc(bare(e)) + '</span></div>'; }).join(''); }
     if (!any) side += '<div class="ttnone">7일 안에 일정이 없습니다.</div>';
     h += '<div class="ttwide"><div>' + g + '</div>' + side + '</aside></div>';
   } else h += g;
@@ -809,7 +904,7 @@ if (MOBILE) {   // 휴대폰에서 10분 넘게 다른 화면에 가 있다가 �
 const saved = store.get();
 const cached = saved && cacheGet();
 if (cached && cached.h === pinH(saved) && Array.isArray(cached.events) && cached.events.length) {
-  EVENTS = cached.events; UPDATED = cached.updated || ''; showMain(); render();   // 저장해 둔 일정을 먼저 바로 보여 주고
+  EVENTS = mergeDup(cached.events); UPDATED = cached.updated || ''; showMain(); render();   // 저장해 둔 일정을 먼저 바로 보여 주고
   load(saved, false, true);                                                        // 뒤에서 최신 일정으로 바꿔 끼움
 } else saved ? load(saved) : showPin();
 })();
