@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0b2e66">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -139,6 +140,29 @@ header{align-items:center}
     .tool b{font-size:18px}
     footer{padding:2px 18px 8px}
     footer .ver{display:inline;margin-left:6px}
+  }
+  /* 다크 모드: 기기·브라우저가 어둡게 볼 때 쓰는 전용 색(브라우저가 색을 임의로 바꿔 로고·「미래 LAB」이 안 보이던 것 방지).
+     글자색은 그라데이션 대신 단색으로 줌 — 삼성 인터넷은 그라데이션을 어둡게 바꿈 */
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#e9eef6; --sub:#a9b6c6; --line:#2a3646; --bg:#0d1420; --card:#172131}
+    body{background:radial-gradient(60% 45% at 8% 30%,rgba(31,111,209,.26),transparent 70%),radial-gradient(55% 40% at 95% 55%,rgba(34,178,75,.20),transparent 70%),radial-gradient(60% 40% at 30% 100%,rgba(0,184,148,.16),transparent 70%),linear-gradient(160deg,#0c1524,#0d1a19)}
+    header{background:rgba(13,20,32,.55);border-bottom-color:rgba(255,255,255,.12)}
+    #mLtg stop:nth-child(1){stop-color:#8fc2ff}#mLtg stop:nth-child(2){stop-color:#5aa6ff}#mLtg stop:nth-child(3){stop-color:#3fe0bd}
+    .mlogo .mL-slg path[fill="#0053a5"]{fill:#6db3ff}.mlogo .mL-slg path[fill="#00a73c"]{fill:#48d47a}.mlogo .mL-slg path[fill="#616060"]{fill:#c4ccd6}
+    .brand h1 .badge{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+    .brand h1 .mirae{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#8fc2ff}
+    .brand h1 .lab{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#3fe0bd}
+    .ribbon .l{background:#2f7fe0}.ribbon .r{background:#2fbf5f}
+    .tool{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 14px rgba(0,0,0,.28)}
+    .tool:hover{background:rgba(255,255,255,.1);border-color:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 20px rgba(0,0,0,.35)}
+    .tool .ic{background:color-mix(in srgb,var(--c) 24%,#141d2b);color:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
+    .tool span.d{border-left-color:rgba(255,255,255,.16)}
+    .tool .go{color:color-mix(in srgb,var(--c) 55%,#fff)}
+    .tool.soon,.tool.soon:hover{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.25)}
+    .tool.soon b{color:#93a0b0}
+    .tool .chip{background:rgba(255,255,255,.12);color:#b4c0cd}
+    footer{color:#8f9bab}footer b{color:#7db8ff}footer .ver{color:#7f8b9a}
+    .auto small{color:#8f9bab}.sw{background:#3a4658}
   }
 </style>
 <link rel="stylesheet" href="intro/intro.css">
