@@ -1421,7 +1421,7 @@ function mTiles(cur,rows,set,lf){lf=lf||LOW;   // 휴대폰: 뉴스 첫 화면�
   return '<div class="tgs">'+bt('','전체',S.total,'#005DAB')+teamList().filter(function(t){return S.team[t]}).map(function(t){return bt(t,esc(t.replace(/팀$/,'')),S.team[t],tc(t))}).join('')+'</div>'}
 function mHead(s){
   var T=sumBy(DATA.rows.filter(function(r){return !TEAM||r.team===TEAM})).total,lowN=DATA.rows.filter(function(r){return (!TEAM||r.team===TEAM)&&r.budget>0&&LOW(pct(r.spent,r.budget))}).length;
-  var LW='<label class="chip'+(ONLY_LOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(ONLY_LOW?'checked':'')+' onchange="ONLY_LOW=this.checked;drawTable()">'+(side()?'늦은 사업만 ('+lowN+')':'늦음 '+lowN)+'</label>',T5=side();
+  var LW='<label class="chip'+(ONLY_LOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(ONLY_LOW?'checked':'')+' onchange="ONLY_LOW=this.checked;drawTable()">'+(side()?'집행부진 사업만 ('+lowN+')':'부진 '+lowN)+'</label>',T5=side();
   return (T5?tSide(TEAM?esc(TEAM):esc(YEAR)+'년 합계',T.n+'개 사업 · '+UNIT,T.budget,T.spent,TEAM,DATA.rows,function(t){return "TEAM=\'"+t+"\';drawTable();drawChart()"})+'<div class="tbm">':mSum(TEAM?esc(TEAM):esc(YEAR)+'년 합계',T.n+'개 사업 · '+UNIT,T.budget,T.spent))+
     '<div class="mfind"><input id="q" type="search" placeholder="사업명 찾기" value="'+esc(QUERY)+'" oninput="QUERY=this.value;drawTable(true)">'+
     '<select title="정렬" onchange="var v=this.value.split(\'|\');SORT={k:v[0],d:+v[1]||1};drawTable(true)">'+
@@ -2095,7 +2095,7 @@ function renderQuick(p){if(desk())railT('');
     '<div class="card total"><div class="nm"><span class="num">1</span>'+esc(YEAR)+'년 신속집행 <span class="f">대상 '+T.n+'개 · '+UNIT+'</span></div>'+
     '<div class="tot"><div><div class="rate'+(low?' low':'')+'">'+rate.toFixed(1)+'<small>%</small></div><div class="bar" style="width:110px"><i style="width:'+Math.min(100,rate)+'%"></i></div></div>'+
     '<div class="kv"><div><span>대상액</span><b>'+u(T.target)+'</b></div><div><span>실집행액</span><b>'+u(T.spent)+'</b></div><div><span>미집행액</span><b>'+u(T.target-T.spent)+'</b></div></div></div>'+
-    (pace!=null?'<div class="pace">오늘 목표 진도 <b>'+pace.toFixed(1)+'%</b> · '+(low?'<b class="low">'+(pace-rate).toFixed(1)+'%p 늦음</b>':'<b style="color:var(--good,#00875a)">진도 이상</b>')+'</div>':'')+'</div>';
+    (pace!=null?'<div class="pace">오늘 목표 진도 <b>'+pace.toFixed(1)+'%</b> · '+(low?'<b class="low">'+(pace-rate).toFixed(1)+'%p 부진</b>':'<b style="color:var(--good,#00875a)">진도 이상</b>')+'</div>':'')+'</div>';
   var TG=qTargets(),nx=qNext();
   TG.forEach(function(t){
     if(t.rate==null){h+='<div class="card"><div class="nm">'+esc(t.name)+' <span class="f">'+md(t.date)+'</span></div><div class="f" style="margin-top:8px">목표율이 비어 있습니다.<br><a href="#" onclick="qEdit();return false">설정에서 넣기</a></div></div>';return}
@@ -2118,7 +2118,7 @@ function drawQuickTable(R){
   var h='<h2><span class="num">2</span>대상 사업별 신속집행 <span class="f">('+UNIT+(pace!=null?', 목표 진도보다 낮으면 빨간색':'')+')</span></h2>'+
     '<div class="row" style="margin-bottom:8px"><div class="chips"><span class="chip'+(QTEAM?'':' on')+'" onclick="QTEAM=\'\';renderQuick($(\'panel\'))">전체</span>'+
     teamList().filter(function(t){return R.some(function(r){return r.team===t})}).map(function(t){return '<span class="chip'+(QTEAM===t?' on':'')+'" style="--c:'+tc(t)+'" onclick="QTEAM=\''+t+'\';renderQuick($(\'panel\'))"><i></i>'+esc(t)+'</span>'}).join('')+
-    (pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'</div>'+
+    (pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">집행부진 사업만 ('+lowN+')</label>':'')+'</div>'+
     '<span class="sp"></span><button class="mini" onclick="qEdit()">대상 사업·목표 설정</button></div>';
   var gl=nx&&nx.rate!=null?nx:null;
   {var qa=0,qs=0;R.forEach(function(r){if(!QTEAM||r.team===QTEAM){qa+=r.target;qs+=r.spent}});var qg=gl?qa*gl.rate/100-qs:qa-qs;setFix(QTEAM||YEAR+'년 신속집행',qa,qs,gl&&qg<=0?'달성':u(qg),qa>0&&qLow(pct(qs,qa)))}
@@ -2127,7 +2127,7 @@ function drawQuickTable(R){
     function bt(t,l,x,c){var p=pct(x.s,x.b);return '<button class="tt'+(QTEAM===t?' on':'')+'" style="--c:'+c+'" onclick="QTEAM=\''+t+'\';drawQuickTable()"><span class="tn"><i></i>'+l+'</span><b class="'+(x.b>0&&qLow(p)?'low':'')+'">'+p.toFixed(1)+'%</b><span class="bar"><i style="width:'+Math.min(100,p)+'%"></i></span></button>'}
     var QT='<div class="tts'+(QTEAM?' has':'')+'" style="margin-top:0">'+bt('','전체',A,'#005DAB')+teamList().filter(function(t){return tm[t]}).map(function(t){return bt(t,esc(desk()?t:t.replace(/팀$/,'')),tm[t],tc(t))}).join('')+'</div>';if(desk()){railT(QT);QT=''}
     h=QT+'<div class="qbar"><h2>대상 사업별 집행</h2><span class="sp"></span>'+
-      (pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:18px;height:18px;margin:0 6px 0 0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">대상 사업·목표 설정</button></div>'}
+      (pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:18px;height:18px;margin:0 6px 0 0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">집행부진 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">대상 사업·목표 설정</button></div>'}
   if(tab()){
     h+='<table class="lt w t5"><thead><tr><th>세부사업</th><th>대상액</th><th>실집행액</th><th>'+(gl?esc(gl.name)+' 부족':'미집행액')+'</th><th>집행률</th></tr></thead><tbody>';
     rows.forEach(function(r){var rt=pct(r.spent,r.target),lw=r.target>0&&qLow(rt),gap=gl?r.target*gl.rate/100-r.spent:r.target-r.spent,nt=(r.own?'대상액 직접 입력':'')+(r.memo?(r.own?' · ':'')+esc(r.memo):'')+(r.missing?' <span class="warn">올해 예산에 없는 사업</span>':'');
@@ -2135,7 +2135,7 @@ function drawQuickTable(R){
     if(!rows.length)h+=ltSpan('','<div class="empty">조건에 맞는 사업이 없습니다.</div>');
     $('qtS').innerHTML=h+'</tbody></table><p class="hint">'+qHint(gl)+'</p>';ltFit();return}
   if(MOB){
-    h='<h3 class="hh">대상 사업별 집행<span class="sp"></span>'+(pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">늦은 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">설정</button></h3>'+mTiles(QTEAM,R.map(function(r){return {team:r.team,budget:r.target,spent:r.spent}}),function(t){return "QTEAM=\'"+t+"\';drawQuickTable()"},qLow)+
+    h='<h3 class="hh">대상 사업별 집행<span class="sp"></span>'+(pace!=null?'<label class="chip'+(QLOW?' on':'')+'"><input type="checkbox" style="width:auto;margin:0" '+(QLOW?'checked':'')+' onchange="QLOW=this.checked;drawQuickTable()">집행부진 사업만 ('+lowN+')</label>':'')+'<button class="mini" onclick="qEdit()">설정</button></h3>'+mTiles(QTEAM,R.map(function(r){return {team:r.team,budget:r.target,spent:r.spent}}),function(t){return "QTEAM=\'"+t+"\';drawQuickTable()"},qLow)+
       '<table class="lt'+(wide()?' w':'')+'"><thead><tr>'+(wide()?'<th>세부사업</th>':'<th>대상액</th>')+'<th>실집행액</th><th>'+(gl?esc(gl.name)+' 부족':'미집행액')+'</th><th>집행률</th></tr></thead><tbody>';
     rows.forEach(function(r){var rt=pct(r.spent,r.target),lw=r.target>0&&qLow(rt),gap=gl?r.target*gl.rate/100-r.spent:r.target-r.spent,
       nm='<b>'+esc(r.project)+'</b>'+(QTEAM?'':' '+pill(r.team))+'<div class="f">대상액 '+u(r.target)+(r.own?' (직접 입력)':'')+(r.memo?' · '+esc(r.memo):'')+(r.missing?' · <span class="warn">올해 예산에 없는 사업</span>':'')+'</div>',
