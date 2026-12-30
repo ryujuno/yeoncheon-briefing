@@ -1,0 +1,92 @@
+
+/* ───── 예산 프로그램(미래 LAB 예산) 집행 자료 가져오기 ─────
+ *  - 예산 프로그램 서버의 「소멸기금」「균형발전」 집행 보고(이호조 기준)를 읽어
+ *    상황판 사업의 배분액(지역균형은 총사업비)·누계 집행액을 예산 값으로 바꿈
+ *  - 예산 PIN은 코드에 쓰지 않음: 프로젝트 설정 → 스크립트 속성 BUDGET_PIN 에 준호님이 직접 입력
+ *  - 매일 11시 자동(setupBudgetSync 1회 실행으로 등록), 총괄은 화면의 「지금 가져오기」로도 실행
+ *  - 예산 프로그램은 읽기만 함(아무것도 쓰지 않음)
+ */
+var BUDGET_API = 'https://script.google.com/macros/s/AKfycbxOzeVNwWuWh_j_exL2plzFDhbPhmwmYXYWFk0-xbDOXPMyDKSde8o2Jf07_CN1AeSoRg/exec';
+var BUD_TABS = [['fund', 'fund', '지방소멸대응기금'], ['bal', 'gmxog8ice', '지역균형발전사업']];   // [예산 탭, 상황판 사업군 id, 이름]
+function budgetFetch_() {
+  var pin = PropertiesService.getScriptProperties().getProperty('BUDGET_PIN');
+  if (!pin) throw new Error('스크립트 속성 BUDGET_PIN(예산 프로그램 PIN)이 아직 없습니다.');
+  var res = UrlFetchApp.fetch(BUDGET_API, {
+    method: 'post', contentType: 'text/plain;charset=utf-8', followRedirects: true, muteHttpExceptions: true,
+    payload: JSON.stringify({ action: 'rpc', fn: 'getQuick', args: [pin, '보고서'] })
+  });
+  var j; try { j = JSON.parse(res.getContentText()); } catch (e) { throw new Error('예산 서버 응답을 읽지 못했습니다(' + res.getResponseCode() + ').'); }
+  if (!j || !j.ok) throw new Error('예산 서버: ' + String((j && j.error) || res.getResponseCode()));
+  return ((j.result && j.result.items) || []).map(function (x) {
+    try { return String(x.memo || '').indexOf('보고서:') === 0 ? JSON.parse(String(x.memo).slice(4)) : null; } catch (e) { return null; }
+  }).filter(function (x) { return x && x.rows; });
+}
+function budNm_(s) { return String(s || '').replace(/\(.*?\)|（.*?）/g, '').replace(/[\s·ㆍ‧\-_.,「」『』]/g, '').replace(/(사업|공사)$/, ''); }
+function budR_(x) { return Math.round(x / 1e6 * 1000) / 1000; }   // 원 → 백만원(소수 셋째 자리)
+function budgetSync_(by) {
+  var L = budgetFetch_();
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  try {
+    var sh = sheet_(), n = sh.getLastRow(), v = n > 1 ? sh.getRange(2, 1, n - 1, 2).getValues() : [], P = [];
+    for (var i = 0; i < v.length; i++) {
+      if (String(v[i][0]).indexOf('projects/') !== 0) continue;
+      try { P.push({ row: i + 2, path: v[i][0], o: JSON.parse(v[i][1]) }); } catch (e) {}
+    }
+    var out = { at: new Date().toISOString(), by: by || '자동(매일 11시)', tabs: [] }, backed = false;
+    BUD_TABS.forEach(function (t) {
+      var R = L.filter(function (x) { return x.tab === t[0]; })[0], info = { tab: t[0], name: t[2], ok: 0, changed: [], miss: [], unused: [] };
+      if (!R) { info.msg = '예산 프로그램에 저장된 집행 자료가 없습니다.'; out.tabs.push(info); return; }
+      info.asOf = String(R.asOf || '').slice(0, 10);
+      var mine = P.filter(function (p) { return (p.o.program || 'fund') === t[1]; }), used = {};
+      var rows = t[0] === 'bal' ? R.rows.filter(function (r) { return String(r.t) === '3'; }) : R.rows;
+      rows.forEach(function (r) {
+        var k = budNm_(r.n), hit = mine.filter(function (p) { return budNm_(p.o.name) === k; });
+        if (hit.length !== 1) hit = mine.filter(function (p) { var q = budNm_(p.o.name); return q && k && (q.indexOf(k) >= 0 || k.indexOf(q) >= 0); });
+        if (hit.length !== 1 || used[hit[0].path]) { info.miss.push(r.n); return; }
+        var p = hit[0]; used[p.path] = 1;
+        var tot = r.a != null ? +r.a : (+r.h || 0) + (+r.k || 0), cum = r.m ? +r.m.s : (+r.p || 0) + (+r.s || 0);
+        if (!(tot > 0)) { info.miss.push(r.n + '(금액 없음)'); return; }
+        var na = budR_(tot), ns = budR_(cum), oa = +p.o.alloc || 0, os = +p.o.spent || 0;
+        var bud = { asOf: info.asOf, tot: na, cum: ns, b: budR_(+r.b || 0), s: budR_(+r.s || 0), card: r.m ? String(r.m.at || '') : '', at: out.at };
+        info.ok++;
+        var diff = Math.abs(na - oa) > 0.0005 || Math.abs(ns - os) > 0.0005;
+        if (diff) {
+          if (!backed) { dailyBackup_(sh); backed = true; }
+          keepOld_(p.path, JSON.stringify(p.o), '예산 프로그램 연동');
+          info.changed.push([p.o.name, oa, na, os, ns]);
+        }
+        p.o.alloc = na; p.o.spent = ns; p.o.asOf = info.asOf.slice(0, 7); p.o.bud = bud;
+        sh.getRange(p.row, 2, 1, 2).setValues([[JSON.stringify(p.o), new Date()]]);
+      });
+      info.unused = mine.filter(function (p) { return !used[p.path] && p.o.area !== '지도 제외'; }).map(function (p) { return p.o.name; });
+      out.tabs.push(info);
+    });
+    var lr = findRow_(sh, 'ref/budsync'), vals = [['ref/budsync', JSON.stringify(out), new Date()]];
+    if (lr) sh.getRange(lr, 1, 1, 3).setValues(vals); else sh.appendRow(vals[0]);
+    return out;
+  } finally { lock.releaseLock(); }
+}
+/** 총괄: 화면의 「지금 가져오기」 */
+function budgetSync(token) {
+  var me = need_(token);
+  if (!me.admin) throw new Error('총괄 담당만 할 수 있습니다.');
+  return budgetSync_('총괄(내선 ' + me.ext + ')');
+}
+/** 매일 자동 실행(트리거가 부름) */
+function budgetSyncDaily() {
+  try { budgetSync_(''); }
+  catch (e) {
+    var sh = sheet_(), lr = findRow_(sh, 'ref/budsync'), o = {};
+    if (lr) { try { o = JSON.parse(sh.getRange(lr, 2).getValue()); } catch (x) {} }
+    o.err = String((e && e.message) || e); o.errAt = new Date().toISOString();
+    var vals = [['ref/budsync', JSON.stringify(o), new Date()]];
+    if (lr) sh.getRange(lr, 1, 1, 3).setValues(vals); else sh.appendRow(vals[0]);
+  }
+}
+/** 최초 1회 편집기에서 실행: 매일 11시 자동 실행을 등록하고 바로 한 번 가져옴 */
+function setupBudgetSync() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'budgetSyncDaily') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('budgetSyncDaily').timeBased().everyDays(1).atHour(11).inTimezone('Asia/Seoul').create();
+  var r = budgetSync_('최초 설정');
+  Logger.log(JSON.stringify(r.tabs.map(function (t) { return { 사업군: t.name, 기준일: t.asOf, 맞춘사업: t.ok, 바뀐사업: t.changed.length, 못맞춘예산사업: t.miss, 연결안된상황판사업: t.unused }; })));
+}
