@@ -7,6 +7,7 @@
 <meta name="claude:search" content="미래전략담당관 소관 중앙부처·경기도·연천군·국회·연구기관·AI·우수사례·매일경제 보도자료와 뉴스를 팀별·출처별로 모아 보는 업무 도구입니다. 보도자료를 골라 클로드에게 보낼 업무보고 요청문을 복사하고, 주요 인사 프로필을 한글로 받고, 군수님 말씀을 찾아볼 수 있습니다. 파란색 미래 LAB 디자인의 뉴스 스크랩·브리핑 앱입니다.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#005DAB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -471,15 +472,16 @@ body.desk .bgt b{font-size:17.5px}body.desk .bgn{font-size:15px}body.desk .bgo,b
 /* ── 다크 모드(휴대폰·PC 시스템 설정을 따름) ── */
 @media (prefers-color-scheme: dark){
 :root{--ink:#e7edf4;--sub:#a3b3c4;--line:#2c3b4d;--b:#3d8ff0;--bg:#0f1620;--card:#18222e;--red:#ff8a80;
-  --t1:#2a5cab;--t2:#2f6abd;--t3:#3479cf;--t4:#3a89e0;--t5:#4b9fef;--navy:#2a5cab;
+  --t1:#2a5cab;--t2:#2f6abd;--t3:#3479cf;--t4:#2f7fd6;--t5:#3385d6;--navy:#2a5cab;
   --shadow:0 6px 22px rgba(0,0,0,.45)}
 header.lab,.card,.panel,.tile,.rtile,.teambar,.tb,.chip,.btn.soft,.dock,.modal .mbox,.stage .bubble,.searchrow input{background:var(--card)}
 .panel.ref{background:#141d28}
 .bar{background:rgba(15,22,32,.94)}
-.brand h1 .badge,#gate .badge{background:linear-gradient(90deg,#1b2b42,#17332e);border-color:#2f4560}
-.brand h1 .mirae,#gate .mirae{background:linear-gradient(90deg,#8fbaf5,#5aa2f2);-webkit-background-clip:text;background-clip:text}
-.brand h1 .lab,#gate .lab{background:linear-gradient(90deg,#5aa2f2,#3fd8b4);-webkit-background-clip:text;background-clip:text}
-.mlogo{background:#f3f6fa;border-radius:10px;padding:3px 6px}
+.brand h1 .badge,#gate .badge{background:#1b2b3d;border-color:#3b5470}
+.brand h1 .mirae,#gate .mirae{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#8fc2ff;-webkit-text-fill-color:#8fc2ff}
+.brand h1 .lab,#gate .lab{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#3fe0bd;-webkit-text-fill-color:#3fe0bd}
+#mLtg stop:nth-child(1){stop-color:#8fc2ff}#mLtg stop:nth-child(2){stop-color:#5aa6ff}#mLtg stop:nth-child(3){stop-color:#3fe0bd}
+.mlogo .mL-slg path[fill="#0053a5"]{fill:#6db3ff}.mlogo .mL-slg path[fill="#00a73c"]{fill:#48d47a}.mlogo .mL-slg path[fill="#616060"]{fill:#c4ccd6}
 .sum,.ol,.wks{color:#cdd7e2}
 .action,.ol dd.rel,.week .wkstat span,.src,.tag.same{background:#1d2d42}
 .tag,.kw{background:#243243;color:#cfd9e4}
@@ -620,7 +622,7 @@ body.desk nav.tabs button,body.desk nav.tabs button.on{border-left-color:transpa
  .splk{padding:9px 10px}.splk .nw{flex-direction:column;gap:0;margin-top:4px}
  .addkw input{min-width:0}.addkw .btn{flex:none}
  .oblk{padding:12px 9px}.oblk .ou{padding:11px 10px}.owrow>div{padding:9px 10px}.oman,.oorg,.bth,.bl{min-width:0}.oorg span,.och span{min-width:0}
- .hteams{grid-template-columns:repeat(auto-fit,minmax(max(30%,6.2em),1fr))}.refs,body:not(.desk) .refs{grid-template-columns:repeat(auto-fill,minmax(max(17%,3.9em),1fr))}.rtile{white-space:normal}
+.rtile{white-space:normal}
  .tside{grid-template-columns:minmax(0,1fr)}.tteam button{grid-template-columns:auto minmax(0,1fr) auto auto}
  .tck .sel{width:20px;height:20px;margin:0}.panel h3:has(.status),.panel h3:has(small){flex-wrap:wrap}.ocs button{padding:11px 2px;font-size:15px}.sht p b,.shv b{white-space:normal}
  .urw{position:relative;grid-template-columns:minmax(0,1fr)}.urw>.tck{position:absolute;left:0;top:0;padding:11px 8px 8px 0;z-index:1}.urw .ur summary{padding:9px 0 9px 28px}.urw .ur[open]{padding-right:0}
@@ -643,14 +645,42 @@ body.desk nav.tabs button,body.desk nav.tabs button.on{border-left-color:transpa
 #gate button{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:12px;background:#005dab;color:#fff;font-weight:700;font-size:17px}#gate button:disabled{opacity:.55}
 #gate p{margin:12px 0 0;min-height:48px;color:#a32a20;font-size:15px;word-break:keep-all}
 @media(max-height:470px){#gate{padding:10px;place-items:start center}#gate form{padding:12px 20px;margin:auto}#gate .badge{font-size:17px}#gate h2{display:inline-block;margin:0 0 6px 8px;font-size:18px}#gate label{margin-bottom:4px;font-size:15px}#gate input,#gate button{min-height:44px}#gate button{margin-top:8px}#gate p{margin-top:6px;min-height:42px;font-size:14px}}
+#gate .gback{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:4px;border:1px solid #b9c8dc;border-radius:12px;color:#0b4a8f;font-weight:700;font-size:16px;text-decoration:none}#gate .gback:hover,#gate .gback:focus-visible{background:rgba(0,93,171,.08)}
+@media(max-height:470px){#gate .gback{min-height:40px;margin-top:0;font-size:15px}}
+@media(prefers-color-scheme:dark){#gate .gback{color:#a9d0ff;border-color:#40536d}#gate .gback:hover,#gate .gback:focus-visible{background:rgba(255,255,255,.08)}}
 body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}
 @media(prefers-color-scheme:dark){#gate{color:#e8eef7;background:linear-gradient(160deg,#0f1a2b,#0f2320)}#gate form{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}#gate input{background:#0b1420;color:#fff;border-color:#40536d}#gate button{background:#2f7fd0}#gate p{color:#ffb0a6}}
+/* 휴대폰 첫 화면 : 머리글 한 줄, 맨 위 「오늘 볼 것」, 단추는 마지막 줄까지 빈칸 없이 */
+@media (max-width:640px){
+ header.lab{gap:clamp(6px,2.2vw,10px);padding-left:4px;padding-right:4px}.mlogo{height:clamp(22px,7.7vw,38px)}
+ .brand h1{flex-wrap:nowrap;white-space:nowrap;gap:clamp(4px,1.6vw,8px);font-size:clamp(12.5px,4.35vw,19px)}.brand h1 .badge{padding:2px clamp(6px,2vw,11px) 3px}
+}
+@media (max-width:599px){
+ .hteams{grid-template-columns:repeat(6,minmax(0,1fr))}.hteam{grid-column:span 2;min-width:0}.hteam:nth-child(n+4){grid-column:span 3}
+ .home{grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}.tile{grid-column:span 3;min-width:0;padding:11px 2px 9px}.tile:nth-child(n+5){grid-column:span 4}.tile .ic{width:42px;height:42px;border-radius:12px}
+ .refs,body:not(.desk) .refs{grid-template-columns:repeat(20,minmax(0,1fr))}.rtile{grid-column:span 4;min-width:0}.rtile:nth-child(n+6){grid-column:span 5}
+}
+@media (max-width:340px){
+ .hteams{grid-template-columns:repeat(2,minmax(0,1fr))}.hteam,.hteam:nth-child(n+4){grid-column:auto}.hteam:first-child{grid-column:1/-1}
+ .home{grid-template-columns:repeat(6,minmax(0,1fr))}.tile{grid-column:span 2}.tile:nth-child(n+4){grid-column:span 3}
+ .refs,body:not(.desk) .refs{grid-template-columns:repeat(3,minmax(0,1fr))}.rtile,.rtile:nth-child(n+6){grid-column:auto}
+}
+@media (prefers-color-scheme:light){nav.tabs button .n,body.desk nav.tabs button .n{color:#5b6b7c}}
+@media (prefers-color-scheme:dark){.hteam:nth-child(5),.tag.team.민군협력팀{--tc:#2f7fd0}}
+.hnow{margin:4px 0 12px}.hnow .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}.hnow h2{margin:0;font-size:19px;letter-spacing:-.02em;color:var(--ink)}.hnow .at{font-size:13px;color:var(--sub);white-space:nowrap}.hnow .at.old{color:#b3400c;font-weight:700}
+.hnow .cn{margin:4px 0 6px;font-size:14px;color:var(--sub);line-height:1.5}.hnow .cn b{color:var(--ink)}
+.hnow ul{list-style:none;margin:0;padding:0}.hnow li{border-top:1px solid var(--line)}.hnow li a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:start;padding:9px 0;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.45;word-break:keep-all;box-sizing:border-box}
+.hnow li small{display:block;font-weight:500;font-size:12.5px;color:var(--sub)}.hnow .k{min-width:44px;box-sizing:border-box;text-align:center;border-radius:7px;padding:2px 7px;margin-top:1px;font-size:12px;font-weight:700;white-space:nowrap;background:rgba(31,111,209,.14);color:var(--b)}.hnow .k.near{background:#c2410c;color:#fff}
+.hnow .tgo{margin-top:4px}
+@media (min-width:600px){.hnow ul{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.hnow li:last-child:nth-child(odd){grid-column:1/-1}.home,.refs{margin-bottom:12px}}
+@media (prefers-color-scheme:dark){.hnow .at.old{color:#ffb482}.hnow .k{background:rgba(90,166,255,.2);color:#9fcbff}.hnow .k.near{background:#c2410c;color:#fff}}
 </style>
 <div id="gate" hidden><form hidden>
   <span class="badge"><span class="mirae">미래</span><span class="lab">LAB</span></span><h2>뉴스·보도자료</h2>
   <label for="refpw">비밀번호 입력</label>
   <input id="refpw" type="password" inputmode="numeric" maxlength="200" autocomplete="off" required>
   <button id="refgo">열기</button><p id="refmsg" role="alert"></p>
+  <a class="gback" href="lab/">← 미래 LAB 첫 화면으로</a>
 </form></div>
 <script>if (location.hostname.endsWith("github.io")){ document.getElementById("gate").hidden = false; document.body.classList.add("locked"); }</script>
 <div class="wrap">
@@ -1889,7 +1919,7 @@ function homeView(){
   }).join("");
   const tcount = t => D.items.filter(x => x._teams.includes(t)).length;
   const teamBtns = TEAMS5.map(t => `<button class="hteam" data-team-go="${t}" style="--tc:${TEAM_HEX[t]}"><b>${t.replace("팀","")}</b><span>팀 · ${tcount(t)}건</span></button>`).join("");
-  return `<h2 class="hh">팀별로 보기</h2><div class="hteams">${teamBtns}</div>
+  return `${hnowView()}<h2 class="hh">팀별로 보기</h2><div class="hteams">${teamBtns}</div>
     <h2 class="hh">업무 자료 <small>출처별</small></h2><div class="home">${tiles}</div>
     <h2 class="hh">참고·도구 <small>팀 구분 없음</small></h2><div class="refs">${refTiles}</div>
     <div class="panel week"><h3>최근 7일 주요 보도자료</h3>
@@ -1897,8 +1927,8 @@ function homeView(){
       <div class="wkstat"><span><b>${w.pr.length}</b>보도자료</span><span><b>${gm}</b>공모</span><span><b>${yc}</b>연천 직결</span></div>
       ${rows || '<div class="status">최근 7일 관련 보도자료가 없습니다.</div>'}</div>`;
 }
-/* PC 첫 화면 「오늘 볼 것」: 먼저 볼 자료 5건, 마감이 가까운 공모, 팀별·출처별 최근 7일 */
-function todayView(){
+/* 「오늘 볼 것」 자료: PC 첫 화면과 휴대폰 첫 화면이 같은 것을 씀 */
+function todayData(){
   const back = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); }, day = x => x.date.slice(0,10);
   const md = s => `${+s.slice(5,7)}. ${+s.slice(8,10)}.`, WK = "일월화수목금토", now = new Date();
   const uniq = L => { const m = new Set(); return L.filter(x => !m.has(x.grp) && m.add(x.grp)); };
@@ -1908,8 +1938,26 @@ function todayView(){
   for (const x of hot.slice().sort((a,b) => day(b).localeCompare(day(a)) || b._score - a._score)){
     if (/입찰 ?동향/.test(x.title) && top.some(t => /입찰 ?동향/.test(t.title))) continue;
     const k = (x.projects||[])[0] || x.source; if ((used[k] = (used[k]||0) + 1) > 2) continue; top.push(x); if (top.length === 8) break; }
-  const row = x => `<li><label class="tck"><input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} aria-label="${esc(x.title)} 선택"></label><div><div class="wkh"><b class="why">${esc(HOT(x))}</b>${esc(ORG(x))} · ${md(day(x))}${udTag(x)}${x._teams.map(TEAMTAG).join("")}</div><a class="tt" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><p>${esc((SECS(x).b.points[0] || "").replace(/^배포 즉시 보도 가능.{0,14}?\d{4}\.\s*/, ""))}</p></div>${STAR(x)}</li>`;
   const gm = D.items.filter(x => x.due && dday(x.due) >= 0).sort((a,b) => a.due.localeCompare(b.due)).slice(0,4);
+  return {md, WK, now, work, wk, hot, fresh, top, gm, day};
+}
+/* 휴대폰 첫 화면 맨 위 : 수집 시각, 먼저 볼 자료 3건, 마감이 가까운 공모 2건 */
+function hnowView(){
+  const {md, WK, now, wk, hot, fresh, top, gm, day} = todayData();
+  const g = D.generated_at, m = ageMin(), old = m > 180;
+  const at = `수집 ${g.slice(0,10) === ymd(now) ? "" : md(g) + " "}${g.slice(11,16)}${old ? ` · ${m < 1440 ? Math.floor(m / 60) + "시간" : Math.floor(m / 1440) + "일"} 전` : ""}`;
+  const near = gm.filter(x => dday(x.due) <= 14).slice(0,2);
+  const pj = new Set(), one = top.filter(x => { const k = (x.projects||[])[0]; return !k || !pj.has(k) && pj.add(k); });   // 같은 사업은 한 줄만
+  const li = one.slice(0, near.length ? 3 : 4).map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener"><span class="k">${esc(x.cat)}</span><span>${esc(x.title)}<small>${esc(HOT(x))} · ${md(day(x))}</small></span></a></li>`).join("")
+    + near.map(x => `<li><a href="${esc(x.link)}" target="_blank" rel="noopener"><span class="k${dday(x.due) <= 7 ? " near" : ""}">${dday(x.due) ? "D-" + dday(x.due) : "오늘 마감"}</span><span>${esc(x.title)}<small>공모 · ${esc(x.source)} · ${md(x.due)} 마감</small></span></a></li>`).join("");
+  return `<section class="panel hnow"><div class="hd"><h2>${now.getMonth()+1}월 ${now.getDate()}일(${WK[now.getDay()]}) 오늘 볼 것</h2><span class="at${old ? " old" : ""}">${at}</span></div>
+    <p class="cn">최근 7일 업무 자료 ${wk.length}건 중 <b>영향 높음 ${hot.length}건</b>${fresh.length ? ` · 어제부터 새 자료 ${fresh.length}건` : ""}</p>
+    ${li ? `<ul>${li}</ul>` : '<div class="status">최근 7일에는 영향 높은 자료가 없습니다.</div>'}<button class="tgo" data-go="오늘">오늘 볼 것 모두 보기</button></section>`;
+}
+/* PC 첫 화면 「오늘 볼 것」: 먼저 볼 자료, 마감이 가까운 공모, 팀별·출처별 최근 7일 */
+function todayView(){
+  const {md, WK, now, wk, hot, fresh, top, gm, day} = todayData();
+  const row = x => `<li><label class="tck"><input type="checkbox" class="sel" data-id="${x.id}" ${sel.has(x.id)?"checked":""} aria-label="${esc(x.title)} 선택"></label><div><div class="wkh"><b class="why">${esc(HOT(x))}</b>${esc(ORG(x))} · ${md(day(x))}${udTag(x)}${x._teams.map(TEAMTAG).join("")}</div><a class="tt" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a><p>${esc((SECS(x).b.points[0] || "").replace(/^배포 즉시 보도 가능.{0,14}?\d{4}\.\s*/, ""))}</p></div>${STAR(x)}</li>`;
   const soon = SOON_CALLS.filter(c => dday(c.until) >= 0);
   const mx = Math.max(1, ...TEAMS5.map(t => wk.filter(x => x._teams.includes(t)).length));
   const team = t => { const L = wk.filter(x => x._teams.includes(t)), n = L.filter(x => HOT(x)).length; return `<button data-team-go="${t}" style="--tc:${TEAM_HEX[t]}"><b>${t}</b><i><u style="width:${Math.round(L.length / mx * 100)}%"></u></i><span>${L.length}건</span><em>${n ? "영향 높음 " + n : ""}</em></button>`; };
