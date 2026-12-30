@@ -1822,7 +1822,7 @@ function gbRate(v){if(!v[0])return '-';var p=v[0]?(v[2]||0)/v[0]*100:0,t=p.toFix
 /* 다음 해 본예산(q.b=[보조금, 군비]). 표에는 예산이 있는 사업만 적고 나머지는 한 줄로 묶음. 비교는 올해 당해 예산(이월 제외) */
 function gbNow(q){return gbAdd(q.L.filter(function(l){return l[0]==='당해'}))}
 function gbDf(a,b){var d=Math.round((a||0)-(b||0));return d<0?'△'+comma(-d):comma(d)}
-function gbNext(S){var M=gbMain(S),A=M.filter(function(q){return q.b}),O=M.filter(function(q){return !q.b}),V=function(Q){var o=[null,null,null,null];Q.forEach(function(q){var n=gbNow(q);[q.b&&q.b[0],q.b&&q.b[1],n[0],n[1]].forEach(function(x,i){if(x!=null)o[i]=(o[i]||0)+x})});return gbSix(o)};return {A:A,O:O,V:V,T:V(M),t:function(Q){return Q.reduce(function(a,q){return a+q.t},0)}}}
+function gbNext(S){var M=gbMain(S).concat(S.nw||[]),A=M.filter(function(q){return q.b}),O=M.filter(function(q){return !q.b}),V=function(Q){var o=[null,null,null,null];Q.forEach(function(q){var n=gbNow(q);[q.b&&q.b[0],q.b&&q.b[1],n[0],n[1]].forEach(function(x,i){if(x!=null)o[i]=(o[i]||0)+x})});return gbSix(o)};return {A:A,O:O,V:V,T:V(M),M:M,t:function(Q){return Q.reduce(function(a,q){return a+q.t},0)}}}
 function gbMain(S){return S.rows.filter(function(r){return r.x!=='2차'})}
 /* 집행률 산정에 넣는 사업(화면에서 고른 것, 처음에는 제2차만 뺌) */
 function gbKey(S,q){return 'gb:'+S.k+':'+q.n.join(' ')}
@@ -1849,12 +1849,12 @@ function gbHwpx(R,hd,no){var AS='’'+hd.slice(2,4)+'.'+(+hd.slice(5,7))+'.'+(+h
         L.forEach(function(l,i){var c=put({5:l[0]},l[1]);if(!i){c[0]=q.g.concat('('+q.x+')');c[1]=q.d;c[2]=q.n;c[3]=q.p;c[4]=comma(q.t);c[12]=rt}line(P[i],c,z.rh)})});
       if(S._s){var B=S.rows.filter(function(q){return q.x==='2차'}),w=gbTot(B);line(z.tot2,put({0:'소계',12:''},w),z.th);delete S._s}else sum();
       return (k===2?T.blank:'')+z.h+X(' ❍ '+S.k+'('+S.rows.length+'개 사업)')+E+z.u+z.a.replace('@N',r).replace('@H',H).replace(/’\d\d년/g,yy)+o+z.z}).join('');
-    if(R.ny&&!no){var g=T.Z[2].g1[0].map(function(q){return q.slice()}),ht=function(h){return g.map(function(q){return [q[0],q[1],q[2].replace(/(<hp:cellSz [^>]*height=)"\d+"/,'$1"'+h+'"'),q[3]]})},P2=ht(2600),P1=ht(1500),ys=function(v){return '’'+String(v).slice(2)+'년'};
+    if(R.ny&&!no){var g=T.Z[2].g1[0].map(function(q){return q.slice()}),ht=function(h){return g.map(function(q){return [q[0],q[1],q[2].replace(/(<hp:cellSz [^>]*height=)"\d+"/,'$1"'+h+'"'),q[3]]})},P2=ht(2300),P1=ht(1500),ys=function(v){return '’'+String(v).slice(2)+'년'};
       body+=T.bt.replace(/<hp:secPr[\s\S]*?<\/hp:secPr>/,'').replace(/<hp:ctrl>[\s\S]*?<\/hp:ctrl>/,'').replace('pageBreak="0"','pageBreak="1"').replace('사업집행현황 (@ASOF 기준)',R.ny+'년 예산 (확정 본예산 기준)').replace(/(<hp:tbl id=)"\d+"/,'$1"1930151901"')+R.s.map(function(S,k){
         var z=T.Z[k],N=gbNext(S),r=2,H=z.H[0]+z.H[1],o='',L=function(P,c,v,h){v.forEach(function(x,i){c[6+i]=gbNum(x)});c[12]=gbDf(v[0],v[3]);if(c[12].length>5)P=P.map(function(q){return q[3]===12?[q[0],[T.low[1]],q[2],12]:q});o+=row(P,r,c,T.low);r++;H+=h};
-        N.A.forEach(function(q){L(P2,{0:k===1?q.g:[q.g.join(' ')],1:q.d,2:q.b[0]?q.n:[q.n[0],q.n.slice(1).join(' ').replace(/\)$/,'')+', 전액 군비)'],3:q.p,4:comma(q.t),5:'당해'},N.V([q]),2600)});
-        if(N.O.length)L(P1,{0:'-',1:'-',2:R.ny+'년 예산 없음('+N.O.length+'개)',3:'-',4:comma(N.t(N.O)),5:'당해'},N.V(N.O),1500);
-        L(z.tot.map(function(q){return [q[0],q[1],q[2].replace(/(<hp:cellSz [^>]*height=)"\d+"/,'$1"1700"'),q[3]]}),{0:'합계',4:comma(N.t(gbMain(S)))},N.T,1700);
+        N.A.forEach(function(q){L(P2,{0:k===1?q.g:[q.g.join(' ')],1:q.d,2:q.b[0]?q.n:[q.n[0],q.n.slice(1).join(' ').replace(/\)$/,'')+', 전액 군비)'],3:q.p,4:comma(q.t),5:'당해'},N.V([q]),2300)});
+        if(N.O.length)L(P1,{0:'-',1:'-',2:R.ny+'년 '+S.u+' 없음('+N.O.length+'개)',3:'-',4:comma(N.t(N.O)),5:'당해'},N.V(N.O),1500);
+        L(z.tot.map(function(q){return [q[0],q[1],q[2].replace(/(<hp:cellSz [^>]*height=)"\d+"/,'$1"1700"'),q[3]]}),{0:'합계',4:comma(N.t(N.M))},N.T,1700);
         var a=z.a.replace('@N',r).replace('@H',H).replace('’26년 예산',ys(R.ny)+' 예산').replace('’26년 집행액',ys(R.year)+' 당해예산').replace('(집행률)','('+R.ny+'년)').replace('<hp:t>집행률<','<hp:t>증감<').replace(/(<hp:tbl id=)"\d+"/,'$1"193015190'+(2+k)+'"'),i=a.lastIndexOf('<hp:t>'+S.u);
         return z.h.replace('pageBreak="1"','pageBreak="0"')+X(' ❍ '+S.k+(k===2?'(3차, ':'(')+N.A.length+'개 사업)')+E+z.u.replace(', %','')+a.slice(0,i)+'<hp:t>총액'+a.slice(i+6+S.u.length)+o+z.z}).join('')}
     var zip=new JSZip(),O={createFolders:false},ti='균형발전사업 집행현황('+AS+' 기준)';zip.file('mimetype','application/hwp+zip',{compression:'STORE',createFolders:false});
@@ -2039,11 +2039,11 @@ function gbPage(){var R=fR('gb');if(!fIso(R.asOf))throw '균형발전사업 금�
     note:'한글 파일은 점검회의 「사업집행현황」 서식 그대로 세 사업군이 모두 나옵니다. 집행률은 '+S.u+' 기준입니다.<br>'+fSgN(S.u+' 집행률')+(FX.g===2&&R.nt?'<br>'+esc(R.nt):'')}}
 /* 다음 해 본예산 */
 function nyPage(){var R=fR('gb'),S=R.s[FX.g]||R.s[0],N=gbNext(S),e=function(v){return v==null?'-':u(v*1e6)},df=function(a,b){var d=(a||0)-(b||0);return (d<0?'△':'')+u(Math.abs(d)*1e6)},y=R.ny,T=N.T;
-  var row=function(q){var v=N.V([q]);return {id:'n',c:GBC[FX.g],d:q.d[0],tm:q.d.slice(1).join(''),ds:q.d[0]+' '+q.d.slice(1).join(''),n:q.n.join(' '),b:q.b&&!q.b[0]?fBadge('전액 군비'):'',o:{b:v[0],r:null,z:v[0]==null?-(v[3]||0):v[0]-(v[3]||0)},t:[0,0,e(v[0]),e(v[1]),e(v[2]),e(v[3]),df(v[0],v[3])],m:[e(v[0]),e(v[1]),e(v[2]),df(v[0],v[3])]}};
+  var row=function(q){var v=N.V([q]);return {id:'n',c:GBC[FX.g],d:q.d[0],tm:q.d.slice(1).join(''),ds:q.d[0]+' '+q.d.slice(1).join(''),n:q.n.join(' '),b:q.b&&!q.b[0]?fBadge('전액 군비'):q.x==='신규'&&!q.L.length?fBadge('신규'):'',o:{b:v[0],r:null,z:v[0]==null?-(v[3]||0):v[0]-(v[3]||0)},t:[0,0,e(v[0]),e(v[1]),e(v[2]),e(v[3]),df(v[0],v[3])],m:[e(v[0]),e(v[1]),e(v[2]),df(v[0],v[3])]}};
   return {sort:[['','사업 순'],['b|-1',y+'년 예산 큰 순'],['z|-1','많이 늘어난 순'],['z|1','많이 줄어든 순']],dn:'gbDown()',
     sum:{n:esc(gbS(S.k)),s:N.A.length+'개 사업 · '+UNIT,k:[[y+'년 예산',e(T[0])],[S.u,e(T[1])],['군비',e(T[2])],[R.year+'년보다',df(T[0],T[3])]],r:xeok(T[0]*1000),m:[[S.u,e(T[1])],['군비',e(T[2])],[R.year+'년보다',df(T[0],T[3])]],fix:[e(T[0]),e(T[1]),e(T[2]),df(T[0],T[3])]},
-    H:[['담당부서·팀','c-tm'],['사업명','pj'],[y+'년 예산','n'],[S.u,'n'],['군비','n'],[R.year+'년 당해 예산','n'],['증감','n']],M:[y+'년 예산',S.u,'군비','증감'],even:1,rows:N.A.map(row),ext:N.O.map(row),extT:y+'년 본예산에 없는 사업',
-    foot:['','합계 ('+(N.A.length+N.O.length)+'개)',e(T[0]),e(T[1]),e(T[2]),e(T[3]),df(T[0],T[3])],note:y+'년 확정 본예산 기준. 증감은 '+R.year+'년 당해 예산(이월 제외)과 비교한 금액이고, 합계에는 '+y+'년 예산이 없는 사업도 들어갑니다.'+(FX.g===2?' 제2차 사업은 뺐습니다.':'')}}
+    H:[['담당부서·팀','c-tm'],['사업명','pj'],[y+'년 예산','n'],[S.u,'n'],['군비','n'],[R.year+'년 당해 예산','n'],['증감','n']],M:[y+'년 예산',S.u,'군비','증감'],even:1,rows:N.A.map(row),ext:N.O.map(row),extT:y+'년 '+S.u+' 예산이 없는 사업',
+    foot:['','합계 ('+(N.A.length+N.O.length)+'개)',e(T[0]),e(T[1]),e(T[2]),e(T[3]),df(T[0],T[3])],note:y+'년 확정 본예산 기준. 증감은 '+R.year+'년 당해 예산(이월 제외)과 비교한 금액이고, 합계에는 '+y+'년 '+S.u+' 예산이 없는 사업도 들어갑니다.'+(S.nn?'<br>'+esc(S.nn):'')+(FX.g===2?' 제2차 사업은 뺐습니다.':'')}}
 var QUICK=null,QEDIT=false,QDRAFT=null,QTEAM='',QLOW=false;
 var QCOL={'신속집행':'#1d2733','목표 진도':'#c0392b'};
 function qc(n){return QCOL[n]||lc(n)}
