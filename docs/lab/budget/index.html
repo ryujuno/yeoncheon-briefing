@@ -1468,14 +1468,16 @@ function mTable(rows){
 /* ── 집행률 추이 그래프(공용) ──
    cfg: {box, num, title, sub, hist:[{date,name,budget,spent}], names, color(n), empty, focus} */
 function drawChart(){
-  lineChart({box:$('chS'),num:3,title:'집행률 추이',sub:'날짜별, 매일 10시 이호조 기준',
+  lineChart({box:$('chS'),num:3,title:'집행률 추이',sub:'월별, 달마다 마지막 기록',
     hist:(DATA.history||[]).map(function(h){return {date:h.date,name:h.team,budget:h.budget,spent:h.spent}}),
     names:['합계'].concat(teamList()),color:lc,focus:TEAM,
     empty:'아직 집행 기록이 없습니다.<br>매일 10시 이호조 조회 결과가 들어오면 여기에 그려집니다.',redraw:'drawChart()'});
 }
 function lineChart(cfg){
   var box=cfg.box;if(!box)return;
-  var hist=cfg.hist,dates=[],ser={};
+  /* 월 단위: 달마다 마지막 기록 하나만 씀. 가로축은 그해 1월~12월 고정(0 = 1월 1일) */
+  var last={},mm0={},mk=function(d){return /-01-01$/.test(d)?'0':d.slice(0,7)};cfg.hist.forEach(function(r){if(r.date.slice(0,4)!==String(YEAR))return;var m=mk(r.date),k=r.name+'|'+m;if(!last[k]||r.date>=last[k].date)last[k]=r;if(!mm0[m]||r.date>mm0[m])mm0[m]=r.date});
+  var hist=Object.keys(last).map(function(k){var r=last[k];return {name:r.name,budget:r.budget,spent:r.spent,date:mm0[mk(r.date)]}}),dates=[],ser={};
   hist.forEach(function(r){if(dates.indexOf(r.date)<0)dates.push(r.date);(ser[r.name]=ser[r.name]||{})[r.date]=pct(r.spent,r.budget)});
   dates.sort();
   var names=cfg.names.filter(function(n){return ser[n]});
@@ -1486,24 +1488,27 @@ function lineChart(cfg){
   var el=box.querySelector('.chart'),W=Math.max(280,el.clientWidth),H=Math.max(230,Math.min(380,window.innerHeight-470)),L=38,R=70,Tp=12,B=26;
   var vis=names.filter(function(n){return !HIDE[n]});
   var mx=0;vis.forEach(function(n){dates.forEach(function(d){var v=ser[n][d];if(v!=null&&v>mx)mx=v})});
-  var top=Math.min(100,Math.max(10,Math.ceil((mx+2)/10)*10));
-  function X(i){return dates.length<2?L+(W-L-R)/2:L+i*(W-L-R)/(dates.length-1)}
+  var top=cfg.noPace?Math.min(100,Math.max(10,Math.ceil((mx+2)/10)*10)):100;
+  function mX(m){return L+m*(W-L-R)/12}
+  function dX(d){return /-01-01$/.test(d)?mX(0):mX(+d.slice(5,7))}
+  function X(i){return dX(dates[i])}
   function Y(v){return Tp+(H-Tp-B)*(1-Math.min(v,top)/top)}
   var s='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+esc(cfg.title)+'">';
   for(var g=0;g<=top;g+=top<=20?5:top<=50?10:20){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="#e9eef4"/><text x="'+(L-6)+'" y="'+(Y(g)+4)+'" font-size="11" fill="#5c6b7a" text-anchor="end">'+g+'%</text>'}
-  var pp=dates.map(function(d,i){var v=paceOf(d);return v==null?null:[X(i),Y(Math.min(v,top))]}).filter(Boolean);
+  var pp=[[mX(0),Y(0)]];for(var mm=1;mm<=12;mm++)pp.push([mX(mm),Y(paceOf(YEAR+'-'+('0'+mm).slice(-2)+'-'+new Date(+YEAR,mm,0).getDate()))]);
   if(cfg.noPace)pp=[];
   if(pp.length>1)s+='<polyline fill="none" stroke="#8a96a3" stroke-width="1.5" stroke-dasharray="5 4" points="'+pp.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'"/><text x="'+(pp[pp.length-1][0]+8)+'" y="'+(pp[pp.length-1][1]+14)+'" font-size="11" fill="#5c6b7a">경과율</text>';
-  var step=Math.ceil(dates.length/Math.max(2,Math.floor((W-L-R)/70)));
-  dates.forEach(function(d,i){if(i%step===0||i===dates.length-1)s+='<text x="'+X(i)+'" y="'+(H-7)+'" font-size="11" fill="#5c6b7a" text-anchor="middle">'+(+d.slice(5,7))+'.'+(+d.slice(8,10))+'.</text>'});
+  var step=(W-L-R)/12<26?2:1;
+  for(var mt=step;mt<=12;mt+=step)s+='<text x="'+mX(mt)+'" y="'+(H-7)+'" font-size="11" fill="#5c6b7a" text-anchor="middle">'+mt+'월</text>';
   var ends=[];
   vis.slice().reverse().forEach(function(n){
     var dim=cfg.focus&&n!==cfg.focus&&n!=='합계',pts=[];
     dates.forEach(function(d,i){var v=ser[n][d];if(v!=null)pts.push([X(i),Y(v),v])});
-    if(!pts.length)return;
+    if(!pts.length)return;pts.sort(function(a,b){return a[0]-b[0]});
     var c=cfg.color(n),w=n==='합계'?3:2,op=dim?.25:1;
     if(pts.length>1)s+='<polyline fill="none"'+(cfg.dash&&cfg.dash[n]?' stroke-dasharray="6 4"':'')+' stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+op+'" points="'+pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'"/>';
     var lp=pts[pts.length-1];
+    pts.slice(0,-1).forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.6" fill="'+c+'" opacity="'+op+'"/>'});
     s+='<circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="4" fill="'+c+'" stroke="#fff" stroke-width="2" opacity="'+op+'"/>';
     if(!dim)ends.push({y:lp[1],x:lp[0],t:(n==='합계'?'합계 ':'')+lp[2].toFixed(1)+'%',n:n});
   });
@@ -1517,7 +1522,7 @@ function lineChart(cfg){
     dates.forEach(function(d,i){var dd=Math.abs(X(i)-sx);if(dd<bd){bd=dd;bi=i}});
     var d=dates[bi];cx.setAttribute('x1',X(bi));cx.setAttribute('x2',X(bi));cx.style.display='';
     var tot=hist.filter(function(x){return x.date===d&&x.name==='합계'})[0];
-    tip.innerHTML='<b>'+d+'</b>'+vis.map(function(n){var v=ser[n][d];return v==null?'':'<div><span><span class="dot" style="--c:'+cfg.color(n)+'"></span>'+esc(n)+'</span><b style="display:inline;margin:0">'+v.toFixed(1)+'%</b></div>'}).join('')+
+    tip.innerHTML='<b>'+(+d.slice(5,7))+'월 <span class="f">('+(+d.slice(5,7))+'. '+(+d.slice(8,10))+'. 기준)</span></b>'+vis.map(function(n){var v=ser[n][d];return v==null?'':'<div><span><span class="dot" style="--c:'+cfg.color(n)+'"></span>'+esc(n)+'</span><b style="display:inline;margin:0">'+v.toFixed(1)+'%</b></div>'}).join('')+
       '';
     tip.style.display='block';var px=X(bi)*r.width/W;tip.style.left=Math.min(Math.max(0,px+12),r.width-tip.offsetWidth)+'px';tip.style.top='8px';
     if(px+12+tip.offsetWidth>r.width)tip.style.left=Math.max(0,px-12-tip.offsetWidth)+'px';
@@ -1906,7 +1911,7 @@ function drawQuickChart(){
   var hist=(QUICK.history||[]).map(function(x){return {date:x.date,name:'신속집행',budget:x.target,spent:x.spent}});
   var T=qTargets().filter(function(t){return t.rate!=null});
   if(T.length&&hist.length){hist.push({date:YEAR+'-01-01',name:'목표 진도',budget:100,spent:0});T.forEach(function(t){hist.push({date:t.date,name:'목표 진도',budget:100,spent:t.rate})})}
-  lineChart({box:$('qchS'),num:3,title:'신속집행률 추이',sub:'날짜별, 매일 10시 이호조 기준',hist:hist,names:['신속집행','목표 진도'],color:qc,noPace:true,dash:{'목표 진도':1},
+  lineChart({box:$('qchS'),num:3,title:'신속집행률 추이',sub:'월별, 달마다 마지막 기록',hist:hist,names:['신속집행','목표 진도'],color:qc,noPace:true,dash:{'목표 진도':1},
     empty:'아직 신속집행 실적 기록이 없습니다.<br>대상 사업을 정한 뒤 매일 10시 갱신 때부터 그려집니다.',redraw:'drawQuickChart()'});
 }
 
@@ -2156,7 +2161,7 @@ function saveHwpx(blob,fn){
 function list_all(){ITEMS.rows.forEach(function(r){ITEM_OPEN[r.item]=true});drawItemList()}
 function drawItemChart(){
   var names=['합계'];FOCUS.forEach(function(f){(ITEMS.history||[]).forEach(function(h){if(key(h.item).indexOf(f.key)>=0&&names.indexOf(h.item)<0)names.push(h.item)})});
-  lineChart({box:$('ichS'),num:5,title:'중점 과목 집행률 추이',sub:'시책추진업무추진비·사무관리비, 날짜별',
+  lineChart({box:$('ichS'),num:5,title:'중점 과목 집행률 추이',sub:'시책추진업무추진비·사무관리비, 월별',
     hist:(ITEMS.history||[]).map(function(h){return {date:h.date,name:h.item,budget:h.budget,spent:h.spent}}),names:names,color:icol,
     empty:'아직 과목별 집행 기록이 없습니다.',redraw:'drawItemChart()'});
 }
