@@ -127,6 +127,57 @@ th{font-weight:500;color:var(--muted);font-size:13px;white-space:nowrap}td.r,th.
 .pfpage .pk-r{font-weight:700;color:#065f46;text-align:right}
 .pfpage .pfty button{padding:4px 10px;font-size:13px}
 .pfsrc{font-size:11px;color:var(--muted);margin-bottom:3px}.pfsrc.on{color:#065f46;font-weight:700}
+
+/* ── v49 예산 연동 ── */
+.budp{background:rgba(37,99,235,.05)}.budl{margin:6px 0;padding-left:18px;display:grid;gap:6px}.budl li{word-break:keep-all;line-height:1.6}.budp .warn{color:#b91c1c}
+
+/* ── v50 월별 집행 예정액 ── */
+.cpg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0}
+.cpc{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:10px;background:rgba(15,36,71,.05);font-size:13px;color:#334155}
+.cpc b{color:#0f2447;margin-right:2px}.cpc input{width:100%;box-sizing:border-box;padding:6px 7px;border:1px solid rgba(15,36,71,.18);border-radius:8px;font:inherit;text-align:right;background:#fff}
+.cps{margin:2px 0 8px;color:#334155}.cpw{color:#b91c1c;font-weight:700}
+@media(max-width:700px){.cpg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ── v51 추진 단계 ── */
+.stg{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(37,99,235,.12);color:#1e40af;vertical-align:middle;margin-left:6px;white-space:nowrap}
+.stg small{font-weight:500;opacity:.75}.stg.done{background:rgba(5,150,105,.14);color:#065f46}
+.stbar{list-style:none;display:flex;flex-wrap:wrap;gap:0;padding:0;margin:6px 0 2px;font-size:12px}
+.stbar li{padding:3px 10px;background:rgba(15,36,71,.06);color:#64748b;position:relative;margin-right:2px}
+.stbar li:first-child{border-radius:8px 0 0 8px}.stbar li:last-child{border-radius:0 8px 8px 0}
+.stbar li.past{background:rgba(37,99,235,.14);color:#1e40af}.stbar li.now{background:#2563eb;color:#fff;font-weight:700}
+.cstep{display:inline-flex;flex-wrap:wrap;gap:4px}
+.cstep button{font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid rgba(15,36,71,.18);background:#fff;color:#334155;cursor:pointer}
+.cstep button i{font-style:normal;font-size:11px;color:#94a3b8;margin-right:4px}
+.cstep button[aria-pressed="true"]{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}.cstep button[aria-pressed="true"] i{color:#dbeafe}
+
+/* ── v52 월별 집행 전망 · 업무 신호등 크게 ── */
+.mpt{width:100%;min-width:980px;border-collapse:separate;border-spacing:0 4px;font-size:13px}
+.mpt th,.mpt td{border:0!important;padding:6px 8px;background:rgba(15,36,71,.045)!important;white-space:nowrap}
+.mpt thead th{background:transparent!important;color:#64748b;font-weight:700}
+.mpt tbody th{text-align:left;max-width:260px;white-space:normal;word-break:keep-all;font-weight:600}
+.mpt td small{display:block;font-size:11px;color:#64748b;font-weight:400}
+.mpt td.mpok{background:rgba(5,150,105,.14)!important;color:#065f46}
+.mpt .mptot>*{background:rgba(37,99,235,.10)!important;font-weight:800}
+.mpt tr>*:first-child{border-radius:8px 0 0 8px}.mpt tr>*:last-child{border-radius:0 8px 8px 0}
+/* 업무 신호등: 전체적으로 크게 */
+.tl3{gap:5px!important;padding:5px 8px!important;border-radius:14px!important;background:#1f242b!important}
+.tl3 b{width:16px!important;height:16px!important;background:#3a4049}
+.st{font-size:15px!important;font-weight:700}
+.st.crit .tl3 .r{box-shadow:0 0 10px 2px #e53935!important}.st.warn .tl3 .y{box-shadow:0 0 10px 2px #fbc02d!important}.st.good .tl3 .g{box-shadow:0 0 10px 2px #43a047!important}
+.sumhead .st{font-size:22px!important;gap:10px!important}
+.sumhead .tl3{gap:8px!important;padding:8px 12px!important;border-radius:22px!important}.sumhead .tl3 b{width:32px!important;height:32px!important}
+.otb .olamp{text-align:center}
+.otb .olamp .hlamp{gap:9px!important;padding:9px 12px!important}
+.otb .olamp .hlamp b{width:40px!important;height:40px!important}
+.otb .olt{display:block!important;margin:8px 0 0!important;font-size:24px!important}
+
+/* ── v53 사업별 집행률 오른쪽 정렬 ── */
+.prow{grid-template-columns:minmax(150px,2.2fr) 3fr 250px!important}
+.prow .prs{display:grid;grid-template-columns:76px auto;align-items:center;justify-items:start;column-gap:12px;white-space:nowrap}
+.prow .prs>b{justify-self:end;font-size:19px;font-weight:800;color:#0f2447;letter-spacing:-.3px}
+.prow .prs>b small{font-size:13px;font-weight:700;margin-left:1px}
+.prow .prs .st{display:inline-flex!important;align-items:center;gap:8px!important;font-size:16px!important;min-width:128px}
+@media(max-width:900px){.prow{grid-template-columns:1fr!important}.prow .prs{justify-content:end}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
@@ -1747,7 +1798,7 @@ function vSummary(){
   const A=calcAll(list,T,D);
   const dept={};A.rows.forEach(({p,c})=>{const k=(p.dept||'미지정').replace(/\(.*\)\s*$/,'');(dept[k]=dept[k]||{cnt:0,alloc:0,spent:0});dept[k].cnt++;dept[k].alloc+=c.alloc;dept[k].spent+=c.spent});
   const yr={};list.forEach(p=>yrs(p).forEach(y=>{const k=y.year?y.year+'년':'연도 미입력';(yr[k]=yr[k]||{alloc:0,spent:0});yr[k].alloc+=n(y.alloc);yr[k].spent+=n(y.spent)}));
-  return `<div class="panel" style="border-top:5px solid var(--accent)"><div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between"><div><div class="small muted" style="font-weight:500">${isFund()?'기금 ':''}집행률(${accLabel()})</div><div class="num" style="font-size:44px;font-weight:700;line-height:1.1">${fmt(A.rate,2)}<span style="font-size:24px">%</span></div></div><div class="num" style="text-align:right">${stHtml(A.rate>=T?['good','✓','목표 달성']:['crit','!','목표 '+fmt(T,0)+'%까지 '+fmt(T-A.rate,2)+'%p 부족'])}<div class="small muted">집행 ${fmt(A.spent)} / 배분 ${fmt(A.alloc)}백만원</div></div></div><div class="track" style="height:26px;margin-top:10px"><div class="fill" style="width:${Math.min(100,A.rate)}%"></div><div class="tick" style="left:calc(${Math.min(100,T)}% - 1px)"></div></div></div>
+  return `<div class="panel sumhead" style="border-top:5px solid var(--accent)"><div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between"><div><div class="small muted" style="font-weight:500">${isFund()?'기금 ':''}집행률(${accLabel()})</div><div class="num" style="font-size:44px;font-weight:700;line-height:1.1">${fmt(A.rate,2)}<span style="font-size:24px">%</span></div></div><div class="num" style="text-align:right">${stHtml(A.rate>=T?['good','✓','목표 달성']:['crit','!','목표 '+fmt(T,0)+'%까지 '+fmt(T-A.rate,2)+'%p 부족'])}<div class="small muted">집행 ${fmt(A.spent)} / 배분 ${fmt(A.alloc)}백만원</div></div></div><div class="track" style="height:26px;margin-top:10px"><div class="fill" style="width:${Math.min(100,A.rate)}%"></div><div class="tick" style="left:calc(${Math.min(100,T)}% - 1px)"></div></div></div><!--sumhead-end-->
   <div class="trial">시범 운영 · 참고용 자료입니다. 공식 원장은 e호조이며, 집행률은 누적 집행액 ÷ 누적 배분액으로 계산한 내부 관리지표입니다(행정안전부·경기도 평가 산식과 다를 수 있음).${(()=>{const y=S.projects.filter(p=>p.y27);return y.length&&S.acc!=='광역'?` 기초계정의 2027년 배분 ${y.length}개 사업(${fmt(y.reduce((t,p)=>t+n(p.alloc),0))}백만원)은 2027년 집행 대상이라 이 집행률에서 제외하고, 관리카드 취합에는 함께 표시합니다.`:''})()}</div>
   <div class="tiles">
   <div class="panel tile"><div class="k">${isFund()?'기금 배분액':esc(TERM(S.prog).basis)}</div><div class="v num">${fmt(A.alloc)} <small>백만원 · ${list.length}개 사업</small></div></div>
@@ -1763,9 +1814,9 @@ function vSummary(){
   ${S.acc==='2027'?'':urgentPanel()}
   <div class="panel"><h2>사업별 집행률</h2>
   <div class="legend"><span><b></b>집행률</span><span><b class="t"></b>목표 집행률 ${fmt(T,0)}%</span><span>사업명을 누르면 관리카드를 엽니다</span></div>
-  <div style="margin-top:8px">${A.rows.map(({p,c})=>`<div class="prow"><div class="nm"><button type="button" data-open="${esc(p.id)}">${esc(p.name)}</button><div class="small muted">${esc(p.dept||'부서 미지정')} · ${esc(p.years||'')}</div></div>
+  <div style="margin-top:8px">${A.rows.map(({p,c})=>`<div class="prow"><div class="nm"><button type="button" data-open="${esc(p.id)}">${esc(p.name)}</button>${stageTag(p)}<div class="small muted">${esc(p.dept||'부서 미지정')} · ${esc(p.years||'')}</div></div>
   ${bar(c.rate,T,`${p.name}\n배분 ${fmt(c.alloc)} · 집행 ${fmt(c.spent)}백만원\n집행률 ${fmt(c.rate,2)}% (${ym(p.asOf)} 기준)`)}
-  <div class="num" style="text-align:right"><b>${fmt(c.rate,1)}%</b> ${stHtml(state(p,c,T))}</div></div>`).join('')}</div></div>
+  <div class="prs num"><b>${fmt(c.rate,1)}<small>%</small></b>${stHtml(state(p,c,T))}</div></div>`).join('')}</div></div>
   <div class="panel"><h2>배분연도별 집행 현황</h2><div class="scroll"><table><thead><tr><th>배분연도</th><th class="r">배분액(백만원)</th><th class="r">집행액(백만원)</th><th class="r">집행잔액(백만원)</th><th class="r">집행률</th></tr></thead><tbody>
   ${Object.entries(yr).sort().map(([k,d])=>`<tr><td>${esc(k)}</td><td class="r num">${fmt(d.alloc)}</td><td class="r num">${fmt(d.spent)}</td><td class="r num">${fmt(d.alloc-d.spent)}</td><td class="r num">${fmt(pct(d.spent,d.alloc),1)}%</td></tr>`).join('')}
   <tr><td><b>계</b></td><td class="r num">${fmt(A.alloc)}</td><td class="r num">${fmt(A.spent)}</td><td class="r num">${fmt(A.alloc-A.spent)}</td><td class="r num"><b>${fmt(A.rate,2)}%</b></td></tr></tbody></table></div></div>
@@ -1793,7 +1844,7 @@ function vCards(){
   ${S.acc==='2027'?'':calcPanel()}
   <div class="cards">${list.map(p=>{const c=calcProject(p,n(S.settings.targetRate),S.settings.targetDate),ok=(p.asOf||'')>=cm,k=Array.isArray(p.kpis)?p.kpis:[];
   const open=S.open.has(p.id),D=S.settings.targetDate;
-  return `<article class="panel card" id="card-${esc(p.id)}"><header><div><h3>${esc(p.name)}</h3><div class="small muted">${esc(p.account)}계정${p.y27?' · <b>2027년 배분</b>':''} · ${esc(p.years||'')} · ${esc(p.dept||'부서 미지정')}</div></div>
+  return `<article class="panel card" id="card-${esc(p.id)}"><header><div><h3>${esc(p.name)}${stageTag(p)}</h3>${stageBar(p)}<div class="small muted">${esc(p.account)}계정${p.y27?' · <b>2027년 배분</b>':''} · ${esc(p.years||'')} · ${esc(p.dept||'부서 미지정')}</div></div>
   <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">${p.y27?'':stHtml(state(p,c,n(S.settings.targetRate)))}<span class="tag">${ok?'제출':'미제출'} · ${esc(ym(p.asOf))}</span></div></header>
   ${todoLine(p,cm)}
   ${bar(c.rate,null,`집행률 ${fmt(c.rate,2)}%`)}
@@ -2270,7 +2321,7 @@ function mapSvg(pts,opt={}){const P=MPJ,f=S.map,ring=r=>'M'+r.map(([x,y])=>P.f(x
 function mapInfo(pts){const o=pts.find(q=>q.p.id===S.map.sel)||mapItems().find(q=>q.p.id===S.map.sel);
   if(!o)return `<div class="minfo empty small muted">지도의 점을 누르면 사업명, 사업군, 담당 부서·담당자, 총사업비, 집행률, 사업기간이 여기에 나옵니다.</div>`;
   const p=o.p,r=mapRate(p),ed=S.canWrite&&canEditP(p);
-  return `<div class="minfo"><div class="mh"><span class="mdot" style="background:${o.col}"></span><b>${o.no?o.no+'. ':''}${esc(p.name)}</b></div>
+  return `<div class="minfo"><div class="mh"><span class="mdot" style="background:${o.col}"></span><b>${o.no?o.no+'. ':''}${esc(p.name)}</b>${stageTag(p)}</div>
   <dl><dt>사업군</dt><dd>${esc(o.x.name)}</dd><dt>담당</dt><dd>${esc(p.dept||'부서 미지정')}${p.manager?' · '+esc(p.manager):''}</dd>
   <dt>총사업비</dt><dd class="num">${n(p.costTotal)?fmt(p.costTotal)+'백만원':'<span class="muted">미입력</span>'}${p.costTotal&&(n(p.costNat)||n(p.costProv)||n(p.costLocal))?` <span class="small muted">(국 ${fmt(p.costNat)} · 도 ${fmt(p.costProv)} · 군 ${fmt(p.costLocal)})</span>`:''}</dd>
   <dt>집행률</dt><dd class="num">${r==null?'<span class="muted">예산 미입력</span>':`<b>${fmt(r,1)}%</b> <span class="small muted">= 집행 ${fmt(p.spent)} ÷ ${n(p.alloc)?'예산 '+fmt(p.alloc):''} × 100${p.asOf?' · '+esc(ym(p.asOf))+' 기준':''}</span>`}</dd>
@@ -2435,7 +2486,7 @@ function vMine(){
   const need=act.filter(p=>!/모두 채워져/.test(todoLine(p,cm))).length;
   const row=p=>{const c=calcProject(p,T,S.settings.targetDate),im=impactOf(p);
     const tl=todoLine(p,cm),ok=/모두 채워져/.test(tl);
-    return `<article class="panel mrow${ok?' mok':' mtodo'}"><div class="mhead"><div><h3>${ok?'<span class="mpill ok">✓ 완료</span>':'<span class="mpill">입력 필요</span>'}${esc(p.name)}</h3><div class="small muted">${progList().length>1?`<b class="ptag">${esc(progNameOf(progOf(p)))}</b> `:''}${p.y27?'2027년 배분 · ':''}${esc(p.dept||'')} · 배분 ${fmt(c.alloc)}백만원 · 집행 ${fmt(c.spent)}백만원(${fmt(c.rate,1)}%) · 집행액 기준 ${esc(ym(p.asOf)||'미입력')}</div></div>
+    return `<article class="panel mrow${ok?' mok':' mtodo'}"><div class="mhead"><div><h3>${ok?'<span class="mpill ok">✓ 완료</span>':'<span class="mpill">입력 필요</span>'}${esc(p.name)}${stageTag(p)}</h3><div class="small muted">${progList().length>1?`<b class="ptag">${esc(progNameOf(progOf(p)))}</b> `:''}${p.y27?'2027년 배분 · ':''}${esc(p.dept||'')} · 배분 ${fmt(c.alloc)}백만원 · 집행 ${fmt(c.spent)}백만원(${fmt(c.rate,1)}%) · 집행액 기준 ${esc(ym(p.asOf)||'미입력')}</div></div>
       <div class="mside">${p.y27||p.done?'':stHtml(state(p,c,T))}${S.canWrite&&canEditP(p)?`${progOf(p)==='fund'?`<div class="m2g"><span class="m2l">① 관리카드</span><button type="button" class="mgo${ok?' ok':''}" data-ced="${esc(p.id)}">📄 ${p.cardAt?'관리카드 고치기':'관리카드 입력'}</button><small class="m2s">${p.cardAt?esc(ymd(String(p.cardAt).slice(0,10)))+' 저장':'아직 없음'}</small></div><div class="m2g pf"><span class="m2l">② 성과</span><button type="button" class="mperf${p.perfAt?' ok':''}" data-perfin="${esc(p.id)}">📈 ${p.perfAt?'성과 고치기':'성과 입력'}</button><small class="m2s">${p.perfAt?esc(ym(String(p.perfAsOf||p.perfAt).slice(0,7)))+' 기준':'아직 없음'}</small></div>`:`<button type="button" class="mgo${ok?' ok':''}" data-quick="${esc(p.id)}">${ok?'고치기':'✏️ 입력하기'}</button><button type="button" class="mced" data-ced="${esc(p.id)}">📄 관리카드 쓰기</button>`}`:`<span class="small muted">담당자${p.mgrExt?'(내선 '+esc(p.mgrExt)+')':''}만 입력</span>`}</div></div>
       ${tl}
       ${im&&im.rem>0?`<div class="impact small">남은 ${fmt(im.rem)}백만원을 모두 집행하면 ${progOf(p)==='fund'?'기초계정':progNameOf(progOf(p))} 전체 집행률이 <b>+${fmt(im.full,2)}%p</b> 오릅니다.</div>`:''}
@@ -3127,6 +3178,7 @@ async function startApp(){
   },fail);
   db.collection('plan').onSnapshot(snap=>{S.plan=snap.docs.map(d=>({...d.data(),id:d.id}));if(!snap.metadata.fromCache)S.planOk=true;render()},fail);
   db.doc('ref/fund27').onSnapshot(snap=>{S.fund27=snap.exists?snap.data():null;render()},fail);
+  try{db.doc('ref/budsync').onSnapshot(snap=>{S.budsync=snap.exists?snap.data():null;if(S.view==='summary'||S.view==='home')render()},()=>{})}catch(e){}
   try{db.doc('ref/perf').onSnapshot(snap=>{S.perf=snap.exists?snap.data():null;S.perfOk=true;if(S.view==='perf')render()},()=>{})}catch(e){}
   db.collection('settings').onSnapshot(snap=>{S.setDocs={};snap.docs.forEach(d=>S.setDocs[d.id]=d.data());S.programs=S.setDocs.programs||{list:[]};applyProg();render();try{mapIntroData()}catch(e){}},fail);
   try{db.collection('trend').onSnapshot(snap=>{S.trend=snap.docs.map(d=>d.data());if(S.view==='summary')render()},()=>{})}catch(e){}
@@ -3161,6 +3213,7 @@ function openCardEd(id){const p=findP(id);if(!p)return;
   el.innerHTML=`<div class="cbar"><button type="button" id="cedClose">← 닫기</button><b class="ct">${progOf(p)==='fund'?'① 관리카드 입력':'관리카드 쓰기'}</b><span class="cst" id="cedSt">${can?'칸을 눌러 바로 쓰면 됩니다 · Ctrl+S 저장':'읽기 전용(담당자·총괄만 고칠 수 있음)'}</span><span class="grow"></span>${progOf(p)==='fund'?'<button type="button" id="cedToPerf">② 성과 입력으로</button>':''}<button type="button" id="cedHwp">한글로 내려받기</button>${can?'<button type="button" class="primary" id="cedSave">저장</button>':''}</div>
   <div class="cscroll"><article class="cpage">
    <div class="chd"><span class="cno">${esc(p.no||'')}</span><span class="cnm">${esc(p.name)}</span><span class="ctag">${esc(cardTitleTag(p))}</span></div>
+   ${stageEditor(p,can)}
    <h3>□ 사업개요</h3>
    <div class="cl"><span class="cb">○ 위&nbsp;&nbsp;&nbsp;&nbsp;치 :</span>${inp('location','예) 연천군 청산면 초성리 441번지 일원')}</div>
    <div class="cl"><span class="cb">○ 사업기간 :</span>${inp('period','예) 2024. 3. ~ 2026. 12.')}</div>
@@ -3175,8 +3228,13 @@ function openCardEd(id){const p=findP(id);if(!p)return;
    <h3>□ 추진현황</h3><div class="cl top"><span class="cb">○</span>${ta('progress','예) 실시설계 완료(’26. 8.), 12월 공사 발주 예정')}</div>
    <h3>□ 부진사유</h3><div class="cl top"><span class="cb">○</span>${ta('delay','늦어지는 이유가 있을 때만 (없으면 비워 둠)')}</div>
    <h3>□ 향후계획</h3><div class="cl top"><span class="cb">○</span>${ta('next','예) (’27. 3.) 착공 · 엔터로 줄을 나누면 ○ 줄이 늘어납니다')}</div>
-   ${!p.done&&!p.y27?(()=>{const pl=p.plans||[],t=thisMonth(),e=t.slice(0,4)+'-12',ms=[];for(let m=t;m<=e;m=nextMonth(m))ms.push(m);
-     return `<h3>□ 연말까지 집행 계획 <small>남은 기금 중 올해 더 쓸 금액 · 집행 신호등과 부족액 계산에 씁니다</small></h3><div class="cl"><span class="cb">○</span><span class="cw"><input class="cplan cn" type="number" step="any" inputmode="decimal" min="0" value="${pl.length===1?esc(pl[0].amount):''}" placeholder="${pl.length>1?'기존 '+pl.length+'건 유지':'없으면 비워 둠'}"${can?'':' readonly'}> 백만원을 <select class="cplanm"${can?'':' disabled'}>${ms.map(m=>`<option value="${m}"${pl[0]&&String(pl[0].date).slice(0,7)===m?' selected':''}>${ym(m)}</option>`).join('')}</select>에 집행 예정</span></div>`})():''}
+   ${!p.done?(()=>{const t=thisMonth(),ms=[];for(let m=t,i=0;i<12;i++,m=nextMonth(m))ms.push(m);
+     const by={};(p.plans||[]).forEach(x=>{const m=String(x.date||'').slice(0,7);by[m]=(by[m]||0)+n(x.amount)});
+     const left=Math.max(0,n(p.alloc)-n(p.spent));
+     return `<h3>□ 월별 집행 예정액 <small>백만원 · 이번 달부터 12개월 · 비워 두면 계획 없음 · 집행 신호등과 부족액 계산에 씁니다</small></h3>
+     <div class="cpg">${ms.map(m=>`<label class="cpc"><span>${m===t||m.slice(5)==='01'?`<b>’${m.slice(2,4)}.</b>`:''}${+m.slice(5)}월</span><input class="cpm" data-m="${m}" type="number" step="any" min="0" inputmode="decimal" value="${by[m]?esc(by[m]):''}"${can?'':' readonly'}></label>`).join('')}</div>
+     <div class="cps small" id="cpSum"></div>
+     <input type="hidden" id="cpLeft" value="${left}">`})():''}
    <table class="ctb cmgr"><tr><th>담당자</th><td>${esc(String(p.dept||'').replace(/\(.*\)\s*$/,''))}</td><td><input class="ce" data-k="manager" value="${esc(noPhone(p.manager))}" placeholder="이름 직급"${can?'':' readonly'}></td></tr></table>
   </article></div>`;
   el.hidden=false;document.documentElement.classList.add('ced-open');
@@ -3189,7 +3247,10 @@ function openCardEd(id){const p=findP(id);if(!p)return;
   else el.querySelectorAll('#tlBox select,#tlBox input').forEach(e=>e.disabled=true);
   const collect=()=>{const d={};el.querySelectorAll('.ce').forEach(e=>{const k=e.dataset.k;d[k]=e.classList.contains('cn')?(e.value.trim()===''?'':n(e.value)):e.value.replace(/\s+$/,'')});
     d.tl=[...box.querySelectorAll('.tlrow')].map(r=>{const g=k=>r.querySelector(`[data-k="${k}"]`).value;return{y1:g('y1'),m1:g('m1'),y2:g('y2'),m2:g('m2'),t:r.querySelector('.tlt').value.trim()}}).filter(x=>x.t||x.y1);
-    {const pa=el.querySelector('.cplan');if(pa){const pl=p.plans||[];if(pa.value.trim()!=='')d.plans=n(pa.value)>0?[{date:monthEnd(el.querySelector('.cplanm').value),amount:n(pa.value),memo:'담당자 입력'}]:[];else if(pl.length<=1)d.plans=[]}}
+    {const sb=el.querySelector('.cstep [aria-pressed="true"]'),sk=el.querySelector('.cstep');if(sk){const v=sb?sb.dataset.stage:'';if(v!==(p.stage||'')){d.stage=v;d.stageAt=thisMonth()}}}
+    {const ins=[...el.querySelectorAll('.cpm')];if(ins.length){const shown=new Set(ins.map(i=>i.dataset.m));
+      const keep=(p.plans||[]).filter(x=>!shown.has(String(x.date||'').slice(0,7)));
+      d.plans=keep.concat(ins.filter(i=>n(i.value)>0).map(i=>({date:monthEnd(i.dataset.m),amount:n(i.value),memo:'담당자 입력'})))}}
     return d};
   const save=async()=>{if(!can||!dirty)return true;st.textContent='저장하는 중…';
     try{const d=collect();await saveDoc('projects/'+p.id,{...d,cardAt:new Date().toISOString()},'update');Object.assign(p,d);dirty=false;st.textContent='저장했습니다 · 이전 관리카드는 날짜와 함께 보관됩니다';st.className='cst ok';return true}
@@ -3197,6 +3258,9 @@ function openCardEd(id){const p=findP(id);if(!p)return;
   const close=async()=>{if(dirty&&!confirm('저장하지 않은 내용이 있습니다. 저장하지 않고 닫을까요?'))return;el.hidden=true;document.documentElement.classList.remove('ced-open');render()};
   $('#cedClose').onclick=close;if(can)$('#cedSave').onclick=save;
   $('#cedHwp').onclick=async()=>{if(dirty&&!(await save()))return;cardHwpxSave([p],false)};
+  {const sumF=()=>{const o=$('#cpSum');if(!o)return;const t=[...el.querySelectorAll('.cpm')].reduce((a,i)=>a+n(i.value),0),l=n(($('#cpLeft')||{}).value);
+     o.innerHTML=`예정액 합계 <b class="num">${fmt(t,1)}</b>백만원 · 남은 기금 <b class="num">${fmt(l,1)}</b>백만원(= 배분액 ${fmt(n(p.alloc),1)} − 누계 집행액 ${fmt(n(p.spent),1)})${t>l+0.05?' <span class="cpw">· 남은 기금보다 많습니다</span>':''}`};
+   sumF();el.querySelectorAll('.cpm').forEach(i=>i.addEventListener('input',sumF))}
   {const tp=$('#cedToPerf');if(tp)tp.onclick=async()=>{if(dirty&&!(await save()))return;el.hidden=true;document.documentElement.classList.remove('ced-open');openPerfEd(p.id)}}
   el.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}if(e.key==='Escape')close()};
   setTimeout(()=>{const f=el.querySelector('.ce:not([readonly])');f&&f.focus()},50);
@@ -3289,7 +3353,7 @@ function vHome(){const PL=progList(),now=new Date(),td=`${now.getFullYear()}. ${
   <h3>□ 사업군별 집행 현황</h3>
   <table class="otb"><colgroup><col style="width:22%"><col style="width:16%"><col style="width:40%"><col style="width:22%"></colgroup><thead><tr><th>사업군</th><th>집행 신호등</th><th>집행률</th><th>사업별 신호</th></tr></thead><tbody>${rows}</tbody></table>
   <ul class="onote"><li>○ 집행 신호등: 오늘까지 지나야 할 진도(목표 집행률을 연말까지 날짜로 나눈 값) 대비 — <b class="c-good">정상</b> 진도 이상, <b class="c-warn">주의</b> 진도의 80% 이상, <b class="c-crit">경보</b> 80% 미만</li>
-  <li>○ 집행률 = 집행액 ÷ 배분액 × 100 (e호조 실집행 기준, 사업군 줄을 누르면 관리카드로 이동)</li></ul></div>`}
+  <li>○ 집행률 = 집행액 ÷ 배분액 × 100 (e호조 실집행 기준, 사업군 줄을 누르면 관리카드로 이동)${budLine()}</li></ul></div>`}
 
 /* ───── v45 성과 분석(지방소멸대응기금) — 저장소 ref/perf ───── */
 const PFTABS=[['proj','사업별 성과'],['pop','인구·정주여건 변화'],['eval','행안부 성과관리 대비'],['ref','참고자료']];
@@ -3400,6 +3464,51 @@ function pfKpisOf(q){const o=(q.kpis||[]).map(k=>{const r=k.target!==''&&k.targe
 /* ───── v47 기금 사업: 간단 입력 창 대신 ① 관리카드 화면 ───── */
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-quick]');if(!t)return;const p=findP(t.dataset.quick);
   if(p&&progOf(p)==='fund'){e.preventDefault();e.stopImmediatePropagation();openCardEd(p.id)}},true);
+
+/* ───── v49 예산 프로그램 집행 연동(지방소멸대응기금·지역균형발전사업) ───── */
+function budLine(){const B=S.budsync;if(!B||!B.tabs)return '';const d=B.tabs.filter(t=>t.asOf).map(t=>`${t.name} ${ymd(t.asOf)}`).join(' · ');return d?`<br>○ 기금·지역균형 집행액은 예산 프로그램(이호조) 자료를 매일 11시 자동으로 가져옴 — ${esc(d)} 기준`:''}
+function budPanel(){const B=S.budsync,adm=ISADMIN&&window.YC_WEB;
+  const when=B&&B.at?new Date(B.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  const tabs=(B&&B.tabs||[]).map(t=>`<li><b>${esc(t.name)}</b> ${t.asOf?`이호조 ${esc(ymd(t.asOf))} 기준 · 맞춘 사업 ${t.ok}건 · 바뀐 사업 ${t.changed.length}건`:esc(t.msg||'')}${t.miss&&t.miss.length?`<br><span class="small">예산에만 있는 사업(연결 안 됨): ${t.miss.map(esc).join(', ')}</span>`:''}${t.unused&&t.unused.length?`<br><span class="small muted">상황판에만 있는 사업(예산 자료 없음, 기존 값 유지): ${t.unused.map(esc).join(', ')}</span>`:''}${t.changed&&t.changed.length?`<details class="small"><summary>바뀐 값 보기</summary><ul>${t.changed.map(c=>`<li>${esc(c[0])}: 배분 ${fmt(c[1])}→${fmt(c[2])} · 누계 집행 ${fmt(c[3])}→${fmt(c[4])} (백만원)</li>`).join('')}</ul></details>`:''}</li>`).join('');
+  return `<div class="panel budp"><h2>예산 프로그램 집행 연동 <span class="small muted">지방소멸대응기금 · 지역균형발전사업</span></h2>
+    <p class="small">매일 11시에 예산 프로그램(이호조 실집행)의 배분액·누계 집행액을 가져와 사업별 값을 바꿉니다. 바뀌기 전 값은 「변경전값」 시트에 남습니다.${when?` 마지막 가져오기: ${esc(when)} (${esc(B.by||'')})`:' 아직 가져온 적이 없습니다.'}</p>
+    ${B&&B.err?`<p class="small warn">최근 자동 가져오기 실패(${esc(new Date(B.errAt).toLocaleString('ko-KR'))}): ${esc(B.err)}</p>`:''}
+    ${tabs?`<ul class="budl">${tabs}</ul>`:''}
+    ${adm?`<p><button type="button" class="primary" id="budNow">지금 가져오기</button> <span class="small muted" id="budMsg"></span></p>`:''}</div>`}
+{const _vS=vSummary;vSummary=function(){return budPanel()+_vS()};VIEWS.summary=vSummary}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#budNow');if(!b)return;b.disabled=true;const m=$('#budMsg');if(m)m.textContent='예산 프로그램에서 가져오는 중…';
+  try{const r=await window.YC_WEB.call('budgetSync');await window.YC_WEB.refresh();const t=(r.tabs||[]).map(x=>`${x.name} ${x.ok}건(바뀜 ${x.changed.length})`).join(', ');toast('가져왔습니다 — '+t)}
+  catch(err){if(m)m.textContent=(err&&err.message)||'가져오지 못했습니다.';b.disabled=false}});
+
+/* ───── v51 사업 추진 단계 ───── */
+const STAGE_HW=['기본구상','부지 확보','기본설계','실시설계','인허가','착공','준공','운영'];
+const STAGE_SW=['계획 수립','준비','운영','완료'];
+function stageList(p){const t=(p.ptype||(typeof pfTypeOf==='function'?pfTypeOf(p):'HW'));return t==='SW'?STAGE_SW:STAGE_HW}
+function stageTag(p){if(!p||!p.stage)return '';const L=stageList(p),i=L.indexOf(p.stage);return ` <span class="stg${p.stage==='준공'||p.stage==='운영'||p.stage==='완료'?' done':''}" title="추진 단계${p.stageAt?' · '+ym(p.stageAt)+' 기준':''}">${esc(p.stage)}${i>=0?` <small>${i+1}/${L.length}</small>`:''}</span>`}
+function stageBar(p){if(!p||!p.stage)return '';const L=stageList(p),i=L.indexOf(p.stage);if(i<0)return '';
+  return `<ol class="stbar" aria-label="추진 단계">${L.map((x,j)=>`<li class="${j<i?'past':j===i?'now':''}">${esc(x)}</li>`).join('')}</ol>`}
+function stageEditor(p,can){const L=stageList(p);
+  return `<div class="cl"><span class="cb">○ 추진 단계 :</span><span class="cw"><span class="cstep" role="group" aria-label="추진 단계">${L.map((x,j)=>`<button type="button" data-stage="${esc(x)}" aria-pressed="${p.stage===x}"${can?'':' disabled'}><i>${j+1}</i>${esc(x)}</button>`).join('')}</span>${p.stageAt?` <small class="muted">${esc(ym(p.stageAt))} 기준</small>`:''}</span></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cstep button');if(!b||b.disabled)return;const g=b.parentElement,on=b.getAttribute('aria-pressed')==='true';
+  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(!on)b.setAttribute('aria-pressed','true');
+  const pg=b.closest('.cpage');if(pg)pg.dispatchEvent(new Event('input',{bubbles:true}))});
+
+/* ───── v52 월별 집행 전망(월별 집행 예정액 → 누계 집행률) ───── */
+function monthPlanPanel(){const list=scoped();if(!list.length)return '';const T=n(S.settings.targetRate),t=thisMonth(),M=[];for(let m=t,i=0;i<12;i++,m=nextMonth(m))M.push(m);
+  const R=calcAll(list,T,S.settings.targetDate).rows.map(({p,c})=>{const by={};(p.plans||[]).forEach(x=>{const m=String(x.date||'').slice(0,7);if(m>=t)by[m]=(by[m]||0)+n(x.amount)});
+    let cum=c.spent;const v=M.map(m=>{cum+=by[m]||0;return {cum,add:by[m]||0}});return {p,c,v,has:Object.keys(by).length>0}});
+  const alloc=R.reduce((a,r)=>a+r.c.alloc,0),spent=R.reduce((a,r)=>a+r.c.spent,0),tot=M.map((m,i)=>R.reduce((a,r)=>a+r.v[i].cum,0)),add=M.map((m,i)=>R.reduce((a,r)=>a+r.v[i].add,0));
+  const hit=tot.findIndex(x=>alloc&&x/alloc*100>=T),P=R.filter(r=>r.has),cell=(cum,al,ad)=>{const r=al?cum/al*100:0;return `<td class="r num${al&&r>=T?' mpok':''}"><b>${fmt(r,1)}</b>${ad?`<small>+${fmt(ad,0)}</small>`:''}</td>`};
+  const lab=m=>`${m===t||m.slice(5)==='01'?`’${m.slice(2,4)}. `:''}${+m.slice(5)}월`;
+  return `<div class="panel mplan"><h2>월별 집행 전망 <span class="small muted">관리카드의 월별 집행 예정액 기준 · 단위 %, 아래 작은 글씨는 그 달 예정액(백만원)</span></h2>
+   <p class="small">누계 집행률 = (지금까지 집행액 ${fmt(spent,1)} + 그 달까지 예정액 합계) ÷ 배분액 ${fmt(alloc,1)} × 100 · 목표 ${fmt(T,0)}% 이상인 칸은 초록색 ·
+   ${hit>=0?`<b class="c-good">${lab(M[hit])}에 목표 ${fmt(T,0)}% 도달 예정</b>`:`<b class="c-crit">입력된 예정액으로는 ${lab(M[M.length-1])}까지 목표 ${fmt(T,0)}%에 못 미침(최대 ${fmt(alloc?tot[11]/alloc*100:0,1)}%)</b>`}
+   · 예정액을 넣은 사업 ${P.length}개 / ${R.length}개</p>
+   <div class="scroll"><table class="mpt"><thead><tr><th>구분</th><th class="r">현재</th>${M.map(m=>`<th class="r">${lab(m)}</th>`).join('')}</tr></thead><tbody>
+   <tr class="mptot"><th scope="row">전체(${R.length}개 사업)</th><td class="r num"><b>${fmt(alloc?spent/alloc*100:0,1)}</b></td>${M.map((m,i)=>cell(tot[i],alloc,add[i])).join('')}</tr>
+   ${P.map(r=>`<tr><th scope="row"><button type="button" class="lnk" data-open="${esc(r.p.id)}">${esc(r.p.name)}</button>${typeof stageTag==='function'?stageTag(r.p):''}</th><td class="r num">${fmt(r.c.alloc?r.c.spent/r.c.alloc*100:0,1)}</td>${M.map((m,i)=>cell(r.v[i].cum,r.c.alloc,r.v[i].add)).join('')}</tr>`).join('')}
+   </tbody></table></div>${P.length?'':'<p class="small muted">아직 월별 집행 예정액을 넣은 사업이 없습니다. 사업 담당자가 「관리카드 입력」에서 넣으면 여기에 나타납니다.</p>'}</div>`}
+{const _vS2=vSummary;vSummary=function(){const h=_vS2(),k=h.indexOf('<!--sumhead-end-->');return k<0?h+monthPlanPanel():h.slice(0,k)+monthPlanPanel()+h.slice(k)};VIEWS.summary=vSummary}
 /* ───── 웹앱: 서버에서 비밀번호 확인 뒤 열림 ───── */
 render();startApp();
 </script>
