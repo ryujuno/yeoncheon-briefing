@@ -240,6 +240,12 @@ function drawIcon(){
 
 }
 </script>
+<script>
+/* 로고에 마우스를 올리면(휴대폰·태블릿은 누르면) 불러오는 중 표시처럼 로고가 다시 움직임 */
+(function(){ document.querySelectorAll('.mlogo').forEach((lg) => { let busy = false;
+  const play = () => { if (busy) return; busy = true; lg.classList.remove('mL-play'); void lg.getBoundingClientRect(); lg.classList.add('mL-play'); setTimeout(() => { busy = false; }, 2200); };
+  lg.addEventListener('mouseenter', play); lg.addEventListener('click', play); }); })();
+</script>
 <script src="intro/intro.js?v=1230b"></script>
 </body>
 </html>
