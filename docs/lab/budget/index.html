@@ -641,6 +641,15 @@ body.desk nav button.on:has(+#xsub),body.desk nav button.on:has(+#xsub):hover{ba
 .dvh{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.dvh h2{flex:1;min-width:0;word-break:keep-all}.dvh button{width:auto;margin:0;white-space:nowrap;min-height:38px;padding:0 12px}.xb+.xb{margin-top:12px}
 .xb .cft td b{font-weight:700}@media (max-width:600px){.cft .hm{display:none}.dvt button{padding:6px 10px;font-size:13px}}
 @media (max-width:370px){.cft table{font-size:12.5px}.cft th,.cft td{padding:6px 3px}}
+.ft th.g{text-align:center;border-bottom:1px solid rgba(20,40,70,.12)}.ft th{vertical-align:middle;white-space:nowrap}.ft td:not(:first-child){white-space:nowrap}
+.fcs{display:grid;gap:8px;margin-top:8px}.fc{background:rgba(0,93,171,.05);border-radius:11px;padding:10px 12px}.fc.me{background:rgba(0,93,171,.12)}.fc .t{display:flex;gap:10px;justify-content:space-between;align-items:baseline}.fc .t b{font-size:15px;line-height:1.4;word-break:keep-all;min-width:0}.fc .t i{font-style:normal;font-weight:800;color:var(--b);font-size:17px;white-space:nowrap}.fc small{display:block;font-size:12.5px;color:#4a5b6e;margin-top:1px;word-break:keep-all}
+.fc dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;margin:7px 0 0}.fc dl div{display:flex;justify-content:space-between;gap:6px;font-size:13.5px}.fc dl .w{grid-column:1/-1}.fc dt{color:#4a5b6e;white-space:nowrap}.fc dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fe{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:10px;align-items:end;padding:8px 0;border-top:1px solid rgba(20,40,70,.1)}.fe b{align-self:center;word-break:keep-all;font-size:14.5px}.fe label{font-size:12.5px;color:#4a5b6e;display:block;min-width:0}.fe input{width:100%;min-width:0;margin-top:3px;text-align:right;box-sizing:border-box}
+@media (max-width:759px){.fe{grid-template-columns:repeat(2,minmax(0,1fr))}.fe b,.fe label:first-of-type{grid-column:1/-1}#tabs.n6 button{white-space:pre-line!important;line-height:1.25;text-align:center}}
+@media (max-width:359px){.fc dl{gap:3px 9px}.fc dl div{font-size:12.5px}}
+.ft thead tr+tr th:first-child{text-align:right}
+.ft tr.fw td{background:rgba(214,48,49,.07)}.lw{color:#c62828;font-weight:800!important}.fc.fw dd .lw{color:#c62828}.fc.fw{background:rgba(214,48,49,.08)}.fc .t i small{display:inline;font-size:12px;font-weight:500}
+.xy.fl{background:rgba(214,48,49,.07);margin-top:10px}.xy.fl>b{color:#c62828;white-space:nowrap}.xy.fl i{font-style:normal;font-weight:700;color:#c62828;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -704,6 +713,8 @@ body.desk nav button.on:has(+#xsub),body.desk nav button.on:has(+#xsub):hover{ba
   <button data-v="dash" class="on">세부사업별</button>
   <button data-v="item">예산과목별</button>
   <button data-v="quick">신속집행</button>
+  <button data-v="fund">지방소멸대응기금</button>
+  <button data-v="bal">지역균형발전사업</button>
   <button data-v="nat">국가예산</button>
   <button data-v="gg">경기도예산</button>
 </nav>
@@ -857,8 +868,8 @@ function tryLogin(pin,silent){
     $('tabs').style.display='flex';load('');
   }).catch(function(m){LOGGING=false;showLock(silent&&pin==='-'?'':silent?'':m)});
 }
-function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;XRP=null;XRO='';DV='now';showLock()}
-function tabNames(){var n=MOB?(tab()?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',nat:'국가예산',gg:'경기도예산',imp:'불러오기'}:{dash:'세부사업',item:'예산과목',quick:'신속집행',nat:'국가예산',gg:'경기도',imp:'불러오기'}):{dash:'세부사업별',item:'예산과목별',quick:'신속집행',nat:'국가예산',gg:'경기도예산',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
+function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;XRP=null;XRO='';DV='now';FE=false;showLock()}
+function tabNames(){var n=MOB?(tab()?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',fund:'소멸기금',bal:'균형발전',nat:'국가예산',gg:'경기도예산',imp:'불러오기'}:{dash:'세부\n사업',item:'예산\n과목',quick:'신속\n집행',fund:'소멸\n기금',bal:'균형\n발전',nat:'국가\n예산',gg:'경기도\n예산',imp:'불러오기'}):{dash:'세부사업별',item:'예산과목별',quick:'신속집행',fund:'지방소멸대응기금',bal:'지역균형발전사업',nat:'국가예산',gg:'경기도예산',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
 function setView(v){window.scrollTo(0,0);VIEW=v;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});render()}
 
 /* ── 자료 ── */
@@ -875,11 +886,11 @@ function drawWho(){
   $('who').innerHTML='<select title="연도" onchange="TEAM=\'\';ITEM_TEAM=\'\';QTEAM=\'\';ITEMS=null;QUICK=null;QEDIT=false;load(this.value)">'+ys.map(function(y){return '<option'+(y===YEAR?' selected':'')+' value="'+y+'">'+y+'년</option>'}).join('')+'</select>'+
     '<select title="금액 단위" onchange="UNIT=this.value;pref(\'mlab_bud_unit\',UNIT);render()">'+['원','천원','백만원'].map(function(x){return '<option'+(x===UNIT?' selected':'')+'>'+x+'</option>'}).join('')+'</select>'+
     (APP.inst?'<button class="mini pc" onclick="appInstall()" title="Claude에 앱으로 설치하면 한글 파일이 내려받기 폴더에 바로 저장됩니다">'+(APP.inst==='installed'?'설치한 앱 열기':'앱으로 설치')+'</button>':'')+
-    '<button class="mini" onclick="ITEMS=null;QUICK=null;EXT=null;XN=null;load(YEAR)" title="새로고침">'+(MOB?'↻':'새로고침')+'</button>'+
+    '<button class="mini" onclick="ITEMS=null;QUICK=null;EXT=null;XN=null;XRP=null;load(YEAR)" title="새로고침">'+(MOB?'↻':'새로고침')+'</button>'+
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
     (INFO&&INFO.usePin?'<button class="mini" onclick="logout()" title="잠그기">'+(MOB?'🔒':'잠그기')+'</button>':'');
 }
-function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');xSub();navFit();document.body.classList.toggle('xt5',isX());$('upd').textContent=isX()?'2027년 예산 자료':updTxt(DATA.asOf);document.querySelector('.sb').textContent=isX()?'2027년 '+(xgg()?'경기도':'국가')+'예산 중 연천군과 미래전략담당관에 관련된 사업을 봅니다. ':'미래전략담당관 세부사업 예산·실집행액을 이호조 기준으로 봅니다. ';$('upd').title=isX()?'':'이호조 집행현황을 조회한 시각';({dash:renderDash,item:renderItem,quick:renderQuick,nat:renderExt,gg:renderExt,imp:renderImp})[VIEW]($('panel'))}
+function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');xSub();navFit();document.body.classList.toggle('xt5',isX()||isF());$('upd').textContent=isF()?fAsOf():isX()?'2027년 예산 자료':updTxt(DATA.asOf);document.querySelector('.sb').textContent=isF()?'연천군 전체 부서의 '+(VIEW==='fund'?'지방소멸대응기금':'지역균형발전사업')+' 집행액을 봅니다. ':isX()?'2027년 '+(xgg()?'경기도':'국가')+'예산 중 연천군과 미래전략담당관에 관련된 사업을 봅니다. ':'미래전략담당관 세부사업 예산·실집행액을 이호조 기준으로 봅니다. ';$('upd').title=isX()?'':'이호조 집행현황을 조회한 시각';({dash:renderDash,item:renderItem,quick:renderQuick,fund:renderFund,bal:renderFund,nat:renderExt,gg:renderExt,imp:renderImp})[VIEW]($('panel'))}
 
 /* 휴대폰: 글자를 크게 쓰는 경우에도 머리말과 아래 탭이 한 줄에 들어가게 줄임 */
 function navFit(){
@@ -1381,7 +1392,7 @@ if(MQW&&MQW.addEventListener)MQW.addEventListener('change',function(){if(MOB&&DA
 var FIX=null;   // {cap, v:[예산현액, 실집행액, 잔액, 집행률], low}
 function setFix(cap,b,sp,rest,low){FIX={cap:cap,v:[u(b),u(sp),rest,pct(sp,b).toFixed(1)+'%'],low:low}}
 function fixBar(){
-  var t=MOB&&INFO&&DATA&&FIX&&VIEW!=='imp'&&!isX()?document.querySelector('.lt'):null,x=$('fx'),r=t&&t.getBoundingClientRect();
+  var t=MOB&&INFO&&DATA&&FIX&&VIEW!=='imp'&&!isX()&&!isF()?document.querySelector('.lt'):null,x=$('fx'),r=t&&t.getBoundingClientRect();
   if(!t||r.top>=0||r.bottom<130){if(x)x.style.display='none';return}
   if(!x){x=document.createElement('div');x.id='fx';x.setAttribute('aria-hidden','true');document.body.appendChild(x)}
   var th=t.querySelectorAll('thead th'),k=th.length-4,k2=th.length+'|'+Math.round(r.width)+'|'+FIX.cap+FIX.v.join()+(th[k+2]||{}).textContent;
@@ -1599,7 +1610,7 @@ function qpKeep(){var y=window.scrollY;render();window.scrollTo(0,y)}
 var XRP=null,XRO='';
 function rpLoad(){
   if(XRP)return;XRP={st:'load',L:[]};
-  run('getQuick',PIN,'보고서').then(function(d){XRP={st:'ok',L:rpRead(d)};xConf();if(isX()||VIEW==='dash')render()}).catch(function(){XRP={st:'fail',L:[]};if(isX()||VIEW==='dash')render()});
+  run('getQuick',PIN,'보고서').then(function(d){XRP={st:'ok',L:rpRead(d)};xConf();if(isX()||isF()||VIEW==='dash')render()}).catch(function(){XRP={st:'fail',L:[]};if(isX()||isF()||VIEW==='dash')render()});
 }
 function rpRead(d){return (d&&d.items||[]).map(function(x){try{return x.memo.indexOf('보고서:')===0?JSON.parse(x.memo.slice(4)):null}catch(e){return null}}).filter(Boolean)}
 /* 다른 보고서는 그대로 두고 같은 id만 바꿔 저장 */
@@ -1713,6 +1724,74 @@ function tblHwpx(o){
   [['version.xml',A.version],['Contents/header.xml',A.header],['Contents/section0.xml',A.secOpen+body+'</hs:sec>'],['Preview/PrvText.txt',ti],['settings.xml',A.settings],['META-INF/container.rdf',A.rdf],['Contents/content.hpf',A.hpf.replace('@@ITEMS@@','').replace('<opf:title/>','<opf:title>'+X(ti)+'</opf:title>')],['META-INF/container.xml',A.container],['META-INF/manifest.xml',A.manifest]].forEach(function(f){zip.file(f[0],f[1],F)});
   return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/hwp+zip'});
 }
+/* 「지방소멸대응기금」·「지역균형발전사업」 집행 탭. 두 사업은 서로 더하지 않음.
+   금액은 서버(담당관 PIN)의 자료(tab: fund, bal)에만 있고 세부사업코드(c)로 잇는다. 단위 원. 만드는 법은 기금균형_갱신.py
+   fund.rows = {c 코드, y 배분연도, n 사업명, d 부서, a 배분액, p 작년까지 집행액, b·o·s 올해 예산현액·원인행위액·지출액}
+   bal.rows  = {t 차수, g 구분, c, n, d, r 기간, h 도비, k 군비, p 작년까지 집행액, q 작년까지 도비 집행액, b·o·s, e 올해 도비 지출액, m 관리카드 누계{s 누계, d 도비 누계, at 기준월}} — m이 있으면 누계는 관리카드 금액 */
+var FE=false;
+function isF(){return VIEW==='fund'||VIEW==='bal'}
+function fR(t){rpLoad();return XRP.L.filter(function(x){return x.tab===t})[0]}
+function fPc(a,b){return b?(a/b*100).toFixed(1)+'%':'-'}
+function fAsOf(){var R=XRP&&XRP.L.filter(function(x){return x.tab===VIEW})[0];return R?kdate(R.asOf)+' 이호조 기준':'집행 자료'}
+function fSum(R,f){return R.reduce(function(a,r){return a+(+f(r)||0)},0)}
+/* 집행이 낮은 사업: 올해 집행률(지출액 ÷ 예산현액)이 기간 경과율의 절반에 못 미치면 강조. 올해 예산이 없는 사업은 보지 않음 */
+function fHalf(R){var d=new Date(R.asOf.slice(0,10)+'T00:00:00'),a=new Date(R.year,0,1);return Math.min(1,Math.max(0,((d-a)/864e5+1)/365))/2}
+function fLow(x){var R=fR(VIEW);return !!(x.y&&x.r.b>0&&!x.sum&&x.r.s/x.r.b<fHalf(R))}
+function fLows(X,R){var L=X.filter(fLow).sort(function(a,b){return a.r.s/a.r.b-b.r.s/b.r.b});return L.length?'<div class="xy fl"><b>집행 낮음 '+L.length+'개</b><p>'+L.map(function(x){return esc(x.r.n)+' <i>'+fPc(x.r.s,x.r.b)+'</i>'}).join(', ')+'</p></div><p class="xn">'+R.year+'년 집행률(지출액 ÷ 예산현액)이 '+(fHalf(R)*100).toFixed(1)+'%(기간 경과율의 절반)보다 낮은 사업입니다.</p>':''}
+function fRow(r){var y=r.b!=null;return {r:r,y:y&&(r.b||r.o||r.s),tot:r.a!=null?r.a:r.h+r.k,cum:r.m?r.m.s:(r.p||0)+(r.s||0),dc:r.m?r.m.d:(r.q||0)+(r.e||0)}}
+function fAt(s){return s?(+s.slice(0,4))+'년 '+(+s.slice(5,7))+'월 말':''}
+function renderFund(p){
+  var R=fR(VIEW);
+  if(!R){p.innerHTML=XRP.st==='load'?ldBox('집행 자료를'):'<div class="loading warn">'+(XRP.st==='fail'?'집행 자료를 불러오지 못했습니다. 화면을 다시 열어 주세요.':'아직 저장된 집행 자료가 없습니다.')+'</div>';return}
+  p.innerHTML=VIEW==='fund'?fundHtml(R):balHtml(R);
+}
+function fHead(t,R,b){return '<div class="dvh"><h2>'+t+'<em>'+kdate(R.asOf)+' 이호조 기준 · '+UNIT+'</em></h2>'+b+'</div>'}
+function fName(x){var r=x.r;return {n:r.n,s:[r.y?r.y+'년 배분':'',r.g||'',r.d==='-'?'':r.d,r.r||''].filter(Boolean).join(' · ')}}
+/* PC·태블릿은 표, 휴대폰은 사업마다 한 칸. cols=[[이름, 값 함수]], 올해 금액이 없는 사업은 「-」 */
+function fTbl(X,tot,yr,rest,T){
+  var C=[['예산현액','b'],['원인행위액','o'],['지출액','s']].concat(rest?[['잔액','z']]:[],[['집행률','r']]),v=function(x,k){return x.y?k==='r'?(fLow(x)?'<b class="lw">'+fPc(x.r.s,x.r.b)+'</b>':fPc(x.r.s,x.r.b)):u(k==='z'?x.r.b-x.r.s:x.r[k]):'-'};
+  var note=function(x){return (x.r.m?fAt(x.r.m.at)+' 관리카드 누계':'')+(x.r.x?(x.r.m?' · ':'')+x.r.x:'')},rate=function(x){return fPc(x.cum,x.tot)};
+  if(MOB&&!tab())return '<div class="fcs">'+(T?[T]:[]).concat(X).map(function(x){var N=x===T?{n:'합계',s:''}:fName(x);
+    return '<div class="fc'+(x===T?' me':fLow(x)?' fw':'')+'"><div class="t"><b>'+esc(N.n)+'</b><i><small>누계</small> '+rate(x)+'</i></div>'+(N.s||note(x)?'<small>'+esc([N.s,note(x)].filter(Boolean).join(' · '))+'</small>':'')+
+      '<dl><div class="w"><dt>'+tot+'</dt><dd>'+u(x.tot)+'</dd></div>'+(x.y?C.map(function(c){return '<div><dt>'+c[0]+'</dt><dd>'+v(x,c[1])+'</dd></div>'}).join(''):'<div class="w"><dt>'+yr+'년 예산</dt><dd>-</dd></div>')+'</dl></div>'}).join('')+'</div>';
+  return '<div class="cft ft"><table><thead><tr><th rowspan="2">사업명</th><th rowspan="2">'+tot+'</th><th class="g" colspan="'+C.length+'">'+yr+'년</th><th rowspan="2">누계<br>집행률</th></tr><tr>'+C.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+
+    X.concat(T?[T]:[]).map(function(x){var N=x===T?{n:'합계',s:''}:fName(x);return '<tr class="'+(x===T?'me':fLow(x)?'fw':'')+'"><td>'+dvNm(N.n,[N.s,note(x)].filter(Boolean).join(' · '))+'</td><td>'+u(x.tot)+'</td>'+C.map(function(c){return '<td>'+v(x,c[1])+'</td>'}).join('')+'<td><b>'+rate(x)+'</b></td></tr>'}).join('')+'</tbody></table></div>'}
+function fTot(X){var f=function(k){return fSum(X,function(x){return x.r[k]})};return {r:{b:f('b'),o:f('o'),s:f('s')},y:1,sum:1,tot:fSum(X,function(x){return x.tot}),cum:fSum(X,function(x){return x.cum}),dc:fSum(X,function(x){return x.dc}),h:f('h')}}
+function fundHtml(R){var X=R.rows.map(fRow),T=fTot(X);
+  return '<section class="xb">'+fHead('지방소멸대응기금 집행',R,'<button class="mini" onclick="fHwpx()">한글로 내려받기</button>')+
+    dvChip([['배분액',xeok(T.tot/1000)],['누계 집행액',xeok(T.cum/1000)],['누계 집행률',fPc(T.cum,T.tot),1]])+
+    '<p class="xn">누계 집행액은 '+(R.year-1)+'년까지 집행액과 '+R.year+'년 지출액을 더한 금액입니다. 배분액은 '+esc(R.span)+'년 합계입니다.</p>'+fLows(X,R)+'</section>'+
+    '<section class="xb"><h2>사업별<em>'+X.length+'개 · '+UNIT+'</em></h2>'+fTbl(X,'배분액',R.year,1,T)+'</section>'}
+function balHtml(R){var A=R.rows.map(fRow),X=A.filter(function(x){return x.r.t==='3'}),Y=A.filter(function(x){return x.r.t!=='3'}),T=fTot(X),M=X.filter(function(x){return x.r.m&&!x.y});
+  return '<section class="xb">'+fHead('제3차 지역균형발전사업 집행',R,'<button class="mini" onclick="fHwpx()">한글로 내려받기</button>')+
+    dvChip([['총사업비',xeok(T.tot/1000)],['누계 집행액',xeok(T.cum/1000)],['누계 집행률',fPc(T.cum,T.tot),1],['도비 집행률',fPc(T.dc,T.h)]])+
+    '<p class="xn">합계는 제3차 사업만 더한 금액입니다. 누계 집행액은 '+(R.year-1)+'년까지 집행액과 '+R.year+'년 지출액을 더하고, 관리카드로 넣는 사업은 관리카드 누계를 씁니다.</p>'+fLows(A,R)+'</section>'+
+    '<section class="xb"><h2>제3차(전략·성과)<em>'+X.length+'개 · '+UNIT+'</em></h2>'+fTbl(X,'총사업비',R.year,0,T)+(M.length?'<p class="xn">'+M.map(function(x){return esc(x.r.n)}).join(', ')+'의 '+R.year+'년 금액은 이호조에서 확인되지 않아 '+R.year+'년 합계에 들어 있지 않습니다.</p>':'')+'</section>'+
+    (Y.length?'<section class="xb"><h2>제2차(이월)<em>제3차 합계에 넣지 않음 · '+UNIT+'</em></h2>'+fTbl(Y,'총사업비',R.year,0,null)+'<p class="xn">'+R.year+'년 금액에는 특별교부세 등 다른 재원이 섞여 있어 누계에 더하지 않습니다.</p></section>':'')+fEdit(R)}
+/* 관리카드 금액 매월 입력(백만원) */
+function fEdit(R){var L=R.rows.filter(function(r){return r.m});if(!L.length)return '';
+  return '<section class="xb"><div class="dvh"><h2>관리카드 금액 입력<em>매월 · 백만원</em></h2><button class="mini" onclick="FE=!FE;render()">'+(FE?'닫기':'입력하기')+'</button></div>'+
+    (FE?L.map(function(r){var i=R.rows.indexOf(r);return '<div class="fe"><b>'+esc(r.n)+'</b><label>기준월<input type="month" id="fm'+i+'" value="'+esc(r.m.at)+'"></label><label>누계 집행액<input inputmode="decimal" id="fs'+i+'" value="'+comma(r.m.s/1e6)+'"></label><label>그중 도비<input inputmode="decimal" id="fd'+i+'" value="'+comma(r.m.d/1e6)+'"></label></div>'}).join('')+'<p class="xn">사업 시작부터 기준월까지 모두 더한 금액을 넣습니다.</p><button class="go" id="feGo" onclick="fSave()">저장</button>':
+      '<p>'+L.map(function(r){return esc(r.n)+' '+comma(r.m.s/1e6)+'백만원('+fAt(r.m.at)+')'}).join(' / ')+'</p>')+'</section>'}
+function fSave(){var R=fR('bal'),N=[],W=[],bad='';
+  R.rows.forEach(function(r,i){if(!r.m||bad)return;var at=$('fm'+i).value,g=function(k){var t=$(k+i).value.replace(/[,\s]/g,'');return /^\d+(\.\d+)?$/.test(t)?Math.round(+t*1e6):NaN},s=g('fs'),d=g('fd');
+    if(!/^\d{4}-\d{2}$/.test(at)||isNaN(s)||isNaN(d))bad=r.n+' : 기준월과 금액을 숫자로 넣어 주세요.';
+    else if(s>r.h+r.k)bad=r.n+' : 누계 집행액이 총사업비 '+comma((r.h+r.k)/1e6)+'백만원보다 많습니다.';
+    else if(d>s||d>r.h)bad=r.n+' : 도비가 누계 집행액이나 도비 예산 '+comma(r.h/1e6)+'백만원보다 많습니다.';
+    if(at<r.m.at||s<r.m.s||d<r.m.d)W.push(r.n);N.push([r.n,{s:s,d:d,at:at}])});
+  if(bad){alert(bad);return}
+  if(W.length&&!confirm(W.join(', ')+'의 기준월이나 누계가 전보다 줄었습니다. 그대로 저장할까요?'))return;
+  var b=$('feGo');b.disabled=true;b.textContent='저장하는 중…';
+  run('getQuick',PIN,'보고서').then(function(q){var C=rpRead(q).filter(function(x){return x.tab==='bal'})[0];if(!C)throw '저장된 자료를 찾지 못했습니다.';   // 그사이 바뀐 이호조 금액은 그대로 둠
+    N.forEach(function(n){C.rows.forEach(function(r){if(r.n===n[0]&&r.m)r.m=n[1]})});FE=false;return rpSave(C)}).then(function(){toast('관리카드 금액을 저장했습니다')}).catch(function(m){b.disabled=false;b.textContent='저장';alert('저장하지 못했습니다: '+(m&&m.message||m))})}
+function fHwpx(){var R=fR(VIEW),F=VIEW==='fund',A=R.rows.map(fRow),X=F?A:A.filter(function(x){return x.r.t==='3'}),Y=F?[]:A.filter(function(x){return x.r.t!=='3'}),T=fTot(X),n=function(v){return comma(v/1e6)},y=R.year,H=[];
+  var v=function(t,x){var g=x.r;return [t,n(x.tot)].concat(x.y?[n(g.b),n(g.o),n(g.s)]:['-','-','-'],F?[x.y?n(g.b-g.s):'-']:[n(x.cum)],[fPc(x.cum,x.tot)])},nm=function(x){return (fLow(x)?'▼ ':'')+x.r.n+(x.r.d&&x.r.d!=='-'?' ('+x.r.d+')':'')};
+  H.push({k:'tot',v:v(F?'합계':'제3차 합계',T)});X.forEach(function(x){H.push({v:v(nm(x),x)})});if(Y.length){H.push({k:'grp',v:['제2차(이월, 합계 제외)','','','','','','']});Y.forEach(function(x){H.push({v:v(nm(x),x)})})}
+  var L=['○ 누계 집행률 '+fPc(T.cum,T.tot)+' = 누계 집행액 '+n(T.cum)+'백만원 ÷ '+(F?'배분액 ':'총사업비 ')+n(T.tot)+'백만원'];if(!F)L.push('○ 도비 집행률 '+fPc(T.dc,T.h)+' = 도비 누계 '+n(T.dc)+'백만원 ÷ 도비 '+n(T.h)+'백만원');
+  var W=A.filter(fLow);if(W.length)L.push('○ '+y+'년 집행률 낮은 사업 '+W.length+'개 : 표의 ▼ 표시');
+  var K=X.concat(Y).filter(function(x){return x.r.m}),name=F?'지방소멸대응기금 집행현황':'지역균형발전사업 집행현황';
+  dvFile({title:'□ 연천군 '+name+'('+kdate(R.asOf)+' 기준)',lines:L,unit:'백만원, %',W:[18090,5000,5000,5100,5000,5000,5000],head:['사업명',F?'배분액':'총사업비',y+'년 예산현액',y+'년 원인행위',y+'년 지출'].concat(F?[y+'년 잔액']:['누계 집행액'],['누계 집행률']),al:'lrrrrrr',rows:H,
+    notes:(W.length?['※ ▼ : '+y+'년 지출액 ÷ 예산현액이 '+(fHalf(R)*100).toFixed(1)+'%(기간 경과율의 절반)보다 낮은 사업']:[]).concat(['※ 누계 집행액 = '+(y-1)+'년까지 집행액 + '+y+'년 지출액'],K.length?['※ '+K.map(function(x){return x.r.n+'('+fAt(x.r.m.at)+')'}).join(', ')+'의 누계는 관리카드 금액']:[],['※ 출처 : 이호조'+(F?'':', 사업별 관리카드')+', 백만원 미만 반올림'])},name)}
 var QUICK=null,QEDIT=false,QDRAFT=null,QTEAM='',QLOW=false;
 var QCOL={'신속집행':'#1d2733','목표 진도':'#c0392b'};
 function qc(n){return QCOL[n]||lc(n)}
