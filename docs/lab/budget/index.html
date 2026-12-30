@@ -681,6 +681,12 @@ tr.pr.nx{cursor:default}#fB .hint{line-height:1.55;word-break:keep-all}#fE:empty
 .nl2{font-size:12.5px;color:#4a5b6e;margin:0 0 3px;white-space:nowrap}.nl2 .dot{margin-right:5px}
 .fctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 8px}.fctl:empty{display:none}.fctl>*{margin:0!important}@media (min-width:760px){.fctl .fmd{flex:0 0 300px}}
 @media (min-width:760px) and (max-width:1000px){body:not(.desk) .tbs .tts:has(.tt:nth-child(9)){gap:3px}body:not(.desk) .tbs .tts:has(.tt:nth-child(9)) .tt{padding-left:5px;padding-right:5px;min-width:0}body:not(.desk) .tbs .tts:has(.tt:nth-child(9)) .tn{font-size:12px;letter-spacing:-.03em;white-space:nowrap;gap:3px}}
+/* 사업군 단추 */
+.gcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.gc{display:grid;gap:2px;text-align:left;background:rgba(255,255,255,.75);border:1.5px solid rgba(20,40,70,.12);border-radius:14px;padding:10px 14px;min-width:0;cursor:pointer;color:inherit;font:inherit}.gc.on{background:rgba(0,93,171,.12);border-color:var(--b)}
+.gc .gn{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15.5px;font-weight:700;white-space:nowrap}.gc b{font-size:24px;line-height:1.2;color:var(--b);font-variant-numeric:tabular-nums}.gc small{font-size:12.5px;color:#4a5b6e;white-space:nowrap}
+@media (max-width:759px){.gcs{gap:6px}.gc{padding:8px 9px;border-radius:12px}.gc .gn{font-size:13.5px;gap:3px}.gc b{font-size:19px}.gc small{font-size:11.5px}.gc .sg{padding:2px 3px;gap:1.5px}.gc .sg i{width:6px;height:6px}}
+@media (max-width:359px){.gc{padding:7px 6px}.gc .gn{font-size:12px}.gc .sg i{width:5px;height:5px}}
 </style>
 </head>
 <body>
@@ -745,7 +751,7 @@ tr.pr.nx{cursor:default}#fB .hint{line-height:1.55;word-break:keep-all}#fE:empty
   <button data-v="item">예산과목별</button>
   <button data-v="quick">신속집행</button>
   <button data-v="fund">지방소멸대응기금</button>
-  <button data-v="bal">지역균형발전사업</button>
+  <button data-v="bal">균형발전사업</button>
   <button data-v="nat">국가예산</button>
   <button data-v="gg">경기도예산</button>
 </nav>
@@ -900,7 +906,7 @@ function tryLogin(pin,silent){
   }).catch(function(m){LOGGING=false;showLock(silent&&pin==='-'?'':silent?'':m)});
 }
 function logout(){DATA=null;ITEMS=null;QUICK=null;EXT=null;XRP=null;XRO='';DV='now';FE=false;showLock()}
-function tabNames(){var n=MOB?(tab()?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',fund:'소멸기금',bal:'균형발전',nat:'국가예산',gg:'경기도예산',imp:'불러오기'}:{dash:'세부\n사업',item:'예산\n과목',quick:'신속\n집행',fund:'소멸\n기금',bal:'균형\n발전',nat:'국가\n예산',gg:'경기도\n예산',imp:'불러오기'}):{dash:'세부사업별',item:'예산과목별',quick:'신속집행',fund:'지방소멸대응기금',bal:'지역균형발전사업',nat:'국가예산',gg:'경기도예산',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
+function tabNames(){var n=MOB?(tab()?{dash:'세부사업별',item:'예산과목별',quick:'신속집행',fund:'소멸기금',bal:'균형발전',nat:'국가예산',gg:'경기도예산',imp:'불러오기'}:{dash:'세부\n사업',item:'예산\n과목',quick:'신속\n집행',fund:'소멸\n기금',bal:'균형\n발전',nat:'국가\n예산',gg:'경기도\n예산',imp:'불러오기'}):{dash:'세부사업별',item:'예산과목별',quick:'신속집행',fund:'지방소멸대응기금',bal:'균형발전사업',nat:'국가예산',gg:'경기도예산',imp:'엑셀 불러오기'};document.querySelectorAll('#tabs button').forEach(function(b){b.textContent=n[b.dataset.v]})}
 function setView(v){window.scrollTo(0,0);VIEW=v;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});render()}
 
 /* ── 자료 ── */
@@ -921,7 +927,7 @@ function drawWho(){
     (DATA.sheetUrl?'<a class="mini pc" style="text-decoration:none" href="'+esc(DATA.sheetUrl)+'" target="_blank">시트</a>':'')+
     (INFO&&INFO.usePin?'<button class="mini" onclick="logout()" title="잠그기">'+(MOB?'🔒':'잠그기')+'</button>':'');
 }
-function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');xSub();navFit();document.body.classList.toggle('xt5',isX()||isF());$('upd').textContent=isF()?fAsOf():isX()?'2027년 예산 자료':updTxt(DATA.asOf);document.querySelector('.sb').textContent=isF()?'연천군 전체 부서의 '+(VIEW==='fund'?'지방소멸대응기금':'지역균형발전사업')+' 집행액을 봅니다. ':isX()?'2027년 '+(xgg()?'경기도':'국가')+'예산 중 연천군과 미래전략담당관에 관련된 사업을 봅니다. ':'미래전략담당관 세부사업 예산·실집행액을 이호조 기준으로 봅니다. ';$('upd').title=isX()?'':'이호조 집행현황을 조회한 시각';({dash:renderDash,item:renderItem,quick:renderQuick,fund:renderFund,bal:renderFund,nat:renderExt,gg:renderExt,imp:renderImp})[VIEW]($('panel'))}
+function render(){LD0=0;if(!PIN||!DATA)return;FIX=null;setTimeout(fixBar,0);tabNames();setPace();railT('');xSub();navFit();document.body.classList.toggle('xt5',isX()||isF());$('upd').textContent=isF()?fAsOf():isX()?'2027년 예산 자료':updTxt(DATA.asOf);document.querySelector('.sb').textContent=isF()?'연천군 전체 부서의 '+(VIEW==='fund'?'지방소멸대응기금':'특수상황지역·접경권·지역균형발전사업')+' 집행액을 봅니다. ':isX()?'2027년 '+(xgg()?'경기도':'국가')+'예산 중 연천군과 미래전략담당관에 관련된 사업을 봅니다. ':'미래전략담당관 세부사업 예산·실집행액을 이호조 기준으로 봅니다. ';$('upd').title=isX()?'':'이호조 집행현황을 조회한 시각';({dash:renderDash,item:renderItem,quick:renderQuick,fund:renderFund,bal:renderFund,nat:renderExt,gg:renderExt,imp:renderImp})[VIEW]($('panel'))}
 
 /* 휴대폰: 글자를 크게 쓰는 경우에도 머리말과 아래 탭이 한 줄에 들어가게 줄임 */
 function navFit(){
@@ -1888,7 +1894,7 @@ function ffHwpx(R,F,say,t){
    보기(FX.v) : 기금 list(사업별)·rep(보고 서식) / 균형발전 list(제3차)·rep(보고 서식)·ny(다음 해 예산)
    fPage(P)에 넘기는 것 : rail{t 제목, cur, L:[[값, 이름, 오른쪽 숫자, 막대 %, 빨강, 색]]} sum{n, s, k:[[이름, 값, 빨강]] 네 칸, r 휴대폰 큰 숫자, low, m:[[이름, 값]] 세 칸}
    H PC 머리 [[이름, 칸 종류]], M 휴대폰 머리 네 칸, rows:[{id, c 색, d 부서, n 사업명, b 이름 옆 표시, t PC 칸들, m 휴대폰 네 칸, r 집행률, low, x 펼친 내용}|{g 묶음 제목}], foot PC 합계 칸들 */
-var FX={w:'',v:{fund:'list',bal:'list'},d:'',q:'',s:'',sg:'',m:'cum',g:0,op:{},say:null,ck:fLoad()};
+var FX={w:'',v:{fund:'list',bal:'rep'},d:'',q:'',s:'',sg:'',m:'cum',g:0,op:{},say:null,ck:fLoad()};
 var FPAL=['#257de0','#00b894','#f47230','#ee7fac','#8a7b6a','#f2a600','#7a5cc7','#1f9bb5'];
 /* 집행률 산정에 넣을 사업 고르기. 처음과 다르게 고른 것만 이 기기에 기억 */
 function fLoad(){try{return JSON.parse(localStorage.getItem('fxCk')||'{}')||{}}catch(e){return {}}}
@@ -1914,15 +1920,20 @@ function fBadge(t,c){return ' <em class="fbg'+(c?' '+c:'')+'">'+t+'</em>'}
 function fIso(a){return /^\d{4}-\d\d-\d\d/.test(String(a||''))}
 function renderFund(p){
   if(FX.w!==VIEW){FX.w=VIEW;FX.d='';FX.q='';FX.s='';FX.sg='';FX.op={}}
-  var R=fR(VIEW),V=[['list',VIEW==='fund'?'사업별 집행':'제3차 집행']],G=fR('gb');
+  var R=fR(VIEW),V=[['list',VIEW==='fund'?'사업별 집행':'제3차 누계 집행']],G=VIEW==='bal'?fR('gb'):null;
   if(VIEW==='fund'){if(R&&fR('ff'))V.push(['rep','집행현황 보고'])}
-  else if(G){V.push(['rep',tab()||!MOB?'특수상황·접경권·지역균형 보고':'3개 사업 보고']);if(G.ny)V.push(['ny',G.ny+'년 예산'])}
+  else if(G){V=[['rep',G.year+'년 집행']].concat(FX.g===2?V:[],G.ny?[['ny',G.ny+'년 예산']]:[])}
   if(!V.some(function(x){return x[0]===FX.v[VIEW]}))FX.v[VIEW]='list';
   var bar=V.length<2?'':'<div class="xs2 dvs fsg" role="tablist">'+V.map(function(x){var o=FX.v[VIEW]===x[0];return '<button role="tab" aria-selected="'+o+'" class="'+(o?'on':'')+'" onclick="fGo(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>';
+  if(G)bar='<div class="gcs" id="fG" role="tablist" aria-label="사업군"></div>'+bar;
   if(!R&&FX.v[VIEW]==='list'){p.innerHTML=bar+(XRP.st==='load'?ldBox('집행 자료를'):'<div class="loading warn">'+(XRP.st==='fail'?'집행 자료를 불러오지 못했습니다. 화면을 다시 열어 주세요.':'아직 저장된 집행 자료가 없습니다.')+'</div>');return}
   p.innerHTML=bar+'<section class="step flat" id="fS"></section><div id="fE"></div>';fDraw();
 }
-function fDraw(keep){var v=FX.v[VIEW],P;try{P=v==='rep'?(VIEW==='fund'?ffPage():gbPage()):v==='ny'?nyPage():VIEW==='fund'?fundPage():balPage()}catch(e){$('fS').innerHTML='<div class="loading warn">'+esc(String(e&&e.message||e))+'</div>';return}fPage(P,keep)}
+/* 균형발전 사업군 단추(특수상황·접경권·지역균형). 집행률은 사업군마다 따로이고 서로 더하지 않음 */
+function gbCards(){var R=fR('gb'),b=$('fG');if(!R||!b)return;var ny=FX.v.bal==='ny';
+  b.innerHTML=R.s.map(function(s,i){var v=gbTot(gbSel(s)),z=gbSix(v),r=v[0]?(v[2]||0)/v[0]*100:null,l=fLv(r),N=ny?gbNext(s).T:null,on=FX.g===i;
+    return '<button role="tab" aria-selected="'+on+'" class="gc'+(on?' on':'')+'" onclick="fSet(\'g\','+i+')"><span class="gn">'+esc(gbS(s.k))+(ny?'':fSg(l))+'</span><b class="'+(!ny&&l==='r'?'low':'')+'">'+(ny?xeok(N[0]*1000):fPct(r))+'</b><small>'+(ny?R.ny+'년 예산':s.u+' 집행률'+(side()?' · '+u((z[4]||0)*1e6)+' ÷ '+u((z[1]||0)*1e6):''))+'</small></button>'}).join('')}
+function fDraw(keep){if(VIEW==='bal')gbCards();var v=FX.v[VIEW],P;try{P=v==='rep'?(VIEW==='fund'?ffPage():gbPage()):v==='ny'?nyPage():VIEW==='fund'?fundPage():balPage()}catch(e){$('fS').innerHTML='<div class="loading warn">'+esc(String(e&&e.message||e))+'</div>';return}fPage(P,keep)}
 /* 찾기·정렬·신호등 색으로 고르기 */
 function fPick(L){var q=key(FX.q),o=FX.s.split('|'),A=L.filter(function(r){return (!q||key(r.n+(r.d||'')+(r.tm||'')).indexOf(q)>=0)&&(!FX.sg||(r.on&&(r.sg===FX.sg||r.sg==='d'&&FX.sg==='g')))});
   if(o[0])A.sort(function(a,b){var x=a.o[o[0]],y=b.o[o[0]];if(x==null||y==null)return (x==null)-(y==null);return (x-y)*(+o[1])});return A}
@@ -2020,7 +2031,7 @@ function gbPage(){var R=fR('gb');if(!fIso(R.asOf))throw '균형발전사업 금�
     return {id:'g'+FX.g+'_'+S.rows.indexOf(q),c:GBC[FX.g],d:q.d[0],tm:q.d.slice(1).join(''),ds:q.d[0]+' '+q.d.slice(1).join(''),n:q.n.join(' '),on:on,ck:{k:gbKey(S,q),on:on,def:q.x!=='2차'},sg:fLv(r),low:lw,r:r,o:{r:r,b:s[0],z:z},b:q.a!=null?fBadge('실집행 '+q.a+'%'):'',t:[0,0,q.x,0,e(s[1]),e(s[2]),e(s[0]),e(s[3]),e(z)],m:[e(s[0]),e(s[3]),e(z),fPct(r)],
       x:function(){return fDet(q.L.map(function(l){var x=gbSix(l.slice(1));return [l[0]+' 예산',x[0]==null?[['예산','없음']]:[[S.u+' 예산',e(x[1])],['군비 예산',e(x[2])],[S.u+' 집행',e(x[4])],['군비 집행',e(x[5])],['잔액',e(x[0]-(x[3]||0))]]]}).concat([['사업 개요',[['총사업비',e(q.t)],['기간',q.p.join('')],['담당부서',esc(q.d[0])],['담당팀',esc(q.d.slice(1).join(''))]]]]))}}};
   var E=S.rows.filter(function(q){return q.x==='2차'});
-  return {rail:{t:'사업군별로 보기',k:'g',cur:FX.g,L:R.s.map(function(s,i){var r=RT(gbTot(gbSel(s)));return [i,gbS(s.k),fPct(r),r,fLv(r)==='r',GBC[i],gbS(s.k)]})},sort:fSort('예산'),sgT:1,dn:'gbDown()',
+  return {sort:fSort('예산'),sgT:1,dn:'gbDown()',
     sum:{n:esc(gbS(S.k)),s:(chg?'산정 ':'')+cnt+' 사업 · '+UNIT,sg:[fLv(RT(v0)),S.u+' 집행률 '+fPct(RT(v0))],k:[[S.u+' 집행률',fPct(RT(v0)),fLv(RT(v0))==='r'],[R.year+'년 예산',e(s0[0])],['집행액',e(s0[3])],['잔액',e(s0[0]-s0[3])]],r:fPct(RT(v0)),low:fLv(RT(v0))==='r',m:[['예산',e(s0[0])],['집행액',e(s0[3])],['잔액',e(s0[0]-s0[3])]],fix:[e(s0[0]),e(s0[3]),e(s0[0]-s0[3]),fPct(RT(v0))]},
     tool:R.ny?'<label class="chip fck"><input type="checkbox" id="gbNy" '+(FX.ny===false?'':'checked')+' onchange="FX.ny=this.checked" style="width:auto;margin:0"> 한글 파일에 '+R.ny+'년 예산 쪽 넣기</label>':'',
     H:[['산정','c-ck'],['담당부서·팀','c-tm'],['구분','c-pol pu'],['사업명','pj'],[S.u+' 예산','n c-src'],['군비 예산','n c-src'],['예산','n'],['집행액','n'],['잔액','n'],[S.u+' 집행률','n rb'],['신호등','c-sg']],M:['예산','집행액','잔액',S.u+' 집행률'],
@@ -2029,7 +2040,7 @@ function gbPage(){var R=fR('gb');if(!fIso(R.asOf))throw '균형발전사업 금�
 /* 다음 해 본예산 */
 function nyPage(){var R=fR('gb'),S=R.s[FX.g]||R.s[0],N=gbNext(S),e=function(v){return v==null?'-':u(v*1e6)},df=function(a,b){var d=(a||0)-(b||0);return (d<0?'△':'')+u(Math.abs(d)*1e6)},y=R.ny,T=N.T;
   var row=function(q){var v=N.V([q]);return {id:'n',c:GBC[FX.g],d:q.d[0],tm:q.d.slice(1).join(''),ds:q.d[0]+' '+q.d.slice(1).join(''),n:q.n.join(' '),b:q.b&&!q.b[0]?fBadge('전액 군비'):'',o:{b:v[0],r:null,z:v[0]==null?-(v[3]||0):v[0]-(v[3]||0)},t:[0,0,e(v[0]),e(v[1]),e(v[2]),e(v[3]),df(v[0],v[3])],m:[e(v[0]),e(v[1]),e(v[2]),df(v[0],v[3])]}};
-  return {rail:{t:'사업군별로 보기',k:'g',cur:FX.g,L:R.s.map(function(s,i){var x=side()?xeok(gbNext(s).T[0]*1000):Math.round(gbNext(s).T[0]/100)+'억';return [i,gbS(s.k),x,null,false,GBC[i],gbS(s.k)]})},sort:[['','사업 순'],['b|-1',y+'년 예산 큰 순'],['z|-1','많이 늘어난 순'],['z|1','많이 줄어든 순']],dn:'gbDown()',
+  return {sort:[['','사업 순'],['b|-1',y+'년 예산 큰 순'],['z|-1','많이 늘어난 순'],['z|1','많이 줄어든 순']],dn:'gbDown()',
     sum:{n:esc(gbS(S.k)),s:N.A.length+'개 사업 · '+UNIT,k:[[y+'년 예산',e(T[0])],[S.u,e(T[1])],['군비',e(T[2])],[R.year+'년보다',df(T[0],T[3])]],r:xeok(T[0]*1000),m:[[S.u,e(T[1])],['군비',e(T[2])],[R.year+'년보다',df(T[0],T[3])]],fix:[e(T[0]),e(T[1]),e(T[2]),df(T[0],T[3])]},
     H:[['담당부서·팀','c-tm'],['사업명','pj'],[y+'년 예산','n'],[S.u,'n'],['군비','n'],[R.year+'년 당해 예산','n'],['증감','n']],M:[y+'년 예산',S.u,'군비','증감'],even:1,rows:N.A.map(row),ext:N.O.map(row),extT:y+'년 본예산에 없는 사업',
     foot:['','합계 ('+(N.A.length+N.O.length)+'개)',e(T[0]),e(T[1]),e(T[2]),e(T[3]),df(T[0],T[3])],note:y+'년 확정 본예산 기준. 증감은 '+R.year+'년 당해 예산(이월 제외)과 비교한 금액이고, 합계에는 '+y+'년 예산이 없는 사업도 들어갑니다.'+(FX.g===2?' 제2차 사업은 뺐습니다.':'')}}
