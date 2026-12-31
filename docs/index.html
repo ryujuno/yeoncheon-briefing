@@ -1668,7 +1668,7 @@ function orgView(){
   const wk = C.kind === "work", brief = omode === "한눈에", modes = wk ? [["한눈에","한눈에"],["업무별","업무별 자세히"],["부처별","기관별 자세히"]] : [["한눈에","한눈에"],["업무별","자세히"]];
   const head = () => `<div class="obar"><div class="ocs">${P.org.charts.map(c => `<button data-ochart="${esc(c.id)}" class="${C.id===c.id?"on":""}">${esc(c.id)}</button>`).join("")}</div><div class="omode">${modes.map(m => `<button data-omode="${m[0]}" class="${(wk || brief ? omode === m[0] : m[0] !== "한눈에")?"on":""}">${m[1]}</button>`).join("")}</div></div>`;
   const foot = `<div class="panel ofoot"><div class="status">${esc(C.note)}<br>파란 이름을 누르면 그 인물 프로필로 이동합니다. 검색 칸에 부서나 이름을 넣으면 해당 칸만 보입니다.</div>
-    <details class="psrc"><summary>출처 ${C.src.length}건 · 정리 ${esc(P.org.updated)}</summary>${C.src.map(x => `<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> ${esc(x.date)}</div>`).join("")}</details></div>`;
+    <details class="psrc"><summary>출처 ${C.src.length}건 · 정리 ${esc(P.org.updated)}</summary>${C.src.map(x => `<div>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)} ${esc(x.date)}</div>`).join("")}</details></div>`;
   if (C.kind === "work"){      // 미래전략담당관 업무별 상위부서 : 업무별 / 부처별 두 가지로 보기. 행 = [기관, 실·국, 과, 사무, 과장(또는 인물 id), 전화, 기준, 출처, 실·국장]
     const ct = curTeam(), all = []; for (const t of C.teams) if (!ct || t.t === ct) for (const u of t.units) for (const r of u.rows) all.push({t:t.t, w:u.n, memo:u.memo, m:r[0], b:r[1], d:r[2], j:r[3], h:r[4] || "", tel:r[5] || "", at:r[6] || "", u:r[7] || "", bh:r[8] || "", bid:r[9] || "", po:r[10] || ""});
     const ok = all.filter(x => !k || [x.t, x.w, x.m, x.b, x.d, x.j, x.bh, (by(x.bid) || {}).name || "", x.h, (by(x.h) || {}).name || "", (by(C.min[x.m]) || {}).name || ""].join(" ").includes(k));
@@ -2212,7 +2212,7 @@ function speechView(){
       ${x.quotes.length ? `<details ${spQ?"open":""}><summary>주요 말씀 ${x.quotes.length}</summary>${x.quotes.filter(q=>spHit(q.t)).map(q => spQuote(x,q.t,q.p,q.w)).join("")}</details>` : ""}
       ${x.full ? `<details><summary>전문 보기</summary><div class="spfull">${x.full.split("\n").map(p => `<p>${spMark(p)}</p>`).join("")}</div><button class="btn soft" data-spf="${x.id}">전문 복사</button></details>` : ""}
       ${x.note ? `<div class="status">※ ${esc(x.note)}</div>` : ""}
-      <div class="spsrc">${x.src.map(k => `<a class="btn soft" href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.name)}</a>`).join("")}</div></div>`).join("");
+      <div class="spsrc">${x.src.map(k => k.url ? `<a class="btn soft" href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.name)}</a>` : `<span class="tag">${esc(k.name)}</span>`).join("")}</div></div>`).join("");
   }
   return head + (body || '<div class="panel"><div class="status">찾는 말씀이 없습니다.</div></div>');
 }
