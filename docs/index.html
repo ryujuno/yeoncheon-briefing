@@ -588,6 +588,7 @@ body.desk nav.tabs .tsep{margin:4px 0}body.desk nav.tabs .tgl{font-size:11.5px;p
 .shl{display:grid;gap:6px}.shr{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,4fr);gap:4px 14px;align-items:center;padding:9px 14px;border-radius:10px;background:rgba(120,140,165,.09);word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.5}.shr:nth-child(even){background:rgba(120,140,165,.16)}.shn b{font-size:16px}.shn small,.shv small{display:block;color:var(--sub);font-size:13px}.shv b{color:var(--b);font-size:16px;margin-right:6px}.shv em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap;background:rgba(30,96,190,.15);color:#0f4c9c}.shv em.dn{background:rgba(200,60,40,.14);color:#a12c17}.shv em.eq{background:rgba(110,125,145,.2);color:#3b4c60}.shw small{color:var(--sub);font-size:13px}.shw a{color:var(--b);white-space:nowrap}
 @media(max-width:900px){.shr{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.shn,.shw{grid-column:1/-1}}@media(max-width:560px){.soon .when{max-width:100%;box-sizing:border-box}.shts{grid-template-columns:minmax(0,1fr)}.soon .sa{flex-wrap:wrap;gap:7px 10px;padding:12px}}
 @media(prefers-color-scheme:dark){.aib{background:rgba(150,125,255,.26);color:#cfc2ff}.shv em{color:#8fc0ff}.shv em.dn{color:#ffab98}.shv em.eq{color:#c3cedb}}
+.uvw{display:flex;gap:8px;margin:4px 0 10px}.uvw button,.umin button{border:0;font:inherit;color:var(--ink);cursor:pointer;background:rgba(120,140,165,.16);word-break:keep-all}.uvw button{flex:0 1 170px;min-height:44px;border-radius:12px;font-weight:700;font-size:16px;padding:6px 14px}.umin{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}.umin button{min-height:38px;border-radius:999px;font-size:14.5px;padding:5px 13px}.umin b{margin-left:2px;color:var(--sub);font-weight:600}.uvw .on,.umin .on{background:var(--b);color:#fff}.umin .on b{color:#fff}.ustk{min-width:0}.ucol .ustk .usec{margin-bottom:12px}.uck{color:var(--ink)!important}.usec h3 .status{font-weight:500}
 .unew{font-size:19px;margin:18px 2px 8px}.unew small{font-size:14px;font-weight:500;color:var(--sub);margin-left:4px}.unote{margin:10px 2px;line-height:1.6}.ual p{margin:7px 0 0;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.ual small{color:var(--sub)}
 @media(min-width:1001px){.ucol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.ucol .usec{margin:0}.ucol>.ck{grid-column:1/-1}}
 @media(max-width:480px){.uk{gap:6px}.uk button{padding:8px 9px}.uk span{font-size:13px}.uk b{font-size:19px}.ug.g4,.ug.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1234,7 +1235,9 @@ const isUdae = x => x.cat === "지방우대";
 const UD = () => (D && D.udae) || {사업:[], 새:[], 알림:[]};
 const UDK = {"적용":"ok","배제":"no","확인 필요":"ck"}, UDN = {"적용":"지방우대 적용","배제":"지방우대 배제","확인 필요":"확인 필요"};
 const UDG = {"적용":"3권역이나 인구감소지역 기준으로 우대받는 사업","배제":"수도권으로 묶여 신청할 수 없거나 수도권 금액을 받는 사업","확인 필요":"연천군에 적용되는지 자료에 나오지 않은 사업"};
-let udF = "";
+let udF = "", udB = "", udV = "부처"; try { udV = localStorage.getItem("udV") || "부처"; } catch(e){}
+// 맡은 부처 : 여러 곳이면 앞에 적힌 곳, 국무조정실이 앞이면 실제 맡은 뒤쪽 부처
+const udMin = x => { const L = String(x.부처_규모).split(" · ")[0].replace(/\s*등$/,"").split("·").map(t => t.trim()).filter(Boolean); return (L[0] === "국무조정실" && L[1]) || L[0] || "그 밖"; };
 const udTag = x => { const u = x.ud; return u ? `<span class="xub ${UDK[u[0]]}" title="${esc(u[1] ? "「" + u[1] + "」 기준" : "원문 문구로 자동 분류, 검토 전")}">지방우대 ${esc(u[0])}</span>` : ""; };
 // 정책 하나에 한 줄: 기본 목록과 새로 찾은 사업을 합치고, 같은 사업의 새 자료(같은사업)는 그 줄 안에 붙임
 const udAll = () => { const u = UD(), has = new Set(u.사업.map(x => x.사업명)), up = u.새.filter(x => has.has(x.같은사업));
@@ -1250,11 +1253,11 @@ const udVal = x => x.구분 === "확인 필요" ? (udMe(x) && udMe(x).값 !== "�
 const udOut = x => x.배제유형 || (/없음|제외/.test(udVal(x)) ? "신청 불가" : "수도권 금액");
 const udTeam = x => !fTeams.size || (x.팀||[]).some(t => fTeams.has(t));
 const udHit = x => !q || q.toLowerCase().split(/\s+/).every(w => (x.사업명 + " " + x.부처_규모 + " " + x.판단).toLowerCase().includes(w));
-function udRow(x){
+function udRow(x, tag){
   const k = UDK[x.구분], o = udOt(x), al = UD().알림.filter(a => a.사업명 === x.사업명), n = (x.지원||[]).length, df = udDiff(x);
-  return `<div class="urw"><label class="tck"><input type="checkbox" class="sel" data-id="${x._i}" ${sel.has(x._i)?"checked":""} aria-label="${esc(x.사업명)} 선택"></label><details class="ur ${k}"><summary><span class="ua"><b>${esc(x.사업명)}</b>${udNewTag(x)}${x.구분 === "배제" ? `<span class="xub no">${udOut(x)}</span>` : ""}${x.자동 ? '<span class="xub ck">보도자료 제목, 검토 전</span>' : ""}${al.length ? '<span class="xub al">' + (al.some(a => /기준 바뀜/.test(a.말)) ? "기준 바뀜, 확인 필요" : "확인할 새 자료") + "</span>" : ""}${df ? '<span class="xub al">예산과 다름</span>' : ""}<small>${esc(x.부처_규모)}</small></span>${n ? `<span class="uv"><b><i>연천</i> ${esc(udVal(x))}</b>${x.구분 !== "확인 필요" && o ? `<small>${esc(o.지역)} ${esc(o.값)}</small>` : ""}</span>` : '<span class="uv"><b></b></span>'}</summary>
+  return `<div class="urw"><label class="tck"><input type="checkbox" class="sel" data-id="${x._i}" ${sel.has(x._i)?"checked":""} aria-label="${esc(x.사업명)} 선택"></label><details class="ur ${k}"><summary><span class="ua"><b>${esc(x.사업명)}</b>${tag === 1 ? `<span class="xub ${k}">${esc(x.구분)}</span>` : ""}${udNewTag(x)}${x.구분 === "배제" ? `<span class="xub no">${udOut(x)}</span>` : ""}${x.자동 ? '<span class="xub ck">보도자료 제목, 검토 전</span>' : ""}${al.length ? '<span class="xub al">' + (al.some(a => /기준 바뀜/.test(a.말)) ? "기준 바뀜, 확인 필요" : "확인할 새 자료") + "</span>" : ""}${df ? '<span class="xub al">예산과 다름</span>' : ""}<small>${esc(x.부처_규모)}</small>${x.확인 ? `<small class="uck">${udDay(x.확인.확인일)} 다시 확인 · 다음 ${esc(x.확인.다음)}</small>` : ""}</span>${n ? `<span class="uv"><b><i>연천</i> ${esc(udVal(x))}</b>${x.구분 !== "확인 필요" && o ? `<small>${esc(o.지역)} ${esc(o.값)}</small>` : ""}</span>` : '<span class="uv"><b></b></span>'}</summary>
     <div class="ud">${n ? `<p class="uh">${esc(x.비교항목)}</p><div class="ug g${Math.min(n,4)}">${x.지원.map(g => `<div class="${g.연천군 ? "hi" : ""}"><span>${esc(g.지역)}</span><b>${esc(g.값)}</b></div>`).join("")}</div>` : ""}
-    ${df ? `<p class="uq"><b>예산과 다름</b> ${df.map(esc).join(" · ")}. 어느 쪽이 맞는지 확인 필요</p>` : ""}<p>${esc(x.판단)}</p>${x.근거문장 ? `<p class="uq"><b>근거 문장</b> “${esc(x.근거문장)}”</p>` : ""}${x.확인_참고 ? `<p class="uq"><b>${/확인/.test(x.확인_참고) ? "확인할 것" : "참고"}</b> ${esc(x.확인_참고)}</p>` : ""}
+    ${x.확인 ? `<p class="uq"><b>${udDay(x.확인.확인일)} 확인 결과</b> ${esc(x.확인.결과)} ${(x.확인.근거||[]).map(l => `<a href="${esc(l.주소)}" target="_blank" rel="noopener">${esc(l.이름)} ↗</a>`).join(" ")}</p>` : ""}${df ? `<p class="uq"><b>예산과 다름</b> ${df.map(esc).join(" · ")}. 어느 쪽이 맞는지 확인 필요</p>` : ""}<p>${esc(x.판단)}</p>${x.근거문장 ? `<p class="uq"><b>근거 문장</b> “${esc(x.근거문장)}”</p>` : ""}${x.확인_참고 ? `<p class="uq"><b>${/확인/.test(x.확인_참고) ? "확인할 것" : "참고"}</b> ${esc(x.확인_참고)}</p>` : ""}
     ${(x._up||[]).map(y => `<p class="uq"><b>${udDay(y.날짜)} 추가된 내용</b> ${esc(y.부처_규모.split(" · ").slice(1).join(" · "))}${y.부처_규모.includes(" · ") ? ". " : ""}${esc(y.판단)}${y.확인_참고 ? ". " + esc(y.확인_참고) : ""} ${(y.근거||[]).filter(l => l.주소).map(l => `<a href="${esc(l.주소)}" target="_blank" rel="noopener">${esc(l.이름)} ↗</a>`).join(" ")}</p>`).join("")}
     ${al.map(a => `<p class="uq"><b>${esc(a.말)}</b> <a href="${esc(a.주소)}" target="_blank" rel="noopener">${esc(a.제목)}</a> (${esc(a.출처)}, ${esc(a.날짜.slice(5).replace("-",". "))}.)</p>`).join("")}
     ${(x.근거||[]).length ? `<p class="us">${x.근거.map(l => l.주소 ? `<a href="${esc(l.주소)}" target="_blank" rel="noopener">${esc(l.이름)} ↗</a>` : `<span>${esc(l.이름)}</span>`).join("")}</p>` : ""}</div></details></div>`;
@@ -1263,13 +1266,22 @@ function udaeView(){
   const u = UD(), all = udAll(), A = all.filter(x => x._b), L = all.filter(x => udTeam(x) && udHit(x)), t = [...fTeams].join("·");
   if (!A.length) return '<div class="empty">지방우대 자료를 불러오지 못했습니다. 잠시 뒤 새로고침하세요.</div>';
   const cols = (M, base) => { const ks = ["적용","배제","확인 필요"].filter(k => (!udF || udF === k) && M.some(x => x.구분 === k));
-    return ks.length ? `<div class="${udF || ks.length === 1 ? "" : "ucol"}">${ks.map(k => { const R = udSort(M.filter(x => x.구분 === k)); return `<section class="panel usec ${UDK[k]}"><h3>${UDN[k]} <i>${R.length}</i></h3>${base ? `<p class="uh">${UDG[k]}</p>` : ""}${R.map(udRow).join("")}</section>`; }).join("")}</div>` : '<div class="empty">조건에 맞는 사업이 없습니다.</div>'; };
+    return ks.length ? `<div class="${udF || ks.length === 1 ? "" : "ucol"}">${ks.map(k => { const R = udSort(M.filter(x => x.구분 === k)); return `<section class="panel usec ${UDK[k]}"><h3>${UDN[k]} <i>${R.length}</i></h3>${base ? `<p class="uh">${UDG[k]}</p>` : ""}${R.map(x => udRow(x)).join("")}</section>`; }).join("")}</div>` : '<div class="empty">조건에 맞는 사업이 없습니다.</div>'; };
+  const F = L.filter(x => !udF || x.구분 === udF), cnt = {}, KO = ["적용","배제","확인 필요"]; F.forEach(x => cnt[udMin(x)] = (cnt[udMin(x)] || 0) + 1);
+  const mins = Object.keys(cnt).sort((a,b) => cnt[b] - cnt[a] || a.localeCompare(b)); if (udB && !cnt[udB]) udB = "";
+  const byMin = () => { if (!mins.length) return '<div class="empty">조건에 맞는 사업이 없습니다.</div>';
+    const sec = m => { const R = F.filter(x => udMin(x) === m); return `<section class="panel usec"><h3>${esc(m)} <i>${R.length}</i> <span class="status">${KO.map(k => [k, R.filter(x => x.구분 === k).length]).filter(x => x[1]).map(x => x.join(" ")).join(" · ")}</span></h3>${KO.map(k => udSort(R.filter(x => x.구분 === k)).map(x => udRow(x, 1)).join("")).join("")}</section>`; };
+    const show = mins.filter(m => !udB || m === udB), chips = `<div class="umin">${[["", "전체 부처", F.length], ...mins.map(m => [m, m, cnt[m]])].map(([v,t,n]) => `<button class="${udB === v ? "on" : ""}" aria-pressed="${udB === v}" data-udb="${esc(v)}">${esc(t)} <b>${n}</b></button>`).join("")}</div>`;
+    if (show.length < 2 || !matchMedia("(min-width:1001px)").matches) return chips + show.map(sec).join("");
+    const C = [[],[]], h = [0,0]; for (const m of show){ const i = h[0] <= h[1] ? 0 : 1; C[i].push(sec(m)); h[i] += cnt[m] + 1.2; }      // 두 줄 높이를 비슷하게
+    return chips + `<div class="ucol">${C.map(c => `<div class="ustk">${c.join("")}</div>`).join("")}</div>`; };
   const al = u.알림.filter(a => !fTeams.size || all.some(x => x.사업명 === a.사업명 && udTeam(x)));
   return `<section class="panel uhead"><h3>연천군은 ${esc(u.연천군 || "3권역")}</h3><p class="uh">${esc(u.근거 || "")}</p>
     <div class="uk">${["적용","배제","확인 필요"].map(k => `<button class="${UDK[k]} ${udF === k ? "on" : ""}" aria-pressed="${udF === k}" data-ud="${k}"><span>${UDN[k]}</span><b>${all.filter(x => x.구분 === k).length}개</b><small>신규 ${all.filter(x => udIsNew(x) && x.구분 === k).length}</small></button>`).join("")}</div>
-    <p class="uh">정책명 옆 「신규」는 최근 ${UD_NEW}일 안에 발표된 정책, 「내용 추가」는 있던 정책에 새 자료가 나온 것. 날짜는 발표일</p>${fTeams.size ? `<p class="uh">${esc(t)} 관련 사업만 보는 중</p>` : ""}</section>
+    <p class="uh">정책명 옆 「신규」는 최근 ${UD_NEW}일 안에 발표된 정책, 「내용 추가」는 있던 정책에 새 자료가 나온 것. 날짜는 발표일. 「확인 필요」는 새 보도자료와 기사가 나올 때마다 자동으로 대조함</p>${fTeams.size ? `<p class="uh">${esc(t)} 관련 사업만 보는 중</p>` : ""}</section>
     ${al.length ? `<section class="panel ual"><h3>확인할 새 자료 <i>${al.length}</i></h3>${al.slice(0,6).map(a => `<p><span class="xub al">${esc(a.말)}</span> <b>${esc(a.사업명)}</b> <a href="${esc(a.주소)}" target="_blank" rel="noopener">${esc(a.제목)}</a> <small>${esc(a.출처)} · ${esc(a.날짜)}</small></p>`).join("")}</section>` : ""}
-    ${cols(L, 1)}
+    <div class="uvw" role="group" aria-label="나누어 보기">${[["부처","부처별"],["구분","적용·배제별"]].map(([v,t]) => `<button class="${udV === v ? "on" : ""}" aria-pressed="${udV === v}" data-udv="${v}">${t}</button>`).join("")}</div>
+    ${udV === "부처" ? byMin() : cols(L, 1)}
     ${udCompare(A)}
     <p class="status unote">${esc(u.기준일 || "")} 공개 자료 기준입니다. 줄을 누르면 권역별 금액과 근거가 나옵니다. 정부가 밝힌 지방우대 사업 61개의 전체 목록은 찾지 못해 확인한 것만 담았습니다. 시행지침에 예외가 생기면 구분이 바뀔 수 있습니다.</p>`;
 }
@@ -2157,7 +2169,7 @@ function teamBoardView(){
   const mk = mine.filter(x => x.cat === "매일경제" || x.cat === "매경칼럼").sort((a,b) => b._score - a._score);
   const msec = mk.length ? `<div class="panel ref"><div class="sech"><h3>참고 기사 · 매일경제·칼럼 <span class="status">${mk.length}건(관련도 높은 기사)</span></h3><button class="btn soft" data-src="매일경제">전체 보기 →</button></div>${mk.slice(0,3).map(miniRow).join("")}</div>` : "";
   const ul = udAll().filter(x => (x.팀||[]).includes(t)), un = k => ul.filter(x => x.구분 === k).length;
-  const usec = ul.length ? `<div class="panel"><div class="sech"><h3>지방우대 <span class="status">적용 ${un("적용")} · 배제 ${un("배제")} · 확인 필요 ${un("확인 필요")}</span></h3><button class="btn soft" data-src="지방우대">전체 보기 →</button></div>${udSort(ul).slice(0,5).map(udRow).join("")}</div>` : "";
+  const usec = ul.length ? `<div class="panel"><div class="sech"><h3>지방우대 <span class="status">적용 ${un("적용")} · 배제 ${un("배제")} · 확인 필요 ${un("확인 필요")}</span></h3><button class="btn soft" data-src="지방우대">전체 보기 →</button></div>${udSort(ul).slice(0,5).map(x => udRow(x, 1)).join("")}</div>` : "";
   const bl = by("우수사례");
   const bsec = bl.length ? `<div class="panel ref"><div class="sech"><h3>우수사례 · 연천군 적용 검토 <span class="status">${bl.length}건</span></h3><button class="btn soft" data-src="우수사례">전체 보기 →</button></div>${bl.slice(0,3).map(miniRow).join("")}</div>` : "";
   const pl = P ? P.people.filter(p => pTeams(p).includes(t)) : [];
@@ -2299,6 +2311,9 @@ function render(){ setTimeout(backBtn, 0); document.body.classList.toggle("is-re
   }
   $("#main").innerHTML = html;
   if (tab === "오늘"){ $("#main").querySelectorAll("[data-go]").forEach(b => b.onclick = () => goTab(b.dataset.go)); $("#main").querySelectorAll("[data-team-go]").forEach(b => b.onclick = () => goTeam(b.dataset.teamGo)); }
+  const uRe = f => { f(); const y = scrollY; render(); scrollTo(0, y); };
+  $("#main").querySelectorAll("[data-udv]").forEach(b => b.onclick = () => uRe(() => { udV = b.dataset.udv; udB = ""; try { localStorage.setItem("udV", udV); } catch(e){} }));
+  $("#main").querySelectorAll("[data-udb]").forEach(b => b.onclick = () => uRe(() => { udB = udB === b.dataset.udb ? "" : b.dataset.udb; }));
   $("#main").querySelectorAll("[data-ud]").forEach(b => b.onclick = () => { udF = udF === b.dataset.ud ? "" : b.dataset.ud; const y = scrollY; render(); scrollTo(0, y); });
   bind(); bindRef(); if (tab === "프로필" && !refLocked()) bindProfiles(); if (tab === "군수님말씀" && !refLocked()) bindSpeech(); if (tab === "알림") bindNotify(); if (tab === "북마크") bindBookmark();
   updSel();
