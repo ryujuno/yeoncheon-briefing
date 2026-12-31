@@ -3970,7 +3970,7 @@ html body:not(#_) .xmap button.xfbtn:hover{background:rgba(255,255,255,.2)!impor
 .xmap .xspot circle+circle{animation-delay:1.3s}
 .xmap .xspot{transition:transform 1.5s cubic-bezier(.3,.8,.3,1)}
 .xmap .xlab{font-size:30px;font-weight:800;fill:#fff;paint-order:stroke;stroke:#06122a;stroke-width:8px;stroke-linejoin:round;pointer-events:none;animation:xmFade .6s ease both}
-.xmap .xlab tspan{font-size:.92em;fill:#ffe27a;font-weight:700}
+.xmap .xlab tspan.rt{font-size:.92em;fill:#ffe27a;font-weight:700}
 .xmap .xside{display:flex;flex-direction:column;gap:12px;min-width:0}
 .xmap .xcard{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;min-height:230px}
 .xmap .xcard.in{animation:xmFade .5s ease both}
@@ -4005,7 +4005,7 @@ html body:not(#_) .xmap button.xfbtn:hover{background:rgba(255,255,255,.2)!impor
 .xmap .xintro small{font-size:clamp(15px,2vw,30px);color:#9db4d6;font-weight:700}
 /* 전체화면: 글자·신호등은 고정 크기(큰 모니터일수록 상대적으로 작아지고 정보가 더 보임) */
 body>.xmap.xfull{position:fixed!important;inset:0!important;z-index:99990!important;margin:0!important;border-radius:0!important;padding:16px 20px 12px!important;display:flex;flex-direction:column;filter:none!important}
-.xmap.xfull .xbody{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) min(48vw,980px)}
+.xmap.xfull .xbody{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .xmap.xfull .xsvgw{display:flex;align-items:center;justify-content:center}
 .xmap.xfull .xsvg{width:100%;height:100%}
 .xmap .xno{fill:#cfe0f7;font-weight:800;text-anchor:middle;paint-order:stroke;stroke:#06122a;stroke-width:3px;pointer-events:none}
@@ -4026,7 +4026,7 @@ body>.xmap.xfull{position:fixed!important;inset:0!important;z-index:99990!import
 .xmap .xemd span.z{opacity:.45}.xmap .xemd b{color:#fff;font-size:14.5px;margin-left:2px}.xmap .xemd em{font-style:normal;color:#ff8d85;font-size:12px;margin-left:6px}
 .xmap .xgrow{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .xmap .xlist{flex:1;min-height:0;column-width:270px;column-gap:18px;column-fill:auto;overflow:auto;scrollbar-width:none}.xmap .xlist::-webkit-scrollbar{display:none}
-.xmap .xli{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.2;padding:4px 6px;border-radius:5px;break-inside:avoid;color:#dbe8fb}
+.xmap .xli{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.2;padding:3px 6px;border-radius:5px;break-inside:avoid;color:#dbe8fb}
 .xmap .xli b{flex:none;width:1.7em;text-align:right;font-size:11.5px;color:#8fa6c8;font-variant-numeric:tabular-nums}
 .xmap .xli i{flex:none;width:9px;height:9px;border-radius:50%;background:#55657e}
 .xmap .xli.crit i{background:#ff3b30;box-shadow:0 0 6px #ff3b30}.xmap .xli.warn i{background:#ffcc00;box-shadow:0 0 6px #ffcc00}.xmap .xli.good i{background:#30d158;box-shadow:0 0 6px #30d158}
@@ -4037,6 +4037,35 @@ body>.xmap.xfull{position:fixed!important;inset:0!important;z-index:99990!import
 .xmap .xli s{display:none;text-decoration:none;flex:none;font-size:11.5px;color:#a9bfdf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xmap .xli s.xd{width:7.5em}.xmap .xli s.xa{width:9.5em;text-align:right;font-variant-numeric:tabular-nums}
 @media (min-width:2200px){.xmap .xli s{display:block}.xmap .xlist{column-width:430px}.xmap .xgrow h5 small::after{content:" · 집행액 / 예산액(백만원)"}}
+/* 사업군 구분(번호 색·목록 묶음·범례) */
+.xmap .xp.pg0 .xno,.xmap .pg0>i{--pc:#7cc4ff}.xmap .xp.pg1 .xno,.xmap .pg1>i{--pc:#d7b8ff}.xmap .xp.pg2 .xno,.xmap .pg2>i{--pc:#6fe6cf}.xmap .xp.pg3 .xno,.xmap .pg3>i{--pc:#ffc078}
+.xmap .xp .xno{fill:var(--pc,#cfe0f7)}
+.xmap .xgh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#fff;padding:6px 6px 4px;margin-top:3px;break-inside:avoid;break-after:avoid;border-bottom:1px solid rgba(255,255,255,.16)}
+.xmap .xgh:first-child{margin-top:0;padding-top:2px}
+.xmap .xgh>i,.xmap .xleg span>i{flex:none;width:11px;height:11px;border-radius:3px;background:var(--pc,#cfe0f7)}
+.xmap .xgh span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xmap .xgh small{font-size:11.5px;font-weight:600;color:#9db4d6;margin-left:auto;white-space:nowrap}
+.xmap .xleg{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:rgba(4,14,34,.72);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;color:#eaf2ff;max-width:calc(100% - 24px)}
+.xmap .xleg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.xmap .xleg b{color:#fff}.xmap .xleg em{font-style:normal;font-weight:600;font-size:12px;color:#9db4d6}
+/* 지도 왼쪽 위: 비추는 사업의 개요 */
+.xmap .xinfo{position:absolute;left:12px;top:12px;width:min(40%,440px);min-width:270px;background:rgba(4,14,34,.78);border-radius:10px;padding:12px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);z-index:2}
+.xmap .xinfo.in{animation:xmFade .6s ease both}
+.xmap .xinfo h6{margin:0 0 8px;font-size:13px;font-weight:800;color:#9db4d6;display:flex;align-items:center;gap:7px}
+.xmap .xinfo h6 i{width:10px;height:10px;border-radius:3px;background:var(--pc,#cfe0f7)}
+.xmap .xinfo h6 i.pg0{--pc:#7cc4ff}.xmap .xinfo h6 i.pg1{--pc:#d7b8ff}.xmap .xinfo h6 i.pg2{--pc:#6fe6cf}.xmap .xinfo h6 i.pg3{--pc:#ffc078}
+.xmap .xinfo h6 small{font-size:12px;font-weight:600;color:#cfe0f7;margin-left:auto}
+.xmap .xinfo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:baseline}
+.xmap .xinfo dt{font-size:12.5px;font-weight:700;color:#8fa6c8;white-space:nowrap}
+.xmap .xinfo dd{margin:0;font-size:14px;line-height:1.45;color:#eaf2ff;word-break:keep-all;overflow-wrap:anywhere}
+.xmap .xinfo dd.xnm{font-size:16.5px;font-weight:800;color:#fff}
+.xmap .xinfo dd b{color:#fff;font-variant-numeric:tabular-nums}
+.xmap .xinfo dd span{display:block;font-size:12px;color:#9db4d6}
+.xmap .xinfo dd.z{color:#8fa6c8;font-size:12.5px}
+/* 머리글: 「미래전략담당관 총괄 사업 현황판」을 큰 제목으로 강조 */
+.xmap .xhd .xtt{font-size:30px!important;font-weight:800!important;color:#fff!important;letter-spacing:-.025em;line-height:1.2;margin:0 0 3px!important;text-shadow:0 0 22px rgba(90,170,255,.45)}
+.xmap .xhd .xt>b{display:inline-block!important;font-size:17px!important;font-weight:700!important;color:#bcd3f2!important;margin-right:12px}
+.xmap .xhd .xt>span:last-child{display:inline!important}
+@media (max-width:700px){.xmap .xhd .xtt{font-size:22px!important}}
 @media (max-width:1100px){.xmap.xfull .xbody{grid-template-columns:1fr;overflow:auto}.xmap .xwide .xrow{grid-template-columns:1fr}}
 @media (max-width:900px){.xmap .xbody{grid-template-columns:1fr}.xmap .xcnt{margin-left:0}.xmap .xcard{min-height:0}}
 @media (prefers-color-scheme:dark){html body:not(.cap) .wrap .xmap{filter:invert(1) hue-rotate(180deg)!important}}
@@ -4056,27 +4085,27 @@ function xmSig(){const m={},pr=[];progList().forEach(x=>{const B=impactBase(x.id
 const xmLamp=k=>`<span class="xl ${k}"><b class="r"></b><b class="y"></b><b class="g"></b></span>`;
 function execMapHtml(full){
   if(!S.allProjects.length||typeof EMD==='undefined')return '';
-  const P=MPJ,{m:SG,pr}=xmSig(),all=mapItems(),ord={crit:0,warn:1,good:2,none:3};
-  const pts=all.filter(o=>o.xy&&!o.wide).map(o=>({...o,sg:SG[o.p.id]||{k:'none',lab:'대상 아님',rate:mapRate(o.p)||0,T:80}})).sort((a,b)=>ord[a.sg.k]-ord[b.sg.k]||n(b.p.alloc)-n(a.p.alloc)).map((o,i)=>({...o,no:i+1}));
+  const P=MPJ,{m:SG,pr}=xmSig(),all=mapItems(),PL=progList(),PG=PL.map(x=>x.id),ord={crit:0,warn:1,good:2,none:3};
+  const pts=all.filter(o=>o.xy&&!o.wide).map(o=>({...o,sg:SG[o.p.id]||{k:'none',lab:'대상 아님',rate:mapRate(o.p)||0,T:80}})).map(o=>({...o,gi:Math.max(0,PG.indexOf(o.x.id))})).sort((a,b)=>a.gi-b.gi||ord[a.sg.k]-ord[b.sg.k]||n(b.p.alloc)-n(a.p.alloc)).map((o,i)=>({...o,no:i+1}));
   const cnt=k=>all.filter(o=>(SG[o.p.id]||{}).k===k).length;
   const ring=r=>'M'+r.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')+'Z',T=v=>v.toFixed(1);
   const areas=EMD.map(e=>`<path class="xa" d="${e.r.map(ring).join('')}"/>`).join('');
   const ln=(k,c)=>MLINES.filter(l=>l.k===k).map(l=>`<path class="${c}${k==='river'&&!MBIG.includes(l.n)?' s':''}" d="M${l.c.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')}"/>`).join('');
-  const kz=full?Math.max(.4,Math.min(1.05,820/Math.max(300,Math.min(innerWidth-Math.min(innerWidth*.48,980)-90,(innerHeight-140)*P.W/P.H)))):1;
+  const kz=full?Math.max(.4,Math.min(1.05,820/Math.max(300,Math.min(innerWidth*.5-60,(innerHeight-140)*P.W/P.H)))):1;
   const LB=mapEmdLabels(pts,24),labels=LB.map(e=>`<text class="xel" style="font-size:${Math.max(13,24*kz).toFixed(1)}px" x="${T(e.x)}" y="${T(e.y)}">${esc(e.n)}</text>`).join('');
     const D=mapLayout(pts,23*kz,26*Math.max(.6,kz),5*kz,LB);
-  const dots=D.map((a,i)=>{const o=a.o,k=o.sg.k;return `<g class="xp ${k}" data-xp="${i}" transform="translate(${T(a.x)} ${T(a.y)})"><g transform="scale(${kz.toFixed(3)})"><circle class="xring" r="21"/><g class="xin" style="animation-delay:${(i*45)}ms"><rect class="xb" x="-25" y="-10.5" width="50" height="21" rx="10.5"/><circle class="l r" cx="-14.5" cy="0" r="6.2"/><circle class="l y" cx="0" cy="0" r="6.2"/><circle class="l g" cx="14.5" cy="0" r="6.2"/></g></g>${full?`<text class="xno" y="${(-(10.5*kz+3)).toFixed(1)}" style="font-size:${(11*kz+3).toFixed(1)}px">${i+1}</text>`:''}<title>${esc(o.p.name+' · '+o.sg.lab+' · 집행률 '+fmt(o.sg.rate,1)+'%')}</title></g>`}).join('');
-  const items=D.map(a=>{const o=a.o,p=o.p;return {x:+T(a.x),y:+T(a.y),n:p.name,g:shortProg(o.x.name),d:String(p.dept||'부서 미지정').replace(/\s*\(.*\)$/,''),e:o.emd||'',k:o.sg.k,l:o.sg.lab,r:Math.round(o.sg.rate*10)/10,t:o.sg.T,a:n(p.alloc),s:n(p.spent)}});
+  const dots=D.map((a,i)=>{const o=a.o,k=o.sg.k;return `<g class="xp ${k} pg${o.gi}" data-xp="${i}" transform="translate(${T(a.x)} ${T(a.y)})"><g transform="scale(${kz.toFixed(3)})"><circle class="xring" r="21"/><g class="xin" style="animation-delay:${(i*45)}ms"><rect class="xb" x="-25" y="-10.5" width="50" height="21" rx="10.5"/><circle class="l r" cx="-14.5" cy="0" r="6.2"/><circle class="l y" cx="0" cy="0" r="6.2"/><circle class="l g" cx="14.5" cy="0" r="6.2"/></g></g>${full?`<text class="xno" y="${(-(10.5*kz+3)).toFixed(1)}" style="font-size:${(11*kz+3).toFixed(1)}px">${i+1}</text>`:''}<title>${esc(o.p.name+' · '+o.sg.lab+' · 집행률 '+fmt(o.sg.rate,1)+'%')}</title></g>`}).join('');
+  const items=D.map(a=>{const o=a.o,p=o.p;return {x:+T(a.x),y:+T(a.y),gi:o.gi,lc:String(p.location||o.emd||'').trim(),ct:n(p.costTotal),pd:String(p.period||'').trim(),cn:String(p.content||p.purpose||'').replace(/\s+/g,' ').trim().slice(0,160),pn:o.x.name,n:p.name,g:shortProg(o.x.name),d:String(p.dept||'부서 미지정').replace(/\s*\(.*\)$/,''),e:o.emd||'',k:o.sg.k,l:o.sg.lab,r:Math.round(o.sg.rate*10)/10,t:o.sg.T,a:n(p.alloc),s:n(p.spent)}});
   const now=new Date(),td=`${now.getFullYear()}. ${now.getMonth()+1}. ${now.getDate()}.`;
   return `<section class="xmap${full?' xfull':''}" data-xmap data-k="${kz.toFixed(3)}" data-i="-1" data-items="${esc(JSON.stringify(items))}" aria-label="연천군 사업 집행 지도">
   <div class="xhd"><div class="xt"><span class="xtt">미래전략담당관 총괄 사업 현황판</span><b>연천군 사업 집행 지도<span class="xlive"><i></i>LIVE</span></b><span>${td} 기준 · 지도 표시 ${pts.length}곳 · 사업마다 집행 신호등</span></div>
   <div class="xcnt"><span class="crit"><i></i>경보 <b data-cnt="${cnt('crit')}">0</b></span><span class="warn"><i></i>주의 <b data-cnt="${cnt('warn')}">0</b></span><span class="good"><i></i>정상 <b data-cnt="${cnt('good')}">0</b></span></div>
   <button type="button" class="xfbtn" data-xfull>${full?'✕ 닫기':'⛶ 전체화면'}</button></div>
-  <div class="xbody"><div class="xsvgw"><svg class="xsvg" viewBox="0 0 ${P.W} ${P.H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="읍·면 지도 위 사업별 집행 신호등">${areas}${ln('road','xroad')}${ln('rail','xrail')}${ln('river','xr')}${labels}${dots}<g class="xspot" style="display:none"><g transform="scale(${kz.toFixed(3)})"><circle r="32"/><circle r="32"/></g></g><text class="xlab" style="display:none;font-size:${Math.max(13,30*kz).toFixed(1)}px"></text></svg><div class="xscan"></div></div>
+  <div class="xbody"><div class="xsvgw"><svg class="xsvg" viewBox="0 0 ${P.W} ${P.H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="읍·면 지도 위 사업별 집행 신호등">${areas}${ln('road','xroad')}${ln('rail','xrail')}${ln('river','xr')}${labels}${dots}<g class="xspot" style="display:none"><g transform="scale(${kz.toFixed(3)})"><circle r="32"/><circle r="32"/></g></g><text class="xlab" style="display:none;font-size:${Math.max(13,30*kz).toFixed(1)}px"></text></svg><div class="xscan"></div>${full?`<div class="xinfo" data-xinfo></div><div class="xleg">${PL.map((x,i)=>pts.some(o=>o.gi===i)?`<span class="pg${i}"><i></i>${esc(x.name)} <b>${pts.filter(o=>o.gi===i).length}</b></span>`:'').join('')}<em>번호 색 = 사업군</em></div>`:''}</div>
   ${full?`<aside class="xside xwide"><div class="xrow"><div class="xcard" data-xcard><div class="xm">사업을 차례로 비춥니다…</div></div>
   <div class="xcol"><div class="xprog"><h5>사업군별 집행률</h5>${pr.map(x=>`<div class="xpr"><div class="xpn"><span>${esc(x.name)}</span><b data-cnt="${Math.round(x.rate*10)/10}" data-dec="1" data-suf="%">0%</b></div><div class="xbar ${x.k}"><i data-w="${Math.max(0,Math.min(100,x.rate)).toFixed(1)}"></i><u style="left:${Math.min(100,x.T)}%"></u></div></div>`).join('')}</div><div class="xstat">${xmStats(all,pts)}</div></div></div>
   <div class="xbox"><h5>읍·면별 사업 <small>사업 수 · 경보</small></h5><div class="xemd">${EMD_ORDER.map(e=>{const a=pts.filter(o=>o.emd===e),c=a.filter(o=>o.sg.k==='crit').length;return `<span${a.length?'':' class="z"'}>${esc(e)} <b>${a.length}</b>${c?`<em>경보 ${c}</em>`:''}</span>`}).join('')}</div></div>
-  <div class="xbox xgrow"><h5>사업별 집행 신호 <small>번호는 지도의 번호 · 경보 → 주의 → 정상 순</small></h5><div class="xlist">${D.map((a,i)=>`<div class="xli ${a.o.sg.k}" data-xli="${i}"><b>${i+1}</b><i></i><span>${esc(a.o.p.name)}</span><u>${esc(shortProg(a.o.x.name))}</u><s class="xd">${esc(String(a.o.p.dept||'').replace(/\s*\(.*\)$/,''))}</s><s class="xa">${fmt(n(a.o.p.spent),0)} / ${fmt(n(a.o.p.alloc),0)}</s><em>${fmt(a.o.sg.rate,1)}%</em></div>`).join('')}</div></div></aside>`:`<aside class="xside"><div class="xcard" data-xcard><div class="xm">사업을 차례로 비춥니다…</div></div><div class="xprog"><h5>사업군별 집행률</h5>${pr.map(x=>`<div class="xpr"><div class="xpn"><span>${esc(x.name)}</span><b data-cnt="${Math.round(x.rate*10)/10}" data-dec="1" data-suf="%">0%</b></div><div class="xbar ${x.k}"><i data-w="${Math.max(0,Math.min(100,x.rate)).toFixed(1)}"></i><u style="left:${Math.min(100,x.T)}%"></u></div></div>`).join('')}</div></aside>`}</div>
+  <div class="xbox xgrow"><h5>사업군별 사업 집행 신호 <small>번호는 지도의 번호 · 사업군마다 경보 → 주의 → 정상 순</small></h5><div class="xlist">${D.map((a,i)=>`${i===0||D[i-1].o.gi!==a.o.gi?`<div class="xgh pg${a.o.gi}"><i></i><span>${esc(a.o.x.name)}</span><small>${D.filter(q=>q.o.gi===a.o.gi).length}건 · 경보 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='crit').length} · 주의 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='warn').length} · 정상 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='good').length}</small></div>`:''}<div class="xli ${a.o.sg.k}" data-xli="${i}"><b>${i+1}</b><i></i><span>${esc(a.o.p.name)}</span><s class="xd">${esc(String(a.o.p.dept||'').replace(/\s*\(.*\)$/,''))}</s><s class="xa">${fmt(n(a.o.p.spent),0)} / ${fmt(n(a.o.p.alloc),0)}</s><em>${fmt(a.o.sg.rate,1)}%</em></div>`).join('')}</div></div></aside>`:`<aside class="xside"><div class="xcard" data-xcard><div class="xm">사업을 차례로 비춥니다…</div></div><div class="xprog"><h5>사업군별 집행률</h5>${pr.map(x=>`<div class="xpr"><div class="xpn"><span>${esc(x.name)}</span><b data-cnt="${Math.round(x.rate*10)/10}" data-dec="1" data-suf="%">0%</b></div><div class="xbar ${x.k}"><i data-w="${Math.max(0,Math.min(100,x.rate)).toFixed(1)}"></i><u style="left:${Math.min(100,x.T)}%"></u></div></div>`).join('')}</div></aside>`}</div>
   <div class="xfoot">신호등: 경보(빨강)·주의(노랑)·정상(초록) — 「처음」 화면의 사업별 신호와 같은 기준 · 흰 선은 목표 집행률 · 군 전역·위치 미입력 사업은 지도에 찍지 않음</div></section>`}
 function xmStats(all,pts){const B=impactBase('fund'),T=n(progSet('fund').targetRate),L=B.list.filter(p=>p.account!=='광역'),A=L.reduce((t,p)=>t+n(p.alloc),0),Sp=L.reduce((t,p)=>t+n(p.spent),0);
   const Y=typeof YC_ALLOC27==='number'?Math.max(0,YC_ALLOC27-L.filter(p=>p.y27||p._y27).reduce((t,p)=>t+n(p.alloc),0)):0,q=(v,a)=>a?v/a*100:0;
@@ -4092,8 +4121,17 @@ function xmTick(b,to){let it;try{it=JSON.parse(b.dataset.items)}catch(e){return}
   const i=to!=null?to:(+b.dataset.i+1)%it.length,o=it[i];b.dataset.i=i;
   b.querySelectorAll('.xp.spot').forEach(e=>e.classList.remove('spot'));const g=b.querySelector(`.xp[data-xp="${i}"]`);if(g){g.classList.add('spot');g.parentNode.insertBefore(g,b.querySelector('.xspot'))}
   const sp=b.querySelector('.xspot');sp.style.display='';sp.setAttribute('transform',`translate(${o.x} ${o.y})`);
-  const lb=b.querySelector('.xlab'),right=o.x>MPJ.W*0.5,up=o.y>MPJ.H-70;lb.style.display='';lb.setAttribute('text-anchor',right?'end':'start');const kk=+b.dataset.k||1;lb.setAttribute('x',o.x+(right?-40:40)*kk);lb.setAttribute('y',o.y+(up?-34*kk:10*kk));b.querySelectorAll('.xli.on').forEach(e=>e.classList.remove('on'));const li=b.querySelector(`.xli[data-xli="${i}"]`);if(li){li.classList.add('on');const L=li.parentNode,a=li.getBoundingClientRect(),q=L.getBoundingClientRect();if(a.right>q.right||a.left<q.left)L.scrollTo({left:L.scrollLeft+a.left-q.left,behavior:'smooth'})}
-  lb.innerHTML=`${esc(o.n.length>17?o.n.slice(0,16)+'…':o.n)} <tspan>${fmt(o.r,1)}%</tspan>`;lb.style.animation='none';void lb.getBoundingClientRect();lb.style.animation='';
+  const lb=b.querySelector('.xlab'),kk=+b.dataset.k||1,fs=parseFloat(lb.style.fontSize)||30,W=MPJ.W,Hh=MPJ.H,off=40*kk;
+  const ws=String(o.n).split(/(?<=[\s·])|(?=\()/),LN=[''];ws.forEach(w=>{const c=LN[LN.length-1];if(c&&(c+w).trim().length>15)LN.push(w);else LN[LN.length-1]=c+w});
+  const lines=LN.map(x=>x.trim()).filter(Boolean),wd=Math.max(...lines.map(x=>x.length),6)*fs*0.98+fs*3.4,lh=fs*1.22;
+  let anc='start',lx=o.x+off;if(lx+wd>W-8){if(o.x-off-wd>=8){anc='end';lx=o.x-off}else lx=Math.max(8,W-8-wd)}
+  let ly=o.y-(lines.length-1)*lh/2+fs*0.35;if(anc==='start'&&lx<o.x+off)ly=o.y-off-(lines.length-1)*lh;ly=Math.max(fs+4,Math.min(Hh-6-(lines.length-1)*lh,ly));
+  lb.style.display='';lb.setAttribute('text-anchor',anc);lb.setAttribute('x',lx.toFixed(1));lb.setAttribute('y',ly.toFixed(1));
+  lb.innerHTML=lines.map((t,j)=>`<tspan x="${lx.toFixed(1)}"${j?` dy="${lh.toFixed(1)}"`:''}>${esc(t)}${j===lines.length-1?` <tspan class="rt">${fmt(o.r,1)}%</tspan>`:''}</tspan>`).join('');
+  b.querySelectorAll('.xli.on').forEach(e=>e.classList.remove('on'));const li=b.querySelector(`.xli[data-xli="${i}"]`);if(li){li.classList.add('on');const L=li.parentNode,a=li.getBoundingClientRect(),q=L.getBoundingClientRect();if(a.right>q.right||a.left<q.left)L.scrollTo({left:L.scrollLeft+a.left-q.left,behavior:'smooth'})}
+  lb.style.animation='none';void lb.getBoundingClientRect();lb.style.animation='';
+  const inf=b.querySelector('[data-xinfo]');if(inf){const cut=(t,m)=>t.length>m?t.slice(0,m-1).trimEnd()+'…':t;inf.classList.remove('in');void inf.offsetWidth;inf.classList.add('in');
+    inf.innerHTML=`<h6><i class="pg${o.gi}"></i>사업 개요 <small>${esc(o.pn)}</small></h6><dl><dt>사업명</dt><dd class="xnm">${esc(o.n)}</dd><dt>사업위치</dt><dd>${esc(o.lc||'위치 미입력')}</dd><dt>사업예산</dt><dd>${o.ct&&Math.abs(o.ct-o.a)>0.5?`총사업비 <b>${fmt(o.ct,0)}</b>백만원 · 예산(배분) <b>${fmt(o.a,0)}</b>백만원`:`<b>${fmt(o.a,0)}</b>백만원`}${o.pd?`<span>${esc(o.pd)}</span>`:''}</dd><dt>사업내용</dt><dd${o.cn?'':' class="z"'}>${o.cn?esc(cut(o.cn,96)):'관리카드에 사업내용이 아직 입력되지 않았습니다'}</dd></dl>`}
   const c=b.querySelector('[data-xcard]');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
   c.innerHTML=`<div class="xk ${o.k}">${xmLamp(o.k)}<em>${esc(o.l)}</em></div><h4>${esc(o.n)}</h4><div class="xm">${esc(o.g)} · ${esc(o.d)}${o.e?' · '+esc(o.e):''}</div>
   <div class="xrt"><b data-cnt="${o.r}" data-dec="1" data-suf="%">0%</b><span>집행률 · 목표 ${fmt(o.t,0)}%</span></div><div class="xbar ${o.k}"><i></i><u style="left:${Math.min(100,o.t)}%"></u></div>
