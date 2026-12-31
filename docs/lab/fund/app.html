@@ -4020,14 +4020,17 @@ html body:not(#_) .xmap button.xfbtn:hover{background:rgba(255,255,255,.2)!impor
 .xmap .xp .l{fill:#2b3950}
 .xmap .xp.crit .l.r{fill:#ff3b30;filter:drop-shadow(0 0 4px #ff3b30)}.xmap .xp.warn .l.y{fill:#ffcc00;filter:drop-shadow(0 0 4px #ffcc00)}.xmap .xp.good .l.g{fill:#30d158;filter:drop-shadow(0 0 4px #30d158)}
 .xmap .xp .xring{fill:none;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
-.xmap .xp.crit .xring{stroke:#ff3b30;animation:xmPulse 3s ease-out infinite}
-.xmap .xp.warn .xring{stroke:#ffcc00;animation:xmPulse 5s ease-out infinite}
+.xmap .xp.crit .xring{stroke:#ff3b30;stroke-width:1.4;animation:xmPulseS 3s ease-out infinite}
+.xmap .xp.warn .xring{stroke:#ffcc00;stroke-width:1.4;animation:xmPulseS 5s ease-out infinite}
+.xmap .xp.spot.crit .xring,.xmap .xp.spot.warn .xring{stroke-width:2;animation-name:xmPulse}
 .xmap .xp.spot .xb{stroke:#fff;stroke-width:2.4}
 .xmap .xspot circle{fill:none;stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:xmSpot 2.6s ease-out infinite}
 .xmap .xspot circle+circle{animation-delay:1.3s}
 .xmap .xspot{transition:transform 1.5s cubic-bezier(.3,.8,.3,1)}
 .xmap .xlab{font-size:30px;font-weight:800;fill:#fff;paint-order:stroke;stroke:#06122a;stroke-width:8px;stroke-linejoin:round;pointer-events:none;animation:xmFade .6s ease both}
-.xmap .xlab tspan.rt{font-size:.92em;fill:#ffe27a;font-weight:700}
+.xmap .xlg{pointer-events:none;animation:xmFade .6s ease both}.xmap .xlg .xlab{animation:none;stroke:none}
+.xmap .xlbg{fill:rgba(8,20,44,.62);stroke:rgba(255,255,255,.45);stroke-width:1}.xmap .xlrb{fill:rgba(255,255,255,.1)}.xmap .xlsep{stroke:rgba(255,255,255,.45);stroke-width:1}
+.xmap .xlrt{font-weight:800;fill:#ffe27a}
 .xmap .xside{display:flex;flex-direction:column;gap:12px;min-width:0}
 .xmap .xcard{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;min-height:230px}
 .xmap .xcard.in{animation:xmFade .5s ease both}
@@ -4170,19 +4173,21 @@ html body:not(#_) .xmap.xlt button.xfbtn{background:#fff!important;color:#0b2e66
 @keyframes xmFlow{to{stroke-dashoffset:-38}}
 @keyframes xmPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes xmPulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@keyframes xmPulseS{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.35);opacity:0}}
 @keyframes xmSpot{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
 @keyframes xmFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.xmap *{animation:none!important;transition:none!important}}
 `;const put=()=>document.head.appendChild(st);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',put);else put()})();
 function xmSig(){const m={},pr=[];progList().forEach(x=>{const B=impactBase(x.id);if(!B.list.length)return;const st=progSet(x.id),T=n(st.targetRate),A=calcAll(B.list,T,st.targetDate),pace=paceOf(T,st.targetDate);
   A.rows.forEach(({p,c})=>{const s=state(p,c,T);m[p.id]={k:s[0],lab:String(s[2]).replace(/\(.*$/,''),rate:c.rate,T}});
+  if(x.id==='fund')S.allProjects.filter(p=>progOf(p)==='fund'&&!p.y27&&p.account!=='기초'&&!m[p.id]).forEach(p=>{const c=calcProject(p,T,st.targetDate),s=state(p,c,T);m[p.id]={k:s[0],lab:String(s[2]).replace(/\(.*$/,''),rate:c.rate,T}});
   pr.push({name:x.name,rate:A.rate,T,k:A.rate>=pace?'good':A.rate>=pace*0.8?'warn':'crit'})});return {m,pr}}
 const xmLamp=k=>`<span class="xl ${k}"><b class="r"></b><b class="y"></b><b class="g"></b></span>`;
 const xmTheme=()=>{let t='';try{t=localStorage.getItem('ycXmTheme')||''}catch(e){}return t==='light'||t==='dark'?t:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')};
 function execMapHtml(full){
   if(!S.allProjects.length||typeof EMD==='undefined')return '';
   const P=MPJ,{m:SG,pr}=xmSig(),all=mapItems(),PL=progList(),PG=PL.map(x=>x.id),ord={crit:0,warn:1,good:2,none:3};
-  const pts=all.filter(o=>o.xy&&!o.wide).map(o=>({...o,sg:SG[o.p.id]||{k:'none',lab:'대상 아님',rate:mapRate(o.p)||0,T:80}})).map(o=>({...o,gi:Math.max(0,PG.indexOf(o.x.id))})).sort((a,b)=>a.gi-b.gi||ord[a.sg.k]-ord[b.sg.k]||n(b.p.alloc)-n(a.p.alloc)).map((o,i)=>({...o,no:i+1}));
+  const pts=all.filter(o=>o.xy&&!o.wide).map(o=>({...o,sg:SG[o.p.id]||{k:'none',lab:o.p.y27?'2027년 사업':'대상 아님',rate:mapRate(o.p)||0,T:80}})).map(o=>({...o,gi:Math.max(0,PG.indexOf(o.x.id))})).sort((a,b)=>a.gi-b.gi||ord[a.sg.k]-ord[b.sg.k]||n(b.p.alloc)-n(a.p.alloc)).map((o,i)=>({...o,no:i+1}));
   const cnt=k=>all.filter(o=>(SG[o.p.id]||{}).k===k).length;
   const ring=r=>'M'+r.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')+'Z',T=v=>v.toFixed(1);
   const areas=EMD.map(e=>`<path class="xa" d="${e.r.map(ring).join('')}"/>`).join('');
@@ -4202,7 +4207,7 @@ function execMapHtml(full){
   <div class="xcol"><div class="xprog"><h5>사업군별 집행률</h5>${pr.map(x=>`<div class="xpr"><div class="xpn"><span>${esc(x.name)}</span><b data-cnt="${Math.round(x.rate*10)/10}" data-dec="1" data-suf="%">0%</b></div><div class="xbar ${x.k}"><i data-w="${Math.max(0,Math.min(100,x.rate)).toFixed(1)}"></i><u style="left:${Math.min(100,x.T)}%"></u></div></div>`).join('')}</div></div></div><div class="xstat">${xmStats(all,pts)}</div>
   <div class="xbox"><h5>읍·면별 사업 <small>사업 수 · 경보</small></h5><div class="xemd">${EMD_ORDER.map(e=>{const a=pts.filter(o=>o.emd===e),c=a.filter(o=>o.sg.k==='crit').length;return `<span${a.length?'':' class="z"'}>${esc(e)} <b>${a.length}</b>${c?`<em>경보 ${c}</em>`:''}</span>`}).join('')}</div></div>
   <div class="xbox xgrow"><h5>사업군별 사업 집행 신호 <small>번호는 지도의 번호 · 사업군마다 경보 → 주의 → 정상 순</small></h5><div class="xlist">${D.map((a,i)=>`${i===0||D[i-1].o.gi!==a.o.gi?`<div class="xgh pg${a.o.gi}"><i></i><span>${esc(a.o.x.name)}</span><small>${D.filter(q=>q.o.gi===a.o.gi).length}건 · 경보 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='crit').length} · 주의 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='warn').length} · 정상 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='good').length}</small></div>`:''}<div class="xli ${a.o.sg.k}" data-xli="${i}"><b>${i+1}</b><i></i><span>${esc(a.o.p.name)}</span><s class="xd">${esc(String(a.o.p.dept||'').replace(/\s*\(.*\)$/,''))}</s><s class="xa">${fmt(n(a.o.p.spent),0)} / ${fmt(n(a.o.p.alloc),0)}</s><em>${fmt(a.o.sg.rate,1)}%</em></div>`).join('')}</div></div></aside>`:`<aside class="xside"><div class="xcard" data-xcard><div class="xm">사업을 차례로 비춥니다…</div></div><div class="xprog"><h5>사업군별 집행률</h5>${pr.map(x=>`<div class="xpr"><div class="xpn"><span>${esc(x.name)}</span><b data-cnt="${Math.round(x.rate*10)/10}" data-dec="1" data-suf="%">0%</b></div><div class="xbar ${x.k}"><i data-w="${Math.max(0,Math.min(100,x.rate)).toFixed(1)}"></i><u style="left:${Math.min(100,x.T)}%"></u></div></div>`).join('')}</div></aside>`}</div>
-  <div class="xfoot">신호등: 경보(빨강)·주의(노랑)·정상(초록) — 「처음」 화면의 사업별 신호와 같은 기준 · 흰 선은 목표 집행률 · 군 전역·위치 미입력 사업은 지도에 찍지 않음</div></section>`}
+  <div class="xfoot">신호등: 경보(빨강)·주의(노랑)·정상(초록) — 「처음」 화면의 사업별 신호와 같은 기준 · 흰 선은 목표 집행률 · 광역계정은 신호만 표시(전체 집행률에서는 제외) · 2027년 사업은 신호 없음 · 군 전역·위치 미입력 사업은 지도에 찍지 않음</div></section>`}
 function xmStats(all,pts){const B=impactBase('fund'),T=n(progSet('fund').targetRate),L=B.list.filter(p=>p.account!=='광역'),A=L.reduce((t,p)=>t+n(p.alloc),0),Sp=L.reduce((t,p)=>t+n(p.spent),0);
   const Y=typeof YC_ALLOC27==='number'?Math.max(0,YC_ALLOC27-L.filter(p=>p.y27||p._y27).reduce((t,p)=>t+n(p.alloc),0)):0,q=(v,a)=>a?v/a*100:0;
   const t=(k,v,s)=>`<div><span>${k}</span><b>${v}</b><small>${s}</small></div>`;
@@ -4217,15 +4222,16 @@ function xmTick(b,to){let it;try{it=JSON.parse(b.dataset.items)}catch(e){return}
   const i=to!=null?to:(+b.dataset.i+1)%it.length,o=it[i];b.dataset.i=i;
   b.querySelectorAll('.xp.spot').forEach(e=>e.classList.remove('spot'));const g=b.querySelector(`.xp[data-xp="${i}"]`);if(g){g.classList.add('spot');g.parentNode.insertBefore(g,b.querySelector('.xspot'))}
   const sp=b.querySelector('.xspot');sp.style.display='';sp.setAttribute('transform',`translate(${o.x} ${o.y})`);
-  const lb=b.querySelector('.xlab'),kk=+b.dataset.k||1,fs=parseFloat(lb.style.fontSize)||30,W=MPJ.W,Hh=MPJ.H,off=40*kk;
-  const ws=String(o.n).split(/(?<=[\s·])|(?=\()/),LN=[''];ws.forEach(w=>{const c=LN[LN.length-1];if(c&&(c+w).trim().length>15)LN.push(w);else LN[LN.length-1]=c+w});
-  const lines=LN.map(x=>x.trim()).filter(Boolean),wd=Math.max(...lines.map(x=>x.length),6)*fs*0.98+fs*3.4,lh=fs*1.22;
-  let anc='start',lx=o.x+off;if(lx+wd>W-8){if(o.x-off-wd>=8){anc='end';lx=o.x-off}else lx=Math.max(8,W-8-wd)}
-  let ly=o.y-(lines.length-1)*lh/2+fs*0.35;if(anc==='start'&&lx<o.x+off)ly=o.y-off-(lines.length-1)*lh;ly=Math.max(fs+4,Math.min(Hh-6-(lines.length-1)*lh,ly));
-  lb.style.display='';lb.setAttribute('text-anchor',anc);lb.setAttribute('x',lx.toFixed(1));lb.setAttribute('y',ly.toFixed(1));
-  lb.innerHTML=lines.map((t,j)=>`<tspan x="${lx.toFixed(1)}"${j?` dy="${lh.toFixed(1)}"`:''}>${esc(t)}${j===lines.length-1?` <tspan class="rt">${fmt(o.r,1)}%</tspan>`:''}</tspan>`).join('');
+  const lb=b.querySelector('.xlab'),kk=+b.dataset.k||1,fs0=+lb.dataset.fs||(lb.dataset.fs=parseFloat(lb.style.fontSize)||30,+lb.dataset.fs),fs=fs0*0.72,W=MPJ.W,Hh=MPJ.H,off=40*kk,NS='http://www.w3.org/2000/svg';
+  let lg=b.querySelector('.xlg');if(!lg){lg=document.createElementNS(NS,'g');lg.setAttribute('class','xlg');lb.parentNode.insertBefore(lg,lb);const mk=(t,c)=>{const e=document.createElementNS(NS,t);e.setAttribute('class',c);lg.appendChild(e);return e};mk('rect','xlbg');mk('rect','xlrb');mk('line','xlsep');lg.appendChild(lb);mk('text','xlrt')}
+  const bg=lg.querySelector('.xlbg'),rb=lg.querySelector('.xlrb'),sep=lg.querySelector('.xlsep'),rt=lg.querySelector('.xlrt');
+  lb.style.fontSize=rt.style.fontSize=fs.toFixed(1)+'px';lb.style.display='';lb.setAttribute('text-anchor','start');lb.textContent=String(o.n).trim();rt.textContent=fmt(o.r,1)+'%';
+  const pad=fs*0.55,nw=lb.getComputedTextLength(),rw=rt.getComputedTextLength(),c1=nw+pad*2,c2=rw+pad*2,wd=c1+c2,bh=fs*1.9;
+  let bx=o.x+off,by=o.y-bh/2;if(bx+wd>W-6){if(o.x-off-wd>=6)bx=o.x-off-wd;else{bx=Math.max(6,Math.min(W-6-wd,o.x-wd/2));by=o.y-off-bh}}by=Math.max(6,Math.min(Hh-6-bh,by));
+  const A=(e,o2)=>Object.keys(o2).forEach(k=>e.setAttribute(k,(+o2[k]).toFixed(1))),rx=fs*0.22;
+  A(bg,{x:bx,y:by,width:wd,height:bh,rx});A(rb,{x:bx+c1,y:by,width:c2,height:bh,rx});A(sep,{x1:bx+c1,x2:bx+c1,y1:by,y2:by+bh});
+  A(lb,{x:bx+pad,y:by+bh/2+fs*0.36});A(rt,{x:bx+c1+pad,y:by+bh/2+fs*0.36});lg.style.animation='none';void lg.getBoundingClientRect();lg.style.animation='';
   b.querySelectorAll('.xli.on').forEach(e=>e.classList.remove('on'));const li=b.querySelector(`.xli[data-xli="${i}"]`);if(li){li.classList.add('on');const L=li.parentNode,a=li.getBoundingClientRect(),q=L.getBoundingClientRect();if(a.right>q.right||a.left<q.left)L.scrollTo({left:L.scrollLeft+a.left-q.left,behavior:'smooth'})}
-  lb.style.animation='none';void lb.getBoundingClientRect();lb.style.animation='';
   const inf=b.querySelector('[data-xinfo]');if(inf){const cut=(t,m)=>t.length>m?t.slice(0,m-1).trimEnd()+'…':t;inf.classList.remove('in');void inf.offsetWidth;inf.classList.add('in');
     inf.innerHTML=`<h6><i class="pg${o.gi}"></i>사업 개요 <small>${esc(o.pn)}</small></h6><dl><dt>사업명</dt><dd class="xnm">${esc(o.n)}</dd><dt>사업기간</dt><dd${o.pd?'':' class="z"'}>${esc(o.pd||'기간 미입력')}</dd><dt>사업위치</dt><dd>${esc(o.lc||'위치 미입력')}</dd><dt>사업예산</dt><dd>${o.ct&&Math.abs(o.ct-o.a)>0.5?`총사업비 <b>${fmt(o.ct,0)}</b>백만원 · 예산(배분) <b>${fmt(o.a,0)}</b>백만원`:`<b>${fmt(o.a,0)}</b>백만원`}</dd><dt>사업내용</dt><dd${o.cn?'':' class="z"'}>${o.cn?esc(cut(o.cn,96)):'관리카드에 사업내용이 아직 입력되지 않았습니다'}</dd></dl>`}
   const c=b.querySelector('[data-xcard]');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
