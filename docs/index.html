@@ -205,6 +205,9 @@ body:has(#orgBack){padding-bottom:88px!important}
 .pphoto .pphx{font-size:12px;margin-top:6px;text-decoration:underline;padding:4px}
 .pbody{flex:1;min-width:0;font-size:15px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 .ptitle{font-size:19px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.prole{color:var(--b);font-weight:600;font-size:16px}
+.asof{margin:0 0 12px;font-size:15px;color:var(--ink)}.asof b{color:var(--acc,#1d5fae);margin-right:4px}.asof span{color:var(--sub);margin-left:10px;font-size:14px}.pasof{font-size:14px;font-weight:700;color:var(--ink);margin-top:4px}.pasof.old{color:#b3441e}
+@media (max-width:560px){.asof span{display:block;margin:2px 0 0}}
+@media (prefers-color-scheme:dark){.asof b{color:#8fc2ff}.pasof.old{color:#ffb08a}}
 .psince{color:var(--sub);font-size:14px;margin-top:2px}.pparty{margin-left:8px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12.5px}
 .pdl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px 12px;margin:14px 0}
 .pdl dt{color:var(--sub);font-weight:600;font-size:14px;line-height:1.7}.pdl dd{margin:0;line-height:1.8}
@@ -1666,12 +1669,19 @@ const PFOLD = ["경기도의회", "서울시의회"];      // 인원이 많아 �
 let pview = "인물", ochart = "미래전략담당관", omode = "한눈에";   // 한눈에(기본) / 업무별 / 부처별. 기관 조직도에서는 뒤의 둘이 「자세히」
 const OSHORT = {"행정안전부":"행안부","보건복지부":"복지부","기획예산처":"기획처","국가데이터처":"데이터처","국토교통부":"국토부","농림축산식품부":"농식품부","산업통상부":"산업부","문화체육관광부":"문체부","국가보훈부":"보훈부","방위사업청":"방사청","기후에너지환경부":"기후부","지방시대위원회":"지방시대위","국무조정실":"국조실","국방시설본부":"시설본부"};
 const pviewBar = () => P && P.org ? `<div class="pvw">${["인물","조직도"].map(v => `<button data-pview="${v}" class="${pview===v?"on":""}" aria-pressed="${pview===v}">${v}</button>`).join("")}</div>` : "";
+/* 기준일: 붙어 있는 출처 가운데 가장 최근 날짜. 앞날 날짜는 발령일이므로 「자 발령」으로 적음 */
+const asDate = l => { let m = null; for (const s of l || []) for (const t of String(s.date || "").matchAll(/(\d{4})(?:년|\. ?(\d{1,2})\.(?: ?(\d{1,2})\.)?)/g)){ const v = [+t[1], +(t[2] || 0), +(t[3] || 0)]; if (!m || v[0]*1e4 + v[1]*100 + v[2] > m[0]*1e4 + m[1]*100 + m[2]) m = v; } return m; };
+const asText = m => !m ? "확인 필요" : m[1] ? m.filter(Boolean).map(x => x + ".").join("\u00a0") + (new Date(m[0], m[1]-1, m[2] || 1) > new Date() ? "자 발령" : "") : m[0] + "년";
+const asOld = m => !m || (Date.now() - new Date(m[0], (m[1] || 1) - 1, m[2] || 1)) / 864e5 > 180;      // 여섯 달 넘은 자료
+const asChart = id => { const c = P.org.charts.find(x => x.id === id); return c ? asText(asDate(c.src)) : ""; };
+const asDay = d => String(d || "").split("-").map(x => +x + ".").join("\u00a0");
+const orgAsof = C => `<div class="asof"><b>기준일</b> ${C.kind === "work" ? `중앙부처 ${asChart("중앙부처")} · 경기도 ${asChart("경기도")}` : asText(asDate(C.src))}<span>자료 정리 ${asDay(P.org.updated)}</span></div>`;
 function orgView(){
   const C = P.org.charts.find(c => c.id === ochart) || P.org.charts[0], by = id => P.people.find(p => p.id === id), k = q.trim(), hit = t => k && t.includes(k);
   const nm = id => { const p = id && by(id); return p ? `<button class="op" data-ogo="${esc(id)}" title="${esc(p.title)} 프로필 보기">${esc(p.name.replace(/\(.*\)/,""))}</button>` : ""; };
   const has = (n, id) => hit(n) || (id && by(id) && hit(by(id).name));
   const wk = C.kind === "work", brief = omode === "한눈에", modes = wk ? [["한눈에","한눈에"],["업무별","업무별 자세히"],["부처별","기관별 자세히"]] : [["한눈에","한눈에"],["업무별","자세히"]];
-  const head = () => `<div class="obar"><div class="ocs">${P.org.charts.map(c => `<button data-ochart="${esc(c.id)}" class="${C.id===c.id?"on":""}">${esc(c.id)}</button>`).join("")}</div><div class="omode">${modes.map(m => `<button data-omode="${m[0]}" class="${(wk || brief ? omode === m[0] : m[0] !== "한눈에")?"on":""}">${m[1]}</button>`).join("")}</div></div>`;
+  const head = () => `<div class="obar"><div class="ocs">${P.org.charts.map(c => `<button data-ochart="${esc(c.id)}" class="${C.id===c.id?"on":""}">${esc(c.id)}</button>`).join("")}</div><div class="omode">${modes.map(m => `<button data-omode="${m[0]}" class="${(wk || brief ? omode === m[0] : m[0] !== "한눈에")?"on":""}">${m[1]}</button>`).join("")}</div></div>${orgAsof(C)}`;
   const foot = `<div class="panel ofoot"><div class="status">${esc(C.note)}<br>파란 이름을 누르면 그 인물 프로필로 이동합니다. 검색 칸에 부서나 이름을 넣으면 해당 칸만 보입니다.</div>
     <details class="psrc"><summary>출처 ${C.src.length}건 · 정리 ${esc(P.org.updated)}</summary>${C.src.map(x => `<div>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)} ${esc(x.date)}</div>`).join("")}</details></div>`;
   if (C.kind === "work"){      // 미래전략담당관 업무별 상위부서 : 업무별 / 부처별 두 가지로 보기. 행 = [기관, 실·국, 과, 사무, 과장(또는 인물 id), 전화, 기준, 출처, 실·국장]
@@ -1735,6 +1745,7 @@ function peopleView(){
     return `<div class="pcard"><label class="pchk"><input type="checkbox" class="psel" data-id="${esc(p.id)}" ${psel.has(p.id)?"checked":""} aria-label="${esc(p.name)} 선택"></label>
     <div class="pbody"><div class="ptop"><div class="pphoto"><button type="button" data-pph="${esc(p.id)}" title="사진 파일 고르기">${ph ? `<img src="${ph}" alt="${esc(p.name)} 사진" loading="lazy" decoding="async">` : "<span>사진<br>넣기</span>"}</button>${mine ? `<button type="button" class="pphx" data-pphx="${esc(p.id)}">사진 빼기</button>` : ""}</div><div class="pinfo"><div class="ptitle"><b>${esc(p.name)}</b><span class="prole">${esc(p.title)}</span></div>
     <div class="pteams">${pTeams(p).length ? pTeams(p).map(t => `<span class="tag team ${t}">${t}</span>`).join("") : p.noteam ? "" : '<span class="tag pcom">모든 팀 공통</span>'}</div>
+    <div class="pasof${asOld(asDate(p.sources)) ? " old" : ""}">기준일 ${asText(asDate(p.sources))}${asOld(asDate(p.sources)) ? " · 최신 여부 확인 필요" : ""}</div>
     <div class="psince">${esc(p.since)}${no(p.party) ? "" : `<span class="pparty">${esc(p.party)}</span>`}</div>
     <dl class="pdl">${row("생년월일", p.birth)}${row("출생", p.born)}${row("학력", no(p.edu) ? "" : eduList(p.edu), 1)}${row("현직", p.now, 1)}${row("주요경력", p.career, 1)}${row("연천 관련", p.yc, 1)}</dl></div></div>
     <div class="pcols"><section><h4>업무 연계 착안</h4><ul>${p.points.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section></div>
@@ -1743,6 +1754,7 @@ function peopleView(){
     <div class="pbtn"><button class="btn soft" data-pdl="${esc(p.id)}">한글 프로필 받기</button>${p.added ? `<button class="btn soft" data-pedit="${esc(p.id)}">고치기</button><button class="btn soft" data-pdel="${esc(p.id)}">삭제</button><span class="status">${p.mine ? "이 기기에만 저장" : "직접 추가"}</span>` : ""}</div></div></div>`; };
   const foldBox = (g, ok, lv) => { const n = pPool().filter(p => p.group === g && ok(p) && (!lv || p.lv)).length, w = lv ? (g === "경기도" ? "과장" : "실·과장") : "의원"; return n ? `<div class="panel pfold"><h3>${esc(g)}${lv ? `<span class="phs">${w}</span>` : ""}<span class="status">${n}명</span></h3><button class="btn soft" data-pgrp="${esc(g)}">${w} ${n}명 보기</button><span class="status">${lv ? "누르면 기관·분야별로 윗사람부터 이어서 보입니다." : "위 분류에서 위원회를 누르거나, 검색 칸에 이름을 넣어도 됩니다."}</span></div>` : ""; };
   return `<div class="panel"><h3>${curTeam() ? esc(curTeam()) + " 관련 주요 인사" : "미래전략담당관 업무 관련 주요 인사"}</h3>
+    <div class="asof"><b>자료 정리</b> ${asDay(P.updated)}<span>인물별 기준일(마지막으로 확인한 자료의 날짜)은 이름 아래에 있습니다</span></div>
     <div class="status">${curTeam() ? `담당 인사 ${pPool().filter(p=>pTeams(p).length).length}명을 먼저, 모든 팀 공통 인사 ${pPool().filter(p=>!pTeams(p).length).length}명을 뒤에 보여 줍니다.` : "「팀별로 보기」에서 팀을 누르면 그 팀 관련 인사만 볼 수 있습니다."}</div>
     <details class="pguide"><summary>이용 안내 · 정리 ${esc(P.updated)}</summary><div class="status">${esc(P.note)}<br>「사진 넣기」를 누르면 가지고 있는 사진을 넣을 수 있고, 한글 프로필에도 함께 들어갑니다. 넣은 사진은 이 기기에만 보이며, 「넣은 사진 모두에게 공유」를 눌러 받은 파일을 수집용 PC에 두면 다음 갱신 때 모두에게 보입니다.</div></details>
     <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="pdlSel">선택한 인사 한글로 받기</button><button class="btn soft" id="pdlAll">${q ? "검색한" : pgrp ? "이 분류" : curTeam() ? "이 팀" : "전체"} ${pShown().length}명 한글로 받기</button><button class="btn soft" id="pShare">넣은 사진 모두에게 공유</button><button class="btn" id="pAdd" style="margin-left:auto">＋ 인물 추가</button></div>
@@ -1842,8 +1854,8 @@ const pfLines = p => { const w = x => [...String(x || "")].reduce((n, c) => n + 
   return 3 + L(eduList(p.edu), 25) + L(p.now, 25) + L(p.career, 25) + L(p.yc, 25) + L(p.points, 40); };
 function profileSpec(list){
   return {plain:true, attachments: list.map(p => ({label:"프로필", title:`${p.title} ${p.name.replace(/\(.*\)/,"")}`,
-    blocks:[profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안"}, ...p.points.map(t=>({t:"o", text:t})),
-      ...(pfLines(p) > PF_MAX ? [] : [{t:"note", text:`공개 보도·기관 누리집 기준(${P.updated} 정리)`}])]}))};
+    blocks:[profileBlock(p), {t:"blank"}, {t:"sq", text:"업무 연계 착안" + (pfLines(p) > PF_MAX ? `(기준일 ${asText(asDate(p.sources)).replace(/\u00a0/g, " ")})` : "")}, ...p.points.map(t=>({t:"o", text:t})),
+      ...(pfLines(p) > PF_MAX ? [] : [{t:"note", text:`기준일 ${asText(asDate(p.sources)).replace(/\u00a0/g, " ")}(마지막으로 확인한 공개 자료), 자료 정리 ${asDay(P.updated).replace(/\u00a0/g, " ")}`}])]}))};
 }
 async function downloadProfiles(list){
   if (!list.length) return toast("받을 인사를 선택하세요");
