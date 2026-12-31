@@ -1789,7 +1789,7 @@ const scoped=()=>S.projects.filter(p=>S.acc==='2027'?p.y27:!p.y27&&(S.acc==='전
 const SIG_RULE='초록: 완료 또는 집행률이 목표 이상 · 노랑: 일정 반영 시 목표 달성, 또는 집행률이 목표의 60% 이상 · 빨강: 그 밖(목표의 60% 미만이고 일정으로도 미달), 또는 2024년 이전 배분분 집행률 50% 미만';
 function state(p,c,T){
   if(p.done)return['good','✓','완료'];
-  const old=yrs(p).some(y=>y.year&&+y.year<=2024&&n(y.alloc)>0&&pct(n(y.spent),n(y.alloc))<50);
+  const old=progOf(p)==='fund'&&yrs(p).some(y=>y.year&&+y.year<=2024&&n(y.alloc)>0&&pct(n(y.spent),n(y.alloc))<50);
   if(c.rate>=T&&!old)return['good','✓','정상'];
   if(!old&&(c.projRate>=T||c.rate>=T*0.6))return['warn','△',c.projRate>=T?'주의(일정 반영 시 달성)':'주의'];
   return['crit','!',old?'경보(2024년 이전 배분분 미집행)':'경보'];
@@ -4028,6 +4028,10 @@ html body:not(#_) .xmap button.xfbtn:hover{background:rgba(255,255,255,.2)!impor
 .xmap .xspot circle+circle{animation-delay:1.3s}
 .xmap .xspot{transition:transform 1.5s cubic-bezier(.3,.8,.3,1)}
 .xmap .xlab{font-size:30px;font-weight:800;fill:#fff;paint-order:stroke;stroke:#06122a;stroke-width:8px;stroke-linejoin:round;pointer-events:none;animation:xmFade .6s ease both}
+.xmap .xinfo dd.xsm{font-size:12.5px;color:#cfe0f7}
+.xmap .xgm{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-size:12.5px;color:#cfe0f7}.xmap .xgm b{flex:0 0 100%;font-size:12px;color:#9db4d6;font-weight:700}
+.xmap .xgm span{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.08)}.xmap .xgm span.me{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}.xmap .xgm span i{width:8px;height:8px;border-radius:50%;background:#5b6b82}.xmap .xgm span.crit i{background:#ff3b30}.xmap .xgm span.warn i{background:#ffcc00}.xmap .xgm span.good i{background:#30d158}.xmap .xgm em{font-style:normal;font-weight:800;color:#fff}
+.xmap .xp.xgrp .xb{stroke-dasharray:none;stroke:#fff;stroke-width:1.8}
 .xmap .xlg{pointer-events:none;animation:xmFade .6s ease both}.xmap .xlg .xlab{animation:none;stroke:none}
 .xmap .xlbg{fill:rgba(8,20,44,.62);stroke:rgba(255,255,255,.45);stroke-width:1}.xmap .xlrb{fill:rgba(255,255,255,.1)}.xmap .xlsep{stroke:rgba(255,255,255,.45);stroke-width:1}
 .xmap .xlrt{font-weight:800;fill:#ffe27a}
@@ -4118,6 +4122,7 @@ body>.xmap.xfull{position:fixed!important;inset:0!important;z-index:99990!import
 .xmap .xinfo dt{font-size:12.5px;font-weight:700;color:#8fa6c8;white-space:nowrap}
 .xmap .xinfo dd{margin:0;font-size:14px;line-height:1.45;color:#eaf2ff;word-break:keep-all;overflow-wrap:anywhere}
 .xmap .xinfo dd.xnm{font-size:16.5px;font-weight:800;color:#fff}
+.xmap .xinfo dd{text-wrap:pretty}.xmap .xinfo dd.xnm{text-wrap:balance}
 .xmap .xinfo dd b{color:#fff;font-variant-numeric:tabular-nums}
 .xmap .xinfo dd span{display:block;font-size:12px;color:#9db4d6}
 .xmap .xinfo dd.z{color:#8fa6c8;font-size:12.5px}
@@ -4184,6 +4189,8 @@ function xmSig(){const m={},pr=[];progList().forEach(x=>{const B=impactBase(x.id
   pr.push({name:x.name,rate:A.rate,T,k:A.rate>=pace?'good':A.rate>=pace*0.8?'warn':'crit'})});return {m,pr}}
 const xmLamp=k=>`<span class="xl ${k}"><b class="r"></b><b class="y"></b><b class="g"></b></span>`;
 const xmTheme=()=>{let t='';try{t=localStorage.getItem('ycXmTheme')||''}catch(e){}return t==='light'||t==='dark'?t:(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')};
+/* 이름·재원만 다른 같은 사업(2026.12.31. 확인): 지도에서는 한 점으로 묶음 */
+const YC_SAME=[['psp02','pmxwwq6vd'],['psp01','pmxwwv808'],['p05','psp03'],['p07','p08','p09','p19']];
 function execMapHtml(full){
   if(!S.allProjects.length||typeof EMD==='undefined')return '';
   const P=MPJ,{m:SG,pr}=xmSig(),all=mapItems(),PL=progList(),PG=PL.map(x=>x.id),ord={crit:0,warn:1,good:2,none:3};
@@ -4194,12 +4201,14 @@ function execMapHtml(full){
   const ln=(k,c)=>MLINES.filter(l=>l.k===k).map(l=>`<path class="${c}${k==='river'&&!MBIG.includes(l.n)?' s':''}" d="M${l.c.map(([x,y])=>P.f(x,y).map(v=>v.toFixed(1)).join(',')).join('L')}"/>`).join('');
   const kz=full?Math.max(.4,Math.min(1.05,820/Math.max(300,Math.min(innerWidth*.5-60,(innerHeight-140)*P.W/P.H)))):1;
   const LB=mapEmdLabels(pts,24),labels=LB.map(e=>`<text class="xel" style="font-size:${Math.max(13,24*kz).toFixed(1)}px" x="${T(e.x)}" y="${T(e.y)}">${esc(e.n)}</text>`).join('');
-    const D=mapLayout(pts,23*kz,26*Math.max(.6,kz),5*kz,LB);
-  const dots=D.map((a,i)=>{const o=a.o,k=o.sg.k;return `<g class="xp ${k} pg${o.gi}" data-xp="${i}" transform="translate(${T(a.x)} ${T(a.y)})"><g transform="scale(${kz.toFixed(3)})"><circle class="xring" r="21"/><g class="xin" style="animation-delay:${(i*45)}ms"><rect class="xb" x="-25" y="-10.5" width="50" height="21" rx="10.5"/><circle class="l r" cx="-14.5" cy="0" r="6.2"/><circle class="l y" cx="0" cy="0" r="6.2"/><circle class="l g" cx="14.5" cy="0" r="6.2"/></g></g>${full?`<text class="xno" y="${(-(10.5*kz+3)).toFixed(1)}" style="font-size:${(11*kz+3).toFixed(1)}px">${i+1}</text>`:''}<title>${esc(o.p.name+' · '+o.sg.lab+' · 집행률 '+fmt(o.sg.rate,1)+'%')}</title></g>`}).join('');
-  const items=D.map(a=>{const o=a.o,p=o.p;return {x:+T(a.x),y:+T(a.y),gi:o.gi,lc:String(p.location||o.emd||'').trim(),ct:n(p.costTotal),pd:String(p.period||'').trim(),cn:String(p.content||p.purpose||'').replace(/\s+/g,' ').trim().slice(0,160),pn:o.x.name,n:p.name,g:shortProg(o.x.name),d:String(p.dept||'부서 미지정').replace(/\s*\(.*\)$/,''),e:o.emd||'',k:o.sg.k,l:o.sg.lab,r:Math.round(o.sg.rate*10)/10,t:o.sg.T,a:n(p.alloc),s:n(p.spent)}});
+  pts.forEach((o,i)=>{const g=YC_SAME.find(a=>a.includes(String(o.p.id)));o.lead=i;if(g){const j=pts.findIndex(q=>g.includes(String(q.p.id)));o.lead=j;o.gm=pts.map((q,k)=>({q,k})).filter(z=>g.includes(String(z.q.p.id)))}});
+  const D0=mapLayout(pts.filter((o,i)=>o.lead===i),23*kz,26*Math.max(.6,kz),5*kz,LB),PS={};D0.forEach(a=>{PS[a.o.p.id]=a});
+  const D=pts.map((o,i)=>{const L=PS[pts[o.lead].p.id]||{x:o.xy[0],y:o.xy[1]};return {o,x:L.x,y:L.y,hid:o.lead!==i}});
+  const dots=D.map((a,i)=>{if(a.hid)return '';const o=a.o,G=o.gm&&o.gm.length>1?o.gm:null,k=G?G.map(z=>z.q.sg.k).sort((x,y)=>ord[x]-ord[y])[0]:o.sg.k;return `<g class="xp ${k} pg${o.gi}${G?' xgrp':''}" data-xp="${i}" transform="translate(${T(a.x)} ${T(a.y)})"><g transform="scale(${kz.toFixed(3)})"><circle class="xring" r="21"/><g class="xin" style="animation-delay:${(i*45)}ms"><rect class="xb" x="-25" y="-10.5" width="50" height="21" rx="10.5"/><circle class="l r" cx="-14.5" cy="0" r="6.2"/><circle class="l y" cx="0" cy="0" r="6.2"/><circle class="l g" cx="14.5" cy="0" r="6.2"/></g></g>${full?`<text class="xno" y="${(-(10.5*kz+3)).toFixed(1)}" style="font-size:${(11*kz+3).toFixed(1)}px">${G?G.map(z=>z.k+1).join('·'):i+1}</text>`:''}<title>${esc(G?G.map(z=>z.q.p.name+' '+fmt(z.q.sg.rate,1)+'%').join(' / '):o.p.name+' · '+o.sg.lab+' · 집행률 '+fmt(o.sg.rate,1)+'%')}</title></g>`}).join('');
+  const items=D.map(a=>{const o=a.o,p=o.p;return {x:+T(a.x),y:+T(a.y),gi:o.gi,lc:String(p.location||o.emd||'').trim(),ct:n(p.costTotal),pd:String(p.period||'').trim(),cn:String(p.content||p.purpose||'').replace(/\s+/g,' ').trim().slice(0,160),pn:o.x.name,n:p.name,g:shortProg(o.x.name),d:String(p.dept||'부서 미지정').replace(/\s*\(.*\)$/,''),e:o.emd||'',k:o.sg.k,l:o.sg.lab,r:Math.round(o.sg.rate*10)/10,t:o.sg.T,a:n(p.alloc),s:n(p.spent),li:o.lead,gm:o.gm&&o.gm.length>1?o.gm.map(z=>({no:z.k+1,g:shortProg(z.q.x.name),n:z.q.p.name,r:Math.round(z.q.sg.rate*10)/10,k:z.q.sg.k,me:z.q===o})):null}});
   const now=new Date(),td=`${now.getFullYear()}. ${now.getMonth()+1}. ${now.getDate()}.`;
   return `<section class="xmap${full?' xfull':''}" data-xmap data-k="${kz.toFixed(3)}" data-i="-1" data-items="${esc(JSON.stringify(items))}" aria-label="연천군 사업 집행 지도">
-  <div class="xhd"><div class="xt"><span class="xtt">미래전략담당관 총괄 사업 현황판</span><b>연천군 사업 집행 지도<span class="xlive"><i></i>LIVE</span></b><span>${td} 기준 · 지도 표시 ${pts.length}곳 · 사업마다 집행 신호등</span></div>
+  <div class="xhd"><div class="xt"><span class="xtt">미래전략담당관 총괄 사업 현황판</span><b>연천군 사업 집행 지도<span class="xlive"><i></i>LIVE</span></b><span>${td} 기준 · 지도 표시 ${D.filter(a=>!a.hid).length}곳(사업 ${pts.length}건) · 사업마다 집행 신호등</span></div>
   <div class="xcnt"><span class="crit"><i></i>경보 <b data-cnt="${cnt('crit')}">0</b></span><span class="warn"><i></i>주의 <b data-cnt="${cnt('warn')}">0</b></span><span class="good"><i></i>정상 <b data-cnt="${cnt('good')}">0</b></span></div>
   <button type="button" class="xfbtn" data-xfull>${full?'✕ 닫기':'⛶ 전체화면'}</button></div>
   <div class="xbody"><div class="xsvgw"><svg class="xsvg" viewBox="0 0 ${P.W} ${P.H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="읍·면 지도 위 사업별 집행 신호등">${areas}${ln('road','xroad')}${ln('rail','xrail')}${ln('river','xr')}${labels}${dots}<g class="xspot" style="display:none"><g transform="scale(${kz.toFixed(3)})"><circle r="32"/><circle r="32"/></g></g><text class="xlab" style="display:none;font-size:${Math.max(13,30*kz).toFixed(1)}px"></text></svg><div class="xscan"></div>${full?`<div class="xinfo" data-xinfo></div><div class="xleg">${PL.map((x,i)=>pts.some(o=>o.gi===i)?`<span class="pg${i}"><i></i>${esc(x.name)} <b>${pts.filter(o=>o.gi===i).length}</b></span>`:'').join('')}<em>번호 색 = 사업군</em></div>`:''}</div>
@@ -4207,7 +4216,7 @@ function execMapHtml(full){
   <div class="xcol"><div class="xprog"><h5>사업군별 집행률</h5>${pr.map(x=>`<div class="xpr"><div class="xpn"><span>${esc(x.name)}</span><b data-cnt="${Math.round(x.rate*10)/10}" data-dec="1" data-suf="%">0%</b></div><div class="xbar ${x.k}"><i data-w="${Math.max(0,Math.min(100,x.rate)).toFixed(1)}"></i><u style="left:${Math.min(100,x.T)}%"></u></div></div>`).join('')}</div></div></div><div class="xstat">${xmStats(all,pts)}</div>
   <div class="xbox"><h5>읍·면별 사업 <small>사업 수 · 경보</small></h5><div class="xemd">${EMD_ORDER.map(e=>{const a=pts.filter(o=>o.emd===e),c=a.filter(o=>o.sg.k==='crit').length;return `<span${a.length?'':' class="z"'}>${esc(e)} <b>${a.length}</b>${c?`<em>경보 ${c}</em>`:''}</span>`}).join('')}</div></div>
   <div class="xbox xgrow"><h5>사업군별 사업 집행 신호 <small>번호는 지도의 번호 · 사업군마다 경보 → 주의 → 정상 순</small></h5><div class="xlist">${D.map((a,i)=>`${i===0||D[i-1].o.gi!==a.o.gi?`<div class="xgh pg${a.o.gi}"><i></i><span>${esc(a.o.x.name)}</span><small>${D.filter(q=>q.o.gi===a.o.gi).length}건 · 경보 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='crit').length} · 주의 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='warn').length} · 정상 ${D.filter(q=>q.o.gi===a.o.gi&&q.o.sg.k==='good').length}</small></div>`:''}<div class="xli ${a.o.sg.k}" data-xli="${i}"><b>${i+1}</b><i></i><span>${esc(a.o.p.name)}</span><s class="xd">${esc(String(a.o.p.dept||'').replace(/\s*\(.*\)$/,''))}</s><s class="xa">${fmt(n(a.o.p.spent),0)} / ${fmt(n(a.o.p.alloc),0)}</s><em>${fmt(a.o.sg.rate,1)}%</em></div>`).join('')}</div></div></aside>`:`<aside class="xside"><div class="xcard" data-xcard><div class="xm">사업을 차례로 비춥니다…</div></div><div class="xprog"><h5>사업군별 집행률</h5>${pr.map(x=>`<div class="xpr"><div class="xpn"><span>${esc(x.name)}</span><b data-cnt="${Math.round(x.rate*10)/10}" data-dec="1" data-suf="%">0%</b></div><div class="xbar ${x.k}"><i data-w="${Math.max(0,Math.min(100,x.rate)).toFixed(1)}"></i><u style="left:${Math.min(100,x.T)}%"></u></div></div>`).join('')}</div></aside>`}</div>
-  <div class="xfoot">신호등: 경보(빨강)·주의(노랑)·정상(초록) — 「처음」 화면의 사업별 신호와 같은 기준 · 흰 선은 목표 집행률 · 광역계정은 신호만 표시(전체 집행률에서는 제외) · 2027년 사업은 신호 없음 · 군 전역·위치 미입력 사업은 지도에 찍지 않음</div></section>`}
+  <div class="xfoot">신호등: 경보(빨강)·주의(노랑)·정상(초록) — 「처음」 화면의 사업별 신호와 같은 기준 · 흰 선은 목표 집행률 · 광역계정은 신호만 표시(전체 집행률에서는 제외) · 2027년 사업은 신호 없음 · 재원만 다른 같은 사업은 한 점으로 묶음(번호 여러 개) · 군 전역·위치 미입력 사업은 지도에 찍지 않음</div></section>`}
 function xmStats(all,pts){const B=impactBase('fund'),T=n(progSet('fund').targetRate),L=B.list.filter(p=>p.account!=='광역'),A=L.reduce((t,p)=>t+n(p.alloc),0),Sp=L.reduce((t,p)=>t+n(p.spent),0);
   const Y=typeof YC_ALLOC27==='number'?Math.max(0,YC_ALLOC27-L.filter(p=>p.y27||p._y27).reduce((t,p)=>t+n(p.alloc),0)):0,q=(v,a)=>a?v/a*100:0;
   const t=(k,v,s)=>`<div><span>${k}</span><b>${v}</b><small>${s}</small></div>`;
@@ -4220,7 +4229,7 @@ function xmInit(b){if(b.dataset.on)return;b.dataset.on='1';const xi=b.querySelec
   setTimeout(()=>b.querySelectorAll('.xprog .xbar i').forEach(i=>i.style.width=i.dataset.w+'%'),80);xmTick(b)}
 function xmTick(b,to){let it;try{it=JSON.parse(b.dataset.items)}catch(e){return}if(!it.length)return;
   const i=to!=null?to:(+b.dataset.i+1)%it.length,o=it[i];b.dataset.i=i;
-  b.querySelectorAll('.xp.spot').forEach(e=>e.classList.remove('spot'));const g=b.querySelector(`.xp[data-xp="${i}"]`);if(g){g.classList.add('spot');g.parentNode.insertBefore(g,b.querySelector('.xspot'))}
+  b.querySelectorAll('.xp.spot').forEach(e=>e.classList.remove('spot'));const g=b.querySelector(`.xp[data-xp="${o.li!=null?o.li:i}"]`);if(g){g.classList.add('spot');g.parentNode.insertBefore(g,b.querySelector('.xspot'))}
   const sp=b.querySelector('.xspot');sp.style.display='';sp.setAttribute('transform',`translate(${o.x} ${o.y})`);
   const lb=b.querySelector('.xlab'),kk=+b.dataset.k||1,fs0=+lb.dataset.fs||(lb.dataset.fs=parseFloat(lb.style.fontSize)||30,+lb.dataset.fs),fs=fs0*0.72,W=MPJ.W,Hh=MPJ.H,off=40*kk,NS='http://www.w3.org/2000/svg';
   let lg=b.querySelector('.xlg');if(!lg){lg=document.createElementNS(NS,'g');lg.setAttribute('class','xlg');lb.parentNode.insertBefore(lg,lb);const mk=(t,c)=>{const e=document.createElementNS(NS,t);e.setAttribute('class',c);lg.appendChild(e);return e};mk('rect','xlbg');mk('rect','xlrb');mk('line','xlsep');lg.appendChild(lb);mk('text','xlrt')}
@@ -4233,11 +4242,11 @@ function xmTick(b,to){let it;try{it=JSON.parse(b.dataset.items)}catch(e){return}
   A(lb,{x:bx+pad,y:by+bh/2+fs*0.36});A(rt,{x:bx+c1+pad,y:by+bh/2+fs*0.36});lg.style.animation='none';void lg.getBoundingClientRect();lg.style.animation='';
   b.querySelectorAll('.xli.on').forEach(e=>e.classList.remove('on'));const li=b.querySelector(`.xli[data-xli="${i}"]`);if(li){li.classList.add('on');const L=li.parentNode,a=li.getBoundingClientRect(),q=L.getBoundingClientRect();if(a.right>q.right||a.left<q.left)L.scrollTo({left:L.scrollLeft+a.left-q.left,behavior:'smooth'})}
   const inf=b.querySelector('[data-xinfo]');if(inf){const cut=(t,m)=>t.length>m?t.slice(0,m-1).trimEnd()+'…':t;inf.classList.remove('in');void inf.offsetWidth;inf.classList.add('in');
-    inf.innerHTML=`<h6><i class="pg${o.gi}"></i>사업 개요 <small>${esc(o.pn)}</small></h6><dl><dt>사업명</dt><dd class="xnm">${esc(o.n)}</dd><dt>사업기간</dt><dd${o.pd?'':' class="z"'}>${esc(o.pd||'기간 미입력')}</dd><dt>사업위치</dt><dd>${esc(o.lc||'위치 미입력')}</dd><dt>사업예산</dt><dd>${o.ct&&Math.abs(o.ct-o.a)>0.5?`총사업비 <b>${fmt(o.ct,0)}</b>백만원 · 예산(배분) <b>${fmt(o.a,0)}</b>백만원`:`<b>${fmt(o.a,0)}</b>백만원`}</dd><dt>사업내용</dt><dd${o.cn?'':' class="z"'}>${o.cn?esc(cut(o.cn,96)):'관리카드에 사업내용이 아직 입력되지 않았습니다'}</dd></dl>`}
+    inf.innerHTML=`<h6><i class="pg${o.gi}"></i>사업 개요 <small>${esc(o.pn)}</small></h6><dl><dt>사업명</dt><dd class="xnm">${esc(o.n)}</dd><dt>사업기간</dt><dd${o.pd?'':' class="z"'}>${esc(o.pd||'기간 미입력')}</dd><dt>사업위치</dt><dd>${esc(o.lc||'위치 미입력')}</dd><dt>사업예산</dt><dd>${o.ct&&Math.abs(o.ct-o.a)>0.5?`총사업비 <b>${fmt(o.ct,0)}</b>백만원 · 예산(배분) <b>${fmt(o.a,0)}</b>백만원`:`<b>${fmt(o.a,0)}</b>백만원`}</dd><dt>사업내용</dt><dd${o.cn?'':' class="z"'}>${o.cn?esc(cut(o.cn,96)):'관리카드에 사업내용이 아직 입력되지 않았습니다'}</dd>${o.gm?`<dt>같은 사업</dt><dd class="xsm">${o.gm.filter(z=>!z.me).map(z=>`${esc(z.g)} 「${esc(z.n)}」`).join('<br>')}</dd>`:''}</dl>`}
   const c=b.querySelector('[data-xcard]');c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
   c.innerHTML=`<div class="xk ${o.k}">${xmLamp(o.k)}<em>${esc(o.l)}</em></div><h4>${esc(o.n)}</h4><div class="xm">${esc(o.g)} · ${esc(o.d)}${o.e?' · '+esc(o.e):''}</div>
   <div class="xrt"><b data-cnt="${o.r}" data-dec="1" data-suf="%">0%</b><span>집행률 · 목표 ${fmt(o.t,0)}%</span></div><div class="xbar ${o.k}"><i></i><u style="left:${Math.min(100,o.t)}%"></u></div>
-  <div class="xamt">집행 ${fmt(o.s,0)} ÷ 예산 ${fmt(o.a,0)} × 100 (백만원)</div>`;
+  <div class="xamt">집행 ${fmt(o.s,0)} ÷ 예산 ${fmt(o.a,0)} × 100 (백만원)</div>${o.gm?`<div class="xgm"><b>같은 사업 · 재원별 집행률</b>${o.gm.map(z=>`<span class="${z.k}${z.me?' me':''}"><i></i>${z.no} ${esc(z.g)} <em>${fmt(z.r,1)}%</em></span>`).join('')}</div>`:''}`;
   xmCount(c.querySelector('[data-cnt]'));setTimeout(()=>{const w=c.querySelector('.xbar i');if(w)w.style.width=Math.max(0,Math.min(100,o.r))+'%'},60)}
 function xmFull(on){let f=document.querySelector('body>.xmap.xfull');
   if(!on){if(f)f.remove();if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});return}
