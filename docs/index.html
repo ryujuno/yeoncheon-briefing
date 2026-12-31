@@ -185,6 +185,11 @@ header.lab{background:transparent;border:0;box-shadow:none;padding:4px 10px 0;al
 .ol li::before{content:"-";position:absolute;left:2px;color:var(--sub)}
 .ol dd.rel{background:#eef4fb;border-radius:6px;padding:2px 8px}
 @media (max-width:640px){.ol{grid-template-columns:1fr}.ol dt{margin-top:2px}}
+#orgBack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:40;border:0;border-radius:999px;background:#1d5fae;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:13px 22px;min-height:48px;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 20px rgba(10,30,60,.32);cursor:pointer}
+#orgBack:focus-visible{outline:3px solid #8fc2ff;outline-offset:2px}
+body:has(#orgBack){padding-bottom:88px!important}
+.op.back{background:rgba(255,196,61,.55);border-radius:6px}
+@media print{#orgBack{display:none}}
 .pcard{display:flex;gap:14px;border-top:1px solid var(--line);padding:20px 0}
 .pcard:first-of-type{border-top:0}
 .pfold{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.pfold h3{margin:0}
@@ -1705,11 +1710,20 @@ function orgView(){
     + (k ? "" : `<div class="otop">${C.top.map(t => `<div>${esc(t[0])}${nm(t[1])}</div>`).join("")}</div><div class="oline"></div>`)
     + (body || `<div class="empty">「${esc(k)}」에 맞는 부서가 ${esc(C.id)} 조직도에 없습니다.</div>`) + foot;
 }
+/* 조직도 → 인물로 넘어간 뒤 보던 조직도 자리로 돌아가기 (화면 단추, 휴대폰·브라우저 뒤로 가기 모두) */
+let pBack = null;
+function orgBack(){ const o = pBack; if (!o) return; pBack = null; pview = "조직도"; ochart = o.ochart; omode = o.omode; q = o.q; fTeams = new Set(o.teams); pgrp = ""; const i = $("#q"); if (i) i.value = q; render();
+  const go = () => scrollTo(0, o.y); go(); setTimeout(() => { go(); document.querySelectorAll(`[data-ogo="${CSS.escape(o.id)}"]`).forEach(e => { e.classList.add("back"); setTimeout(() => e.classList.remove("back"), 2600); }); }, 60); }
+function backBtn(){ let b = $("#orgBack"); if (pBack && (tab !== "프로필" || home || teamBoard)) pBack = null; const on = pBack && D && tab === "프로필" && !home && !teamBoard && pview === "인물"; if (!on){ if (b) b.remove(); return; }
+  if (!b){ b = document.createElement("button"); b.id = "orgBack"; b.type = "button"; b.onclick = () => { if (history.state && history.state.orgp) history.back(); else orgBack(); }; document.body.append(b); }
+  b.textContent = "← 보던 조직도로 (" + pBack.ochart + ")";
+  const d = document.querySelector(".dock"), h = d && getComputedStyle(d).display !== "none" ? d.offsetHeight : 0; b.style.bottom = h ? h + 12 + "px" : ""; }
+addEventListener("popstate", e => { if (pBack && !(e.state && e.state.orgp) && tab === "프로필" && !home && !teamBoard) orgBack(); });
 function bindOrg(){
-  $("#main").querySelectorAll("[data-pview]").forEach(b => b.onclick = () => { pview = b.dataset.pview; render(); scrollTo(0,0); });
+  $("#main").querySelectorAll("[data-pview]").forEach(b => b.onclick = () => { pBack = null; pview = b.dataset.pview; render(); scrollTo(0,0); });
   $("#main").querySelectorAll("[data-ochart]").forEach(b => b.onclick = () => { ochart = b.dataset.ochart; render(); });
   $("#main").querySelectorAll("[data-omode]").forEach(b => b.onclick = () => { omode = b.dataset.omode; render(); });
-  $("#main").querySelectorAll("[data-ogo]").forEach(b => b.onclick = () => { const p = P.people.find(x => x.id === b.dataset.ogo); if (!p) return; pview = "인물"; fTeams = new Set(); pgrp = p.group + "|" + (p.sub || "기타"); q = ""; const i = $("#q"); if (i) i.value = ""; render();
+  $("#main").querySelectorAll("[data-ogo]").forEach(b => b.onclick = () => { const p = P.people.find(x => x.id === b.dataset.ogo); if (!p) return; pBack = {ochart, omode, q, teams:[...fTeams], y:scrollY, id:p.id}; try { history.pushState({orgp:1}, "", location.href); } catch(e){} pview = "인물"; fTeams = new Set(); pgrp = p.group + "|" + (p.sub || "기타"); q = ""; const i = $("#q"); if (i) i.value = ""; render();
     setTimeout(() => { const c = document.querySelector(`.psel[data-id="${p.id}"]`), e = c && c.closest(".pcard"); if (e) scrollTo(0, e.getBoundingClientRect().top + scrollY - (document.querySelector(".bar")?.offsetHeight || 0) - 14); }, 60); });
 }
 function profileView(){ if (refLocked()) return refView("프로필·조직도"); return pviewBar() + (pview === "조직도" && P && P.org ? orgView() : peopleView()); }
@@ -2229,7 +2243,7 @@ function bindSpeech(){
   const q = $("#spQ"); if (q && q.addEventListener){ let tm, comp = false; const go = () => { clearTimeout(tm); tm = setTimeout(() => { if (comp || spQ === q.value.trim()) return; spQ = q.value.trim(); render(); const n = $("#spQ"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 450); };
     q.addEventListener("compositionstart", () => comp = true); q.addEventListener("compositionend", () => { comp = false; go(); }); q.addEventListener("input", go); }
 }
-function render(){ document.body.classList.toggle("is-ref", ["프로필","군수님말씀"].includes(tab) && !home && !teamBoard); document.body.classList.toggle("is-org", tab === "프로필" && pview === "조직도" && !home && !teamBoard);
+function render(){ setTimeout(backBtn, 0); document.body.classList.toggle("is-ref", ["프로필","군수님말씀"].includes(tab) && !home && !teamBoard); document.body.classList.toggle("is-org", tab === "프로필" && pview === "조직도" && !home && !teamBoard);
   document.body.classList.toggle("is-home", home);
   if (home){
     $("#main").innerHTML = homeView();
