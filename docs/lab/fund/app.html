@@ -2573,7 +2573,8 @@ function trendPanel(){const L=trendOf().slice().sort((a,b)=>a.month<b.month?-1:1
   </tbody></table></div>${L.length<2?'<p class="small muted" style="margin:6px 0 0">2개월 이상 쌓이면 그래프로 보여 드립니다.</p>':''}</div>`}
 /* ───── 사업군: 한 현황판에서 지방소멸대응기금·특수상황지역·균형발전사업 등을 함께 관리 ───── */
 const PROG0={id:'fund',name:'지방소멸대응기금'};
-const SET0={targetRate:80,targetDate:new Date().getFullYear()+'-12-31',collectMonth:''};
+/* 기준일 기본값은 달력 연도가 아니라 예산 프로그램 집행 자료의 연도를 따름(사업군마다 진도 기준이 달라지지 않게) */
+const SET0={targetRate:80,get targetDate(){return (typeof ycYear==='function'?ycYear():new Date().getFullYear())+'-12-31'},collectMonth:''};
 function progList(){const L=((S.programs||{}).list||[]).filter(x=>x&&x.id),f=L.find(x=>x.id==='fund');return [{...PROG0,...(f||{}),id:'fund'},...L.filter(x=>x.id!=='fund')]}
 const progOf=p=>(p&&p.program)||'fund';
 const ME=window.__YC||{},ISADMIN=ME.admin!==false,MYEXT=String(ME.ext||'');
@@ -3914,7 +3915,7 @@ html body:not(.cap) header.top.hero,html body:not(.cap) main .panel,html body:no
 `;const put=()=>{document.head.appendChild(st);if(!document.querySelector('meta[name="color-scheme"]')){const m=document.createElement('meta');m.name='color-scheme';m.content='light dark';document.head.appendChild(m)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(put,0));else setTimeout(put,0)})();
 /* 연도 전환: 예산 프로그램 집행 자료의 연도(ref/budsync.year)를 따름. 그 값이 아직 없으면 오늘 날짜의 연도 */
 function ycYear(){const b=+(S.budsync&&S.budsync.year)||0;return b>=2026?b:new Date().getFullYear()}
-function ycYearFix(){try{const y=ycYear();if(S.settings&&String(S.settings.targetDate||'').slice(0,4)<String(y))S.settings.targetDate=y+'-12-31';
+function ycYearFix(){try{const y=ycYear();if(S.settings&&String(S.settings.targetDate||'').slice(0,4)<String(y))S.settings.targetDate=y+'-12-31';if(+(S.budsync&&S.budsync.year)>=2026)Object.values(S.setDocs||{}).forEach(d=>{if(d&&d.targetDate&&String(d.targetDate).slice(0,4)<String(y))d.targetDate=y+'-12-31'});
   if(y>=2027)(S.allProjects||[]).forEach(p=>{if(p.y27){p._y27=true;p.y27=false}})}catch(e){}}
 {const _r54=render;render=function(){ycYearFix();return _r54.apply(this,arguments)}}
 
