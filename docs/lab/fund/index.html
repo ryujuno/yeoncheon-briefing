@@ -117,7 +117,7 @@ function ycRpc(fn,args){return fetch('https://script.google.com/macros/s/AKfycbx
   document.getElementById('meClear').addEventListener('click',function(){try{localStorage.removeItem('ycWho');localStorage.removeItem('ycExt');sessionStorage.removeItem('ycTok')}catch(e){}
     who.value='';ext.value='';document.getElementById('pw').value='';known(false);err.textContent='이 기기에 기억된 소속·이름과 내선번호를 지웠습니다.';who.focus()});
   function enter(r,editor){editor=editor+(r.ext?' (내선 '+r.ext+')':'');
-    if(!r.html){fetch('app.html?v=2701020040',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(h){r.html=h;enter2(r,editor)}).catch(function(){go.disabled=false;go.textContent='들어가기';err.textContent='현황판 화면을 불러오지 못했습니다. 새로고침하십시오.'});return}
+    if(!r.html){fetch('app.html?v=2701020105',{cache:'no-cache'}).then(function(x){if(!x.ok)throw 0;return x.text()}).then(function(h){r.html=h;enter2(r,editor)}).catch(function(){go.disabled=false;go.textContent='들어가기';err.textContent='현황판 화면을 불러오지 못했습니다. 새로고침하십시오.'});return}
     enter2(r,editor)}
   function enter2(r,editor){
     try{sessionStorage.setItem('ycTok',r.token)}catch(e){}
