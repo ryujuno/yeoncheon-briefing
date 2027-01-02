@@ -330,6 +330,11 @@ ul.olist{list-style:none!important;padding-left:1.3em!important}ul.olist li{posi
 /* 고르는 칸 */
 .chips label{font-size:var(--t1);background:#fff;border:1.5px solid var(--line);padding:6px 13px}.lw{background:rgba(0,93,171,.05)}.lw.on{background:rgba(0,93,171,.16);color:#0b2e66}.laws{gap:3px}
 .tr{background:rgba(0,93,171,.05);border:0;border-radius:12px;padding:8px}.tr.hd{background:none}.drop{background:rgba(255,255,255,.6)}
+/* 기본계획 근거 법안 */
+.pk2{display:inline-block;margin-left:6px;font-size:var(--t1)!important;font-weight:700;border-radius:999px;padding:1px 11px;line-height:1.55;background:rgba(0,133,110,.13);color:#006b58;vertical-align:1px}.pk2 i{font-style:normal;font-weight:600}
+.plw{overflow-x:auto}.plt{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:var(--t2);word-break:keep-all}.plt th{text-align:left;font-size:var(--t1);color:var(--sub);font-weight:700;padding:2px 12px}.plt td{background:rgba(0,93,171,.05);padding:9px 12px;vertical-align:top;line-height:1.5}.plt tbody tr:nth-child(even) td{background:rgba(0,93,171,.1)}.plt td:first-child{border-radius:10px 0 0 10px;min-width:130px}.plt td:last-child{border-radius:0 10px 10px 0}.plt td:nth-child(2){white-space:nowrap}.plt .lnk{text-align:left;font-weight:700;white-space:normal;font-size:inherit}
+.pkb{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}.pkb button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;font:inherit;font-size:var(--t2);font-weight:700;cursor:pointer;background:rgba(0,93,171,.08);color:#0b2e66}.pkb b{color:var(--b);margin-left:3px}.pkb .on{background:#005DAB;color:#fff}.pkb .on b{color:#fff}
+@media (max-width:600px){.plt thead{display:none}.plt tr,.plt td{display:block}.plt tbody tr{border-radius:12px;background:rgba(0,93,171,.06);padding:10px 12px;margin-bottom:8px}.plt td,.plt tbody tr:nth-child(even) td{background:none;padding:2px 0}.pk2{margin:4px 6px 0 0}}
 /* 영향 큼·작음, 대표발의자 */
 .by{display:inline-block;font-weight:600;font-size:.84em;color:var(--sub);white-space:nowrap}
 .im{display:inline-block;font-size:var(--t1);font-weight:700;border-radius:999px;padding:1px 11px;line-height:1.55;background:rgba(92,107,122,.12);color:#44515e}.im.hi{background:rgba(0,93,171,.12);color:#0b4d94}
@@ -812,6 +817,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--b)!important}
 .tr{background:rgba(68,155,228,.09);border:0}
 .tr.hd{background:none}
 .drop{background:rgba(255,255,255,0.080)}
+.pk2{background:rgba(68,228,200,.19);color:#84f5e1}
+.plt th{color:var(--sub)}
+.plt td{background:rgba(68,155,228,.09)}
+.plt tbody tr:nth-child(even) td{background:rgba(68,155,228,.15)}
+.pkb button{border:0;background:rgba(68,155,228,.13);color:#87b0f2}
+.pkb b{color:var(--b)}
+.pkb .on{background:#005DAB;color:#fff}
+.pkb .on b{color:#fff}
+@media (max-width:600px){.plt tbody tr{background:rgba(68,155,228,.10)}
+.plt td,.plt tbody tr:nth-child(even) td{background:none}
+}
 .by{color:var(--sub)}
 .im{background:rgba(133,148,163,.18);color:#c3cbd3}
 .im.hi{background:rgba(68,155,228,.18);color:#84bbf5}
@@ -1174,7 +1190,7 @@ input,select,textarea{background:#111a28;color:var(--ink);border-color:#3a4a5f}i
   </div>
 </section></div>
 <div class="scr" data-s="base" hidden><section class="card" id="base"><div id="baseBox"></div></section></div>
-<div class="scr" data-s="help" hidden><section class="pane card help" id="help"><h3>무엇을 하시나요?</h3><div class="hqs"><div class="hq"><b>오늘 챙길 국회 소식 확인</b><span>첫 화면에서 팀 선택 → 「지금 챙길 것」</span><p><a data-go href="#news">새 소식</a></p></div><div class="hq"><b>국회에 의견 제출</b><span>단계별 조치 사항과 제출 방법 확인</span><p><a data-go href="#flow">입법 흐름도</a></p></div><div class="hq"><b>조례 제정·개정 절차</b><span>단계, 기한, 근거 조문 확인</span><p><a data-go href="#base=절차-조례">조례 제정·개정</a></p></div><div class="hq"><b>예산 편성·의회 절차</b><span>본예산, 추경, 공유재산관리계획 등</span><p><a data-go href="#base=절차-본예산">본예산</a><a data-go href="#base=절차-추경">추경</a><a data-go href="#base=절차-공유재산">공유재산</a></p></div><div class="hq"><b>의회 대응</b><span>의안 제출, 행정사무감사, 군정질문</span><p><a data-go href="#base=절차-의안">의안</a><a data-go href="#base=절차-행감">행감</a><a data-go href="#base=절차-질문">질문</a></p></div><div class="hq"><b>판례·해석례 찾기</b><span>분야별 실제 사례 44건</span><p><a data-go href="#base=사례">실제 사례</a></p></div><div class="hq"><b>결재권자 확인</b><span>업무별 전결과 공통 전결</span><p><a data-go href="#jg">전결권한</a></p></div></div><h3>메뉴별 설명</h3><details class="hs"><summary><b>새 소식</b><span>팀별 국회·법령 소식</span></summary><dl><dt>팀 선택</dt><dd>고른 팀의 소식과 법률만 표시. 숫자는 안 본 소식 수. 여러 팀이 함께 받는 법률은 각 팀에 모두 표시</dd><dt>공통(확인용)</dt><dd>「지방공무원법」 등 공무원 공통 법률. 「공통」 선택 또는 찾기를 할 때만 표시하며, 챙길 것과 안 본 소식 수에서 제외</dd><dt>찾기 칸</dt><dd>법률명, 발의자, 의안번호, 개정 내용으로 검색. 법률별 현황에도 함께 적용</dd><dt>지금 챙길 것</dt><dd>본회의를 앞두거나 통과한 법안, 2주 안에 공포된 법령, 의견 등록 마감이 7일 안 남은 법안, 한 달 안에 바뀐 경기도 조례. 연천군 영향 큼과 작음으로 나누며, 작음은 접어 둠</dd><dt>연천군 영향 큼·작음</dt><dd>담당 핵심 법률이거나 바뀌는 내용에 업무 키워드(인구감소지역, 접경지역, 지방재정 등)가 있거나 지자체 사무가 바뀌면 「큼」. 용어 정비, 광역 통합에 따른 정비, 다른 지역 대상은 「작음」. 자동 구분이므로 최종 판단은 담당자 확인 필요</dd><dt>본회의 예정일</dt><dd>국회의장 일정과 본회의 의사일정 기준. 안건표에 오른 법안은 안건 번호 표시, 그 밖의 법안은 다음 본회의 날짜만 표시(상정 여부는 미정)</dd><dt>같은 이름의 개정안</dt><dd>제목 옆에 대표발의자 표시</dd><dt>새 발의·심사 진행</dt><dd>고른 기간(7·14·30·60일)에 새로 발의되거나 단계가 바뀐 법안</dd><dt>관련 법안 후보</dt><dd>지정 법률은 아니지만 제안이유에 업무 키워드가 있는 법안.</dd><dt>정리된 것</dt><dd>다른 법안에 합쳐지거나 철회된 법안, 다른 법 개정에 따라 함께 고쳐진 시행령</dd><dt>빨간 점</dt><dd>안 본 소식 표시. 단계가 바뀌면 다시 표시되며 「모두 읽음」으로 한 번에 해제</dd><dt>바뀌는 내용·이유</dt><dd>국회 제안이유·주요내용의 요약. 초록 바탕은 업무 키워드, 붉은 글자는 금액·비율·기한. 정확한 내용은 「원문 보기」로 확인</dd></dl></details><details class="hs"><summary><b>법률별 현황</b><span>법률마다 계류 법안, 입법예고, 시행 예정 확인</span></summary><dl><dt>법률 단추의 표시</dt><dd>임박: 법사위·본회의까지 진행된 법안 / 예고: 국회 입법예고 중 / 변동: 최근 단계 변경 / 공포·시행예정: 법령 공포 및 시행일 / 계류: 국회에 남은 법안 수</dd><dt>경기도 조례</dt><dd>맨 앞 단추. 팀별 관련 조례 목록과 최근 바뀐 조문 표시. 하루 한 번 확인하며, 도의회에서 심사 중인 조례안은 미포함</dd><dt>법률 선정 기준</dt><dd>팀 업무 키워드, 소관 조례의 근거 법률, 팀 요청 법률. 「지방세특례제한법」·「조세특례제한법」은 업무 키워드가 있는 법안만 표시. 자동으로 늘어나지 않으므로 빠진 법률은 프로그램 관리자에게 추가 요청</dd></dl></details><details class="hs"><summary><b>4대 기본법</b><span>「지방자치법」, 「행정기본법」, 「행정절차법」, 「행정업무의 운영 및 혁신에 관한 규정」 업무 길잡이</span></summary><dl><dt>업무 절차</dt><dd>조례·규칙, 예산·결산, 의회, 사업·처분 19종. 단계별 할 일과 기한을 보고 「원문 보기」로 근거 조문 확인. 일부 절차에는 일정 예시 포함</dd><dt>행동 수칙</dt><dd>대분류 6개, 중분류 29개. 가상의 업무 사례로 부적정 처리와 적정 처리를 비교하고 조문 원문 확인</dd><dt>실제 사례</dt><dd>대법원 판결, 법제처 해석, 행정심판 재결, 국민권익위원회 의결 44건. 사건번호를 누르면 전문으로 이동</dd><dt>법 이름 단추</dt><dd>해당 법의 수칙만 표시. 「법제처 전문」으로 현행 법령 확인</dd><dt>유의사항</dt><dd>단계 설명, 일정 예시, 「업무 적용」은 조문을 근거로 정리한 글. 실제 기한은 예산·법제·의회사무 부서 일정 확인 필요</dd></dl></details><details class="hs"><summary><b>입법 흐름도</b><span>발의 전부터 하위법령까지 9단계</span></summary><dl><dt>단계 선택</dt><dd>해당 단계의 연천군 조치 사항과 기한 표시. 색은 의견 반영 여지, 숫자는 그 단계에 있는 관련 법안 수</dd><dt>의견 제출</dt><dd>제출 방법 6가지, 연천군 처리 절차, 의견서 기재 사항</dd><dt>사례</dt><dd>기회발전특구 대상에 수도권 인구감소지역이 반영된 과정과 이후 경과</dd></dl></details><details class="hs"><summary><b>전결권한</b><span>보기 전용</span></summary><dl><dt>전결권한</dt><dd>미래전략담당관 업무별 전결과 공통 전결</dd></dl></details><details class="hs"><summary><b>클로드로 보내기</b><span>법안의 연천군 영향 확인</span></summary><dl><dt>보내기</dt><dd>법안 내용을 공유 창으로 전송. 클로드 앱을 고르면 연천군 영향과 대응방안 질문 가능. 공유 창이 없으면 복사</dd></dl></details><details class="hs"><summary><b>자료 갱신</b><span>평일 09·12·15·18시 자동 수집</span></summary><dl><dt>갱신 시각</dt><dd>화면 오른쪽 위 「기준」 시각으로 확인. 수집 PC가 꺼져 있으면 갱신되지 않음</dd><dt>안 본 소식</dt><dd>읽음 표시는 이 휴대폰에만 저장</dd></dl></details><details class="hs"><summary><b>PC 업무도구에서만 되는 것</b><span>한글 검토보고 등</span></summary><dl><dt>해당 기능</dt><dd>연천군 대응 확인, 개정안 분석과 한글 검토보고, 소관 조례 정비, 직제·분장</dd></dl></details></section></div>
+<div class="scr" data-s="help" hidden><section class="pane card help" id="help"><h3>무엇을 하시나요?</h3><div class="hqs"><div class="hq"><b>오늘 챙길 국회 소식 확인</b><span>첫 화면에서 팀 선택 → 「지금 챙길 것」</span><p><a data-go href="#news">새 소식</a></p></div><div class="hq"><b>국회에 의견 제출</b><span>단계별 조치 사항과 제출 방법 확인</span><p><a data-go href="#flow">입법 흐름도</a></p></div><div class="hq"><b>조례 제정·개정 절차</b><span>단계, 기한, 근거 조문 확인</span><p><a data-go href="#base=절차-조례">조례 제정·개정</a></p></div><div class="hq"><b>예산 편성·의회 절차</b><span>본예산, 추경, 공유재산관리계획 등</span><p><a data-go href="#base=절차-본예산">본예산</a><a data-go href="#base=절차-추경">추경</a><a data-go href="#base=절차-공유재산">공유재산</a></p></div><div class="hq"><b>의회 대응</b><span>의안 제출, 행정사무감사, 군정질문</span><p><a data-go href="#base=절차-의안">의안</a><a data-go href="#base=절차-행감">행감</a><a data-go href="#base=절차-질문">질문</a></p></div><div class="hq"><b>판례·해석례 찾기</b><span>분야별 실제 사례 44건</span><p><a data-go href="#base=사례">실제 사례</a></p></div><div class="hq"><b>결재권자 확인</b><span>업무별 전결과 공통 전결</span><p><a data-go href="#jg">전결권한</a></p></div></div><h3>메뉴별 설명</h3><details class="hs"><summary><b>새 소식</b><span>팀별 국회·법령 소식</span></summary><dl><dt>팀 선택</dt><dd>고른 팀의 소식과 법률만 표시. 숫자는 안 본 소식 수. 여러 팀이 함께 받는 법률은 각 팀에 모두 표시</dd><dt>공통(확인용)</dt><dd>「지방공무원법」 등 공무원 공통 법률. 「공통」 선택 또는 찾기를 할 때만 표시하며, 챙길 것과 안 본 소식 수에서 제외</dd><dt>찾기 칸</dt><dd>법률명, 발의자, 의안번호, 개정 내용으로 검색. 법률별 현황에도 함께 적용</dd><dt>지금 챙길 것</dt><dd>본회의를 앞두거나 통과한 법안, 2주 안에 공포된 법령, 의견 등록 마감이 7일 안 남은 법안, 한 달 안에 바뀐 경기도 조례. 연천군 영향 큼과 작음으로 나누며, 작음은 접어 둠</dd><dt>연천군 영향 큼·작음</dt><dd>담당 핵심 법률이거나 바뀌는 내용에 업무 키워드(인구감소지역, 접경지역, 지방재정 등)가 있거나 지자체 사무가 바뀌면 「큼」. 용어 정비, 광역 통합에 따른 정비, 다른 지역 대상은 「작음」. 자동 구분이므로 최종 판단은 담당자 확인 필요</dd><dt>기본계획 근거 법안</dt><dd>「법률별 현황」 목록 맨 위(인구정책팀·전체). 인구감소지역대응 기본계획의 근거 법령과 현행 조문, 그 개정안 가운데 기본계획·시행계획, 특례, 기금 배분을 바꾸는 것만 모음. 해당 법안에는 초록 표시와 개정 조문을 붙임</dd><dt>본회의 예정일</dt><dd>국회의장 일정과 본회의 의사일정 기준. 안건표에 오른 법안은 안건 번호 표시, 그 밖의 법안은 다음 본회의 날짜만 표시(상정 여부는 미정)</dd><dt>같은 이름의 개정안</dt><dd>제목 옆에 대표발의자 표시</dd><dt>새 발의·심사 진행</dt><dd>고른 기간(7·14·30·60일)에 새로 발의되거나 단계가 바뀐 법안</dd><dt>관련 법안 후보</dt><dd>지정 법률은 아니지만 제안이유에 업무 키워드가 있는 법안.</dd><dt>정리된 것</dt><dd>다른 법안에 합쳐지거나 철회된 법안, 다른 법 개정에 따라 함께 고쳐진 시행령</dd><dt>빨간 점</dt><dd>안 본 소식 표시. 단계가 바뀌면 다시 표시되며 「모두 읽음」으로 한 번에 해제</dd><dt>바뀌는 내용·이유</dt><dd>국회 제안이유·주요내용의 요약. 초록 바탕은 업무 키워드, 붉은 글자는 금액·비율·기한. 정확한 내용은 「원문 보기」로 확인</dd></dl></details><details class="hs"><summary><b>법률별 현황</b><span>법률마다 계류 법안, 입법예고, 시행 예정 확인</span></summary><dl><dt>법률 단추의 표시</dt><dd>임박: 법사위·본회의까지 진행된 법안 / 예고: 국회 입법예고 중 / 변동: 최근 단계 변경 / 공포·시행예정: 법령 공포 및 시행일 / 계류: 국회에 남은 법안 수</dd><dt>경기도 조례</dt><dd>맨 앞 단추. 팀별 관련 조례 목록과 최근 바뀐 조문 표시. 하루 한 번 확인하며, 도의회에서 심사 중인 조례안은 미포함</dd><dt>법률 선정 기준</dt><dd>팀 업무 키워드, 소관 조례의 근거 법률, 팀 요청 법률. 「지방세특례제한법」·「조세특례제한법」은 업무 키워드가 있는 법안만 표시. 자동으로 늘어나지 않으므로 빠진 법률은 프로그램 관리자에게 추가 요청</dd></dl></details><details class="hs"><summary><b>4대 기본법</b><span>「지방자치법」, 「행정기본법」, 「행정절차법」, 「행정업무의 운영 및 혁신에 관한 규정」 업무 길잡이</span></summary><dl><dt>업무 절차</dt><dd>조례·규칙, 예산·결산, 의회, 사업·처분 19종. 단계별 할 일과 기한을 보고 「원문 보기」로 근거 조문 확인. 일부 절차에는 일정 예시 포함</dd><dt>행동 수칙</dt><dd>대분류 6개, 중분류 29개. 가상의 업무 사례로 부적정 처리와 적정 처리를 비교하고 조문 원문 확인</dd><dt>실제 사례</dt><dd>대법원 판결, 법제처 해석, 행정심판 재결, 국민권익위원회 의결 44건. 사건번호를 누르면 전문으로 이동</dd><dt>법 이름 단추</dt><dd>해당 법의 수칙만 표시. 「법제처 전문」으로 현행 법령 확인</dd><dt>유의사항</dt><dd>단계 설명, 일정 예시, 「업무 적용」은 조문을 근거로 정리한 글. 실제 기한은 예산·법제·의회사무 부서 일정 확인 필요</dd></dl></details><details class="hs"><summary><b>입법 흐름도</b><span>발의 전부터 하위법령까지 9단계</span></summary><dl><dt>단계 선택</dt><dd>해당 단계의 연천군 조치 사항과 기한 표시. 색은 의견 반영 여지, 숫자는 그 단계에 있는 관련 법안 수</dd><dt>의견 제출</dt><dd>제출 방법 6가지, 연천군 처리 절차, 의견서 기재 사항</dd><dt>사례</dt><dd>기회발전특구 대상에 수도권 인구감소지역이 반영된 과정과 이후 경과</dd></dl></details><details class="hs"><summary><b>전결권한</b><span>보기 전용</span></summary><dl><dt>전결권한</dt><dd>미래전략담당관 업무별 전결과 공통 전결</dd></dl></details><details class="hs"><summary><b>클로드로 보내기</b><span>법안의 연천군 영향 확인</span></summary><dl><dt>보내기</dt><dd>법안 내용을 공유 창으로 전송. 클로드 앱을 고르면 연천군 영향과 대응방안 질문 가능. 공유 창이 없으면 복사</dd></dl></details><details class="hs"><summary><b>자료 갱신</b><span>평일 09·12·15·18시 자동 수집</span></summary><dl><dt>갱신 시각</dt><dd>화면 오른쪽 위 「기준」 시각으로 확인. 수집 PC가 꺼져 있으면 갱신되지 않음</dd><dt>안 본 소식</dt><dd>읽음 표시는 이 휴대폰에만 저장</dd></dl></details><details class="hs"><summary><b>PC 업무도구에서만 되는 것</b><span>한글 검토보고 등</span></summary><dl><dt>해당 기능</dt><dd>연천군 대응 확인, 개정안 분석과 한글 검토보고, 소관 조례 정비, 직제·분장</dd></dl></details></section></div>
 <nav class="bnav" aria-label="화면 이동"><button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>처음</button><button data-nav="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12h7M7 15h4"/></svg>새 소식</button><button data-nav="laws"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M8 20h8M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5z"/></svg>법률별</button><button data-nav="flow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 3 4M7 18h7a3 3 0 0 0 3-4"/></svg>흐름도</button><button data-nav="jg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 11h4"/><path d="m10 16 1.5 1.5L15 14"/></svg>전결</button></nav>
 <div id="toast" role="status" style="position:fixed;left:50%;transform:translateX(-50%);background:#1d2733;color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40"></div>
 <script>
@@ -1184,6 +1200,42 @@ function mlabLoad(t,sm){return '<div class="mlload'+(sm?' sm':'')+'" role="statu
 <script>/* 미래 LAB 법률안 분석 — 「팀별 국회 개정 현황」 탭
    설치한 앱: 이 컴퓨터의 law_watch.py를 실행해 열린국회정보에서 22대 개정안을 모으고(law_watch.json) 읽어서 보여 준다.
    팀·법률 목록은 아래 TEAMS가 기준(law_watch.py와 같게 유지). */
+/* 인구감소지역대응 기본계획의 근거 법률과, 그 개정안 가운데 계획 수립·특례·기금 배분을 바꾸는 것 가려내기.
+   law_watch.json 의 제안이유(sum)에 적힌 개정 조문(안 제○조)과 바뀌는 내용의 낱말로 자동 구분함. 자료 이름·구조는 그대로 씀 */
+window.MLAB_PLAN = (() => {
+  const nn = (s) => String(s || '').replace(/[ㆍ·•\s]/g, '');
+  const KIND = { p: '기본계획·시행계획', t: '특례', f: '기금 배분' };
+  /* 법률 → [기본계획에서 볼 조문, 계획 조문(범위), 특례 조문, 기금 조문] : 2027. 1. 1. 현행 조문 기준 */
+  const LAWS = [
+    ['인구감소지역 지원 특별법', '제6조(시·군·구 기본계획·시행계획), 제7조(시·도), 제8조(국가), 제9조(대응위원회), 제20조(기금 연계), 제21조~제28조(특례)', [[5, 9]], [[21, 28]], [[20, 20.001]]],
+    ['인구전략기본법', '제28조(지역격차 해소·지역소멸 대응), 제32조(기본계획), 제33조(연도별 시행계획)', [], [], []],
+    ['지방자치분권 및 균형성장에 관한 특별법', '제2조제12호(인구감소지역 정의), 제7조(시·도 계획), 제21조·제22조(인구감소지역 시책·지원), 제23조(기회발전특구)', [[6, 8], [10, 11]], [[22, 22.001], [23, 23]], []],
+    ['접경지역 지원 특별법', '제5조(발전종합계획), 제8조(연도별 사업계획), 제17조~제27조의4(지원·특례)', [[5, 8]], [[17, 17], [19, 19], [27.02, 27.04]], []],
+    ['지방자치단체 기금관리기본법', '제22조~제29조(지방소멸대응기금의 재원·용도·계정·투자계획)', [], [], [[22, 29]]],
+    ['지방소멸대응기금 배분 등에 관한 기준', '제5조(기초지원계정 배분), 제7조(평가계획·평가 항목), 제9조(최종 배분금액)', [], [], []],
+  ];
+  const GOSI = '지방소멸대응기금 배분 등에 관한 기준', HOME = '지방자치단체 기금관리기본법';
+  const L = {}; LAWS.forEach((l) => { L[nn(l[0])] = l; });
+  /* 제안이유에서 개정 조문만 : (안 제6조제2항 및 제14조의2 신설) */
+  const arts = (s) => { const o = []; (String(s || '').split('참고사항')[0].match(/[(（]\s*(?:안|제\d)[^()（）]*[)）]/g) || []).forEach((g) => { if (/부칙/.test(g) && !/안\s*제\d+조/.test(g)) return; (g.replace(/법률\s*제\d+호/g, '').match(/제\d+조(?:의\d+)?(?:\s*(?:부터|~)\s*제\d+조(?:의\d+)?)?/g) || []).forEach((m) => { const n = (m.match(/제(\d+)조(?:의(\d+))?/g) || []).map((x) => { const k = /제(\d+)조(?:의(\d+))?/.exec(x); return +k[1] + (+k[2] || 0) / 100; }); o.push([n[0], n[1] || n[0], m]); }); }); return o; };
+  /* 바뀌는 내용 : 요약 항목과 「이에 …」 뒤 문장 */
+  const chg = (b) => { const s = String(b.sum || '').split('참고사항')[0].replace(/\s+/g, ' '), i = s.search(/(?:^|[.)] )(?:이에|따라서)[ ,]/), k = s.search(/주요내용 ?가\./); return ((b.brief && b.brief.c || []).join('. ') + ' ' + (i >= 0 ? s.slice(i) : k >= 0 ? s.slice(k) : '')).replace(/[「『][^」』]*[」』]/g, ' '); };
+  const W_P = /(?:기본계획|시행계획|종합계획)(?:을|를|에|의|과|이| 및| 수립|ㆍ)[^.]{0,70}(?:수립|포함|반영|조화|연계|주기|이관)|기본계획 수립/;
+  /* 제안이유를 직접 읽고 바로잡은 것(2027. 1. 2.) */
+  const HAND = { 2200267: 'f', 2203681: 'pt' };
+  const of = (law, b) => {
+    const l = L[nn(law)]; if (!l || !b || !b.sum) return [];
+    const A = arts(b.sum), t = chg(b), r = [], put = (k, w) => { if (!r.some((x) => x.k === k)) r.push({ k, n: KIND[k], w }); };
+    const hit = (R) => { const m = A.filter(([a, z]) => R.some(([p, q]) => a < Math.floor(q) + 1 && z >= p && (q % 1 === 0 || a <= q))); return m.map((x) => x[2].replace(/\s/g, '').replace('부터', '~')).filter((x, i, v) => v.indexOf(x) === i).slice(0, 3).join('·'); };
+    const p = hit(l[2]), s = hit(l[3]), f = hit(l[4]), big = nn(law) === nn(LAWS[2][0]);
+    if (p || (W_P.test(t) && !/초광역권발전계획을 수립/.test(t))) put('p', p);
+    if (s || (!big && nn(law) !== nn(HOME) && /특례|예비타당성|에도 불구하고/.test(t)) || (big && /기회발전특구/.test(t))) put('t', s);
+    if (f || /지방소멸대응기금/.test(t) || /접경지역지원기금/.test(t)) put('f', f);
+    (HAND[b.no] || '').split('').forEach((k) => put(k, '')); r.sort((x, y) => 'ptf'.indexOf(x.k) - 'ptf'.indexOf(y.k));
+    return r;
+  };
+  return { KIND, LAWS, GOSI, HOME, of, has: (law) => !!L[nn(law)], chip: (r) => r.map((x) => '<span class="pk2 ' + x.k + '">' + x.n + (x.w ? ' <i>' + x.w + '</i>' : '') + '</span>').join('') };
+})();
 {
 const $ = (id) => document.getElementById(id);
 const nb = (s) => (/^https?:/.test(s) ? s : s.replace(/(\d{4})-(\d\d)-(\d\d)/g, '$1‑$2‑$3'));
@@ -1192,7 +1244,7 @@ const errText = (e) => (e && (e.message || e.code)) || String(e);
 const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2600); };
 
 const TEAMS = [
-  ['인구정책팀', '인구·기금·기본사회·평화경제특구·남북교류·북한이탈주민', ['인구감소지역 지원 특별법', '인구전략기본법', '지방자치단체 기금관리기본법', '고향사랑 기부금에 관한 법률', '평화경제특별구역의 지정 및 운영에 관한 법률', '농어촌 기본소득 관련 법안', '지방세특례제한법', '조세특례제한법', '기본사회 관련 법안', '북한이탈주민의 보호 및 정착지원에 관한 법률', '남북교류협력에 관한 법률', '남북협력기금법', '남북관계 발전에 관한 법률']],
+  ['인구정책팀', '인구·기금·기본사회·평화경제특구·남북교류·북한이탈주민', ['인구감소지역 지원 특별법', '인구전략기본법', '지방자치단체 기금관리기본법', '고향사랑 기부금에 관한 법률', '평화경제특별구역의 지정 및 운영에 관한 법률', '농어촌 기본소득 관련 법안', '지방세특례제한법', '조세특례제한법', '기본사회 관련 법안', '북한이탈주민의 보호 및 정착지원에 관한 법률', '남북교류협력에 관한 법률', '남북협력기금법', '남북관계 발전에 관한 법률', '지방자치분권 및 균형성장에 관한 특별법', '접경지역 지원 특별법', '지방소멸대응기금 배분 등에 관한 기준']],
   ['균형발전팀', '균형발전·특수상황지역', ['지방자치분권 및 균형성장에 관한 특별법', '접경지역 지원 특별법', '지역 개발 및 지원에 관한 법률', '수도권정비계획법']],
   ['투자유치팀', '기업·산단·투자', ['산업입지 및 개발에 관한 법률', '기업도시개발 특별법', '경제자유구역의 지정 및 운영에 관한 특별법', '규제자유특구 및 지역특화발전특구에 관한 규제특례법', '주한미군 공여구역주변지역 등 지원 특별법', '접경지역 지원 특별법', '동물보호법', '외국인투자 촉진법', '사회기반시설에 대한 민간투자법', '방위산업 발전 및 지원에 관한 법률', '드론 활용의 촉진 및 기반조성에 관한 법률', '지방세특례제한법', '조세특례제한법']],
   ['정책사업팀', '현충원·도시숲·시설 공사', ['국립묘지의 설치 및 운영에 관한 법률', '도시숲 등의 조성 및 관리에 관한 법률', '철도 유휴부지 관련 법안', '건설기술 진흥법']],
@@ -1220,8 +1272,12 @@ const BASE_L = TEAMS.map((t) => t[2].slice());
 const mergeTeams = () => { if (st.data) TEAMS.forEach((t, i) => { const d = st.data.teams.find((x) => x.team === t[0]), add = ((st.data.pick || {}).add || []).filter((a) => a.team === t[0]).map((a) => a.law + (a.new ? ' 관련 법안' : '')); t[2] = BASE_L[i].concat(d ? d.laws.map((l) => l.law).filter((l) => add.includes(l) && !BASE_L[i].includes(l)) : []); }); };
 /* 경기도 조례: 법률 목록 맨 앞에 팀마다 한 줄 */
 const GGL = '경기도 조례', ggOf = (team) => { const g = st.data && st.data.gg; return g ? g.items.filter((i) => team === '전체' || i.team.includes(team)).sort((a, b) => b.prom.localeCompare(a.prom)) : []; };
-const lawsOf = (team) => (ggOf(team).length ? [GGL] : []).concat(team === '전체' ? Array.from(new Set(TEAMS.filter((t) => t[0] !== REF).flatMap((t) => t[2]))) : (TEAMS.find((t) => t[0] === team) || TEAMS[0])[2]);
-const law1 = (t) => lawsOf(t).find((l) => l !== GGL) || GGL;   // 팀을 바꿨을 때 먼저 보일 것
+/* 기본계획 근거 법안: 근거 법률 5개와 기금관리기본법의 개정안 가운데 계획 수립·특례·기금 배분을 바꾸는 것 */
+const PLL = '기본계획 근거 법안', PL = window.MLAB_PLAN;
+const plOf = () => { if (!st.data) return []; const m = {}; PL.LAWS.forEach(([law]) => billsOf(law).forEach((b) => { const r = PL.of(law, b); if (r.length && !m[b.no] && ((b.status === '계류의안' && !/불부의/.test(b.stage || '')) || (b.prom || '') >= monthsAgo(6))) m[b.no] = Object.assign({ _law: law, _pl: r }, b); })); const rk = (b) => (/본회의부의|정부이송/.test(b.stage || '') ? 0 : /체계자구|소관위의결/.test(b.stage || '') ? 1 : 2); return Object.values(m).sort((a, b) => rk(a) - rk(b) || (b.date || '').localeCompare(a.date || '')); };
+const plNo = () => PL.LAWS.flatMap(([law]) => billsOf(law).filter((b) => b.status === '계류의안' && !/불부의/.test(b.stage || '') && !b.sum).map((b) => [law, b]));
+const lawsOf = (team) => (team === '전체' || team === '인구정책팀' ? [PLL] : []).concat(ggOf(team).length ? [GGL] : []).concat(team === '전체' ? Array.from(new Set(TEAMS.filter((t) => t[0] !== REF).flatMap((t) => t[2]))) : (TEAMS.find((t) => t[0] === team) || TEAMS[0])[2]);
+const law1 = (t) => lawsOf(t).find((l) => l !== GGL && l !== PLL) || GGL;   // 팀을 바꿨을 때 먼저 보일 것
 const JO = (k) => '제' + k.replace(/^(\d+)(.*)$/, '$1조$2');
 const billsOf = (law) => {
   if (!st.data) return [];
@@ -1256,6 +1312,8 @@ const draw = () => {
   if (!laws.includes(st.law)) st.law = law1(st.team);
   $('laws').innerHTML = laws.map((l) => {
     if (l === GGL) { const g = ggOf(st.team), n = g.filter((i) => i.prom >= monthsAgo(6)).length; return '<button class="lw' + (l === st.law ? ' on' : '') + '" data-l="' + l + '">' + l + (n ? ' <span class="tg">최근 6개월 ' + n + '</span>' : '') + '<span class="c">' + g.length + '건</span></button>'; }
+    if (l === PLL) return '<button class="lw pll' + (l === st.law ? ' on' : '') + '" data-l="' + l + '">' + l + '<span class="c">' + plOf().length + '건</span></button>';
+    if (l === PL.GOSI) { const g = ((lawOf(l) || {}).legal || {}).rules || []; return '<button class="lw' + (l === st.law ? ' on' : '') + '" data-l="' + l + '">' + l + ' <span class="tg">고시</span><span class="c">' + (g[0] ? '발령 ' + esc(g[0].date) : '') + '</span></button>'; }
     const k = count(l);
     return '<button class="lw' + (l === st.law ? ' on' : '') + '" data-l="' + esc(l) + '">' + esc(l) + (k.hot ? ' <span class="h" title="법사위·본회의까지 간 법안">임박 ' + k.hot + '</span>' : '') +
       (k.prom ? ' <span class="tg">공포 ' + k.prom + '</span>' : '') + (k.fut ? ' <span class="tg">시행예정 ' + k.fut + '</span>' : '') + (k.yg ? ' <span class="h">예고 ' + k.yg + '</span>' : '') + (k.chg ? ' <span class="h chgb">변동</span>' : '') + '<span class="c">' + (st.data ? '계류 ' + k.pend : '') + '</span></button>';
@@ -1269,7 +1327,9 @@ const nq = (s) => String(s || '').replace(/[ㆍ·•\s]/g, '');
 const drawBills = () => {
   const law = st.law, q = $('wq').value.trim();
   if (law === GGL && !q) { $('bills').innerHTML = ggBox(); return; }
-  let list = billsOf(law);
+  if (law === PL.GOSI && !q) { $('bills').innerHTML = gosiBox(); return; }
+  const isP = law === PLL && !q; let list = isP ? plOf() : billsOf(law);
+  const all = list; if (isP && st.pk) list = list.filter((b) => b._pl.some((x) => x.k === st.pk));
   if (q) {   // 찾을 때는 고른 팀의 모든 법률에서(전체면 모두)
     list = [];
     (st.data ? st.data.teams : []).forEach((t) => t.laws.forEach((l) => (l.bills || []).forEach((b) => { if ((st.team === '전체' || t.team === st.team) && nq(l.law + b.name + b.who + b.no + (b.sum || '')).includes(nq(q)) && !list.some((x) => x.no === b.no)) list.push(Object.assign({ _law: l.law }, b)); })));
@@ -1277,19 +1337,37 @@ const drawBills = () => {
   if ($('wPend').checked) list = list.filter((b) => b.status === '계류의안' || (b.prom || '') >= monthsAgo(6));
   if ($('wHot').checked) list = list.filter((b) => advanced(b) || (b.prom || '') >= monthsAgo(6));
   const lawLink = law.endsWith('관련 법안') ? '' : '<a href="https://www.law.go.kr/법령/' + encodeURIComponent(law.replace(/·/g, 'ㆍ')) + '" rel="noopener">현행 법령 보기 ↗</a>';
-  const head = q ? '<div class="lawhead"><h3>「' + esc(q) + '」 찾은 결과 ' + list.length + '건</h3></div>'
+  const head = isP ? planHead(all, list) : q ? '<div class="lawhead"><h3>「' + esc(q) + '」 찾은 결과 ' + list.length + '건</h3></div>'
     : '<div class="lawhead"><h3>' + (law.endsWith('관련 법안') ? esc(law) : '「' + esc(law) + '」') + '</h3>' + lawLink + '<span class="hint">' + list.length + '건 · 최근 발의 순</span></div>';
   if (!st.data) { $('bills').innerHTML = head + (window.MLAB_FAIL ? '<p class="wnote">국회 자료를 불러오지 못했어요.</p>' : mlabLoad('국회 자료를')); return; }
   const dn = {}; list.forEach((b) => { const k = nq(b.name); dn[k] = (dn[k] || 0) + 1; });
-  $('bills').innerHTML = head + (q ? '' : legalBox(law)) + (list.length ? list.slice(0, 200).map((b) => {
+  $('bills').innerHTML = head + (q || isP ? '' : legalBox(law)) + (list.length ? list.slice(0, 200).map((b) => {
     const link = b.link && /^https:\/\//.test(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">의안 상세 ↗</a>' : '';
     const pdf = b.pdf && /^https:\/\//.test(b.pdf) ? '<a href="' + esc(b.pdf) + '" rel="noopener">의안원문 PDF ↗</a>' : '';
     const flow = [b.cmtPresent && '상정 ' + b.cmtPresent, b.cmtDone && '위원회 ' + b.cmtDone + ' ' + (b.cmtResult || ''), b.lawDone && '법사위 ' + b.lawDone + ' ' + (b.lawResult || ''), b.plenary && '본회의 ' + b.plenary + ' ' + (b.plenaryResult || ''), b.prom && '공포 ' + b.prom + ' 법률 제' + b.promNo + '호'].filter(Boolean).join(' → ');
-    return '<div class="bill"><div class="t"><span class="stg ' + stageCls(b) + '">' + esc(stageText(b)) + '</span>' + esc(b.name) + (dn[nq(b.name)] > 1 ? ' <span class="by">' + esc(String(b.who || '').replace(/\s*등\s*\d+인.*$/, '')) + '</span>' : '') + '</div>' +
+    return '<div class="bill"><div class="t"><span class="stg ' + stageCls(b) + '">' + esc(stageText(b)) + '</span>' + esc(b.name) + (dn[nq(b.name)] > 1 ? ' <span class="by">' + esc(String(b.who || '').replace(/\s*등\s*\d+인.*$/, '')) + '</span>' : '') + PL.chip(b._pl || PL.of(b._law || law, b)) + '</div>' +
       '<div class="acts">' + link + pdf + '<button class="btn soft tiny" data-a="' + esc(b.no) + '" data-law="' + esc(b._law || law) + '">클로드로 보내기</button></div>' +
       ((window.MLAB_FEED && b.brief && window.MLAB_FEED.briefBox(b.brief)) || (b.gist ? '<p class="gist">' + esc(b.gist) + '</p>' : '')) + '<div class="s">' + (b.kw ? '키워드 ' + esc(b.kw.join('·')) + ' · ' : '') + esc(b.no) + ' · ' + esc(b.who) + ' · 발의 ' + esc(b.date) + (b.cmt ? ' · ' + esc(b.cmt) : '') + (b._law ? ' · ' + esc(b._law) : '') + (flow ? '<br>' + esc(flow) : '') + '</div></div>';
-  }).join('') : '<p class="wnote">조건에 맞는 개정안이 없어요.</p>');
+  }).join('') : '<p class="wnote">조건에 맞는 개정안이 없어요.</p>') + (isP ? planTail() : '');
+  $('bills').querySelectorAll('[data-pk]').forEach((e) => { e.onclick = () => { st.pk = st.pk === e.dataset.pk ? '' : e.dataset.pk; drawBills(); }; });
 };
+const planLink = (n) => '<button class="lnk" data-golaw="' + esc(n) + '">' + esc(n) + '</button>';
+const planHead = (all, list) => {
+  const n = (k) => all.filter((b) => b._pl.some((x) => x.k === k)).length;
+  const row = ([law, a]) => { const l = lawOf(law) || {}, g = l.legal || {}, i = (law === PL.GOSI ? (g.rules || []) : (g.items || []).filter((x) => x.kind === '법률'))[0], f = (g.future || []).filter((x) => nq(x.name) === nq(law))[0]; return '<tr><td>' + planLink(law) + '</td><td>' + (i ? esc(i.eff) + ' 시행' : '확인 필요') + (f ? '<br>' + esc(f.eff) + ' 시행예정' : '') + '</td><td>' + esc(a) + '</td></tr>'; };
+  return '<div class="lawhead"><h3>인구감소지역대응 기본계획의 법적 근거</h3></div><div class="plw"><table class="plt"><thead><tr><th>법령</th><th>현행</th><th>기본계획에서 볼 조문</th></tr></thead><tbody>' + PL.LAWS.map(row).join('') + '</tbody></table></div>' +
+    '<div class="lawhead"><h3>근거를 바꾸는 개정안</h3><span class="hint">' + list.length + '건 · 본회의 앞둔 것부터, 최근 발의 순</span></div><div class="pkb">' + Object.entries(PL.KIND).map(([k, t]) => '<button data-pk="' + k + '" aria-pressed="' + (st.pk === k) + '" class="' + (st.pk === k ? 'on' : '') + '">' + t + ' <b>' + n(k) + '</b></button>').join('') + '</div>';
+};
+const planTail = () => { const x = plNo(); return (x.length ? '<p class="wnote">제안이유가 공개되지 않아 가려내지 못한 계류 법안 ' + x.length + '건(원문 확인 필요): ' + x.map(([l, b]) => (/^https:/.test(b.link || '') ? '<a href="' + esc(b.link) + '" rel="noopener">' + esc(b.no) + '</a>' : esc(b.no)) + ' ' + esc(b.who) + '(「' + esc(l) + '」)').join(', ') + '</p>' : '') +
+  '<p class="hint">개정 조문과 바뀌는 내용의 낱말로 자동 구분한 것으로, 인용 전 의안 원문 확인 필요. 「특례」에는 「접경지역 지원 특별법」의 부담금 감면·주민 지원 신설을, 「기금 배분」에는 지방소멸대응기금의 재원·규모·존속기한·성과분석을 포함. 대안에 반영된 법안은 제외</p>'; };
+const gosiBox = () => {
+  const r = ((lawOf(PL.GOSI) || {}).legal || {}).rules || [], i = r[0], f = billsOf(PL.HOME).filter((b) => plOf().some((x) => x.no === b.no)).length;
+  return '<div class="lawhead"><h3>「' + PL.GOSI + '」</h3><a href="https://www.law.go.kr/행정규칙/' + encodeURIComponent(PL.GOSI.replace(/ /g, '')) + '" rel="noopener">현행 고시 보기 ↗</a></div><div class="lgbox">' +
+    (i ? '<div class="lgrow"><span class="lgi"><b>' + esc(i.kind) + '</b> 시행 ' + esc(i.eff) + '<span>발령 ' + esc(i.date) + ' · ' + esc(i.org) + '</span></span></div>' : '<div class="warn">현행 고시를 찾지 못했어요. 법제처에서 이름 변경·폐지 여부 확인</div>') +
+    '<div class="lgsub">근거 법률</div><div>' + planLink(PL.HOME) + ' 제25조제4항</div><div class="lgsub">기본계획에서 볼 조문</div><div>' + esc(PL.LAWS.find((l) => l[0] === PL.GOSI)[1]) + '</div></div>' +
+    '<p class="wnote">행정안전부 고시로 국회 개정안은 없음. 새로 발령되면 새 소식에 표시. 근거 법률의 기금 관련 개정안은 현재 ' + f + '건</p>';
+};
+document.addEventListener('click', (e) => { const g = e.target.closest && e.target.closest('[data-golaw]'); if (!g) return; st.law = g.dataset.golaw; if (!lawsOf(st.team).includes(st.law)) st.team = '전체'; keep(); draw(); if (!lawsOf(st.team).includes(g.dataset.golaw)) return; const h = $('bills'); if (h.scrollIntoView) h.scrollIntoView({ block: 'start' }); });
 /* 경기도 조례 감시 목록 */
 const ggUrl = (n) => 'https://www.law.go.kr/자치법규/' + encodeURIComponent(n);
 const ggArts = (d, all) => (d && d.arts.length ? '<ul class="gga">' + d.arts.filter((a) => a[0] !== '1' || d.arts.length === 1).slice(0, all ? 20 : 4).map((a) => '<li><b>' + JO(esc(a[0])) + (a[1] ? '(' + esc(a[1]) + ')' : '') + '</b> ' + esc((d.body[a[0]] || '').replace(/^제\d+조(의\d+)?\s*(\([^)]*\))?\s*/, '').slice(0, 170)) + ((d.body[a[0]] || '').length > 170 ? '…' : '') + '</li>').join('') + '</ul>' + (d.arts.length > 5 && !all ? '<span class="hint">모두 ' + d.arts.length + '개 조문</span>' : '') : '');
@@ -1412,6 +1490,8 @@ const items = () => {
       if (x.g) map[b.no] = x;
     });
     Object.values(yg).forEach((y) => { if (map[y.no]) return; map[y.no] = { no: y.no, key: y.no, bill: { no: y.no, name: y.name, who: y.who, cmt: y.cmt, link: y.link, date: '' }, law: l.law, teams: [t.team], move: ['', ''], when: '', yegoh: y, g: dday(y.to) <= 7 ? 'now' : 'fresh', rank: 1, tag: ['의견 마감 ' + (dday(y.to) ? 'D-' + dday(y.to) : '오늘'), 'mid'] }; });
+    /* 기본계획 근거 고시: 새로 발령되면 표시 */
+    if (window.MLAB_PLAN && l.law === window.MLAB_PLAN.GOSI) ((l.legal || {}).rules || []).forEach((f) => { if (!f.date || f.date < from) return; const key = 'L' + f.name + f.date; if (!map[key]) map[key] = { no: key, key, isLaw: true, side: false, law: l.law, teams: [t.team], when: f.date, eff: f.eff, move: ['발령', f.date], g: f.date >= daysAgo(14) ? 'now' : 'done', rank: 3, tag: ['고시 발령', 'done'], bill: { no: f.kind, name: f.name, who: '', gist: '', sum: '', link: 'https://www.law.go.kr/행정규칙/' + encodeURIComponent(f.name.replace(/ /g, '')), stage: '발령', status: '발령', prom: f.date } }; });
     /* 법제처: 새로 공포된 법령 */
     const lg = l.legal || {}, known = new Set((l.bills || []).filter((b) => b.prom).map((b) => b.prom + '|' + N(l.law)));
     (lg.future || []).concat(lg.items || []).forEach((f) => {
@@ -1466,7 +1546,7 @@ const plenOf = (data, b) => {
   return { d: nx ? nx.d : '', on: 0, t: tail + (nx ? '(이 법안 상정 여부 미정)' : '') };
 };
 /* 연천군 영향 구분(자동): 담당 핵심 법률이거나, 바뀌는 내용에 업무 키워드가 있으면 「큼」. 클로드 확인 결과가 있으면 그것을 따름 */
-const CORE = ['인구감소지역 지원 특별법', '인구전략기본법', '지방자치단체 기금관리기본법', '고향사랑 기부금에 관한 법률', '평화경제특별구역의 지정 및 운영에 관한 법률', '농어촌 기본소득 관련 법안', '기본사회 관련 법안', '지방자치분권 및 균형성장에 관한 특별법', '접경지역 지원 특별법', '지역 개발 및 지원에 관한 법률', '주한미군 공여구역주변지역 등 지원 특별법', '군사기지 및 군사시설 보호법', '비무장지대 관련 법안', '국방·군사시설 사업에 관한 법률'].map((n) => n.replace(/[ㆍ·•\s]/g, ''));
+const CORE = ['지방소멸대응기금 배분 등에 관한 기준', '인구감소지역 지원 특별법', '인구전략기본법', '지방자치단체 기금관리기본법', '고향사랑 기부금에 관한 법률', '평화경제특별구역의 지정 및 운영에 관한 법률', '농어촌 기본소득 관련 법안', '기본사회 관련 법안', '지방자치분권 및 균형성장에 관한 특별법', '접경지역 지원 특별법', '지역 개발 및 지원에 관한 법률', '주한미군 공여구역주변지역 등 지원 특별법', '군사기지 및 군사시설 보호법', '비무장지대 관련 법안', '국방·군사시설 사업에 관한 법률'].map((n) => n.replace(/[ㆍ·•\s]/g, ''));
 const MINOR = /통합특별시|지방행정체제 개편 사항|쉬운 우리말|제도 내용의 변경 없음|법률 ?용어를/;
 const FAR = /^(?:서울|부산|대구|인천|광주|대전|울산|세종|제주|새만금|전남|전북|경남|경북|충남|충북)\S* |^시[·ㆍ]도에 /;
 const impact = (x) => {
@@ -1527,7 +1607,7 @@ const BASIS = { sum: '제안이유·주요내용 기준', pdf: '의안원문 기
 
 const card = (x) => {
   const b = x.bill, a = F.ai[x.key], nw = unseen(x), gist = String(b.gist || '').replace(/^(아울러|또한|한편),?\s*/, '').replace(/^([\s\S]{255,})$/, '$1…');
-  const step = x.isLaw || b.prom ? '공포 ' + md(x.isLaw ? x.when : b.prom) + (x.eff ? ' → <b>' + (inForce(x) ? '시행됨(' + md(x.eff) + ')' : '시행 ' + md(x.eff)) + '</b>' : '')
+  const step = x.isLaw || b.prom ? (x.move[0] === '발령' ? '발령 ' : '공포 ') + md(x.isLaw ? x.when : b.prom) + (x.eff ? ' → <b>' + (inForce(x) ? '시행됨(' + md(x.eff) + ')' : '시행 ' + md(x.eff)) + '</b>' : '')
     : (x.frm && x.frm !== b.stage ? esc(stageName({ stage: x.frm })) + ' → <b>' + esc(stageName(b)) + '</b>' + (x.when ? ' ' + md(x.when) : '') : '<b>' + esc(x.move[0]) + '</b> ' + md(x.move[1])) + (b.date && x.move[0] !== '발의' ? ' · 발의 ' + md(b.date) : '');
   const ygl = x.yegoh && https(x.yegoh.link) ? '<a href="' + esc(x.yegoh.link) + '" rel="noopener">의견 등록 ~' + md(x.yegoh.to) + ' ↗</a>' : '';
   const td = todoOf(x);
@@ -1538,7 +1618,7 @@ const card = (x) => {
   else if (a) ai = sec('연천군 영향', '<div class="fl"><span class="lv ' + (LV[a.level] || '') + '">' + esc(a.level || '-') + '</span>' + (a.team ? '<span class="hint">담당 ' + esc(a.team) + '</span>' : '') + '<span class="hint">' + (x.isGg && a.basis === 'sum' ? '바뀐 조문 기준' : BASIS[a.basis] || '') + (a.at ? ' · ' + md(a.at) + ' 확인' : '') + '</span></div>' + (a.impact ? '<p>' + esc(a.impact) + '</p>' : ''), 'yc') +
     (a.actions && a.actions.length ? sec('대응방안', '<ul>' + a.actions.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>', 'yc') : '');
   const full = F.open[x.key] && b.sum ? '<div class="fsum">' + esc(b.sum) + (b.sum.length >= 1500 || (x.isLaw && b.sum.length >= 900) ? '…' : '') + '</div>' : '';
-  return '<article class="fitem' + (nw ? ' unseen' : '') + '" data-no="' + esc(x.key) + '"><div class="cmeta">' + (nw ? '<i class="dot" role="img" aria-label="새로 들어옴" title="새로 들어옴"></i>' : '') + '<span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span><span>' + step + '</span>' + x.teams.map((t) => '<span class="tmk" style="--tc:' + (TCOL[t] || '#5c6b7a') + '">' + esc(t.replace(/팀$/, '')) + '</span>').join('') + impChip(x) + '</div><div class="nm">' + title(x) + '</div>' +
+  return '<article class="fitem' + (nw ? ' unseen' : '') + '" data-no="' + esc(x.key) + '"><div class="cmeta">' + (nw ? '<i class="dot" role="img" aria-label="새로 들어옴" title="새로 들어옴"></i>' : '') + '<span class="stg ' + x.tag[1] + '">' + esc(x.tag[0]) + '</span><span>' + step + '</span>' + x.teams.map((t) => '<span class="tmk" style="--tc:' + (TCOL[t] || '#5c6b7a') + '">' + esc(t.replace(/팀$/, '')) + '</span>').join('') + impChip(x) + '</div><div class="nm">' + title(x) + (x.isLaw || x.isGg || !window.MLAB_PLAN ? '' : window.MLAB_PLAN.chip(window.MLAB_PLAN.of(x.law, x.bill))) + '</div>' +
     (briefBox(b.brief, a) || (gist ? sec(x.side ? '내용' : '바뀌는 내용', '<p>' + esc(gist) + '</p>') : '')) + pl + ai + full +
     (b.kw ? '<div class="facts">' + b.kw.slice(0, 5).map((k) => '<span class="fchip"><i>키워드</i>' + esc(k) + '</span>').join('') + '</div>' : '') +
     '<div class="cl">' + (b.sum ? '<button class="lnk" data-f="open">' + (F.open[x.key] ? '접기 ▴' : b.brief ? '원문 보기 ▾' : '내용 더 보기 ▾') + '</button>' : '') + (https(b.link) ? '<a href="' + esc(b.link) + '" rel="noopener">' + (x.isGg ? '조례 보기' : x.isLaw ? '법령 보기' : '의안 상세') + ' ↗</a>' : '') + ygl + '<span class="hint">' + esc([b.no, b.who].filter(Boolean).join(' · ')) + '</span></div>' +
